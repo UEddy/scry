@@ -142,11 +142,11 @@ func Origin(ctx context.Context, cfg Config, l *Ledger) (*Cluster, error) {
 		c.Machines[name] = m
 		mu.Unlock()
 		script := filepath.Join(tmp, "start-"+name)
+		if err := plat.WriteFile(ctx, m.ID, "/scry", cfg.Self, "755"); err != nil {
+			errs[i] = err
+			return
+		}
 		if name == "c" {
-			if err := plat.WriteFile(ctx, m.ID, "/scry", cfg.Self, "755"); err != nil {
-				errs[i] = err
-				return
-			}
 			os.WriteFile(script, []byte("#!/bin/sh\nexec sleep 2147483647\n"), 0o755)
 		} else {
 			if err := plat.WriteFile(ctx, m.ID, "/store", cfg.Store, "755"); err != nil {
@@ -168,6 +168,7 @@ func Origin(ctx context.Context, cfg Config, l *Ledger) (*Cluster, error) {
 // Cut is one consistent capture of every machine of a cluster.
 type Cut struct {
 	Points    map[string]plat.Point
+	Old       []string // the original machines' addresses
 	PauseMS   int64 // from the first pause call to every machine paused
 	CaptureMS int64 // capturing all of them, in parallel
 	ResumeMS  int64
@@ -178,6 +179,9 @@ type Cut struct {
 func TakeCut(ctx context.Context, c *Cluster, name string, l *Ledger) (*Cut, error) {
 	cut := &Cut{Points: map[string]plat.Point{}}
 	names := All
+	for _, n := range names {
+		cut.Old = append(cut.Old, c.Machines[n].Address("eth0"))
+	}
 	errs := make([]error, len(names))
 	start := time.Now()
 	par(len(names), len(names), func(i int) {
@@ -214,7 +218,9 @@ func TakeCut(ctx context.Context, c *Cluster, name string, l *Ledger) (*Cut, err
 }
 
 // Copy starts a whole copy of the cluster from the cut, on a new network.
-func Copy(ctx context.Context, cut *Cut, prefix string, k int, l *Ledger) (*Cluster, time.Duration, error) {
+// With kick, each machine resets its connections to the original's
+// addresses as soon as it runs.
+func Copy(ctx context.Context, cut *Cut, prefix string, k int, kick bool, l *Ledger) (*Cluster, time.Duration, error) {
 	start := time.Now()
 	name := fmt.Sprintf("%s-copy%02d", prefix, k)
 	net, err := plat.NetworkCreate(ctx, name)
@@ -244,6 +250,11 @@ func Copy(ctx context.Context, cut *Cut, prefix string, k int, l *Ledger) (*Clus
 		mu.Lock()
 		c.Machines[n] = m
 		mu.Unlock()
+		if kick {
+			kctx, cancel := context.WithTimeout(ctx, 20*time.Second)
+			defer cancel()
+			_, errs[i] = plat.Exec(kctx, m.ID, "/scry", "kick", "--old", strings.Join(cut.Old, ","))
+		}
 	})
 	return c, time.Since(start), first(errs)
 }

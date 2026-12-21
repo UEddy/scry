@@ -12,6 +12,7 @@ const usage = `scry: copy a whole running cluster, break each copy, check for lo
 Usage:
   scry client  register|lockset|readset [flags]   run a workload (inside a client machine)
   scry probe   [flags]                            wait for a healthy cluster (inside a client machine)
+  scry kick    --old ADDRS                        reset connections to the original's addresses (inside a copy)
   scry gate    [flags]                            cut a loaded cluster, start copies, check each copy settles
   scry check   [flags] HISTORY...                 check recorded histories
   scry local   [flags]                            run the workload and pauses against local processes
@@ -28,6 +29,8 @@ func main() {
 		err = clientCmd(os.Args[2:])
 	case "probe":
 		err = probeCmd(os.Args[2:])
+	case "kick":
+		err = kickCmd(os.Args[2:])
 	case "gate":
 		err = gateCmd(os.Args[2:])
 	case "check":

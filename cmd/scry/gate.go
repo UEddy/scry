@@ -68,6 +68,7 @@ func gateCmd(args []string) error {
 	memory := fs.String("memory", "512M", "memory per machine")
 	out := fs.String("out", "gate.json", "report file")
 	keep := fs.Bool("keep", false, "leave everything in place at the end")
+	kick := fs.Bool("kick", true, "reset connections to the original's addresses in each copy")
 	fs.Parse(args)
 	if *self == "" {
 		exe, err := os.Executable()
@@ -130,7 +131,7 @@ func gateCmd(args []string) error {
 	allStart := time.Now()
 	cluster.Par(*copies, *parallel, func(i int) {
 		r := copyResult{Copy: i + 1}
-		c, took, err := cluster.Copy(ctx, cut, prefix, i+1, ledger)
+		c, took, err := cluster.Copy(ctx, cut, prefix, i+1, *kick, ledger)
 		r.StartMS = took.Milliseconds()
 		if err != nil {
 			r.Probe.Error = err.Error()
