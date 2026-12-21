@@ -39,3 +39,32 @@ copy 14 hibernate 4 faults; lock: 176 confirmed adds, 0 lost (0.0%), 21 overlapp
 copy 13 hibernate 4 faults; lock: 178 confirmed adds, 25 lost (14.0%), 0 overlapping holds; register: 9043 ops, one order: yes
 copy 15 hibernate 4 faults; lock: 190 confirmed adds, 22 lost (11.6%), 39 overlapping holds; register: 9796 ops, one order: yes
 REPLAY of copy 1 (hibernate): failed again in 3 of 4 runs
+copy 17 crash     4 faults; lock: 191 confirmed adds, 0 lost (0.0%), 39 overlapping holds; register: 10623 ops, one order: yes
+copy 18 crash     4 faults; lock: 204 confirmed adds, 1 lost (0.5%), 38 overlapping holds; register: 10805 ops, one order: yes
+copy 19 crash     4 faults; lock: 183 confirmed adds, 0 lost (0.0%), 32 overlapping holds; register: 9596 ops, one order: yes
+copy 20 crash     4 faults; lock: 174 confirmed adds, 0 lost (0.0%), 19 overlapping holds; register: 9883 ops, one order: yes
+REPLAY of copy 5 (crash): failed again in 1 of 4 runs
+
+copy  1 hibernate 4 faults; lock: 90 confirmed adds, 12 lost (13.3%), 17 overlapping holds; register: 4203 ops, one order: yes
+copy  2 hibernate 4 faults; lock: 114 confirmed adds, 3 lost (2.6%), 29 overlapping holds; register: 4438 ops, one order: yes
+copy  3 pause     4 faults; lock: 112 confirmed adds, 0 lost (0.0%), 13 overlapping holds; register: 5215 ops, one order: yes
+copy  4 pause     4 faults; lock: 110 confirmed adds, 0 lost (0.0%), 17 overlapping holds; register: 4943 ops, one order: yes
+copy  5 crash     4 faults; lock: 116 confirmed adds, 2 lost (1.7%), 17 overlapping holds; register: 5710 ops, one order: yes
+copy  6 none      0 faults; lock: 150 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5408 ops, one order: yes
+copy  7 none      0 faults; lock: 158 confirmed adds, 0 lost (0.0%), 1 overlapping holds; register: 5894 ops, one order: yes
+copy  8 crash     4 faults; lock: 95 confirmed adds, 0 lost (0.0%), 21 overlapping holds; register: 3974 ops, one order: yes
+SWEEP: 3 of 8 copies lost or reordered data
+removed 4 machines, 4 points, 1 networks
+copy 1 hibernate broken=true
+copy 2 hibernate broken=true
+copy 3 pause broken=false
+copy 4 pause broken=false
+copy 5 crash broken=true
+copy 6 none broken=false
+copy 7 none broken=false
+copy 8 crash broken=false
+replay of 2 (hibernate): 4/4
+replay of 1 (hibernate): 3/4
+replay of 5 (crash): 1/4
+
+[exit 0 after 458s]
