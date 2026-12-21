@@ -1,0 +1,98 @@
+origin machines up in 5.058s
+origin healthy in 1093ms
+cut: paused in 287ms, captured in 334ms, resumed in 1205ms, held 1827ms, points ready after 3491ms
+copy  2: started in 3029ms, healthy=true in 401ms 
+copy  6: started in 1238ms, healthy=true in 237ms 
+copy  7: started in 1014ms, healthy=true in 275ms 
+copy  8: started in 1073ms, healthy=true in 247ms 
+copy  9: started in  927ms, healthy=true in 308ms 
+copy 10: started in  907ms, healthy=true in 272ms 
+copy  5: started in 2483ms, healthy=false in 15046ms 
+copy  3: started in 2829ms, healthy=false in 15044ms 
+copy  1: started in 3020ms, healthy=false in 15008ms 
+copy  4: started in 3035ms, healthy=false in 15006ms 
+GATE: 6 of 10 copies settled within 5s; 6 settled at all within 15s (p50 275ms, max 401ms); all copies started in 18276ms
+removed 44 machines, 4 points, 11 networks
+scry: gate not passed
+
+
+
+addresses: n1=10.64.0.19 n2=10.64.0.23 n3=10.64.0.12 c=10.64.0.8
+from n1: 
+
+
+
+
+
+
+
+5: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc pfifo_fast qlen 1000
+    inet 10.64.0.19/32 scope global eth0
+       valid_lft forever preferred_lft forever
+10.64.0.1 dev eth0 lladdr 02:00:0a:40:00:01 ref 1 used 0/0/0 probes 4 REACHABLE
+PING n2 (10.64.0.23): 56 data bytes
+64 bytes from 10.64.0.23: seq=0 ttl=64 time=1.807 ms
+
+--- n2 ping statistics ---
+1 packets transmitted, 1 packets received, 0% packet loss
+round-trip min/avg/max = 1.807/1.807/1.807 ms
+PING n3 (10.64.0.12): 56 data bytes
+64 bytes from 10.64.0.12: seq=0 ttl=64 time=1.087 ms
+
+--- n3 ping statistics ---
+1 packets transmitted, 1 packets received, 0% packet loss
+round-trip min/avg/max = 1.087/1.087/1.087 ms
+
+
+
+
+addresses: n1=10.64.0.13 n2=10.64.0.25 n3=10.64.0.10 c=10.64.0.15
+from n1: 
+
+
+
+
+
+
+
+5: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc pfifo_fast qlen 1000
+    inet 10.64.0.13/32 scope global eth0
+       valid_lft forever preferred_lft forever
+10.64.0.1 dev eth0 lladdr 02:00:0a:40:00:01 ref 1 used 0/0/0 probes 4 REACHABLE
+PING n2 (10.64.0.25): 56 data bytes
+64 bytes from 10.64.0.25: seq=0 ttl=64 time=1.189 ms
+
+--- n2 ping statistics ---
+1 packets transmitted, 1 packets received, 0% packet loss
+round-trip min/avg/max = 1.189/1.189/1.189 ms
+PING n3 (10.64.0.10): 56 data bytes
+64 bytes from 10.64.0.10: seq=0 ttl=64 time=1.907 ms
+
+--- n3 ping statistics ---
+1 packets transmitted, 1 packets received, 0% packet loss
+round-trip min/avg/max = 1.907/1.907/1.907 ms
+
+
+
+
+addresses: n1=10.64.0.18 n2=10.64.0.7 n3=10.64.0.21 c=10.64.0.14
+from n1: 
+
+
+
+
+
+
+
+5: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc pfifo_fast qlen 1000
+    inet 10.64.0.18/32 scope global eth0
+       valid_lft forever preferred_lft forever
+10.64.0.1 dev eth0 lladdr 02:00:0a:40:00:01 ref 1 used 0/0/0 probes 4 REACHABLE
+PING n2 (10.64.0.7): 56 data bytes
+64 bytes from 10.64.0.7: seq=0 ttl=64 time=1.070 ms
+
+--- n2 ping statistics ---
+1 packets transmitted, 1 packets received, 0% packet loss
+round-trip min/avg/max = 1.070/1.070/1.070 ms
+
+[exit 0 after 36s]
