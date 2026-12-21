@@ -8,6 +8,7 @@ import (
 	"os"
 	"os/signal"
 	"sort"
+	"strings"
 	"sync"
 	"syscall"
 	"time"
@@ -145,9 +146,17 @@ func gateCmd(args []string) error {
 			r.SettledMS = r.Probe.TookMS
 			if !r.Probe.Healthy || r.SettledMS > within.Milliseconds() {
 				for _, n := range cluster.Members {
-					out, _ := plat.Exec(ctx, c.Machines[n].ID, "tail", "-n", "12", "/store.log")
+					out, _ := plat.Exec(ctx, c.Machines[n].ID, "tail", "-n", "6", "/store.log")
 					r.Logs = append(r.Logs, n+": "+string(out))
 				}
+				var addrs []string
+				for _, n := range cluster.All {
+					m, _ := plat.Get(ctx, c.Machines[n].ID)
+					addrs = append(addrs, n+"="+m.Address("eth0"))
+				}
+				r.Logs = append(r.Logs, "addresses: "+strings.Join(addrs, " "))
+				out, _ := plat.Exec(ctx, c.Machines["n1"].ID, "sh", "-c", "for h in n1 n2 n3 c; do nslookup $h 2>&1 | tail -2; done; ip -4 addr show eth0; ip neigh; ping -c1 -W1 n2; ping -c1 -W1 n3")
+				r.Logs = append(r.Logs, "from n1: "+string(out))
 			}
 		}
 		mu.Lock()
