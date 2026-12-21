@@ -21,3 +21,4 @@ go: downloading golang.org/x/sync v0.10.0
 go: downloading google.golang.org/protobuf v1.33.0
 go: downloading golang.org/x/text v0.21.0
 cut held the cluster 419ms; points ready after 3694ms
+copy  2 hibernate 4 faults; lock: 114 confirmed adds, 3 lost (2.6%), 29 overlapping holds; register: 4438 ops, one order: yes
