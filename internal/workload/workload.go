@@ -185,10 +185,12 @@ func LockSet(ctx context.Context, cfg Config, rec *history.Recorder) error {
 					}
 				}
 				rec.Add(add)
+				// The hold ends when the guarded write returns, not when the
+				// unlock does: an unlock can stall on a paused member.
+				rec.Add(history.Op{Process: p, Kind: "hold", Call: held, Return: add.Return, Outcome: history.OK})
 				uctx, ucancel := context.WithTimeout(context.Background(), cfg.Timeout)
 				mutex.Unlock(uctx)
 				ucancel()
-				rec.Add(history.Op{Process: p, Kind: "hold", Call: held, Return: rec.Now(), Outcome: history.OK})
 			}
 		}(p)
 	}

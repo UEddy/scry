@@ -1,0 +1,233 @@
+// Package plat drives the VM platform through its command line, `plat`,
+// with JSON output. Every call is one platform API operation.
+package plat
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"fmt"
+	"os"
+	"os/exec"
+	"strings"
+	"time"
+)
+
+// CLI is the command-line program; `plat` unless SCRY_PLAT says otherwise.
+var CLI = func() string {
+	if c := os.Getenv("SCRY_PLAT"); c != "" {
+		return c
+	}
+	return "plat"
+}()
+
+// Run calls the command line and returns its standard output.
+func Run(ctx context.Context, args ...string) ([]byte, error) {
+	var out, errb bytes.Buffer
+	cmd := exec.CommandContext(ctx, CLI, args...)
+	cmd.Stdout, cmd.Stderr = &out, &errb
+	if err := cmd.Run(); err != nil {
+		msg := strings.TrimSpace(errb.String())
+		if msg == "" {
+			msg = strings.TrimSpace(out.String())
+		}
+		return out.Bytes(), fmt.Errorf("%s %s: %v: %s", CLI, strings.Join(args, " "), err, msg)
+	}
+	return out.Bytes(), nil
+}
+
+// JSON calls the command line with --json and decodes the answer into v.
+func JSON(ctx context.Context, v any, args ...string) error {
+	out, err := Run(ctx, append(args, "--json")...)
+	if err != nil {
+		return err
+	}
+	if v == nil {
+		return nil
+	}
+	return json.Unmarshal(out, v)
+}
+
+type idOnly struct {
+	ID string `json:"id"`
+}
+
+// Device is a machine's block or net.
+type Device struct {
+	Kind    string   `json:"kind"`
+	Name    string   `json:"name"`
+	Disk    string   `json:"disk,omitempty"`
+	Address string   `json:"address,omitempty"`
+	Network string   `json:"network,omitempty"`
+	Names   []string `json:"names,omitempty"`
+}
+
+// Machine as the platform shows it.
+type Machine struct {
+	ID    string `json:"id"`
+	Name  string `json:"name"`
+	Phase string `json:"phase"`
+	On    string `json:"on"`
+	Shape struct {
+		CPUs    int      `json:"cpus"`
+		Memory  int64    `json:"memory"`
+		Devices []Device `json:"devices"`
+	} `json:"shape"`
+}
+
+// Address of the machine's net.
+func (m Machine) Address(net string) string {
+	for _, d := range m.Shape.Devices {
+		if d.Kind == "net" && d.Name == net {
+			return d.Address
+		}
+	}
+	return ""
+}
+
+// Point as the platform shows it.
+type Point struct {
+	ID    string `json:"id"`
+	Of    string `json:"of"`
+	State string `json:"state"`
+	Disks []struct {
+		Name string `json:"name"`
+		Disk string `json:"disk"`
+	} `json:"disks"`
+}
+
+// Boot is the point's boot disk.
+func (p Point) Boot() string {
+	for _, d := range p.Disks {
+		if d.Name == "boot" {
+			return d.Disk
+		}
+	}
+	return ""
+}
+
+// NetworkCreate makes a network and returns its id.
+func NetworkCreate(ctx context.Context, name string) (string, error) {
+	var r idOnly
+	err := JSON(ctx, &r, "network", "create", "--name", name)
+	return r.ID, err
+}
+
+// DiskFromImage makes a disk from an OCI image and waits until it is ready.
+func DiskFromImage(ctx context.Context, image, name string) (string, error) {
+	var r idOnly
+	if err := JSON(ctx, &r, "disk", "from-image", image, "--name", name); err != nil {
+		return "", err
+	}
+	_, err := Run(ctx, "disk", "wait", r.ID)
+	return r.ID, err
+}
+
+// DiskCopy copies a disk and waits until the copy is ready.
+func DiskCopy(ctx context.Context, disk, name string) (string, error) {
+	var r idOnly
+	if err := JSON(ctx, &r, "disk", "copy", disk, "--name", name); err != nil {
+		return "", err
+	}
+	_, err := Run(ctx, "disk", "wait", r.ID)
+	return r.ID, err
+}
+
+// Spec says how to make a machine.
+type Spec struct {
+	Name    string
+	Disk    string
+	Point   string // carry on from this point
+	CPUs    int
+	Memory  string // such as 512M
+	Most    string // memory it may grow to
+	Network string
+	Address string
+	KnownAs string
+	Args    []string
+}
+
+// MachineCreate makes a machine and waits until it runs.
+func MachineCreate(ctx context.Context, s Spec) (Machine, error) {
+	args := []string{"machine", "create", s.Disk, "--name", s.Name, "--wait"}
+	if s.Point != "" {
+		args = append(args, "--point", s.Point)
+	} else {
+		if s.CPUs > 0 {
+			args = append(args, "--cpus", fmt.Sprint(s.CPUs))
+		}
+		if s.Memory != "" {
+			args = append(args, "--memory", s.Memory)
+		}
+		if s.Most != "" {
+			args = append(args, "--most-memory", s.Most)
+		}
+	}
+	net := "eth0=" + s.Network
+	if s.Address != "" {
+		net += ":" + s.Address
+	}
+	args = append(args, "--net", net)
+	if s.KnownAs != "" {
+		args = append(args, "--known-as", "eth0="+s.KnownAs)
+	}
+	var m Machine
+	if len(s.Args) > 0 {
+		// JSON flag must come before the command's own arguments.
+		out, err := Run(ctx, append(append(args, "--json", "--"), s.Args...)...)
+		if err != nil {
+			return m, err
+		}
+		return m, json.Unmarshal(out, &m)
+	}
+	err := JSON(ctx, &m, args...)
+	return m, err
+}
+
+// Get returns a machine.
+func Get(ctx context.Context, id string) (Machine, error) {
+	var m Machine
+	err := JSON(ctx, &m, "machine", "get", id)
+	return m, err
+}
+
+// Do runs a machine verb that takes --wait, such as pause, resume,
+// hibernate or wake, and returns how long it took.
+func Do(ctx context.Context, verb, id string, extra ...string) (time.Duration, error) {
+	start := time.Now()
+	_, err := Run(ctx, append([]string{"machine", verb, id, "--wait"}, extra...)...)
+	return time.Since(start), err
+}
+
+// Capture takes a point of a machine and waits until it is ready.
+func Capture(ctx context.Context, id, name string) (Point, error) {
+	var p Point
+	if err := JSON(ctx, &p, "machine", "capture", id, "--name", name); err != nil {
+		return p, err
+	}
+	if _, err := Run(ctx, "point", "wait", p.ID); err != nil {
+		return p, err
+	}
+	err := JSON(ctx, &p, "point", "get", p.ID)
+	return p, err
+}
+
+// WriteFile writes a file inside a machine.
+func WriteFile(ctx context.Context, id, path, local string, mode string) error {
+	args := []string{"machine", "fs", "write", id, path, "--input", local}
+	if mode != "" {
+		args = append(args, "--mode", mode)
+	}
+	_, err := Run(ctx, args...)
+	return err
+}
+
+// ReadFile reads a file from inside a machine.
+func ReadFile(ctx context.Context, id, path string) ([]byte, error) {
+	return Run(ctx, "machine", "fs", "read", id, path)
+}
+
+// Exec runs a command inside a machine and returns its output.
+func Exec(ctx context.Context, id string, cmd ...string) ([]byte, error) {
+	return Run(ctx, append([]string{"machine", "exec", id, "--"}, cmd...)...)
+}

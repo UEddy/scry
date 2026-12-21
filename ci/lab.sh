@@ -62,7 +62,7 @@ while :; do
 
   git fetch -q origin lab 2>/dev/null || { sleep 20; continue; }
   stop=0
-  for f in $(git ls-tree --name-only origin/lab lab/ 2>/dev/null | grep -E '\.sh$' | sort); do
+  for f in $(git ls-tree --name-only origin/lab lab/ 2>/dev/null | grep -E '^lab/[0-9]+-[^/]*\.sh$' | sort); do
     name=$(basename "$f")
     [ -e "$OUT/lab/$name.log" ] && continue
     rm -rf "$WORK"; git worktree prune
@@ -70,8 +70,18 @@ while :; do
     limit=$(sed -n 's/^# timeout: *//p' "$WORK/$f" | head -1); limit="${limit:-40m}"
     echo "running $name (timeout $limit)"
     t0=$(date +%s)
-    ( cd "$WORK" && timeout --kill-after=30s "$limit" bash "$f" ) > "$OUT/lab/$name.log" 2>&1
-    code=$?
+    ( cd "$WORK" && timeout --kill-after=30s "$limit" bash "$f" ) > "$OUT/lab/$name.log" 2>&1 &
+    pid=$!
+    # Push the log as it grows, so a long or stuck script can be read early.
+    while kill -0 "$pid" 2>/dev/null; do
+      for _ in $(seq 1 45); do kill -0 "$pid" 2>/dev/null || break; sleep 1; done
+      kill -0 "$pid" 2>/dev/null && push_out "running $name ($(( $(date +%s) - t0 ))s)"
+      git fetch -q origin lab 2>/dev/null
+      if git ls-tree --name-only origin/lab lab/ 2>/dev/null | grep -qx "lab/$name.kill"; then
+        echo "[killed on request]" >> "$OUT/lab/$name.log"; pkill -TERM -P "$pid"; kill "$pid"
+      fi
+    done
+    wait "$pid"; code=$?
     printf '\n[exit %s after %ss]\n' "$code" "$(( $(date +%s) - t0 ))" >> "$OUT/lab/$name.log"
     [ -d "$WORK/out" ] && { mkdir -p "$OUT/lab/$name.out"; cp -r "$WORK/out/." "$OUT/lab/$name.out/"; }
     push_out "ran $name: exit $code"
