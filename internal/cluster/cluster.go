@@ -73,6 +73,37 @@ func (l *Ledger) Cleanup(ctx context.Context) error {
 	return nil
 }
 
+// Remove takes one cluster's machines, their disks and its network away at
+// once, and drops them from the ledger.
+func (l *Ledger) Remove(ctx context.Context, c *Cluster) {
+	sub := &Ledger{Networks: []string{c.Network}}
+	for _, m := range c.Machines {
+		sub.Machines = append(sub.Machines, m.ID)
+		for _, d := range m.Shape.Devices {
+			if d.Kind == "block" && d.Disk != "" {
+				sub.Disks = append(sub.Disks, d.Disk)
+			}
+		}
+	}
+	sub.Cleanup(ctx)
+	gone := map[string]bool{}
+	for _, id := range append(append(append([]string{}, sub.Machines...), sub.Disks...), sub.Networks...) {
+		gone[id] = true
+	}
+	keep := func(ids []string) []string {
+		var out []string
+		for _, id := range ids {
+			if !gone[id] {
+				out = append(out, id)
+			}
+		}
+		return out
+	}
+	l.mu.Lock()
+	l.Machines, l.Disks, l.Networks = keep(l.Machines), keep(l.Disks), keep(l.Networks)
+	l.mu.Unlock()
+}
+
 // Cluster is one set of machines on one network.
 type Cluster struct {
 	Name     string

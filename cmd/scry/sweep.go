@@ -140,13 +140,9 @@ func sweepCmd(args []string) error {
 			r.Error = err.Error()
 			return r
 		}
-		defer func() {
-			// A finished copy is hibernated: it keeps its state for a look
-			// later and leaves the processors to the copies still running.
-			for _, n := range cluster.All {
-				plat.Do(context.Background(), "hibernate", c.Machines[n].ID)
-			}
-		}()
+		// A finished copy is removed at once: its histories are saved here,
+		// and the processors and pool are left to the copies still running.
+		defer ledger.Remove(context.Background(), c)
 		r.Settled = askProbe(ctx, c, 30*time.Second)
 		if err := c.Background(ctx, "/lock.log", "/scry", "client", "lockset",
 			"--processes", "6", "--ttl", fmt.Sprint(*ttl), "--hold", hold.String(),
