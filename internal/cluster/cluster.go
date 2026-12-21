@@ -295,11 +295,23 @@ func Copy(ctx context.Context, cut *Cut, prefix string, k int, kick bool, l *Led
 		mu.Lock()
 		c.Machines[n] = m
 		mu.Unlock()
+		// Machines of one copy come up one by one; hold each still until
+		// all are up, so no member runs long alone and loses its leader.
+		if _, err := plat.Do(ctx, "pause", m.ID); err != nil {
+			errs[i] = err
+			return
+		}
 		if kick {
 			kctx, cancel := context.WithTimeout(ctx, 20*time.Second)
 			defer cancel()
 			_, errs[i] = plat.Exec(kctx, m.ID, "/scry", "kick", "--old", strings.Join(cut.Old, ","), "--self-old", cut.Old[i])
 		}
+	})
+	if err := first(errs); err != nil {
+		return c, time.Since(start), err
+	}
+	par(len(All), len(All), func(i int) {
+		_, errs[i] = plat.Do(ctx, "resume", c.Machines[All[i]].ID)
 	})
 	return c, time.Since(start), first(errs)
 }
