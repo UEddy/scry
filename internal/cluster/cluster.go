@@ -43,30 +43,35 @@ func (l *Ledger) add(list *[]string, id string) {
 }
 
 // Cleanup removes every machine, point, disk and network in the ledger.
+// Each call has its own time limit, so one stuck removal cannot hold up the
+// rest; what could not be removed is reported.
 func (l *Ledger) Cleanup(ctx context.Context) error {
+	var mu sync.Mutex
 	var errs []string
-	par(len(l.Machines), 8, func(i int) {
-		id := l.Machines[i]
-		plat.Run(ctx, "machine", "stop", id, "--force", "--wait")
-		if _, err := plat.Run(ctx, "machine", "remove", id, "--disks", "all"); err != nil {
+	run := func(args ...string) {
+		cctx, cancel := context.WithTimeout(ctx, 45*time.Second)
+		defer cancel()
+		if _, err := plat.Run(cctx, args...); err != nil {
+			mu.Lock()
 			errs = append(errs, err.Error())
-		}
-	})
-	for _, id := range l.Points {
-		if _, err := plat.Run(ctx, "point", "remove", id); err != nil {
-			errs = append(errs, err.Error())
+			mu.Unlock()
 		}
 	}
-	for _, id := range l.Disks {
-		plat.Run(ctx, "disk", "remove", id) // most went with their machines
+	par(len(l.Machines), 8, func(i int) { run("machine", "stop", l.Machines[i], "--force", "--wait") })
+	par(len(l.Machines), 8, func(i int) { run("machine", "remove", l.Machines[i]) })
+	par(len(l.Points), 8, func(i int) { run("point", "remove", l.Points[i]) })
+	// Copies before what they were copied from: newest first.
+	disks := l.Disks
+	if len(disks) > 1 {
+		par(len(disks)-1, 8, func(i int) { run("disk", "remove", disks[len(disks)-1-i]) })
 	}
-	for _, id := range l.Networks {
-		if _, err := plat.Run(ctx, "network", "remove", id); err != nil {
-			errs = append(errs, err.Error())
-		}
+	if len(disks) > 0 {
+		run("disk", "remove", disks[0])
 	}
+	par(len(l.Networks), 8, func(i int) { run("network", "remove", l.Networks[i]) })
 	if len(errs) > 0 {
-		return fmt.Errorf("cleanup: %s", strings.Join(errs, "; "))
+		return fmt.Errorf("cleanup: %d of %d removals failed: %s", len(errs),
+			len(l.Machines)*2+len(l.Points)+len(l.Disks)+len(l.Networks), strings.Join(errs, "; "))
 	}
 	return nil
 }
@@ -129,6 +134,7 @@ func Origin(ctx context.Context, cfg Config, l *Ledger) (*Cluster, error) {
 			errs[i] = err
 			return
 		}
+		l.add(&l.Disks, disk)
 		m, err := plat.MachineCreate(ctx, plat.Spec{
 			Name: cfg.Prefix + "-" + name, Disk: disk, CPUs: 1, Memory: cfg.Memory,
 			Network: net, KnownAs: name, Args: []string{"sh", "-c", waitStart},
@@ -253,6 +259,7 @@ func Copy(ctx context.Context, cut *Cut, prefix string, k int, kick bool, l *Led
 			errs[i] = err
 			return
 		}
+		l.add(&l.Disks, disk)
 		m, err := plat.MachineCreate(ctx, plat.Spec{
 			Name: name + "-" + n, Disk: disk, Point: p.ID, Network: net, KnownAs: n,
 		})
