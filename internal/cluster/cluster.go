@@ -127,9 +127,9 @@ func startScript(name, extra string) string {
 `+hosts+relayLine(i)+`exec /store --name %[1]s --data-dir /data \
   --listen-client-urls http://0.0.0.0:%[3]d --advertise-client-urls http://%[1]s:%[3]d \
   --listen-peer-urls http://0.0.0.0:%[4]d --initial-advertise-peer-urls http://%[1]s:%[4]d \
-  --initial-cluster %[2]s --initial-cluster-state new --initial-cluster-token scry \
+  --initial-cluster %[2]s --initial-cluster-state new --initial-cluster-token scry %[5]s \
   > /store.log 2>&1
-`, name, strings.Join(peers, ","), 2390+i, 2380+i)
+`, name, strings.Join(peers, ","), 2390+i, 2380+i, extra)
 }
 
 // Origin builds the first cluster and waits until it is healthy.
