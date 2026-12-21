@@ -1,0 +1,1014 @@
+{
+  "copies": 20,
+  "healthy_within": 19,
+  "within_ms": 5000,
+  "origin": {
+    "healthy": true,
+    "took_ms": 1090,
+    "cluster": {
+      "members": [
+        {
+          "endpoint": "http://n1:2391",
+          "id": 14499361240451957469,
+          "leader": 14499361240451957469,
+          "raft_term": 2,
+          "revision": 1,
+          "compact_revision": -1,
+          "hash": 1084519789
+        },
+        {
+          "endpoint": "http://n2:2392",
+          "id": 11609991866889541024,
+          "leader": 14499361240451957469,
+          "raft_term": 2,
+          "revision": 1,
+          "compact_revision": -1,
+          "hash": 1084519789
+        },
+        {
+          "endpoint": "http://n3:2393",
+          "id": 17055257279420551426,
+          "leader": 14499361240451957469,
+          "raft_term": 2,
+          "revision": 1,
+          "compact_revision": -1,
+          "hash": 1084519789
+        }
+      ],
+      "leader": 14499361240451957469,
+      "hash_at": 1,
+      "hash_agree": true
+    }
+  },
+  "cut": {
+    "Points": {
+      "c": {
+        "id": "pnt_d65ed38d95ea8bc15956",
+        "of": "mch_d9db1c61e1c3b62e44bc",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_196c26b682e8d4480271"
+          }
+        ]
+      },
+      "n1": {
+        "id": "pnt_1232d684a839133c6479",
+        "of": "mch_01109108f1f49d324528",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_e3b607c3e1396050f46f"
+          }
+        ]
+      },
+      "n2": {
+        "id": "pnt_a2bd9b0824653d287de5",
+        "of": "mch_5d96f937897f5770e0b6",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_616df7dff8faa35881d6"
+          }
+        ]
+      },
+      "n3": {
+        "id": "pnt_e9ba6181f480e4f827d3",
+        "of": "mch_569432c436446e99bb69",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_7672d5804bb557ffb505"
+          }
+        ]
+      }
+    },
+    "Old": [
+      "10.64.0.3",
+      "10.64.0.4",
+      "10.64.0.5",
+      "10.64.0.2"
+    ],
+    "PauseMS": 255,
+    "CaptureMS": 7,
+    "ResumeMS": 312,
+    "HeldMS": 575,
+    "ReadyMS": 3095
+  },
+  "results": [
+    {
+      "copy": 1,
+      "start_ms": 1717,
+      "settled_ms": 960,
+      "probe": {
+        "healthy": true,
+        "took_ms": 960,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            }
+          ],
+          "leader": 14499361240451957469,
+          "hash_at": 2,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": true
+    },
+    {
+      "copy": 2,
+      "start_ms": 1711,
+      "settled_ms": 472,
+      "probe": {
+        "healthy": true,
+        "took_ms": 472,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            }
+          ],
+          "leader": 14499361240451957469,
+          "hash_at": 2,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": true
+    },
+    {
+      "copy": 3,
+      "start_ms": 1713,
+      "settled_ms": 985,
+      "probe": {
+        "healthy": true,
+        "took_ms": 985,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            }
+          ],
+          "leader": 14499361240451957469,
+          "hash_at": 2,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": true
+    },
+    {
+      "copy": 4,
+      "start_ms": 1711,
+      "settled_ms": 2834,
+      "probe": {
+        "healthy": true,
+        "took_ms": 2834,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 17055257279420551426,
+              "raft_term": 3,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 2762687818
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 17055257279420551426,
+              "raft_term": 3,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 2762687818
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 17055257279420551426,
+              "raft_term": 3,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 2762687818
+            }
+          ],
+          "leader": 17055257279420551426,
+          "hash_at": 3,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": false
+    },
+    {
+      "copy": 5,
+      "start_ms": 504,
+      "settled_ms": 1323,
+      "probe": {
+        "healthy": true,
+        "took_ms": 1323,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 1403256893
+            }
+          ],
+          "leader": 14499361240451957469,
+          "hash_at": 2,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": true
+    },
+    {
+      "copy": 6,
+      "start_ms": 954,
+      "settled_ms": 2145,
+      "probe": {
+        "healthy": true,
+        "took_ms": 2145,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 14499361240451957469,
+              "raft_term": 3,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 14499361240451957469,
+              "raft_term": 3,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 14499361240451957469,
+              "raft_term": 3,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            }
+          ],
+          "leader": 14499361240451957469,
+          "hash_at": 2,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": false
+    },
+    {
+      "copy": 7,
+      "start_ms": 814,
+      "settled_ms": 2502,
+      "probe": {
+        "healthy": true,
+        "took_ms": 2502,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 17055257279420551426,
+              "raft_term": 3,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 3419004502
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 17055257279420551426,
+              "raft_term": 3,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 3419004502
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 17055257279420551426,
+              "raft_term": 3,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 3419004502
+            }
+          ],
+          "leader": 17055257279420551426,
+          "hash_at": 3,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": false
+    },
+    {
+      "copy": 8,
+      "start_ms": 1094,
+      "settled_ms": 2142,
+      "probe": {
+        "healthy": true,
+        "took_ms": 2142,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 17055257279420551426,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 17055257279420551426,
+              "raft_term": 3,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 17055257279420551426,
+              "raft_term": 3,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 1403256893
+            }
+          ],
+          "leader": 17055257279420551426,
+          "hash_at": 2,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": true
+    },
+    {
+      "copy": 9,
+      "start_ms": 1029,
+      "settled_ms": 1482,
+      "probe": {
+        "healthy": true,
+        "took_ms": 1482,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 11609991866889541024,
+              "raft_term": 3,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 11609991866889541024,
+              "raft_term": 3,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 11609991866889541024,
+              "raft_term": 3,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            }
+          ],
+          "leader": 11609991866889541024,
+          "hash_at": 2,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": false
+    },
+    {
+      "copy": 10,
+      "start_ms": 1499,
+      "settled_ms": 4442,
+      "probe": {
+        "healthy": true,
+        "took_ms": 4442,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 14499361240451957469,
+              "raft_term": 3,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 3419004502
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 14499361240451957469,
+              "raft_term": 3,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 3419004502
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 14499361240451957469,
+              "raft_term": 3,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 3419004502
+            }
+          ],
+          "leader": 14499361240451957469,
+          "hash_at": 3,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": false
+    },
+    {
+      "copy": 11,
+      "start_ms": 1477,
+      "settled_ms": 1571,
+      "probe": {
+        "healthy": true,
+        "took_ms": 1571,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 17055257279420551426,
+              "raft_term": 3,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 17055257279420551426,
+              "raft_term": 3,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 17055257279420551426,
+              "raft_term": 3,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            }
+          ],
+          "leader": 17055257279420551426,
+          "hash_at": 2,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": false
+    },
+    {
+      "copy": 12,
+      "start_ms": 1913,
+      "settled_ms": 2705,
+      "probe": {
+        "healthy": true,
+        "took_ms": 2705,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 17055257279420551426,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 17055257279420551426,
+              "raft_term": 3,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 17055257279420551426,
+              "raft_term": 3,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            }
+          ],
+          "leader": 17055257279420551426,
+          "hash_at": 2,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": true
+    },
+    {
+      "copy": 13,
+      "start_ms": 1681,
+      "settled_ms": 1152,
+      "probe": {
+        "healthy": true,
+        "took_ms": 1152,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 17055257279420551426,
+              "raft_term": 3,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 17055257279420551426,
+              "raft_term": 3,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 17055257279420551426,
+              "raft_term": 3,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            }
+          ],
+          "leader": 17055257279420551426,
+          "hash_at": 2,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": false
+    },
+    {
+      "copy": 14,
+      "start_ms": 1653,
+      "settled_ms": 4271,
+      "probe": {
+        "healthy": true,
+        "took_ms": 4271,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 17055257279420551426,
+              "raft_term": 3,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 2762687818
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 17055257279420551426,
+              "raft_term": 3,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 2762687818
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 17055257279420551426,
+              "raft_term": 3,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 2762687818
+            }
+          ],
+          "leader": 17055257279420551426,
+          "hash_at": 3,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": false
+    },
+    {
+      "copy": 15,
+      "start_ms": 2639,
+      "settled_ms": 7964,
+      "probe": {
+        "healthy": true,
+        "took_ms": 7964,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 11609991866889541024,
+              "raft_term": 3,
+              "revision": 4,
+              "compact_revision": -1,
+              "hash": 368174788
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 11609991866889541024,
+              "raft_term": 3,
+              "revision": 4,
+              "compact_revision": -1,
+              "hash": 368174788
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 11609991866889541024,
+              "raft_term": 3,
+              "revision": 4,
+              "compact_revision": -1,
+              "hash": 368174788
+            }
+          ],
+          "leader": 11609991866889541024,
+          "hash_at": 4,
+          "hash_agree": true
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"info\",\"ts\":\"2026-12-21T22:10:52.546180Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"c938143a2f34c2dd became follower at term 3\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:10:52.546794Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"c938143a2f34c2dd [logterm: 2, index: 12, vote: 0] rejected MsgVote from a11efa172f2015a0 [logterm: 2, index: 11] at term 3\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:10:52.562239Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"found conflict at index 12 [existing term: 2, conflicting term: 3]\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:10:52.562444Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"replace the unstable entries from index 12\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:10:52.562458Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"raft.node: c938143a2f34c2dd elected leader a11efa172f2015a0 at term 3\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:10:53.971243Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T22:10:49.277293Z\",\"time spent\":\"4.693912463s\",\"remote\":\"10.64.0.64:33808\",\"response type\":\"/etcdserverpb.KV/Txn\",\"request count\":0,\"request size\":0,\"response count\":0,\"response size\":0,\"request content\":\"\"}\n",
+        "n2: {\"level\":\"info\",\"ts\":\"2026-12-21T22:10:52.437357Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"raft.node: a11efa172f2015a0 elected leader a11efa172f2015a0 at term 3\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:10:52.474877Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1139043926] put\",\"detail\":\"{key:r2; req_size:9; response_revision:3; }\",\"duration\":\"1.527737847s\",\"start\":\"2026-12-21T22:10:50.943058Z\",\"end\":\"2026-12-21T22:10:52.470795Z\",\"steps\":[\"trace[1139043926] 'process raft request'  (duration: 1.513927067s)\"],\"step_count\":1}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:10:52.489364Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T22:10:50.935690Z\",\"time spent\":\"1.541096599s\",\"remote\":\"10.64.0.64:52212\",\"response type\":\"/etcdserverpb.KV/Put\",\"request count\":1,\"request size\":9,\"response count\":0,\"response size\":28,\"request content\":\"key:\\\"r2\\\" value_size:3 \"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:10:54.969945Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T22:10:54.339011Z\",\"time spent\":\"630.904523ms\",\"remote\":\"10.64.0.64:52254\",\"response type\":\"/etcdserverpb.Maintenance/HashKV\",\"request count\":-1,\"request size\":-1,\"response count\":-1,\"response size\":-1,\"request content\":\"\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:10:54.975469Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"ecb072220cc1d102\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"415.785833ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:10:54.975676Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"c938143a2f34c2dd\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"415.996517ms\"}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T22:10:52.052491Z\",\"caller\":\"rafthttp/stream.go:412\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-reader-type\":\"stream MsgApp v2\",\"local-member-id\":\"ecb072220cc1d102\",\"remote-peer-id\":\"c938143a2f34c2dd\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:10:52.510140Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 [logterm: 2, index: 11, vote: c938143a2f34c2dd] cast MsgPreVote for a11efa172f2015a0 [logterm: 2, index: 11] at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:10:52.518394Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 [term: 2] received a MsgVote message with higher term from a11efa172f2015a0 [term: 3]\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:10:52.524319Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 became follower at term 3\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:10:52.524767Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 [logterm: 2, index: 11, vote: 0] cast MsgVote for a11efa172f2015a0 [logterm: 2, index: 11] at term 3\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:10:52.537296Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"raft.node: ecb072220cc1d102 elected leader a11efa172f2015a0 at term 3\"}\n",
+        "addresses: n1=10.64.0.65 n2=10.64.0.62 n3=10.64.0.63 c=10.64.0.64",
+        "from n1: Name:\tn1\nAddress: 10.64.0.65\nName:\tn2\nAddress: 10.64.0.62\nName:\tn3\nAddress: 10.64.0.63\nName:\tc\nAddress: 10.64.0.64\n127.0.0.1 localhost\n::1 localhost\n127.0.0.1 scry91021-copy15-n1\n127.0.2.1 n1\n127.0.2.2 n2\n127.0.2.3 n3\n22:10:25.891448 relay up; eth0 has 10.64.0.3\n22:10:49.028968 eth0 changed from 10.64.0.3 to 10.64.0.65: closed 16 connections\n39\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (127.0.2.2): 56 data bytes\n64 bytes from 127.0.2.2: seq=0 ttl=64 time=2.204 ms\n"
+      ],
+      "pass": false,
+      "same_term": false
+    },
+    {
+      "copy": 16,
+      "start_ms": 2046,
+      "settled_ms": 3733,
+      "probe": {
+        "healthy": true,
+        "took_ms": 3733,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 14499361240451957469,
+              "raft_term": 3,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 14499361240451957469,
+              "raft_term": 3,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 14499361240451957469,
+              "raft_term": 3,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 1403256893
+            }
+          ],
+          "leader": 14499361240451957469,
+          "hash_at": 2,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": false
+    },
+    {
+      "copy": 17,
+      "start_ms": 1993,
+      "settled_ms": 998,
+      "probe": {
+        "healthy": true,
+        "took_ms": 998,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 14499361240451957469,
+              "raft_term": 3,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 14499361240451957469,
+              "raft_term": 3,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 14499361240451957469,
+              "raft_term": 3,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            }
+          ],
+          "leader": 14499361240451957469,
+          "hash_at": 2,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": false
+    },
+    {
+      "copy": 18,
+      "start_ms": 2486,
+      "settled_ms": 4141,
+      "probe": {
+        "healthy": true,
+        "took_ms": 4141,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 11609991866889541024,
+              "raft_term": 3,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 3419004502
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 11609991866889541024,
+              "raft_term": 3,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 3419004502
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 11609991866889541024,
+              "raft_term": 3,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 3419004502
+            }
+          ],
+          "leader": 11609991866889541024,
+          "hash_at": 3,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": false
+    },
+    {
+      "copy": 19,
+      "start_ms": 2278,
+      "settled_ms": 3292,
+      "probe": {
+        "healthy": true,
+        "took_ms": 3292,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 17055257279420551426,
+              "raft_term": 3,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 2762687818
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 17055257279420551426,
+              "raft_term": 3,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 2762687818
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 17055257279420551426,
+              "raft_term": 3,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 2762687818
+            }
+          ],
+          "leader": 17055257279420551426,
+          "hash_at": 3,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": false
+    },
+    {
+      "copy": 20,
+      "start_ms": 1967,
+      "settled_ms": 1123,
+      "probe": {
+        "healthy": true,
+        "took_ms": 1123,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            }
+          ],
+          "leader": 14499361240451957469,
+          "hash_at": 2,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": true
+    }
+  ],
+  "settled_p50_ms": 2145,
+  "settled_max_ms": 7964,
+  "all_copies_started_ms": 26734
+}

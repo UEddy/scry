@@ -1,0 +1,1042 @@
+{
+  "copies": 20,
+  "healthy_within": 15,
+  "within_ms": 5000,
+  "origin": {
+    "healthy": true,
+    "took_ms": 306,
+    "cluster": {
+      "members": [
+        {
+          "endpoint": "http://n1:2391",
+          "id": 14499361240451957469,
+          "leader": 14499361240451957469,
+          "raft_term": 2,
+          "revision": 1,
+          "compact_revision": -1,
+          "hash": 1084519789
+        },
+        {
+          "endpoint": "http://n2:2392",
+          "id": 11609991866889541024,
+          "leader": 14499361240451957469,
+          "raft_term": 2,
+          "revision": 1,
+          "compact_revision": -1,
+          "hash": 1084519789
+        },
+        {
+          "endpoint": "http://n3:2393",
+          "id": 17055257279420551426,
+          "leader": 14499361240451957469,
+          "raft_term": 2,
+          "revision": 1,
+          "compact_revision": -1,
+          "hash": 1084519789
+        }
+      ],
+      "leader": 14499361240451957469,
+      "hash_at": 1,
+      "hash_agree": true
+    }
+  },
+  "cut": {
+    "Points": {
+      "c": {
+        "id": "pnt_81a28067d703f99037fb",
+        "of": "mch_f6b205ec7fd4f1d39fa7",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_1438465fac8edb6e2b09"
+          }
+        ]
+      },
+      "n1": {
+        "id": "pnt_c69aeb1c9ff7ddd6324e",
+        "of": "mch_4377d88598963d5341e8",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_15a8513cdc8a5b62b462"
+          }
+        ]
+      },
+      "n2": {
+        "id": "pnt_4c74d0635668cb398f01",
+        "of": "mch_83dc805c15ffdcb59e9f",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_ad9601cf4b2c44149c17"
+          }
+        ]
+      },
+      "n3": {
+        "id": "pnt_d4d5c74808fc8e4a710d",
+        "of": "mch_524f5efce900999908b2",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_6cb4e2c6e8bb19070889"
+          }
+        ]
+      }
+    },
+    "Old": [
+      "10.64.0.5",
+      "10.64.0.2",
+      "10.64.0.3",
+      "10.64.0.4"
+    ],
+    "PauseMS": 80,
+    "CaptureMS": 8,
+    "ResumeMS": 601,
+    "HeldMS": 690,
+    "ReadyMS": 2728
+  },
+  "results": [
+    {
+      "copy": 1,
+      "start_ms": 1120,
+      "settled_ms": 337,
+      "probe": {
+        "healthy": true,
+        "took_ms": 337,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            }
+          ],
+          "leader": 14499361240451957469,
+          "hash_at": 2,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": true
+    },
+    {
+      "copy": 2,
+      "start_ms": 1200,
+      "settled_ms": 774,
+      "probe": {
+        "healthy": true,
+        "took_ms": 774,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            }
+          ],
+          "leader": 14499361240451957469,
+          "hash_at": 2,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": true
+    },
+    {
+      "copy": 3,
+      "start_ms": 1148,
+      "settled_ms": 5642,
+      "probe": {
+        "healthy": true,
+        "took_ms": 5642,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 5,
+              "compact_revision": -1,
+              "hash": 1295372834
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 5,
+              "compact_revision": -1,
+              "hash": 1295372834
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 5,
+              "compact_revision": -1,
+              "hash": 1295372834
+            }
+          ],
+          "leader": 14499361240451957469,
+          "hash_at": 5,
+          "hash_agree": true
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"info\",\"ts\":\"2026-12-21T22:09:52.136482Z\",\"caller\":\"rafthttp/stream.go:249\",\"msg\":\"set message encoder\",\"from\":\"c938143a2f34c2dd\",\"to\":\"ecb072220cc1d102\",\"stream-type\":\"stream MsgApp v2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:09:52.136566Z\",\"caller\":\"rafthttp/stream.go:265\",\"msg\":\"closed TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream MsgApp v2\",\"local-member-id\":\"c938143a2f34c2dd\",\"remote-peer-id\":\"ecb072220cc1d102\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:09:52.136577Z\",\"caller\":\"rafthttp/stream.go:274\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream MsgApp v2\",\"local-member-id\":\"c938143a2f34c2dd\",\"remote-peer-id\":\"ecb072220cc1d102\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:09:52.162245Z\",\"caller\":\"rafthttp/stream.go:249\",\"msg\":\"set message encoder\",\"from\":\"c938143a2f34c2dd\",\"to\":\"ecb072220cc1d102\",\"stream-type\":\"stream Message\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:09:52.162320Z\",\"caller\":\"rafthttp/stream.go:265\",\"msg\":\"closed TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream Message\",\"local-member-id\":\"c938143a2f34c2dd\",\"remote-peer-id\":\"ecb072220cc1d102\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:09:52.162344Z\",\"caller\":\"rafthttp/stream.go:274\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream Message\",\"local-member-id\":\"c938143a2f34c2dd\",\"remote-peer-id\":\"ecb072220cc1d102\"}\n",
+        "n2: {\"level\":\"info\",\"ts\":\"2026-12-21T22:09:52.198822Z\",\"caller\":\"rafthttp/stream.go:249\",\"msg\":\"set message encoder\",\"from\":\"a11efa172f2015a0\",\"to\":\"ecb072220cc1d102\",\"stream-type\":\"stream MsgApp v2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:09:52.199071Z\",\"caller\":\"rafthttp/stream.go:265\",\"msg\":\"closed TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream MsgApp v2\",\"local-member-id\":\"a11efa172f2015a0\",\"remote-peer-id\":\"ecb072220cc1d102\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:09:52.199083Z\",\"caller\":\"rafthttp/stream.go:274\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream MsgApp v2\",\"local-member-id\":\"a11efa172f2015a0\",\"remote-peer-id\":\"ecb072220cc1d102\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:09:52.262188Z\",\"caller\":\"rafthttp/stream.go:249\",\"msg\":\"set message encoder\",\"from\":\"a11efa172f2015a0\",\"to\":\"ecb072220cc1d102\",\"stream-type\":\"stream Message\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:09:52.263106Z\",\"caller\":\"rafthttp/stream.go:265\",\"msg\":\"closed TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream Message\",\"local-member-id\":\"a11efa172f2015a0\",\"remote-peer-id\":\"ecb072220cc1d102\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:09:52.263127Z\",\"caller\":\"rafthttp/stream.go:274\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream Message\",\"local-member-id\":\"a11efa172f2015a0\",\"remote-peer-id\":\"ecb072220cc1d102\"}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T22:09:52.280265Z\",\"caller\":\"rafthttp/stream.go:412\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-reader-type\":\"stream Message\",\"local-member-id\":\"ecb072220cc1d102\",\"remote-peer-id\":\"c938143a2f34c2dd\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:09:52.281123Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 became follower at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:09:52.288380Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"raft.node: ecb072220cc1d102 elected leader c938143a2f34c2dd at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:09:52.281531Z\",\"caller\":\"rafthttp/peer_status.go:53\",\"msg\":\"peer became active\",\"peer-id\":\"a11efa172f2015a0\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:09:52.290779Z\",\"caller\":\"rafthttp/stream.go:412\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-reader-type\":\"stream MsgApp v2\",\"local-member-id\":\"ecb072220cc1d102\",\"remote-peer-id\":\"a11efa172f2015a0\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:09:52.298653Z\",\"caller\":\"rafthttp/stream.go:412\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-reader-type\":\"stream Message\",\"local-member-id\":\"ecb072220cc1d102\",\"remote-peer-id\":\"a11efa172f2015a0\"}\n",
+        "addresses: n1=10.64.0.15 n2=10.64.0.8 n3=10.64.0.20 c=10.64.0.10",
+        "from n1: Name:\tn1\nAddress: 10.64.0.15\nName:\tn2\nAddress: 10.64.0.8\nName:\tn3\nAddress: 10.64.0.20\nName:\tc\nAddress: 10.64.0.10\n127.0.0.1 localhost\n::1 localhost\n127.0.0.1 scry90973-copy03-n1\n127.0.2.1 n1\n127.0.2.2 n2\n127.0.2.3 n3\n22:09:39.306264 relay up; eth0 has 10.64.0.5\n22:09:47.535510 eth0 changed from 10.64.0.5 to 10.64.0.15: closed 12 connections\n36\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (127.0.2.2): 56 data bytes\n64 bytes from 127.0.2.2: seq=0 ttl=64 time=1.536 ms\n"
+      ],
+      "pass": false,
+      "same_term": true
+    },
+    {
+      "copy": 4,
+      "start_ms": 1121,
+      "settled_ms": 787,
+      "probe": {
+        "healthy": true,
+        "took_ms": 787,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            }
+          ],
+          "leader": 14499361240451957469,
+          "hash_at": 2,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": true
+    },
+    {
+      "copy": 5,
+      "start_ms": 681,
+      "settled_ms": 875,
+      "probe": {
+        "healthy": true,
+        "took_ms": 875,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            }
+          ],
+          "leader": 14499361240451957469,
+          "hash_at": 2,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": true
+    },
+    {
+      "copy": 6,
+      "start_ms": 751,
+      "settled_ms": 1111,
+      "probe": {
+        "healthy": true,
+        "took_ms": 1111,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 1403256893
+            }
+          ],
+          "leader": 14499361240451957469,
+          "hash_at": 2,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": true
+    },
+    {
+      "copy": 7,
+      "start_ms": 812,
+      "settled_ms": 1912,
+      "probe": {
+        "healthy": true,
+        "took_ms": 1912,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 1403256893
+            }
+          ],
+          "leader": 14499361240451957469,
+          "hash_at": 2,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": true
+    },
+    {
+      "copy": 8,
+      "start_ms": 658,
+      "settled_ms": 1800,
+      "probe": {
+        "healthy": true,
+        "took_ms": 1800,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            }
+          ],
+          "leader": 14499361240451957469,
+          "hash_at": 2,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": true
+    },
+    {
+      "copy": 9,
+      "start_ms": 1019,
+      "settled_ms": 6180,
+      "probe": {
+        "healthy": true,
+        "took_ms": 6180,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 14499361240451957469,
+              "raft_term": 3,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 14499361240451957469,
+              "raft_term": 3,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 14499361240451957469,
+              "raft_term": 3,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            }
+          ],
+          "leader": 14499361240451957469,
+          "hash_at": 2,
+          "hash_agree": true
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"info\",\"ts\":\"2026-12-21T22:09:58.200106Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"c938143a2f34c2dd became leader at term 3\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:09:58.200133Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"raft.node: c938143a2f34c2dd elected leader c938143a2f34c2dd at term 3\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:09:58.207812Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"2.843366683s\",\"expected-duration\":\"100ms\",\"prefix\":\"read-only range \",\"request\":\"key:\\\"r1\\\" \",\"response\":\"\",\"error\":\"etcdserver: leader changed\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:09:58.210636Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[487527102] range\",\"detail\":\"{range_begin:r1; range_end:; }\",\"duration\":\"2.845810457s\",\"start\":\"2026-12-21T22:09:55.362878Z\",\"end\":\"2026-12-21T22:09:58.208689Z\",\"steps\":[\"trace[487527102] 'agreement among raft nodes before linearized reading'  (duration: 2.84327631s)\"],\"step_count\":1}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:09:58.231254Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T22:09:55.362763Z\",\"time spent\":\"2.853121577s\",\"remote\":\"10.64.0.39:60124\",\"response type\":\"/etcdserverpb.KV/Range\",\"request count\":0,\"request size\":4,\"response count\":0,\"response size\":0,\"request content\":\"key:\\\"r1\\\" \"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:09:58.249307Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"c938143a2f34c2dd [logterm: 3, index: 12, vote: c938143a2f34c2dd] rejected MsgVote from ecb072220cc1d102 [logterm: 2, index: 11] at term 3\"}\n",
+        "n2: {\"level\":\"info\",\"ts\":\"2026-12-21T22:09:58.178661Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"a11efa172f2015a0 [term: 2] received a MsgVote message with higher term from c938143a2f34c2dd [term: 3]\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:09:58.183300Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"a11efa172f2015a0 became follower at term 3\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:09:58.183498Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"a11efa172f2015a0 [logterm: 2, index: 11, vote: 0] cast MsgVote for c938143a2f34c2dd [logterm: 2, index: 11] at term 3\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:09:58.240081Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"raft.node: a11efa172f2015a0 elected leader c938143a2f34c2dd at term 3\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:09:58.260956Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"a11efa172f2015a0 [logterm: 3, index: 12, vote: c938143a2f34c2dd] rejected MsgVote from ecb072220cc1d102 [logterm: 2, index: 11] at term 3\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:10:00.482446Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T22:09:55.345761Z\",\"time spent\":\"4.989155912s\",\"remote\":\"10.64.0.39:41516\",\"response type\":\"/etcdserverpb.KV/Put\",\"request count\":1,\"request size\":9,\"response count\":0,\"response size\":0,\"request content\":\"key:\\\"r2\\\" value_size:3 \"}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T22:09:58.250647Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 received MsgVoteResp from ecb072220cc1d102 at term 3\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:09:58.250669Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 [logterm: 2, index: 11] sent MsgVote request to a11efa172f2015a0 at term 3\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:09:58.255479Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 [logterm: 2, index: 11] sent MsgVote request to c938143a2f34c2dd at term 3\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:09:58.258886Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 [logterm: 2, index: 11, vote: ecb072220cc1d102] rejected MsgVote from c938143a2f34c2dd [logterm: 2, index: 11] at term 3\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:09:58.259000Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 became follower at term 3\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:09:58.259035Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"raft.node: ecb072220cc1d102 elected leader c938143a2f34c2dd at term 3\"}\n",
+        "addresses: n1=10.64.0.40 n2=10.64.0.41 n3=10.64.0.38 c=10.64.0.39",
+        "from n1: Name:\tn1\nAddress: 10.64.0.40\nName:\tn2\nAddress: 10.64.0.41\nName:\tn3\nAddress: 10.64.0.38\nName:\tc\nAddress: 10.64.0.39\n127.0.0.1 localhost\n::1 localhost\n127.0.0.1 scry90973-copy09-n1\n127.0.2.1 n1\n127.0.2.2 n2\n127.0.2.3 n3\n22:09:39.306264 relay up; eth0 has 10.64.0.5\n22:09:53.003670 eth0 changed from 10.64.0.5 to 10.64.0.40: closed 12 connections\n36\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (127.0.2.2): 56 data bytes\n64 bytes from 127.0.2.2: seq=0 ttl=64 time=29.374 ms\n"
+      ],
+      "pass": false,
+      "same_term": false
+    },
+    {
+      "copy": 10,
+      "start_ms": 1196,
+      "settled_ms": 7504,
+      "probe": {
+        "healthy": true,
+        "took_ms": 7504,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 11609991866889541024,
+              "raft_term": 3,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 11609991866889541024,
+              "raft_term": 3,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 11609991866889541024,
+              "raft_term": 3,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            }
+          ],
+          "leader": 11609991866889541024,
+          "hash_at": 2,
+          "hash_agree": true
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"warn\",\"ts\":\"2026-12-21T22:09:59.122756Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T22:09:54.545100Z\",\"time spent\":\"4.577263534s\",\"remote\":\"10.64.0.42:45516\",\"response type\":\"/etcdserverpb.KV/Txn\",\"request count\":0,\"request size\":0,\"response count\":0,\"response size\":0,\"request content\":\"\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:09:59.131103Z\",\"caller\":\"rafthttp/stream.go:412\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-reader-type\":\"stream MsgApp v2\",\"local-member-id\":\"c938143a2f34c2dd\",\"remote-peer-id\":\"ecb072220cc1d102\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:09:59.133998Z\",\"caller\":\"rafthttp/stream.go:412\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-reader-type\":\"stream MsgApp v2\",\"local-member-id\":\"c938143a2f34c2dd\",\"remote-peer-id\":\"a11efa172f2015a0\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:09:59.160641Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"c938143a2f34c2dd [term: 2] received a MsgHeartbeat message with higher term from a11efa172f2015a0 [term: 3]\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:09:59.161263Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"c938143a2f34c2dd became follower at term 3\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:09:59.161418Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"raft.node: c938143a2f34c2dd elected leader a11efa172f2015a0 at term 3\"}\n",
+        "n2: {\"level\":\"warn\",\"ts\":\"2026-12-21T22:09:59.121587Z\",\"caller\":\"rafthttp/stream.go:265\",\"msg\":\"closed TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream Message\",\"local-member-id\":\"a11efa172f2015a0\",\"remote-peer-id\":\"c938143a2f34c2dd\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:09:59.121599Z\",\"caller\":\"rafthttp/stream.go:274\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream Message\",\"local-member-id\":\"a11efa172f2015a0\",\"remote-peer-id\":\"c938143a2f34c2dd\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:09:59.135730Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T22:09:54.422761Z\",\"time spent\":\"4.668419218s\",\"remote\":\"10.64.0.42:40180\",\"response type\":\"/etcdserverpb.KV/Put\",\"request count\":1,\"request size\":9,\"response count\":0,\"response size\":0,\"request content\":\"key:\\\"r0\\\" value_size:3 \"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:09:59.138447Z\",\"caller\":\"rafthttp/stream.go:249\",\"msg\":\"set message encoder\",\"from\":\"a11efa172f2015a0\",\"to\":\"c938143a2f34c2dd\",\"stream-type\":\"stream MsgApp v2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:09:59.138522Z\",\"caller\":\"rafthttp/stream.go:265\",\"msg\":\"closed TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream MsgApp v2\",\"local-member-id\":\"a11efa172f2015a0\",\"remote-peer-id\":\"c938143a2f34c2dd\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:09:59.138534Z\",\"caller\":\"rafthttp/stream.go:274\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream MsgApp v2\",\"local-member-id\":\"a11efa172f2015a0\",\"remote-peer-id\":\"c938143a2f34c2dd\"}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T22:09:59.092065Z\",\"caller\":\"rafthttp/stream.go:249\",\"msg\":\"set message encoder\",\"from\":\"ecb072220cc1d102\",\"to\":\"c938143a2f34c2dd\",\"stream-type\":\"stream MsgApp v2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:09:59.092154Z\",\"caller\":\"rafthttp/stream.go:265\",\"msg\":\"closed TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream MsgApp v2\",\"local-member-id\":\"ecb072220cc1d102\",\"remote-peer-id\":\"c938143a2f34c2dd\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:09:59.092166Z\",\"caller\":\"rafthttp/stream.go:274\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream MsgApp v2\",\"local-member-id\":\"ecb072220cc1d102\",\"remote-peer-id\":\"c938143a2f34c2dd\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:09:59.093210Z\",\"caller\":\"rafthttp/stream.go:249\",\"msg\":\"set message encoder\",\"from\":\"ecb072220cc1d102\",\"to\":\"c938143a2f34c2dd\",\"stream-type\":\"stream Message\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:09:59.093262Z\",\"caller\":\"rafthttp/stream.go:265\",\"msg\":\"closed TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream Message\",\"local-member-id\":\"ecb072220cc1d102\",\"remote-peer-id\":\"c938143a2f34c2dd\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:09:59.093272Z\",\"caller\":\"rafthttp/stream.go:274\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream Message\",\"local-member-id\":\"ecb072220cc1d102\",\"remote-peer-id\":\"c938143a2f34c2dd\"}\n",
+        "addresses: n1=10.64.0.43 n2=10.64.0.45 n3=10.64.0.44 c=10.64.0.42",
+        "from n1: Name:\tn1\nAddress: 10.64.0.43\nName:\tn2\nAddress: 10.64.0.45\nName:\tn3\nAddress: 10.64.0.44\nName:\tc\nAddress: 10.64.0.42\n127.0.0.1 localhost\n::1 localhost\n127.0.0.1 scry90973-copy10-n1\n127.0.2.1 n1\n127.0.2.2 n2\n127.0.2.3 n3\n22:09:39.306264 relay up; eth0 has 10.64.0.5\n22:09:54.043810 eth0 changed from 10.64.0.5 to 10.64.0.43: closed 12 connections\n29\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (127.0.2.2): 56 data bytes\n64 bytes from 127.0.2.2: seq=0 ttl=64 time=25.269 ms\n"
+      ],
+      "pass": false,
+      "same_term": false
+    },
+    {
+      "copy": 11,
+      "start_ms": 803,
+      "settled_ms": 1147,
+      "probe": {
+        "healthy": true,
+        "took_ms": 1147,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            }
+          ],
+          "leader": 14499361240451957469,
+          "hash_at": 2,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": true
+    },
+    {
+      "copy": 12,
+      "start_ms": 1214,
+      "settled_ms": 1253,
+      "probe": {
+        "healthy": true,
+        "took_ms": 1253,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            }
+          ],
+          "leader": 14499361240451957469,
+          "hash_at": 2,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": true
+    },
+    {
+      "copy": 13,
+      "start_ms": 1394,
+      "settled_ms": 1328,
+      "probe": {
+        "healthy": true,
+        "took_ms": 1328,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            }
+          ],
+          "leader": 14499361240451957469,
+          "hash_at": 2,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": true
+    },
+    {
+      "copy": 14,
+      "start_ms": 1281,
+      "settled_ms": 1299,
+      "probe": {
+        "healthy": true,
+        "took_ms": 1299,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            }
+          ],
+          "leader": 14499361240451957469,
+          "hash_at": 2,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": true
+    },
+    {
+      "copy": 15,
+      "start_ms": 1588,
+      "settled_ms": 4417,
+      "probe": {
+        "healthy": true,
+        "took_ms": 4417,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 2762687818
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 2762687818
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 2762687818
+            }
+          ],
+          "leader": 14499361240451957469,
+          "hash_at": 3,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": true
+    },
+    {
+      "copy": 16,
+      "start_ms": 1517,
+      "settled_ms": 7088,
+      "probe": {
+        "healthy": true,
+        "took_ms": 7088,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 14499361240451957469,
+              "raft_term": 3,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 14499361240451957469,
+              "raft_term": 3,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 14499361240451957469,
+              "raft_term": 3,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            }
+          ],
+          "leader": 14499361240451957469,
+          "hash_at": 2,
+          "hash_agree": true
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"info\",\"ts\":\"2026-12-21T22:10:09.173739Z\",\"caller\":\"rafthttp/stream.go:249\",\"msg\":\"set message encoder\",\"from\":\"c938143a2f34c2dd\",\"to\":\"ecb072220cc1d102\",\"stream-type\":\"stream Message\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:10:09.173853Z\",\"caller\":\"rafthttp/stream.go:265\",\"msg\":\"closed TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream Message\",\"local-member-id\":\"c938143a2f34c2dd\",\"remote-peer-id\":\"ecb072220cc1d102\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:10:09.175282Z\",\"caller\":\"rafthttp/stream.go:274\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream Message\",\"local-member-id\":\"c938143a2f34c2dd\",\"remote-peer-id\":\"ecb072220cc1d102\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:10:09.178703Z\",\"caller\":\"rafthttp/stream.go:249\",\"msg\":\"set message encoder\",\"from\":\"c938143a2f34c2dd\",\"to\":\"ecb072220cc1d102\",\"stream-type\":\"stream MsgApp v2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:10:09.178784Z\",\"caller\":\"rafthttp/stream.go:265\",\"msg\":\"closed TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream MsgApp v2\",\"local-member-id\":\"c938143a2f34c2dd\",\"remote-peer-id\":\"ecb072220cc1d102\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:10:09.178795Z\",\"caller\":\"rafthttp/stream.go:274\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream MsgApp v2\",\"local-member-id\":\"c938143a2f34c2dd\",\"remote-peer-id\":\"ecb072220cc1d102\"}\n",
+        "n2: {\"level\":\"info\",\"ts\":\"2026-12-21T22:10:09.487977Z\",\"caller\":\"rafthttp/stream.go:249\",\"msg\":\"set message encoder\",\"from\":\"a11efa172f2015a0\",\"to\":\"ecb072220cc1d102\",\"stream-type\":\"stream Message\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:10:09.488052Z\",\"caller\":\"rafthttp/stream.go:265\",\"msg\":\"closed TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream Message\",\"local-member-id\":\"a11efa172f2015a0\",\"remote-peer-id\":\"ecb072220cc1d102\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:10:09.488585Z\",\"caller\":\"rafthttp/stream.go:274\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream Message\",\"local-member-id\":\"a11efa172f2015a0\",\"remote-peer-id\":\"ecb072220cc1d102\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:10:09.489523Z\",\"caller\":\"rafthttp/stream.go:249\",\"msg\":\"set message encoder\",\"from\":\"a11efa172f2015a0\",\"to\":\"ecb072220cc1d102\",\"stream-type\":\"stream MsgApp v2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:10:09.489593Z\",\"caller\":\"rafthttp/stream.go:265\",\"msg\":\"closed TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream MsgApp v2\",\"local-member-id\":\"a11efa172f2015a0\",\"remote-peer-id\":\"ecb072220cc1d102\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:10:09.489605Z\",\"caller\":\"rafthttp/stream.go:274\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream MsgApp v2\",\"local-member-id\":\"a11efa172f2015a0\",\"remote-peer-id\":\"ecb072220cc1d102\"}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T22:10:09.388945Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 [term: 2] received a MsgHeartbeat message with higher term from c938143a2f34c2dd [term: 3]\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:10:09.390577Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 became follower at term 3\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:10:09.390788Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"raft.node: ecb072220cc1d102 elected leader c938143a2f34c2dd at term 3\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:10:09.512628Z\",\"caller\":\"rafthttp/peer_status.go:53\",\"msg\":\"peer became active\",\"peer-id\":\"a11efa172f2015a0\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:10:09.512729Z\",\"caller\":\"rafthttp/stream.go:412\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-reader-type\":\"stream Message\",\"local-member-id\":\"ecb072220cc1d102\",\"remote-peer-id\":\"a11efa172f2015a0\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:10:09.518506Z\",\"caller\":\"rafthttp/stream.go:412\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-reader-type\":\"stream MsgApp v2\",\"local-member-id\":\"ecb072220cc1d102\",\"remote-peer-id\":\"a11efa172f2015a0\"}\n",
+        "addresses: n1=10.64.0.68 n2=10.64.0.66 n3=10.64.0.67 c=10.64.0.69",
+        "from n1: Name:\tn1\nAddress: 10.64.0.68\nName:\tn2\nAddress: 10.64.0.66\nName:\tn3\nAddress: 10.64.0.67\nName:\tc\nAddress: 10.64.0.69\n127.0.0.1 localhost\n::1 localhost\n127.0.0.1 scry90973-copy16-n1\n127.0.2.1 n1\n127.0.2.2 n2\n127.0.2.3 n3\n22:09:39.306264 relay up; eth0 has 10.64.0.5\n22:10:03.810968 eth0 changed from 10.64.0.5 to 10.64.0.68: closed 12 connections\n36\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (127.0.2.2): 56 data bytes\n64 bytes from 127.0.2.2: seq=0 ttl=64 time=0.572 ms\n"
+      ],
+      "pass": false,
+      "same_term": false
+    },
+    {
+      "copy": 17,
+      "start_ms": 2219,
+      "settled_ms": 3839,
+      "probe": {
+        "healthy": true,
+        "took_ms": 3839,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 14499361240451957469,
+              "raft_term": 3,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 2762687818
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 14499361240451957469,
+              "raft_term": 3,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 2762687818
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 14499361240451957469,
+              "raft_term": 3,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 2762687818
+            }
+          ],
+          "leader": 14499361240451957469,
+          "hash_at": 3,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": false
+    },
+    {
+      "copy": 18,
+      "start_ms": 1468,
+      "settled_ms": 1924,
+      "probe": {
+        "healthy": true,
+        "took_ms": 1924,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 3,
+              "compact_revision": -1,
+              "hash": 1403256893
+            }
+          ],
+          "leader": 14499361240451957469,
+          "hash_at": 2,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": true
+    },
+    {
+      "copy": 19,
+      "start_ms": 1710,
+      "settled_ms": 6098,
+      "probe": {
+        "healthy": true,
+        "took_ms": 6098,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 14499361240451957469,
+              "raft_term": 3,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 14499361240451957469,
+              "raft_term": 3,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 14499361240451957469,
+              "raft_term": 3,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            }
+          ],
+          "leader": 14499361240451957469,
+          "hash_at": 2,
+          "hash_agree": true
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"info\",\"ts\":\"2026-12-21T22:10:13.501626Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"c938143a2f34c2dd has received 2 MsgVoteResp votes and 0 vote rejections\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:10:13.501722Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"c938143a2f34c2dd became leader at term 3\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:10:13.501751Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"raft.node: c938143a2f34c2dd elected leader c938143a2f34c2dd at term 3\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:10:13.522952Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"3.333633028s\",\"expected-duration\":\"100ms\",\"prefix\":\"read-only range \",\"request\":\"key:\\\"r1\\\" \",\"response\":\"\",\"error\":\"etcdserver: leader changed\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:10:13.537742Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[487527102] range\",\"detail\":\"{range_begin:r1; range_end:; }\",\"duration\":\"3.344265462s\",\"start\":\"2026-12-21T22:10:10.180673Z\",\"end\":\"2026-12-21T22:10:13.524939Z\",\"steps\":[\"trace[487527102] 'agreement among raft nodes before linearized reading'  (duration: 3.332870134s)\"],\"step_count\":1}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:10:13.550909Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T22:10:10.180531Z\",\"time spent\":\"3.363358425s\",\"remote\":\"10.64.0.79:58914\",\"response type\":\"/etcdserverpb.KV/Range\",\"request count\":0,\"request size\":4,\"response count\":0,\"response size\":0,\"request content\":\"key:\\\"r1\\\" \"}\n",
+        "n2: {\"level\":\"info\",\"ts\":\"2026-12-21T22:10:13.420256Z\",\"caller\":\"rafthttp/stream.go:274\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream Message\",\"local-member-id\":\"a11efa172f2015a0\",\"remote-peer-id\":\"c938143a2f34c2dd\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:10:13.531808Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"a11efa172f2015a0 [logterm: 2, index: 11, vote: c938143a2f34c2dd] cast MsgPreVote for c938143a2f34c2dd [logterm: 2, index: 11] at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:10:13.537860Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"a11efa172f2015a0 [term: 2] received a MsgVote message with higher term from c938143a2f34c2dd [term: 3]\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:10:13.541835Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"a11efa172f2015a0 became follower at term 3\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:10:13.542016Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"a11efa172f2015a0 [logterm: 2, index: 11, vote: 0] cast MsgVote for c938143a2f34c2dd [logterm: 2, index: 11] at term 3\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:10:13.599994Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"raft.node: a11efa172f2015a0 elected leader c938143a2f34c2dd at term 3\"}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T22:10:13.428949Z\",\"caller\":\"rafthttp/stream.go:274\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream MsgApp v2\",\"local-member-id\":\"ecb072220cc1d102\",\"remote-peer-id\":\"c938143a2f34c2dd\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:10:13.455991Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 [logterm: 2, index: 11, vote: c938143a2f34c2dd] cast MsgPreVote for c938143a2f34c2dd [logterm: 2, index: 11] at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:10:13.473114Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 [term: 2] received a MsgVote message with higher term from c938143a2f34c2dd [term: 3]\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:10:13.484378Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 became follower at term 3\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:10:13.484474Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 [logterm: 2, index: 11, vote: 0] cast MsgVote for c938143a2f34c2dd [logterm: 2, index: 11] at term 3\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:10:13.525780Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"raft.node: ecb072220cc1d102 elected leader c938143a2f34c2dd at term 3\"}\n",
+        "addresses: n1=10.64.0.78 n2=10.64.0.81 n3=10.64.0.80 c=10.64.0.79",
+        "from n1: Name:\tn1\nAddress: 10.64.0.78\nName:\tn2\nAddress: 10.64.0.81\nName:\tn3\nAddress: 10.64.0.80\nName:\tc\nAddress: 10.64.0.79\n127.0.0.1 localhost\n::1 localhost\n127.0.0.1 scry90973-copy19-n1\n127.0.2.1 n1\n127.0.2.2 n2\n127.0.2.3 n3\n22:09:39.306264 relay up; eth0 has 10.64.0.5\n22:10:08.458439 eth0 changed from 10.64.0.5 to 10.64.0.78: closed 12 connections\n38\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (127.0.2.2): 56 data bytes\n64 bytes from 127.0.2.2: seq=0 ttl=64 time=0.860 ms\n"
+      ],
+      "pass": false,
+      "same_term": false
+    },
+    {
+      "copy": 20,
+      "start_ms": 1279,
+      "settled_ms": 1103,
+      "probe": {
+        "healthy": true,
+        "took_ms": 1103,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 2,
+              "compact_revision": -1,
+              "hash": 1403256893
+            }
+          ],
+          "leader": 14499361240451957469,
+          "hash_at": 2,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": true
+    }
+  ],
+  "settled_p50_ms": 1800,
+  "settled_max_ms": 7504,
+  "all_copies_started_ms": 30012
+}

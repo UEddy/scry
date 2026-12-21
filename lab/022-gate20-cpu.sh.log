@@ -9,3 +9,9 @@ GATE: 15 of 20 copies settled within 5s; 20 settled at all within 12s (p50 1800m
 avg cpu: user 12 sys 21 guest 0 (10 samples)
 337,774,5642,787,875,1111,1912,1800,6180,7504,1147,1253,1328,1299,4417,7088,3839,1924,6098,1103
 === slow-beat
+cut: paused in 255ms, captured in 7ms, resumed in 312ms, held 575ms, points ready after 3095ms
+GATE: 19 of 20 copies settled within 5s; 20 settled at all within 12s (p50 2145ms, max 7964ms); all copies started in 26734ms
+avg cpu: user 10 sys 20 guest 0 (9 samples)
+960,472,985,2834,1323,2145,2502,2142,1482,4442,1571,2705,1152,4271,7964,3733,998,4141,3292,1123
+
+[exit 0 after 174s]
