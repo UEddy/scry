@@ -21,8 +21,16 @@ var CLI = func() string {
 	return "plat"
 }()
 
+// Limit is the longest one call may take when its context sets no limit.
+var Limit = 3 * time.Minute
+
 // Run calls the command line and returns its standard output.
 func Run(ctx context.Context, args ...string) ([]byte, error) {
+	if _, ok := ctx.Deadline(); !ok {
+		var cancel context.CancelFunc
+		ctx, cancel = context.WithTimeout(ctx, Limit)
+		defer cancel()
+	}
 	var out, errb bytes.Buffer
 	cmd := exec.CommandContext(ctx, CLI, args...)
 	cmd.Stdout, cmd.Stderr = &out, &errb
