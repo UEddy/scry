@@ -21,3 +21,11 @@ settle copy 17: started in 1023ms, settled=true in 2127ms, kept leader=true
 settle copy 19: started in 1244ms, settled=true in 756ms, kept leader=true
 settle copy 20: started in 1318ms, settled=true in 386ms, kept leader=true
 settle: 20 of 20 copies settled within 5s (median 1275ms, slowest 2227ms); 20 kept their leader; identical start: true
+sweep copy 25 crash     4 faults; lock: 234 confirmed adds, 1 lost (0.4%), 5 overlapping holds; register: 80 ops, one order: yes
+sweep copy 22 hibernate 4 faults; lock: 270 confirmed adds, 1 lost (0.4%), 42 overlapping holds; register: 80 ops, one order: yes
+sweep copy 26 none      0 faults; lock: 350 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 102 ops, one order: yes
+sweep copy 28 crash     4 faults; lock: 237 confirmed adds, 1 lost (0.4%), 74 overlapping holds; register: 77 ops, one order: yes
+sweep copy 24 pause     4 faults; lock: 208 confirmed adds, 1 lost (0.5%), 15 overlapping holds; register: 77 ops, one order: yes
+sweep copy 21 hibernate 4 faults; lock: 141 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 60 ops, one order: yes
+sweep copy 23 pause     4 faults; lock: 221 confirmed adds, 1 lost (0.5%), 1 overlapping holds; register: 74 ops, one order: yes
+sweep copy 27 none      0 faults; lock: 349 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 104 ops, one order: yes
