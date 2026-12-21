@@ -1,0 +1,79 @@
+package check
+
+import (
+	"math"
+	"testing"
+	"time"
+
+	"github.com/UEddy/scry/internal/history"
+)
+
+func op(p int, kind, key, val, expect, read string, found bool, outcome string, call, ret int64) history.Op {
+	return history.Op{Process: p, Kind: kind, Key: key, Value: val, Expect: expect, Read: read, Found: found, Outcome: outcome, Call: call, Return: ret}
+}
+
+func TestRegisterAcceptsAnOrderedHistory(t *testing.T) {
+	h := []history.Op{
+		op(0, "put", "k", "a", "", "", false, history.OK, 0, 10),
+		op(1, "get", "k", "", "", "a", true, history.OK, 11, 20),
+		op(0, "cas", "k", "b", "a", "", false, history.OK, 21, 30),
+		op(1, "cas", "k", "c", "a", "", false, history.Fail, 31, 40),
+		op(1, "get", "k", "", "", "b", true, history.OK, 41, 50),
+	}
+	r, _ := Register(h, time.Second, "")
+	if r.Ordered != "yes" {
+		t.Fatalf("got %q, want yes", r.Ordered)
+	}
+}
+
+func TestRegisterCatchesALostWrite(t *testing.T) {
+	h := []history.Op{
+		op(0, "put", "k", "a", "", "", false, history.OK, 0, 10),
+		op(0, "put", "k", "b", "", "", false, history.OK, 11, 20),
+		op(1, "get", "k", "", "", "a", true, history.OK, 21, 30), // b was confirmed first
+	}
+	r, _ := Register(h, time.Second, "")
+	if r.Ordered != "no" {
+		t.Fatalf("got %q, want no", r.Ordered)
+	}
+}
+
+func TestRegisterLetsAnUnknownWriteLandLate(t *testing.T) {
+	h := []history.Op{
+		op(0, "put", "k", "a", "", "", false, history.OK, 0, 10),
+		op(1, "put", "k", "b", "", "", false, history.Unknown, 11, 12),
+		op(0, "get", "k", "", "", "a", true, history.OK, 20, 30),
+		op(0, "get", "k", "", "", "b", true, history.OK, 40, 50),
+	}
+	r, _ := Register(h, time.Second, "")
+	if r.Ordered != "yes" || r.Unknown != 1 {
+		t.Fatalf("got %+v", r)
+	}
+}
+
+func TestLockSetCountsLostConfirmedAdds(t *testing.T) {
+	h := []history.Op{
+		{Process: 0, Kind: "add", Value: "0.0", Outcome: history.OK, Call: 0, Return: 5},
+		{Process: 0, Kind: "hold", Outcome: history.OK, Call: 0, Return: 5},
+		{Process: 1, Kind: "add", Value: "1.0", Outcome: history.OK, Call: 3, Return: 8},
+		{Process: 1, Kind: "hold", Outcome: history.OK, Call: 3, Return: 8},
+		{Process: 2, Kind: "add", Value: "2.0", Outcome: history.Unknown, Call: 9, Return: math.MaxInt64},
+		{Process: -1, Kind: "read-set", Read: "1.0", Found: true, Outcome: history.OK, Call: 100, Return: 110},
+	}
+	r := LockSet(h)
+	if r.Confirmed != 2 || r.Lost != 1 || r.Unknown != 1 || r.Overlaps != 1 || !r.FinalRead {
+		t.Fatalf("got %+v", r)
+	}
+	if r.LostSample[0] != "0.0" {
+		t.Fatalf("lost %v, want 0.0", r.LostSample)
+	}
+}
+
+func TestLockSetFlagsElementsNobodyAdded(t *testing.T) {
+	h := []history.Op{
+		{Process: -1, Kind: "read-set", Read: "9.9", Found: true, Outcome: history.OK},
+	}
+	if r := LockSet(h); r.Unexpected != 1 {
+		t.Fatalf("got %+v", r)
+	}
+}
