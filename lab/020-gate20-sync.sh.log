@@ -1,0 +1,19 @@
+=== 3 copies, 3 at a time
+origin machines up in 5.302s
+origin healthy in 1105ms
+cut: paused in 37ms, captured in 27ms, resumed in 433ms, held 498ms, points ready after 2717ms
+copy  3: started in 1227ms, healthy=true in 412ms, same leader=true 
+copy  1: started in 1491ms, healthy=true in 614ms, same leader=false 
+copy  2: started in 1163ms, healthy=true in 1831ms, same leader=false 
+GATE: 3 of 3 copies settled within 5s; 3 settled at all within 12s (p50 614ms, max 1831ms); all copies started in 3567ms
+removed 16 machines, 4 points, 4 networks
+ 21:59:35 up 33 min,  0 users,  load average: 39.91, 56.40, 37.09
+=== 20 copies, 4 at a time
+origin machines up in 4.965s
+origin healthy in 623ms
+cut: paused in 24ms, captured in 9ms, resumed in 244ms, held 279ms, points ready after 2515ms
+copy  2: started in 1597ms, healthy=true in 1193ms, same leader=true 
+copy  4: started in 1597ms, healthy=true in 2361ms, same leader=true 
+copy  6: started in 1147ms, healthy=true in 1445ms, same leader=true 
+copy  1: started in 1597ms, healthy=true in 5412ms, same leader=false 
+copy  3: started in 1509ms, healthy=true in 6435ms, same leader=false 
