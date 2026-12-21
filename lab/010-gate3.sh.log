@@ -1,0 +1,36 @@
+go: downloading github.com/google/nftables v0.3.0
+go: downloading golang.org/x/sys v0.28.0
+go: downloading github.com/anishathalye/porcupine v1.3.1
+go: downloading go.etcd.io/etcd/client/v3 v3.5.17
+go: downloading go.uber.org/zap v1.28.0
+go: downloading github.com/mdlayher/netlink v1.7.3-0.20250113171957-fbb4dce95f42
+go: downloading go.etcd.io/etcd/api/v3 v3.5.17
+go: downloading go.etcd.io/etcd/client/pkg/v3 v3.5.17
+go: downloading google.golang.org/grpc v1.59.0
+go: downloading go.uber.org/multierr v1.10.0
+go: downloading github.com/mdlayher/socket v0.5.0
+go: downloading golang.org/x/net v0.33.0
+go: downloading github.com/gogo/protobuf v1.3.2
+go: downloading github.com/golang/protobuf v1.5.4
+go: downloading github.com/coreos/go-semver v0.3.0
+go: downloading google.golang.org/genproto/googleapis/api v0.0.0-20230822172742-b8732ec3820d
+go: downloading github.com/coreos/go-systemd/v22 v22.3.2
+go: downloading google.golang.org/genproto v0.0.0-20230822172742-b8732ec3820d
+go: downloading google.golang.org/genproto/googleapis/rpc v0.0.0-20230822172742-b8732ec3820d
+go: downloading golang.org/x/sync v0.10.0
+go: downloading google.golang.org/protobuf v1.33.0
+go: downloading golang.org/x/text v0.21.0
+origin machines up in 5.027s
+origin healthy in 1146ms
+cut: paused in 21ms, captured in 10ms, resumed in 266ms, held 297ms, points ready after 3277ms
+copy  3: started in 1232ms, healthy=true in 383ms 
+copy  2: started in 1657ms, healthy=true in 150ms 
+copy  1: started in 1583ms, healthy=true in 187ms 
+GATE: 3 of 3 copies settled within 5s (p50 187ms, max 383ms); all copies started in 1854ms
+removed 16 machines, 4 points, 4 networks
+No machines.
+               total        used        free      shared  buff/cache   available
+Mem:           15983        2771        9369          55        4241       13211
+Swap:           3071           0        3071
+
+[exit 0 after 37s]
