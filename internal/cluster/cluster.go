@@ -169,10 +169,11 @@ func Origin(ctx context.Context, cfg Config, l *Ledger) (*Cluster, error) {
 type Cut struct {
 	Points    map[string]plat.Point
 	Old       []string // the original machines' addresses
-	PauseMS   int64 // from the first pause call to every machine paused
-	CaptureMS int64 // capturing all of them, in parallel
+	PauseMS   int64    // from the first pause call to every machine paused
+	CaptureMS int64    // capturing all of them, in parallel
 	ResumeMS  int64
 	HeldMS    int64 // how long the cluster was held still, end to end
+	ReadyMS   int64 // from the first pause until every point was ready
 }
 
 // TakeCut pauses every machine, captures each, and resumes them.
@@ -193,7 +194,7 @@ func TakeCut(ctx context.Context, c *Cluster, name string, l *Ledger) (*Cut, err
 	}
 	var mu sync.Mutex
 	par(len(names), len(names), func(i int) {
-		p, err := plat.Capture(ctx, c.Machines[names[i]].ID, fmt.Sprintf("%s-%s", name, names[i]))
+		p, err := plat.CaptureStart(ctx, c.Machines[names[i]].ID, fmt.Sprintf("%s-%s", name, names[i]))
 		errs[i] = err
 		if err == nil {
 			l.add(&l.Points, p.ID)
@@ -203,17 +204,30 @@ func TakeCut(ctx context.Context, c *Cluster, name string, l *Ledger) (*Cut, err
 		}
 	})
 	captured := time.Now()
+	if err := first(errs); err != nil {
+		return cut, err
+	}
+	// A point is the machine at the instant of the capture call, so the
+	// machines may run on while the points are written out.
 	par(len(names), len(names), func(i int) {
-		_, err := plat.Do(ctx, "resume", c.Machines[names[i]].ID)
+		_, errs[i] = plat.Do(ctx, "resume", c.Machines[names[i]].ID)
+	})
+	resumed := time.Now()
+	par(len(names), len(names), func(i int) {
+		p, err := plat.PointWait(ctx, cut.Points[names[i]].ID)
 		if errs[i] == nil {
 			errs[i] = err
 		}
+		mu.Lock()
+		cut.Points[names[i]] = p
+		mu.Unlock()
 	})
 	done := time.Now()
 	cut.PauseMS = paused.Sub(start).Milliseconds()
 	cut.CaptureMS = captured.Sub(paused).Milliseconds()
-	cut.ResumeMS = done.Sub(captured).Milliseconds()
-	cut.HeldMS = done.Sub(start).Milliseconds()
+	cut.ResumeMS = resumed.Sub(captured).Milliseconds()
+	cut.HeldMS = resumed.Sub(start).Milliseconds()
+	cut.ReadyMS = done.Sub(start).Milliseconds()
 	return cut, first(errs)
 }
 

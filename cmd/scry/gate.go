@@ -125,7 +125,7 @@ func gateCmd(args []string) error {
 	if err != nil {
 		return fail(err)
 	}
-	fmt.Printf("cut: paused in %dms, captured in %dms, resumed in %dms, held %dms\n", cut.PauseMS, cut.CaptureMS, cut.ResumeMS, cut.HeldMS)
+	fmt.Printf("cut: paused in %dms, captured in %dms, resumed in %dms, held %dms, points ready after %dms\n", cut.PauseMS, cut.CaptureMS, cut.ResumeMS, cut.HeldMS, cut.ReadyMS)
 
 	var mu sync.Mutex
 	allStart := time.Now()

@@ -201,10 +201,23 @@ func Do(ctx context.Context, verb, id string, extra ...string) (time.Duration, e
 
 // Capture takes a point of a machine and waits until it is ready.
 func Capture(ctx context.Context, id, name string) (Point, error) {
-	var p Point
-	if err := JSON(ctx, &p, "machine", "capture", id, "--name", name); err != nil {
+	p, err := CaptureStart(ctx, id, name)
+	if err != nil {
 		return p, err
 	}
+	return PointWait(ctx, p.ID)
+}
+
+// CaptureStart takes a point of a machine without waiting for it to be ready.
+func CaptureStart(ctx context.Context, id, name string) (Point, error) {
+	var p Point
+	err := JSON(ctx, &p, "machine", "capture", id, "--name", name)
+	return p, err
+}
+
+// PointWait waits until a point is ready and returns it.
+func PointWait(ctx context.Context, id string) (Point, error) {
+	p := Point{ID: id}
 	if _, err := Run(ctx, "point", "wait", p.ID); err != nil {
 		return p, err
 	}
