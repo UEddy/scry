@@ -15,3 +15,24 @@ copy  9: started in 1573ms, healthy=true in 6962ms, same leader=false
 copy 13: started in 1656ms, healthy=true in 4449ms, same leader=false 
 copy 11: started in 1443ms, healthy=true in 11360ms, same leader=false 
 copy 12: started in 1305ms, healthy=true in 9261ms, same leader=false 
+copy 17: started in 2826ms, healthy=true in 2840ms, same leader=false 
+copy 14: started in 1567ms, healthy=true in 12135ms, same leader=true 
+copy 16: started in 2176ms, healthy=true in 6125ms, same leader=false 
+copy 15: started in 2257ms, healthy=true in 10001ms, same leader=false 
+copy 18: started in 3093ms, healthy=true in 9352ms, same leader=false 
+copy 19: started in 2920ms, healthy=true in 9273ms, same leader=false 
+copy 20: started in 2271ms, healthy=true in 8785ms, same leader=false 
+GATE: 10 of 20 copies settled within 5s; 20 settled at all within 12s (p50 6125ms, max 12135ms); all copies started in 63685ms
+removed 84 machines, 4 points, 21 networks
+scry: gate not passed
+ 22:05:24 up 39 min,  0 users,  load average: 49.78, 58.72, 44.73
+procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
+ 5  1      0 5367692 114224 8152404    0    0   690 23632 20763   81  6 15 34  4  0 42
+17  4      0 3850832 114224 8592324    0    0     0 65050 14021 26659 13 26  4 19  0 39
+46  0      0 2946220 114268 8651464    0    0     0 23414 24915 44071 10 25  0  0  0 65
+34  6      0 2212468 114368 8750296    0    0     0 16782 26081 50224 11 27  0  0  0 62
+56  9      0 1585724 114420 8869600    0    0     0 20348 30234 56453 10 26  0  0  0 64
+40  6      0 1118068 114436 9017224    0    0     0 20650 35589 69952 10 24  0  0  0 66
+
+[exit 0 after 86s]
