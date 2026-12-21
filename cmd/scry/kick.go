@@ -4,6 +4,7 @@ import (
 	"flag"
 	"fmt"
 	"net"
+	"os/exec"
 	"strings"
 
 	"github.com/google/nftables"
@@ -20,7 +21,16 @@ import (
 func kickCmd(args []string) error {
 	fs := flag.NewFlagSet("kick", flag.ExitOnError)
 	from := fs.String("old", "", "the original machines' addresses, comma separated")
+	self := fs.String("self-old", "", "this machine's own address in the original")
 	fs.Parse(args)
+	// A reset is sent back to the connection's own address, which in the
+	// copy is this machine's old address. Keep that address on the loopback
+	// so the reset is delivered here and the old connection is closed.
+	if *self != "" {
+		if out, err := exec.Command("ip", "addr", "add", *self+"/32", "dev", "lo").CombinedOutput(); err != nil && !strings.Contains(string(out), "exists") {
+			return fmt.Errorf("ip addr add %s: %v: %s", *self, err, out)
+		}
+	}
 	var addrs []net.IP
 	for _, a := range strings.Split(*from, ",") {
 		if a == "" {

@@ -274,7 +274,7 @@ func Copy(ctx context.Context, cut *Cut, prefix string, k int, kick bool, l *Led
 		if kick {
 			kctx, cancel := context.WithTimeout(ctx, 20*time.Second)
 			defer cancel()
-			_, errs[i] = plat.Exec(kctx, m.ID, "/scry", "kick", "--old", strings.Join(cut.Old, ","))
+			_, errs[i] = plat.Exec(kctx, m.ID, "/scry", "kick", "--old", strings.Join(cut.Old, ","), "--self-old", cut.Old[i])
 		}
 	})
 	return c, time.Since(start), first(errs)
