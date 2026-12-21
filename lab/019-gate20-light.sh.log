@@ -21,3 +21,19 @@ copy 16: started in 1825ms, healthy=false in 12633ms, same leader=false
 copy 17: started in 1905ms, healthy=false in 13185ms, same leader=false 
 copy 18: started in 2605ms, healthy=false in 12498ms, same leader=false 
 copy 19: started in 2063ms, healthy=false in 12889ms, same leader=false 
+copy 20: started in 2192ms, healthy=false in 13112ms, same leader=false 
+GATE: 5 of 20 copies settled within 5s; 10 settled at all within 12s (p50 6377ms, max 10660ms); all copies started in 173470ms
+removed 84 machines, 4 points, 21 networks
+scry: gate not passed
+ 21:55:09 up 28 min,  0 users,  load average: 80.76, 57.06, 30.44
+=== 20 copies, 2 at a time
+origin machines up in 5.063s
+origin healthy in 1578ms
+cut: paused in 27ms, captured in 12ms, resumed in 303ms, held 343ms, points ready after 2613ms
+copy  2: started in  591ms, healthy=true in 968ms, same leader=true 
+copy  1: started in  768ms, healthy=true in 425ms, same leader=true 
+copy  4: started in  817ms, healthy=true in 738ms, same leader=true 
+copy  3: started in  585ms, healthy=true in 2660ms, same leader=true 
+copy  5: started in  703ms, healthy=true in 1183ms, same leader=true 
+copy  6: started in 1149ms, healthy=true in 3824ms, same leader=false 
+copy  7: started in  971ms, healthy=true in 3745ms, same leader=false 
