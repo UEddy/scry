@@ -16,3 +16,48 @@ copy  1: started in 1274ms, healthy=true in 1419ms
 copy  2: started in 1220ms, healthy=true in 2472ms 
 copy  3: started in 1163ms, healthy=true in 5720ms 
 copy  6: started in 1405ms, healthy=true in 4942ms 
+copy  5: started in 1330ms, healthy=true in 5199ms 
+copy  4: started in 1222ms, healthy=true in 8111ms 
+copy  7: started in 1016ms, healthy=true in 12268ms 
+copy  8: started in 1678ms, healthy=true in 10190ms 
+copy  9: started in 2240ms, healthy=true in 6393ms 
+copy 10: started in 1043ms, healthy=true in 6396ms 
+GATE: 3 of 10 copies settled within 5s; 10 settled at all within 12s (p50 6393ms, max 12268ms); all copies started in 35293ms
+removed 44 machines, 4 points, 11 networks
+scry: gate not passed
+
+
+
+addresses: n1=10.64.0.8 n2=10.64.0.7 n3=10.64.0.19 c=10.64.0.22
+from n1: Name:	n1
+Address: 10.64.0.8
+Name:	n2
+Address: 10.64.0.7
+Name:	n3
+Address: 10.64.0.19
+Name:	c
+Address: 10.64.0.22
+127.0.0.1 localhost
+::1 localhost
+127.0.0.1 scry89642-copy03-n1
+127.0.2.1 n1
+127.0.2.2 n2
+127.0.2.3 n3
+21:47:27.903493 relay up; eth0 has 10.64.0.5
+21:47:37.547468 eth0 changed from 10.64.0.5 to 10.64.0.8: closed 8 connections
+29
+{"etcdserver":"3.5.17","etcdcluster":"3.5.0"}
+{"etcdserver":"3.5.17","etcdcluster":"3.5.0"}
+PING n2 (127.0.2.2): 56 data bytes
+64 bytes from 127.0.2.2: seq=0 ttl=64 time=1.140 ms
+
+
+
+
+ 21:48:13 up 21 min,  0 users,  load average: 19.83, 9.80, 7.88
+=== 20 copies, 5 at a time
+origin machines up in 4.79s
+origin healthy in 1099ms
+cut: paused in 34ms, captured in 12ms, resumed in 648ms, held 695ms, points ready after 2739ms
+copy  2: started in 1643ms, healthy=true in 2290ms 
+copy  4: started in 1356ms, healthy=true in 3025ms 
