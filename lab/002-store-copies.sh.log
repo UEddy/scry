@@ -1,0 +1,325 @@
+total 75204
+drwx------  3 runner runner     4096 Dec 21 21:01 .
+drwxrwxrwt 13 root   root       4096 Dec 21 21:01 ..
+drwxr-xr-x  3 runner runner     4096 Nov 12  2024 Documentation
+-rw-r--r--  1 runner runner    42066 Nov 12  2024 README-etcdctl.md
+-rw-r--r--  1 runner runner     7359 Nov 12  2024 README-etcdutl.md
+-rw-r--r--  1 runner runner     9210 Nov 12  2024 README.md
+-rw-r--r--  1 runner runner     7896 Nov 12  2024 READMEv2-etcdctl.md
+-rw-r--r--  1 runner runner 20488380 Dec 21 21:01 e.tgz
+-rwxr-xr-x  1 runner runner 23625880 Nov 12  2024 etcd
+-rwxr-xr-x  1 runner runner 17899672 Nov 12  2024 etcdctl
+-rwxr-xr-x  1 runner runner 14893208 Nov 12  2024 etcdutl
+│ Waiting for the disk dsk_4c1483f6ce6ba9040152…
+│ Waiting for the disk dsk_2e3bbccd58daa438cfcb…
+│ Creating machine mch_9952574e8749a433b0b6
+│ Waiting for the disk dsk_59358cd453db11123407…
+│ Creating machine mch_285df6806b35650b7d5f
+│ Waiting for the disk dsk_89514a5bd72d6fab475a…
+│ Creating machine mch_a70dfd18838dae25931b
+│ Waiting for the disk dsk_e2e02d537a5ec75d91e4…
+│ Creating machine mch_fd8a2877af4317645099
+error: unexpected argument '/tmp/tmp.k760BTdXkb/etcd' found
+TIME 5ms: plat machine fs
+error: unexpected argument '/tmp/tmp.k760BTdXkb/start-n1' found
+error: unexpected argument '/tmp/tmp.k760BTdXkb/etcd' found
+TIME 4ms: plat machine fs
+error: unexpected argument '/tmp/tmp.k760BTdXkb/start-n2' found
+error: unexpected argument '/tmp/tmp.k760BTdXkb/etcd' found
+TIME 4ms: plat machine fs
+error: unexpected argument '/tmp/tmp.k760BTdXkb/start-n3' found
+error: unexpected argument '/tmp/tmp.k760BTdXkb/etcdctl' found
+error: unexpected argument '/tmp/tmp.k760BTdXkb/start-c' found
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 endpoint health: No such file or directory (os error 2)
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 endpoint health: No such file or directory (os error 2)
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 endpoint health: No such file or directory (os error 2)
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 endpoint health: No such file or directory (os error 2)
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 endpoint health: No such file or directory (os error 2)
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 endpoint health: No such file or directory (os error 2)
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 endpoint health: No such file or directory (os error 2)
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 endpoint health: No such file or directory (os error 2)
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 endpoint health: No such file or directory (os error 2)
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 endpoint health: No such file or directory (os error 2)
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 endpoint health: No such file or directory (os error 2)
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 endpoint health: No such file or directory (os error 2)
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 endpoint health: No such file or directory (os error 2)
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 endpoint health: No such file or directory (os error 2)
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 endpoint health: No such file or directory (os error 2)
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 endpoint health: No such file or directory (os error 2)
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 endpoint health: No such file or directory (os error 2)
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 endpoint health: No such file or directory (os error 2)
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 endpoint health: No such file or directory (os error 2)
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 endpoint health: No such file or directory (os error 2)
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 endpoint health: No such file or directory (os error 2)
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 endpoint health: No such file or directory (os error 2)
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 endpoint health: No such file or directory (os error 2)
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 endpoint health: No such file or directory (os error 2)
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 endpoint health: No such file or directory (os error 2)
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 endpoint health: No such file or directory (os error 2)
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 endpoint health: No such file or directory (os error 2)
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 endpoint health: No such file or directory (os error 2)
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 endpoint health: No such file or directory (os error 2)
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 endpoint health: No such file or directory (os error 2)
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 endpoint status -w table: No such file or directory (os error 2)
+tail: can't open '/etcd.log': No such file or directory
+tail: no files
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+sh: /etcdctl: not found
+loaded
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 get load: No such file or directory (os error 2)
+│ Pausing machine mch_285df6806b35650b7d5f
+│ Pausing machine mch_9952574e8749a433b0b6
+│ Pausing machine mch_fd8a2877af4317645099
+│ Pausing machine mch_a70dfd18838dae25931b
+│ Waiting for the point pnt_8fb9241602a34992da12…
+│ Waiting for the point pnt_1575a8db39ef9b792a4e…
+│ Waiting for the point pnt_319b2f0184dd2c859a1e…
+│ Waiting for the point pnt_3a896d7d3ef98b8a889e…
+│ Resuming machine mch_9952574e8749a433b0b6
+│ Resuming machine mch_a70dfd18838dae25931b
+│ Resuming machine mch_fd8a2877af4317645099
+│ Resuming machine mch_285df6806b35650b7d5f
+CUT pause=23ms capture=405ms resume=29ms held=457ms
+│ Waiting for the disk dsk_332cb1a7ebe8543ab65d…
+│ Creating machine mch_c6ce79cc66e1335ab02b
+│ Waiting for the disk dsk_edc3b21ff62fbc680997…
+│ Waiting for the disk dsk_c645472473a9e24846a9…
+│ Waiting for the disk dsk_b693d5cae9d1d78b21e6…
+│ Creating machine mch_713a5f9231c3d789ffa0
+│ Creating machine mch_171c7c3d1aadc0250ca6
+│ Creating machine mch_e2792eb9feebdcc9bc41
+COPY 1 started in 239ms
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 endpoint status -w table: No such file or directory (os error 2)
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 get load: No such file or directory (os error 2)
+tail: can't open '/etcd.log': No such file or directory
+tail: no files
+│ Waiting for the disk dsk_77a4ea127cf3cca69e7c…
+│ Waiting for the disk dsk_99b82732798f6e1a6ccb…
+│ Waiting for the disk dsk_79187b86b868946494ac…
+│ Waiting for the disk dsk_c5733245bcfc4d97481c…
+│ Creating machine mch_e48889d90f3199d674ff
+│ Creating machine mch_15929980223c9afdc54a
+│ Creating machine mch_3b8341a80ec8673d0cdc
+│ Creating machine mch_51952014f5c5c137847f
+COPY 2 started in 258ms
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 endpoint status -w table: No such file or directory (os error 2)
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 get load: No such file or directory (os error 2)
+tail: can't open '/etcd.log': No such file or directory
+tail: no files
+│ Waiting for the disk dsk_1b87c4ca2cdc8b2ec793…
+│ Waiting for the disk dsk_d1340d0d4463f45f49f6…
+│ Waiting for the disk dsk_3a16081c3c3e77ceaf0f…
+│ Waiting for the disk dsk_c355701fcae484c67827…
+│ Creating machine mch_9e92786cca4116440328
+│ Creating machine mch_730394f3907fa4bd544a
+│ Creating machine mch_a1086b2f83d4ce443550
+│ Creating machine mch_fd3c7204a96cb2566891
+COPY 3 started in 311ms
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 endpoint status -w table: No such file or directory (os error 2)
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 get load: No such file or directory (os error 2)
+tail: can't open '/etcd.log': No such file or directory
+tail: no files
+cannot run /etcdctl --endpoints http://n1:2379,http://n2:2379,http://n3:2379 get load: No such file or directory (os error 2)
+               total        used        free      shared  buff/cache   available
+Mem:           15700        2497       10166          58        3413       13203
+Swap:           3071           0        3071
+
+[exit 0 after 72s]
