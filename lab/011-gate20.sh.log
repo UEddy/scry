@@ -16,3 +16,18 @@ copy 13: started in 2355ms, healthy=false in 5044ms
 copy 12: started in 2449ms, healthy=false in 5031ms 
 copy 15: started in 2863ms, healthy=false in 5269ms 
 copy 14: started in 3075ms, healthy=false in 6144ms 
+copy 16: started in 1287ms, healthy=false in 5423ms 
+copy 17: started in 1960ms, healthy=false in 5088ms 
+copy 18: started in 2773ms, healthy=false in 5087ms 
+copy 19: started in 2798ms, healthy=false in 5108ms 
+copy 20: started in 2332ms, healthy=false in 5036ms 
+GATE: 0 of 20 copies settled within 5s (p50 0ms, max 0ms); all copies started in 34247ms
+removed 84 machines, 4 points, 21 networks
+scry: gate not passed
+No machines.
+               total        used        free      shared  buff/cache   available
+Mem:           15983        2733        8873          55        4776       13249
+Swap:           3071           0        3071
+ 21:30:09 up 3 min,  0 users,  load average: 9.77, 3.70, 1.40
+
+[exit 0 after 56s]
