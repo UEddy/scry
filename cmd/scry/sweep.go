@@ -31,12 +31,21 @@ type copyRun struct {
 	Error    string        `json:"error,omitempty"`
 }
 
+type replayResult struct {
+	Of     int        `json:"of"`
+	Plan   fault.Plan `json:"plan"`
+	Runs   int        `json:"runs"`
+	Again  int        `json:"failed_again"`
+	Copies []int      `json:"copies"`
+}
+
 type sweepReport struct {
-	Store  string       `json:"store"`
-	Origin probeAnswer  `json:"origin"`
-	Cut    *cluster.Cut `json:"cut"`
-	Copies []copyRun    `json:"copies"`
-	Error  string       `json:"error,omitempty"`
+	Store   string         `json:"store"`
+	Origin  probeAnswer    `json:"origin"`
+	Cut     *cluster.Cut   `json:"cut"`
+	Copies  []copyRun      `json:"copies"`
+	Replays []replayResult `json:"replays,omitempty"`
+	Error   string         `json:"error,omitempty"`
 }
 
 // sweepCmd cuts a loaded cluster, starts copies, breaks each copy its own
@@ -58,6 +67,8 @@ func sweepCmd(args []string) error {
 	seed := fs.Int64("seed", 1, "seed for the fault plans")
 	outDir := fs.String("out", "sweep", "directory for histories and the report")
 	keep := fs.Bool("keep", false, "leave everything in place at the end")
+	parallel := fs.Int("parallel", 8, "copies running at once")
+	replay := fs.Int("replay", 0, "start each failing copy again this many times from the same cut")
 	fs.Parse(args)
 	if *self == "" {
 		exe, err := os.Executable()
@@ -114,24 +125,31 @@ func sweepCmd(args []string) error {
 
 	kindList := strings.Split(*kinds, ",")
 	var mu sync.Mutex
-	cluster.Par(*copies, *copies, func(i int) {
-		r := copyRun{Copy: i + 1, Plan: fault.Plan{Kind: kindList[i%len(kindList)], Every: *every, For: *length, Seed: *seed + int64(i)}}
-		defer func() {
-			mu.Lock()
-			rep.Copies = append(rep.Copies, r)
-			mu.Unlock()
-		}()
-		c, _, err := cluster.Copy(ctx, cut, prefix, i+1, false, ledger)
+	var next int32
+	runCopy := func(plan fault.Plan) copyRun {
+		mu.Lock()
+		next++
+		k := int(next)
+		mu.Unlock()
+		r := copyRun{Copy: k, Plan: plan}
+		c, _, err := cluster.Copy(ctx, cut, prefix, k, false, ledger)
 		if err != nil {
 			r.Error = err.Error()
-			return
+			return r
 		}
+		defer func() {
+			// A finished copy is hibernated: it keeps its state for a look
+			// later and leaves the processors to the copies still running.
+			for _, n := range cluster.All {
+				plat.Do(context.Background(), "hibernate", c.Machines[n].ID)
+			}
+		}()
 		r.Settled = askProbe(ctx, c, 30*time.Second)
 		if err := c.Background(ctx, "/lock.log", "/scry", "client", "lockset",
 			"--processes", "6", "--ttl", fmt.Sprint(*ttl), "--hold", hold.String(),
 			"--timeout", timeout.String(), "--duration", duration.String(), "--out", "/lock.jsonl"); err != nil {
 			r.Error = err.Error()
-			return
+			return r
 		}
 		members := map[string]string{}
 		for _, n := range cluster.Members {
@@ -176,7 +194,38 @@ func sweepCmd(args []string) error {
 			}
 		}
 		fmt.Printf("copy %2d %-9s %s\n", r.Copy, r.Plan.Kind, summary(r))
+		return r
+	}
+	cluster.Par(*copies, *parallel, func(i int) {
+		r := runCopy(fault.Plan{Kind: kindList[i%len(kindList)], Every: *every, For: *length, Seed: *seed + int64(i)})
+		mu.Lock()
+		rep.Copies = append(rep.Copies, r)
+		mu.Unlock()
 	})
+	// Replay: start each failing copy again from the same cut with the same
+	// fault plan, and count how often the failure comes back.
+	if *replay > 0 {
+		var failing []copyRun
+		for _, r := range rep.Copies {
+			if r.Broken {
+				failing = append(failing, r)
+			}
+		}
+		for _, f := range failing {
+			rp := replayResult{Of: f.Copy, Plan: f.Plan, Runs: *replay}
+			cluster.Par(*replay, *parallel, func(int) {
+				r := runCopy(f.Plan)
+				mu.Lock()
+				rp.Copies = append(rp.Copies, r.Copy)
+				if r.Broken {
+					rp.Again++
+				}
+				mu.Unlock()
+			})
+			rep.Replays = append(rep.Replays, rp)
+			fmt.Printf("REPLAY of copy %d (%s): failed again in %d of %d runs\n", f.Copy, f.Plan.Kind, rp.Again, rp.Runs)
+		}
+	}
 	sort.Slice(rep.Copies, func(i, j int) bool { return rep.Copies[i].Copy < rep.Copies[j].Copy })
 	fmt.Println()
 	broken := 0

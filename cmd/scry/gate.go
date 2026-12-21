@@ -45,7 +45,53 @@ type gateReport struct {
 	SettledP50  int64        `json:"settled_p50_ms"`
 	SettledMax  int64        `json:"settled_max_ms"`
 	AllCopiesMS int64        `json:"all_copies_started_ms"`
+	Identical   *identity    `json:"identical,omitempty"`
 	Error       string       `json:"error,omitempty"`
+}
+
+// identity is the check that every copy started from the same data: every
+// member of every copy, and of the original, has one hash at one revision
+// that all of them had reached.
+type identity struct {
+	Revision int64    `json:"revision"`
+	Hash     uint32   `json:"hash"`
+	Members  int      `json:"members_checked"`
+	Agree    bool     `json:"agree"`
+	Odd      []string `json:"odd,omitempty"`
+}
+
+func checkIdentity(ctx context.Context, clusters []*cluster.Cluster, rev int64) *identity {
+	id := &identity{Revision: rev, Agree: true}
+	first := true
+	for _, c := range clusters {
+		out, err := c.Client(ctx, 30*time.Second, "/scry", "probe", "--hash-at", fmt.Sprint(rev))
+		if err != nil {
+			id.Agree = false
+			id.Odd = append(id.Odd, c.Name+": "+err.Error())
+			continue
+		}
+		var ms []probe.Member
+		if err := json.Unmarshal(out, &ms); err != nil {
+			id.Agree = false
+			id.Odd = append(id.Odd, c.Name+": "+err.Error())
+			continue
+		}
+		for _, m := range ms {
+			if m.Error != "" {
+				id.Agree = false
+				id.Odd = append(id.Odd, fmt.Sprintf("%s %s: %s", c.Name, m.Endpoint, m.Error))
+				continue
+			}
+			id.Members++
+			if first {
+				id.Hash, first = m.Hash, false
+			} else if m.Hash != id.Hash {
+				id.Agree = false
+				id.Odd = append(id.Odd, fmt.Sprintf("%s %s: hash %d", c.Name, m.Endpoint, m.Hash))
+			}
+		}
+	}
+	return id
 }
 
 func askProbe(ctx context.Context, c *cluster.Cluster, within time.Duration) probeAnswer {
@@ -128,6 +174,15 @@ func gateCmd(args []string) error {
 	}
 	time.Sleep(3 * time.Second)
 
+	// The origin's revision just before the cut: every copy must hold
+	// exactly the same data up to it.
+	before := askProbe(ctx, origin, 10*time.Second)
+	var preCut int64
+	for _, m := range before.Cluster.Members {
+		if m.Revision > 0 && (preCut == 0 || m.Revision < preCut) {
+			preCut = m.Revision
+		}
+	}
 	cut, err := cluster.TakeCut(ctx, origin, prefix+"-cut", ledger)
 	rep.Cut = cut
 	if err != nil {
@@ -136,6 +191,7 @@ func gateCmd(args []string) error {
 	fmt.Printf("cut: paused in %dms, captured in %dms, resumed in %dms, held %dms, points ready after %dms\n", cut.PauseMS, cut.CaptureMS, cut.ResumeMS, cut.HeldMS, cut.ReadyMS)
 
 	var mu sync.Mutex
+	clusters := []*cluster.Cluster{origin}
 	allStart := time.Now()
 	cluster.Par(*copies, *parallel, func(i int) {
 		r := copyResult{Copy: i + 1}
@@ -144,6 +200,9 @@ func gateCmd(args []string) error {
 		if err != nil {
 			r.Probe.Error = err.Error()
 		} else {
+			mu.Lock()
+			clusters = append(clusters, c)
+			mu.Unlock()
 			r.Probe = askProbe(ctx, c, *window)
 			r.SettledMS = r.Probe.TookMS
 			if len(r.Probe.Cluster.Members) > 0 && len(rep.Origin.Cluster.Members) > 0 {
@@ -184,6 +243,10 @@ func gateCmd(args []string) error {
 	sort.Slice(settled, func(i, j int) bool { return settled[i] < settled[j] })
 	if len(settled) > 0 {
 		rep.SettledP50, rep.SettledMax = settled[len(settled)/2], settled[len(settled)-1]
+	}
+	if preCut > 0 {
+		rep.Identical = checkIdentity(ctx, clusters, preCut)
+		fmt.Printf("identical start: %d members of %d clusters, hash at revision %d agree=%v\n", rep.Identical.Members, len(clusters), preCut, rep.Identical.Agree)
 	}
 	fmt.Printf("GATE: %d of %d copies settled within %v; %d settled at all within %v (p50 %dms, max %dms); all copies started in %dms\n",
 		rep.Healthy, rep.Copies, *within, len(settled), *window, rep.SettledP50, rep.SettledMax, rep.AllCopiesMS)

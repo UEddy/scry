@@ -143,3 +143,26 @@ func Wait(ctx context.Context, endpoints []string, within time.Duration) (Cluste
 		time.Sleep(50 * time.Millisecond)
 	}
 }
+
+// HashAt asks every member for the hash of its key space at one revision.
+func HashAt(ctx context.Context, endpoints []string, rev int64, timeout time.Duration) []Member {
+	cs := dial(endpoints, timeout)
+	defer closeAll(cs)
+	out := make([]Member, len(endpoints))
+	for i, ep := range endpoints {
+		out[i].Endpoint = ep
+		if cs[i] == nil {
+			out[i].Error = "no client"
+			continue
+		}
+		hctx, cancel := context.WithTimeout(ctx, timeout)
+		resp, err := cs[i].HashKV(hctx, ep, rev)
+		cancel()
+		if err != nil {
+			out[i].Error = err.Error()
+			continue
+		}
+		out[i].Hash, out[i].Revision, out[i].Compact = resp.Hash, rev, resp.CompactRevision
+	}
+	return out
+}
