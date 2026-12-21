@@ -154,3 +154,18 @@ copy 11: started in 1205ms, healthy=true in 135ms
 copy  7: started in 2702ms, healthy=false in 12052ms 
 copy  8: started in 3263ms, healthy=false in 12122ms 
 copy 10: started in 1994ms, healthy=false in 12232ms 
+copy  9: started in 2930ms, healthy=false in 13009ms 
+copy 12: started in 1377ms, healthy=false in 12025ms 
+copy 17: started in 1394ms, healthy=true in 273ms 
+copy 13: started in 1464ms, healthy=false in 12266ms 
+copy 14: started in 2317ms, healthy=false in 12617ms 
+copy 15: started in 1699ms, healthy=false in 12778ms 
+copy 16: started in 1798ms, healthy=false in 12251ms 
+copy 18: started in 1443ms, healthy=false in 12040ms 
+copy 19: started in 1615ms, healthy=false in 12015ms 
+copy 20: started in 1431ms, healthy=false in 12022ms 
+GATE: 2 of 20 copies settled within 5s; 2 settled at all within 12s (p50 273ms, max 273ms); all copies started in 62967ms
+removed 84 machines, 4 points, 21 networks
+scry: gate not passed
+
+[exit 0 after 124s]

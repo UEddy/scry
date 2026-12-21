@@ -1,0 +1,1113 @@
+{
+  "copies": 20,
+  "healthy_within": 2,
+  "within_ms": 5000,
+  "origin": {
+    "healthy": true,
+    "took_ms": 578,
+    "cluster": {
+      "members": [
+        {
+          "endpoint": "http://n1:2379",
+          "id": 14599918980949680838,
+          "leader": 2515984324526084426,
+          "raft_term": 2,
+          "revision": 1,
+          "compact_revision": -1,
+          "hash": 1084519789
+        },
+        {
+          "endpoint": "http://n2:2379",
+          "id": 2515984324526084426,
+          "leader": 2515984324526084426,
+          "raft_term": 2,
+          "revision": 1,
+          "compact_revision": -1,
+          "hash": 1084519789
+        },
+        {
+          "endpoint": "http://n3:2379",
+          "id": 4777607906485333720,
+          "leader": 2515984324526084426,
+          "raft_term": 2,
+          "revision": 1,
+          "compact_revision": -1,
+          "hash": 1084519789
+        }
+      ],
+      "leader": 2515984324526084426,
+      "hash_at": 1,
+      "hash_agree": true
+    }
+  },
+  "cut": {
+    "Points": {
+      "c": {
+        "id": "pnt_ab08cb2b341ecce0766a",
+        "of": "mch_26d4646fe656a905372b",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_61bc252ac4652f7e5e5a"
+          }
+        ]
+      },
+      "n1": {
+        "id": "pnt_6cbafcc11d1c904d4db6",
+        "of": "mch_117dd0c5a0c033b00be5",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_d44a1fc1a88c6b1c44cf"
+          }
+        ]
+      },
+      "n2": {
+        "id": "pnt_dc70782c46ddd1b3e9d5",
+        "of": "mch_bb66baf65317b4f084c2",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_2cc1d55a42088e078abf"
+          }
+        ]
+      },
+      "n3": {
+        "id": "pnt_69e94f77b61382659c4c",
+        "of": "mch_491f98e528f7f991db06",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_b1b12df8a0ead3f2f033"
+          }
+        ]
+      }
+    },
+    "Old": [
+      "10.64.0.4",
+      "10.64.0.2",
+      "10.64.0.3",
+      "10.64.0.5"
+    ],
+    "PauseMS": 18,
+    "CaptureMS": 9,
+    "ResumeMS": 336,
+    "HeldMS": 364,
+    "ReadyMS": 2476
+  },
+  "results": [
+    {
+      "copy": 1,
+      "start_ms": 3383,
+      "settled_ms": 12472,
+      "probe": {
+        "healthy": false,
+        "took_ms": 12472,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2379",
+              "id": 14599918980949680838,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n2:2379",
+              "id": 2515984324526084426,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n3:2379",
+              "id": 4777607906485333720,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            }
+          ],
+          "leader": 0,
+          "hash_at": 50,
+          "hash_agree": true
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"warn\",\"ts\":\"2026-12-21T21:43:46.242472Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":2505869027389146172,\"retry-timeout\":\"500ms\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:46.452654Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:46.452732Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:46.461618Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 received MsgPreVoteResp from ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:46.472935Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:46.472999Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n",
+        "n2: {\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.630016Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:43:46.054970Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":1245987031632244030,\"retry-timeout\":\"500ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:43:46.557914Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":1245987031632244030,\"retry-timeout\":\"500ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:43:46.613712Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"5.013835006s\",\"expected-duration\":\"100ms\",\"prefix\":\"read-only range \",\"request\":\"key:\\\"r1\\\" \",\"response\":\"\",\"error\":\"context canceled\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:46.613858Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[290589997] range\",\"detail\":\"{range_begin:r1; range_end:; }\",\"duration\":\"5.014079169s\",\"start\":\"2026-12-21T21:43:41.599760Z\",\"end\":\"2026-12-21T21:43:46.613840Z\",\"steps\":[\"trace[290589997] 'agreement among raft nodes before linearized reading'  (duration: 5.013855957s)\"],\"step_count\":1}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:43:46.642014Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T21:43:41.599743Z\",\"time spent\":\"5.042230105s\",\"remote\":\"10.64.0.10:50472\",\"response type\":\"/etcdserverpb.KV/Range\",\"request count\":0,\"request size\":4,\"response count\":0,\"response size\":0,\"request content\":\"key:\\\"r1\\\" \"}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T21:43:43.917109Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.817718Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.817840Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.817906Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 received MsgPreVoteResp from 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.817925Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.817935Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n",
+        "addresses: n1=10.64.0.22 n2=10.64.0.9 n3=10.64.0.21 c=10.64.0.10",
+        "from n1: Name:\tn1\nAddress: 10.64.0.22\nName:\tn2\nAddress: 10.64.0.9\nName:\tn3\nAddress: 10.64.0.21\nName:\tc\nAddress: 10.64.0.10\nActive Internet connections (w/o servers)\nProto Recv-Q Send-Q Local Address           Foreign Address         State       \ntcp        0      0 10.64.0.4:54880         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:54892         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.22:38606        10.64.0.21:2380         TIME_WAIT   \ntcp        0      0 10.64.0.22:38614        10.64.0.21:2380         TIME_WAIT   \ntcp        0      0 10.64.0.4:55336         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:55352         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 10.64.0.22:43770        10.64.0.9:2380          TIME_WAIT   \ntcp        0      0 10.64.0.22:43784        10.64.0.9:2380          TIME_WAIT   \ntcp        0      0 127.0.0.1:47314         127.0.0.1:2379          ESTABLISHED \ntcp        0      0 10.64.0.22:52144        10.64.0.21:2380         ESTABLISHED \ntcp        0      0 10.64.0.22:52146        10.64.0.21:2380         TIME_WAIT   \ntcp        0      0 10.64.0.22:46844        10.64.0.9:2380          TIME_WAIT   \ntcp        0      0 10.64.0.22:46856        10.64.0.9:2380          ESTABLISHED \ntcp        0   1250 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50568  ESTABLISHED \ntcp        0     54 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50582  ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.22:2379  ::ffff:10.64.0.10:57886 ESTABLISHED \ntcp        0   1250 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34354  ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.22:2380  ::ffff:10.64.0.21:37784 ESTABLISHED \ntcp        0     54 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34356  ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.22:2380  ::ffff:10.64.0.9:38886  ESTABLISHED \ntcp        0      0 ::ffff:127.0.0.1:2379   ::ffff:127.0.0.1:47314  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50564  FIN_WAIT1   \ntcp        0     17 ::ffff:10.64.0.4:2379   ::ffff:10.64.0.5:33200  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34342  FIN_WAIT1   \n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (10.64.0.9): 56 data bytes\n64 bytes from 10.64.0.9: seq=0 ttl=64 time=8.595 ms\n"
+      ],
+      "pass": false
+    },
+    {
+      "copy": 2,
+      "start_ms": 2988,
+      "settled_ms": 12062,
+      "probe": {
+        "healthy": false,
+        "took_ms": 12062,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2379",
+              "id": 14599918980949680838,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n2:2379",
+              "id": 2515984324526084426,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n3:2379",
+              "id": 4777607906485333720,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            }
+          ],
+          "leader": 0,
+          "hash_at": 50,
+          "hash_agree": true
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"info\",\"ts\":\"2026-12-21T21:43:44.934426Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:44.934442Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 received MsgPreVoteResp from ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:44.934460Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:44.934991Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:43:45.173082Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":2505869027389146172,\"retry-timeout\":\"500ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:43:45.673816Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":2505869027389146172,\"retry-timeout\":\"500ms\"}\n",
+        "n2: {\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.012973Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.012995Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a received MsgPreVoteResp from 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.013054Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.013063Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:43:45.126257Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":1245987031632244030,\"retry-timeout\":\"500ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:43:45.626932Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":1245987031632244030,\"retry-timeout\":\"500ms\"}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T21:43:43.811932Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.711839Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.711940Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.711956Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 received MsgPreVoteResp from 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.712017Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.712026Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n",
+        "addresses: n1=10.64.0.14 n2=10.64.0.7 n3=10.64.0.16 c=10.64.0.12",
+        "from n1: Name:\tn1\nAddress: 10.64.0.14\nName:\tn2\nAddress: 10.64.0.7\nName:\tn3\nAddress: 10.64.0.16\nName:\tc\nAddress: 10.64.0.12\nActive Internet connections (w/o servers)\nProto Recv-Q Send-Q Local Address           Foreign Address         State       \ntcp        0      0 10.64.0.14:47776        10.64.0.16:2380         ESTABLISHED \ntcp        0      0 10.64.0.14:47790        10.64.0.16:2380         TIME_WAIT   \ntcp        0      0 10.64.0.4:54880         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:54892         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.14:34056        10.64.0.7:2380          TIME_WAIT   \ntcp        0      0 10.64.0.14:34060        10.64.0.7:2380          TIME_WAIT   \ntcp        0      0 10.64.0.14:60676        10.64.0.16:2380         TIME_WAIT   \ntcp        0      0 10.64.0.14:60688        10.64.0.16:2380         TIME_WAIT   \ntcp        0      0 10.64.0.4:55336         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:55352         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 127.0.0.1:47314         127.0.0.1:2379          ESTABLISHED \ntcp        0      0 10.64.0.14:39486        10.64.0.7:2380          ESTABLISHED \ntcp        0      0 10.64.0.14:39498        10.64.0.7:2380          TIME_WAIT   \ntcp        0   1206 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50568  ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.14:2379  ::ffff:10.64.0.12:49800 ESTABLISHED \ntcp        0     48 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50582  ESTABLISHED \ntcp        0   1206 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34354  ESTABLISHED \ntcp        0     48 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34356  ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.14:2380  ::ffff:10.64.0.7:35070  ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.14:2380  ::ffff:10.64.0.16:56112 ESTABLISHED \ntcp        0      0 ::ffff:127.0.0.1:2379   ::ffff:127.0.0.1:47314  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50564  FIN_WAIT1   \ntcp        0     17 ::ffff:10.64.0.4:2379   ::ffff:10.64.0.5:33200  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34342  FIN_WAIT1   \n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (10.64.0.7): 56 data bytes\n64 bytes from 10.64.0.7: seq=0 ttl=64 time=0.987 ms\n"
+      ],
+      "pass": false
+    },
+    {
+      "copy": 3,
+      "start_ms": 3337,
+      "settled_ms": 12517,
+      "probe": {
+        "healthy": false,
+        "took_ms": 12517,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2379",
+              "id": 14599918980949680838,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n2:2379",
+              "id": 2515984324526084426,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n3:2379",
+              "id": 4777607906485333720,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            }
+          ],
+          "leader": 0,
+          "hash_at": 50,
+          "hash_agree": true
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.856750Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.856884Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 received MsgPreVoteResp from ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.856912Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.856921Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:43:46.125382Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":2505869027389146172,\"retry-timeout\":\"500ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:43:46.626222Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":2505869027389146172,\"retry-timeout\":\"500ms\"}\n",
+        "n2: {\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.245840Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a received MsgPreVoteResp from 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.245856Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.245864Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:43:45.665437Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":1245987031632244030,\"retry-timeout\":\"500ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:43:46.165706Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":1245987031632244030,\"retry-timeout\":\"500ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:43:46.686159Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":1245987031632244030,\"retry-timeout\":\"500ms\"}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T21:43:43.931985Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.832376Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.832493Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.832514Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 received MsgPreVoteResp from 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.832542Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.832646Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n",
+        "addresses: n1=10.64.0.13 n2=10.64.0.11 n3=10.64.0.23 c=10.64.0.8",
+        "from n1: Name:\tn1\nAddress: 10.64.0.13\nName:\tn2\nAddress: 10.64.0.11\nName:\tn3\nAddress: 10.64.0.23\nName:\tc\nAddress: 10.64.0.8\nActive Internet connections (w/o servers)\nProto Recv-Q Send-Q Local Address           Foreign Address         State       \ntcp        0      0 10.64.0.4:54880         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:54892         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.13:37130        10.64.0.11:2380         ESTABLISHED \ntcp        0      0 10.64.0.13:37140        10.64.0.11:2380         TIME_WAIT   \ntcp        0      0 10.64.0.13:37144        10.64.0.11:2380         TIME_WAIT   \ntcp        0      0 10.64.0.4:55336         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:55352         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 127.0.0.1:47314         127.0.0.1:2379          ESTABLISHED \ntcp        0      0 10.64.0.13:37740        10.64.0.11:2380         TIME_WAIT   \ntcp        0      0 10.64.0.13:37752        10.64.0.11:2380         TIME_WAIT   \ntcp        0      0 10.64.0.13:50936        10.64.0.23:2380         TIME_WAIT   \ntcp        0      0 10.64.0.13:50940        10.64.0.23:2380         TIME_WAIT   \ntcp        0      0 10.64.0.13:40790        10.64.0.23:2380         ESTABLISHED \ntcp        0      0 10.64.0.13:40800        10.64.0.23:2380         TIME_WAIT   \ntcp        0      0 10.64.0.13:40806        10.64.0.23:2380         TIME_WAIT   \ntcp        0   1311 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50568  ESTABLISHED \ntcp        0     54 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50582  ESTABLISHED \ntcp        0   1311 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34354  ESTABLISHED \ntcp        0     54 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34356  ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.13:2380  ::ffff:10.64.0.11:35934 ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.13:2379  ::ffff:10.64.0.8:45282  ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.13:2380  ::ffff:10.64.0.23:54122 ESTABLISHED \ntcp        0      0 ::ffff:127.0.0.1:2379   ::ffff:127.0.0.1:47314  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50564  FIN_WAIT1   \ntcp        0     17 ::ffff:10.64.0.4:2379   ::ffff:10.64.0.5:33200  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34342  FIN_WAIT1   \n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (10.64.0.11): 56 data bytes\n64 bytes from 10.64.0.11: seq=0 ttl=64 time=3.991 ms\n"
+      ],
+      "pass": false
+    },
+    {
+      "copy": 4,
+      "start_ms": 3442,
+      "settled_ms": 12452,
+      "probe": {
+        "healthy": false,
+        "took_ms": 12452,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2379",
+              "id": 14599918980949680838,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n2:2379",
+              "id": 2515984324526084426,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n3:2379",
+              "id": 4777607906485333720,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            }
+          ],
+          "leader": 0,
+          "hash_at": 50,
+          "hash_agree": true
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"info\",\"ts\":\"2026-12-21T21:43:46.191603Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:46.191691Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:46.191706Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 received MsgPreVoteResp from ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:46.191723Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:46.191731Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:43:46.438290Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":2505869027389146172,\"retry-timeout\":\"500ms\"}\n",
+        "n2: {\"level\":\"warn\",\"ts\":\"2026-12-21T21:43:46.481909Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":1245987031632244030,\"retry-timeout\":\"500ms\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:46.868769Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:46.868921Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:46.868939Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a received MsgPreVoteResp from 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:46.868957Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:46.868966Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T21:43:43.585819Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.485497Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.485587Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.485600Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 received MsgPreVoteResp from 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.485621Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.485627Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n",
+        "addresses: n1=10.64.0.25 n2=10.64.0.19 n3=10.64.0.20 c=10.64.0.24",
+        "from n1: Name:\tn1\nAddress: 10.64.0.25\nName:\tn2\nAddress: 10.64.0.19\nName:\tn3\nAddress: 10.64.0.20\nName:\tc\nAddress: 10.64.0.24\nActive Internet connections (w/o servers)\nProto Recv-Q Send-Q Local Address           Foreign Address         State       \ntcp        0      0 10.64.0.25:50548        10.64.0.19:2380         TIME_WAIT   \ntcp        0      0 10.64.0.25:50556        10.64.0.19:2380         TIME_WAIT   \ntcp        0      0 10.64.0.4:54880         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:54892         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.25:41940        10.64.0.20:2380         TIME_WAIT   \ntcp        0      0 10.64.0.25:41950        10.64.0.20:2380         TIME_WAIT   \ntcp        0      0 10.64.0.4:55336         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:55352         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 10.64.0.25:50362        10.64.0.20:2380         ESTABLISHED \ntcp        0      0 10.64.0.25:50374        10.64.0.20:2380         TIME_WAIT   \ntcp        0      0 10.64.0.25:37160        10.64.0.19:2380         ESTABLISHED \ntcp        0      0 10.64.0.25:37176        10.64.0.19:2380         TIME_WAIT   \ntcp        0      0 127.0.0.1:47314         127.0.0.1:2379          ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.25:2380  ::ffff:10.64.0.19:47334 ESTABLISHED \ntcp        0   1250 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50568  ESTABLISHED \ntcp        0     54 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50582  ESTABLISHED \ntcp        0   1250 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34354  ESTABLISHED \ntcp        0     54 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34356  ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.25:2379  ::ffff:10.64.0.24:34232 ESTABLISHED \ntcp        0      0 ::ffff:127.0.0.1:2379   ::ffff:127.0.0.1:47314  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50564  FIN_WAIT1   \ntcp        0     17 ::ffff:10.64.0.4:2379   ::ffff:10.64.0.5:33200  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34342  FIN_WAIT1   \ntcp        0      0 ::ffff:10.64.0.25:2380  ::ffff:10.64.0.20:38876 ESTABLISHED \n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (10.64.0.19): 56 data bytes\n64 bytes from 10.64.0.19: seq=0 ttl=64 time=4.884 ms\n"
+      ],
+      "pass": false
+    },
+    {
+      "copy": 5,
+      "start_ms": 3305,
+      "settled_ms": 12529,
+      "probe": {
+        "healthy": false,
+        "took_ms": 12529,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2379",
+              "id": 14599918980949680838,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n2:2379",
+              "id": 2515984324526084426,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n3:2379",
+              "id": 4777607906485333720,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            }
+          ],
+          "leader": 0,
+          "hash_at": 50,
+          "hash_agree": true
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"warn\",\"ts\":\"2026-12-21T21:43:46.255263Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":2505869027389146172,\"retry-timeout\":\"500ms\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:46.435617Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:46.435698Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:46.435715Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 received MsgPreVoteResp from ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:46.435737Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:46.435747Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n",
+        "n2: {\"level\":\"info\",\"ts\":\"2026-12-21T21:43:46.240136Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a received MsgPreVoteResp from 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:46.240259Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:46.240274Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:43:46.253749Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":1245987031632244030,\"retry-timeout\":\"500ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:43:46.770563Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":1245987031632244030,\"retry-timeout\":\"500ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:43:46.812028Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"5.013745372s\",\"expected-duration\":\"100ms\",\"prefix\":\"read-only range \",\"request\":\"key:\\\"r1\\\" \",\"response\":\"\",\"error\":\"context canceled\"}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T21:43:43.746280Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.646795Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.646872Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.646885Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 received MsgPreVoteResp from 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.646898Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:45.646905Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n",
+        "addresses: n1=10.64.0.17 n2=10.64.0.18 n3=10.64.0.15 c=10.64.0.6",
+        "from n1: Name:\tn1\nAddress: 10.64.0.17\nName:\tn2\nAddress: 10.64.0.18\nName:\tn3\nAddress: 10.64.0.15\nName:\tc\nAddress: 10.64.0.6\nActive Internet connections (w/o servers)\nProto Recv-Q Send-Q Local Address           Foreign Address         State       \ntcp        0      0 10.64.0.4:54880         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:54892         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.17:38358        10.64.0.15:2380         ESTABLISHED \ntcp        0      0 10.64.0.17:38374        10.64.0.15:2380         TIME_WAIT   \ntcp        0      0 10.64.0.4:55336         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:55352         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 10.64.0.17:42758        10.64.0.18:2380         TIME_WAIT   \ntcp        0      0 10.64.0.17:42774        10.64.0.18:2380         TIME_WAIT   \ntcp        0      0 10.64.0.17:32796        10.64.0.15:2380         TIME_WAIT   \ntcp        0      0 10.64.0.17:32800        10.64.0.15:2380         TIME_WAIT   \ntcp        0      0 127.0.0.1:47314         127.0.0.1:2379          ESTABLISHED \ntcp        0      0 10.64.0.17:53860        10.64.0.18:2380         TIME_WAIT   \ntcp        0      0 10.64.0.17:53866        10.64.0.18:2380         ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.17:2380  ::ffff:10.64.0.18:59800 ESTABLISHED \ntcp        0   1311 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50568  ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.17:2380  ::ffff:10.64.0.15:35020 ESTABLISHED \ntcp        0     54 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50582  ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.17:2379  ::ffff:10.64.0.6:42870  ESTABLISHED \ntcp        0   1311 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34354  ESTABLISHED \ntcp        0     54 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34356  ESTABLISHED \ntcp        0      0 ::ffff:127.0.0.1:2379   ::ffff:127.0.0.1:47314  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50564  FIN_WAIT1   \ntcp        0     17 ::ffff:10.64.0.4:2379   ::ffff:10.64.0.5:33200  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34342  FIN_WAIT1   \n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (10.64.0.18): 56 data bytes\n64 bytes from 10.64.0.18: seq=0 ttl=64 time=47.038 ms\n"
+      ],
+      "pass": false
+    },
+    {
+      "copy": 6,
+      "start_ms": 1490,
+      "settled_ms": 12023,
+      "probe": {
+        "healthy": false,
+        "took_ms": 12023,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2379",
+              "id": 14599918980949680838,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n2:2379",
+              "id": 2515984324526084426,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n3:2379",
+              "id": 4777607906485333720,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            }
+          ],
+          "leader": 0,
+          "hash_at": 50,
+          "hash_agree": true
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"info\",\"ts\":\"2026-12-21T21:43:59.256238Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:59.256253Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 received MsgPreVoteResp from ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:59.256271Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:59.256279Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:43:59.278379Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":2505869027389146172,\"retry-timeout\":\"500ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:43:59.778631Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":2505869027389146172,\"retry-timeout\":\"500ms\"}\n",
+        "n2: {\"level\":\"info\",\"ts\":\"2026-12-21T21:43:58.568945Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a received MsgPreVoteResp from 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:58.569190Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:58.575403Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:43:58.762280Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":1245987031632244027,\"retry-timeout\":\"500ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:43:59.211412Z\",\"caller\":\"etcdserver/v3_server.go:932\",\"msg\":\"timed out waiting for read index response (local node might have slow network)\",\"timeout\":\"7s\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:43:59.712458Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":1245987031632244030,\"retry-timeout\":\"500ms\"}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T21:43:57.490429Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:59.389710Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:59.389784Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:59.389801Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 received MsgPreVoteResp from 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:59.389818Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:43:59.390294Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n",
+        "addresses: n1=10.64.0.27 n2=10.64.0.28 n3=10.64.0.26 c=10.64.0.29",
+        "from n1: Name:\tn1\nAddress: 10.64.0.27\nName:\tn2\nAddress: 10.64.0.28\nName:\tn3\nAddress: 10.64.0.26\nName:\tc\nAddress: 10.64.0.29\nActive Internet connections (w/o servers)\nProto Recv-Q Send-Q Local Address           Foreign Address         State       \ntcp        0      0 10.64.0.4:54880         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:54892         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.27:33658        10.64.0.28:2380         TIME_WAIT   \ntcp        0      0 10.64.0.27:33668        10.64.0.28:2380         TIME_WAIT   \ntcp        0      0 10.64.0.4:55336         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:55352         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 10.64.0.27:53092        10.64.0.26:2380         ESTABLISHED \ntcp        0      0 10.64.0.27:53096        10.64.0.26:2380         TIME_WAIT   \ntcp        0      0 10.64.0.27:53106        10.64.0.26:2380         TIME_WAIT   \ntcp        0      0 10.64.0.27:44560        10.64.0.28:2380         TIME_WAIT   \ntcp        0      0 10.64.0.27:44572        10.64.0.28:2380         ESTABLISHED \ntcp        0      0 127.0.0.1:47314         127.0.0.1:2379          ESTABLISHED \ntcp        0      0 10.64.0.27:44586        10.64.0.28:2380         TIME_WAIT   \ntcp        0      0 10.64.0.27:57756        10.64.0.26:2380         TIME_WAIT   \ntcp        0      0 10.64.0.27:57768        10.64.0.26:2380         TIME_WAIT   \ntcp        0      0 ::ffff:10.64.0.27:2380  ::ffff:10.64.0.28:60062 ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.27:2380  ::ffff:10.64.0.26:40292 ESTABLISHED \ntcp        0   1145 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50568  ESTABLISHED \ntcp        0     48 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50582  ESTABLISHED \ntcp        0   1145 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34354  ESTABLISHED \ntcp        0     48 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34356  ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.27:2379  ::ffff:10.64.0.29:59910 ESTABLISHED \ntcp        0      0 ::ffff:127.0.0.1:2379   ::ffff:127.0.0.1:47314  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50564  FIN_WAIT1   \ntcp        0     17 ::ffff:10.64.0.4:2379   ::ffff:10.64.0.5:33200  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34342  FIN_WAIT1   \n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (10.64.0.28): 56 data bytes\n64 bytes from 10.64.0.28: seq=0 ttl=64 time=2.652 ms\n"
+      ],
+      "pass": false
+    },
+    {
+      "copy": 7,
+      "start_ms": 2702,
+      "settled_ms": 12052,
+      "probe": {
+        "healthy": false,
+        "took_ms": 12052,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2379",
+              "id": 14599918980949680838,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n2:2379",
+              "id": 2515984324526084426,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n3:2379",
+              "id": 4777607906485333720,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            }
+          ],
+          "leader": 0,
+          "hash_at": 50,
+          "hash_agree": true
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"info\",\"ts\":\"2026-12-21T21:44:01.617903Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:01.617952Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:01.617966Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 received MsgPreVoteResp from ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:01.617984Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:01.617992Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:01.632812Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":2505869027389146172,\"retry-timeout\":\"500ms\"}\n",
+        "n2: {\"level\":\"info\",\"ts\":\"2026-12-21T21:44:01.819339Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:01.819434Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:01.819448Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a received MsgPreVoteResp from 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:01.819467Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:01.819536Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:02.287622Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":1245987031632244030,\"retry-timeout\":\"500ms\"}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T21:43:59.256721Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:01.155514Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:01.156200Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:01.156249Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 received MsgPreVoteResp from 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:01.156311Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:01.156325Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n",
+        "addresses: n1=10.64.0.32 n2=10.64.0.30 n3=10.64.0.33 c=10.64.0.31",
+        "from n1: Name:\tn1\nAddress: 10.64.0.32\nName:\tn2\nAddress: 10.64.0.30\nName:\tn3\nAddress: 10.64.0.33\nName:\tc\nAddress: 10.64.0.31\nActive Internet connections (w/o servers)\nProto Recv-Q Send-Q Local Address           Foreign Address         State       \ntcp        0      0 10.64.0.4:54880         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:54892         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.32:60658        10.64.0.30:2380         TIME_WAIT   \ntcp        0      0 10.64.0.32:60664        10.64.0.30:2380         TIME_WAIT   \ntcp        0      0 10.64.0.4:55336         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:55352         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 10.64.0.32:38988        10.64.0.33:2380         ESTABLISHED \ntcp        0      0 10.64.0.32:38992        10.64.0.33:2380         TIME_WAIT   \ntcp        0      0 127.0.0.1:47314         127.0.0.1:2379          ESTABLISHED \ntcp        0      0 10.64.0.32:35286        10.64.0.33:2380         TIME_WAIT   \ntcp        0      0 10.64.0.32:35294        10.64.0.33:2380         TIME_WAIT   \ntcp        0      0 10.64.0.32:60302        10.64.0.30:2380         TIME_WAIT   \ntcp        0      0 10.64.0.32:60304        10.64.0.30:2380         ESTABLISHED \ntcp        0   1250 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50568  ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.32:2379  ::ffff:10.64.0.31:38708 ESTABLISHED \ntcp        0     54 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50582  ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.32:2380  ::ffff:10.64.0.30:48704 ESTABLISHED \ntcp        0   1250 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34354  ESTABLISHED \ntcp        0     54 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34356  ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.32:2380  ::ffff:10.64.0.33:38002 ESTABLISHED \ntcp        0      0 ::ffff:127.0.0.1:2379   ::ffff:127.0.0.1:47314  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50564  FIN_WAIT1   \ntcp        0     17 ::ffff:10.64.0.4:2379   ::ffff:10.64.0.5:33200  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34342  FIN_WAIT1   \n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (10.64.0.30): 56 data bytes\n64 bytes from 10.64.0.30: seq=0 ttl=64 time=2.484 ms\n"
+      ],
+      "pass": false
+    },
+    {
+      "copy": 8,
+      "start_ms": 3263,
+      "settled_ms": 12122,
+      "probe": {
+        "healthy": false,
+        "took_ms": 12122,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2379",
+              "id": 14599918980949680838,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n2:2379",
+              "id": 2515984324526084426,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n3:2379",
+              "id": 4777607906485333720,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            }
+          ],
+          "leader": 0,
+          "hash_at": 50,
+          "hash_agree": true
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"info\",\"ts\":\"2026-12-21T21:44:02.453819Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:02.454095Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:02.455466Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 received MsgPreVoteResp from ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:02.455502Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:02.455512Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:02.494185Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":2505869027389146172,\"retry-timeout\":\"500ms\"}\n",
+        "n2: {\"level\":\"info\",\"ts\":\"2026-12-21T21:44:01.386005Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:01.386020Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a received MsgPreVoteResp from 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:01.386039Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:01.386047Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:01.797832Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":1245987031632244030,\"retry-timeout\":\"500ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:02.298701Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":1245987031632244030,\"retry-timeout\":\"500ms\"}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T21:43:59.241083Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:01.140340Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:01.140553Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:01.140575Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 received MsgPreVoteResp from 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:01.140667Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:01.143414Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n",
+        "addresses: n1=10.64.0.36 n2=10.64.0.37 n3=10.64.0.35 c=10.64.0.34",
+        "from n1: Name:\tn1\nAddress: 10.64.0.36\nName:\tn2\nAddress: 10.64.0.37\nName:\tn3\nAddress: 10.64.0.35\nName:\tc\nAddress: 10.64.0.34\nActive Internet connections (w/o servers)\nProto Recv-Q Send-Q Local Address           Foreign Address         State       \ntcp        0      0 10.64.0.4:54880         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:54892         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:55336         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:55352         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 127.0.0.1:47314         127.0.0.1:2379          ESTABLISHED \ntcp        0      0 10.64.0.36:39584        10.64.0.37:2380         TIME_WAIT   \ntcp        0      0 10.64.0.36:39592        10.64.0.37:2380         TIME_WAIT   \ntcp        0      0 10.64.0.36:35594        10.64.0.37:2380         TIME_WAIT   \ntcp        0      0 10.64.0.36:35596        10.64.0.37:2380         ESTABLISHED \ntcp        0      0 10.64.0.36:53102        10.64.0.35:2380         ESTABLISHED \ntcp        0      0 10.64.0.36:53108        10.64.0.35:2380         TIME_WAIT   \ntcp        0      0 10.64.0.36:49364        10.64.0.35:2380         TIME_WAIT   \ntcp        0      0 10.64.0.36:49372        10.64.0.35:2380         TIME_WAIT   \ntcp        0   1372 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50568  ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.36:2380  ::ffff:10.64.0.35:49944 ESTABLISHED \ntcp        0     54 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50582  ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.36:2380  ::ffff:10.64.0.37:58990 ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.36:2379  ::ffff:10.64.0.34:37728 ESTABLISHED \ntcp        0   1372 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34354  ESTABLISHED \ntcp        0     54 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34356  ESTABLISHED \ntcp        0      0 ::ffff:127.0.0.1:2379   ::ffff:127.0.0.1:47314  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50564  FIN_WAIT1   \ntcp        0     17 ::ffff:10.64.0.4:2379   ::ffff:10.64.0.5:33200  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34342  FIN_WAIT1   \n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (10.64.0.37): 56 data bytes\n64 bytes from 10.64.0.37: seq=0 ttl=64 time=3.217 ms\n"
+      ],
+      "pass": false
+    },
+    {
+      "copy": 9,
+      "start_ms": 2930,
+      "settled_ms": 13009,
+      "probe": {
+        "healthy": false,
+        "took_ms": 13009,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2379",
+              "id": 14599918980949680838,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n2:2379",
+              "id": 2515984324526084426,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n3:2379",
+              "id": 4777607906485333720,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            }
+          ],
+          "leader": 0,
+          "hash_at": 50,
+          "hash_agree": true
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"info\",\"ts\":\"2026-12-21T21:44:02.780311Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:02.780409Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:02.780425Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 received MsgPreVoteResp from ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:02.780605Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:02.780618Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:03.264683Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":2505869027389146172,\"retry-timeout\":\"500ms\"}\n",
+        "n2: {\"level\":\"info\",\"ts\":\"2026-12-21T21:44:02.498138Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a received MsgPreVoteResp from 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:02.498160Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:02.498168Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:02.786640Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":1245987031632244030,\"retry-timeout\":\"500ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:03.287168Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":1245987031632244030,\"retry-timeout\":\"500ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:03.788177Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":1245987031632244030,\"retry-timeout\":\"500ms\"}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T21:44:01.600327Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:03.611633Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:03.611884Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:03.611919Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 received MsgPreVoteResp from 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:03.611994Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:03.612003Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n",
+        "addresses: n1=10.64.0.41 n2=10.64.0.38 n3=10.64.0.40 c=10.64.0.39",
+        "from n1: Name:\tn1\nAddress: 10.64.0.41\nName:\tn2\nAddress: 10.64.0.38\nName:\tn3\nAddress: 10.64.0.40\nName:\tc\nAddress: 10.64.0.39\nActive Internet connections (w/o servers)\nProto Recv-Q Send-Q Local Address           Foreign Address         State       \ntcp        0      0 10.64.0.4:54880         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:54892         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.41:45434        10.64.0.40:2380         TIME_WAIT   \ntcp        0      0 10.64.0.41:45448        10.64.0.40:2380         TIME_WAIT   \ntcp        0      0 10.64.0.41:45456        10.64.0.40:2380         TIME_WAIT   \ntcp        0      0 10.64.0.4:55336         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:55352         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 10.64.0.41:50192        10.64.0.38:2380         TIME_WAIT   \ntcp        0      0 10.64.0.41:50194        10.64.0.38:2380         ESTABLISHED \ntcp        0      0 10.64.0.41:50206        10.64.0.38:2380         TIME_WAIT   \ntcp        0      0 127.0.0.1:47314         127.0.0.1:2379          ESTABLISHED \ntcp        0      0 10.64.0.41:42260        10.64.0.40:2380         ESTABLISHED \ntcp        0      0 10.64.0.41:42274        10.64.0.40:2380         TIME_WAIT   \ntcp        0      0 10.64.0.41:46836        10.64.0.38:2380         TIME_WAIT   \ntcp        0      0 10.64.0.41:46852        10.64.0.38:2380         TIME_WAIT   \ntcp        0      0 10.64.0.41:46864        10.64.0.38:2380         TIME_WAIT   \ntcp        0   1416 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50568  ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.41:2380  ::ffff:10.64.0.40:54910 ESTABLISHED \ntcp        0     60 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50582  ESTABLISHED \ntcp        0   1416 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34354  ESTABLISHED \ntcp        0     60 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34356  ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.41:2379  ::ffff:10.64.0.39:45646 ESTABLISHED \ntcp        0      0 ::ffff:127.0.0.1:2379   ::ffff:127.0.0.1:47314  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50564  FIN_WAIT1   \ntcp        0     17 ::ffff:10.64.0.4:2379   ::ffff:10.64.0.5:33200  ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.41:2380  ::ffff:10.64.0.38:43464 ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34342  FIN_WAIT1   \n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (10.64.0.38): 56 data bytes\n64 bytes from 10.64.0.38: seq=0 ttl=64 time=5.180 ms\n"
+      ],
+      "pass": false
+    },
+    {
+      "copy": 10,
+      "start_ms": 1994,
+      "settled_ms": 12232,
+      "probe": {
+        "healthy": false,
+        "took_ms": 12232,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2379",
+              "id": 14599918980949680838,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n2:2379",
+              "id": 2515984324526084426,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n3:2379",
+              "id": 4777607906485333720,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            }
+          ],
+          "leader": 0,
+          "hash_at": 50,
+          "hash_agree": true
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:03.022522Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":2505869027389146172,\"retry-timeout\":\"500ms\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:03.230196Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:03.230349Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:03.230367Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 received MsgPreVoteResp from ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:03.230387Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:03.230396Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n",
+        "n2: {\"level\":\"info\",\"ts\":\"2026-12-21T21:44:02.083189Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a received MsgPreVoteResp from 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:02.083230Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:02.083239Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:02.367034Z\",\"caller\":\"etcdserver/v3_server.go:932\",\"msg\":\"timed out waiting for read index response (local node might have slow network)\",\"timeout\":\"7s\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:02.867387Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":1245987031632244030,\"retry-timeout\":\"500ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:03.368533Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":1245987031632244030,\"retry-timeout\":\"500ms\"}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T21:44:00.743798Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:02.643606Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:02.646363Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:02.646667Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 received MsgPreVoteResp from 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:02.646698Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:02.646848Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n",
+        "addresses: n1=10.64.0.45 n2=10.64.0.42 n3=10.64.0.44 c=10.64.0.43",
+        "from n1: Name:\tn1\nAddress: 10.64.0.45\nName:\tn2\nAddress: 10.64.0.42\nName:\tn3\nAddress: 10.64.0.44\nName:\tc\nAddress: 10.64.0.43\nActive Internet connections (w/o servers)\nProto Recv-Q Send-Q Local Address           Foreign Address         State       \ntcp        0      0 10.64.0.45:59124        10.64.0.44:2380         ESTABLISHED \ntcp        0      0 10.64.0.45:59134        10.64.0.44:2380         TIME_WAIT   \ntcp        0      0 10.64.0.45:59144        10.64.0.44:2380         TIME_WAIT   \ntcp        0      0 10.64.0.4:54880         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:54892         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.45:47760        10.64.0.42:2380         ESTABLISHED \ntcp        0      0 10.64.0.45:47768        10.64.0.42:2380         TIME_WAIT   \ntcp        0      0 10.64.0.45:47784        10.64.0.42:2380         TIME_WAIT   \ntcp        0      0 10.64.0.4:55336         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:55352         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 10.64.0.45:36080        10.64.0.42:2380         TIME_WAIT   \ntcp        0      0 10.64.0.45:36092        10.64.0.42:2380         TIME_WAIT   \ntcp        0      0 127.0.0.1:47314         127.0.0.1:2379          ESTABLISHED \ntcp        0      0 10.64.0.45:34080        10.64.0.44:2380         TIME_WAIT   \ntcp        0      0 10.64.0.45:34092        10.64.0.44:2380         TIME_WAIT   \ntcp        0      0 ::ffff:10.64.0.45:2380  ::ffff:10.64.0.44:58774 ESTABLISHED \ntcp        0   1206 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50568  ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.45:2379  ::ffff:10.64.0.43:38578 ESTABLISHED \ntcp        0     48 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50582  ESTABLISHED \ntcp        0   1206 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34354  ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.45:2380  ::ffff:10.64.0.42:58042 ESTABLISHED \ntcp        0     48 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34356  ESTABLISHED \ntcp        0      0 ::ffff:127.0.0.1:2379   ::ffff:127.0.0.1:47314  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50564  FIN_WAIT1   \ntcp        0     17 ::ffff:10.64.0.4:2379   ::ffff:10.64.0.5:33200  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34342  FIN_WAIT1   \n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (10.64.0.42): 56 data bytes\n64 bytes from 10.64.0.42: seq=0 ttl=64 time=9.016 ms\n"
+      ],
+      "pass": false
+    },
+    {
+      "copy": 11,
+      "start_ms": 1205,
+      "settled_ms": 135,
+      "probe": {
+        "healthy": true,
+        "took_ms": 135,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2379",
+              "id": 14599918980949680838,
+              "leader": 2515984324526084426,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n2:2379",
+              "id": 2515984324526084426,
+              "leader": 2515984324526084426,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n3:2379",
+              "id": 4777607906485333720,
+              "leader": 2515984324526084426,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            }
+          ],
+          "leader": 2515984324526084426,
+          "hash_at": 50,
+          "hash_agree": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "copy": 12,
+      "start_ms": 1377,
+      "settled_ms": 12025,
+      "probe": {
+        "healthy": false,
+        "took_ms": 12025,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2379",
+              "id": 14599918980949680838,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n2:2379",
+              "id": 2515984324526084426,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n3:2379",
+              "id": 4777607906485333720,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            }
+          ],
+          "leader": 0,
+          "hash_at": 50,
+          "hash_agree": true
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"info\",\"ts\":\"2026-12-21T21:44:14.610546Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:14.610649Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:14.610817Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 received MsgPreVoteResp from ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:14.610836Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:14.614666Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:14.892191Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":2505869027389146172,\"retry-timeout\":\"500ms\"}\n",
+        "n2: {\"level\":\"info\",\"ts\":\"2026-12-21T21:44:14.049647Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:14.049685Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a received MsgPreVoteResp from 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:14.050283Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:14.050310Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:14.348368Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":1245987031632244027,\"retry-timeout\":\"500ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:14.805874Z\",\"caller\":\"etcdserver/v3_server.go:932\",\"msg\":\"timed out waiting for read index response (local node might have slow network)\",\"timeout\":\"7s\"}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T21:44:12.922921Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:14.820971Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:14.821138Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:14.821157Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 received MsgPreVoteResp from 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:14.821177Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:14.821186Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n",
+        "addresses: n1=10.64.0.53 n2=10.64.0.52 n3=10.64.0.51 c=10.64.0.50",
+        "from n1: Name:\tn1\nAddress: 10.64.0.53\nName:\tn2\nAddress: 10.64.0.52\nName:\tn3\nAddress: 10.64.0.51\nName:\tc\nAddress: 10.64.0.50\nActive Internet connections (w/o servers)\nProto Recv-Q Send-Q Local Address           Foreign Address         State       \ntcp        0      0 10.64.0.53:38296        10.64.0.52:2380         ESTABLISHED \ntcp        0      0 10.64.0.53:38310        10.64.0.52:2380         TIME_WAIT   \ntcp        0      0 10.64.0.53:38316        10.64.0.52:2380         TIME_WAIT   \ntcp        0      0 10.64.0.53:45222        10.64.0.51:2380         TIME_WAIT   \ntcp        0      0 10.64.0.53:45224        10.64.0.51:2380         TIME_WAIT   \ntcp        0      0 10.64.0.4:54880         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:54892         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.53:59114        10.64.0.52:2380         TIME_WAIT   \ntcp        0      0 10.64.0.53:59120        10.64.0.52:2380         TIME_WAIT   \ntcp        0      0 10.64.0.4:55336         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:55352         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 127.0.0.1:47314         127.0.0.1:2379          ESTABLISHED \ntcp        0      0 10.64.0.53:38106        10.64.0.51:2380         TIME_WAIT   \ntcp        0      0 10.64.0.53:38114        10.64.0.51:2380         ESTABLISHED \ntcp        0      0 10.64.0.53:38118        10.64.0.51:2380         TIME_WAIT   \ntcp        0      0 ::ffff:10.64.0.53:2380  ::ffff:10.64.0.52:44216 ESTABLISHED \ntcp        0   1145 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50568  ESTABLISHED \ntcp        0     48 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50582  ESTABLISHED \ntcp        0   1145 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34354  ESTABLISHED \ntcp        0     48 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34356  ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.53:2379  ::ffff:10.64.0.50:39406 ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.53:2380  ::ffff:10.64.0.51:52030 ESTABLISHED \ntcp        0      0 ::ffff:127.0.0.1:2379   ::ffff:127.0.0.1:47314  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50564  FIN_WAIT1   \ntcp        0     17 ::ffff:10.64.0.4:2379   ::ffff:10.64.0.5:33200  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34342  FIN_WAIT1   \n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (10.64.0.52): 56 data bytes\n64 bytes from 10.64.0.52: seq=0 ttl=64 time=1.198 ms\n"
+      ],
+      "pass": false
+    },
+    {
+      "copy": 13,
+      "start_ms": 1464,
+      "settled_ms": 12266,
+      "probe": {
+        "healthy": false,
+        "took_ms": 12266,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2379",
+              "id": 14599918980949680838,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n2:2379",
+              "id": 2515984324526084426,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n3:2379",
+              "id": 4777607906485333720,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            }
+          ],
+          "leader": 0,
+          "hash_at": 50,
+          "hash_agree": true
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"info\",\"ts\":\"2026-12-21T21:44:16.020106Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:16.020125Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 received MsgPreVoteResp from ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:16.020144Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:16.020153Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:16.109251Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":2505869027389146172,\"retry-timeout\":\"500ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:16.609462Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":2505869027389146172,\"retry-timeout\":\"500ms\"}\n",
+        "n2: {\"level\":\"info\",\"ts\":\"2026-12-21T21:44:15.251128Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a received MsgPreVoteResp from 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:15.251153Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:15.251162Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:15.570019Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":1245987031632244030,\"retry-timeout\":\"500ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:16.071388Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":1245987031632244030,\"retry-timeout\":\"500ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:16.571650Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":1245987031632244030,\"retry-timeout\":\"500ms\"}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T21:44:14.501690Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:16.401243Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:16.401335Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:16.402330Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 received MsgPreVoteResp from 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:16.402384Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:16.402395Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n",
+        "addresses: n1=10.64.0.57 n2=10.64.0.55 n3=10.64.0.56 c=10.64.0.54",
+        "from n1: Name:\tn1\nAddress: 10.64.0.57\nName:\tn2\nAddress: 10.64.0.55\nName:\tn3\nAddress: 10.64.0.56\nName:\tc\nAddress: 10.64.0.54\nActive Internet connections (w/o servers)\nProto Recv-Q Send-Q Local Address           Foreign Address         State       \ntcp        0      0 10.64.0.4:54880         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:54892         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.57:59804        10.64.0.56:2380         TIME_WAIT   \ntcp        0      0 10.64.0.57:59820        10.64.0.56:2380         TIME_WAIT   \ntcp        0      0 10.64.0.57:41752        10.64.0.56:2380         TIME_WAIT   \ntcp        0      0 10.64.0.57:41756        10.64.0.56:2380         ESTABLISHED \ntcp        0      0 10.64.0.57:41758        10.64.0.56:2380         TIME_WAIT   \ntcp        0      0 10.64.0.4:55336         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:55352         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 10.64.0.57:57198        10.64.0.55:2380         TIME_WAIT   \ntcp        0      0 10.64.0.57:57214        10.64.0.55:2380         ESTABLISHED \ntcp        0      0 10.64.0.57:57218        10.64.0.55:2380         TIME_WAIT   \ntcp        0      0 127.0.0.1:47314         127.0.0.1:2379          ESTABLISHED \ntcp        0      0 10.64.0.57:60388        10.64.0.55:2380         TIME_WAIT   \ntcp        0      0 10.64.0.57:60398        10.64.0.55:2380         TIME_WAIT   \ntcp        0   1206 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50568  ESTABLISHED \ntcp        0     48 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50582  ESTABLISHED \ntcp        0   1206 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34354  ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.57:2380  ::ffff:10.64.0.55:38142 ESTABLISHED \ntcp        0     48 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34356  ESTABLISHED \ntcp        0      0 ::ffff:127.0.0.1:2379   ::ffff:127.0.0.1:47314  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50564  FIN_WAIT1   \ntcp        0      0 ::ffff:10.64.0.57:2380  ::ffff:10.64.0.56:39218 ESTABLISHED \ntcp        0     17 ::ffff:10.64.0.4:2379   ::ffff:10.64.0.5:33200  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34342  FIN_WAIT1   \ntcp        0      0 ::ffff:10.64.0.57:2379  ::ffff:10.64.0.54:48702 ESTABLISHED \n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (10.64.0.55): 56 data bytes\n64 bytes from 10.64.0.55: seq=0 ttl=64 time=7.021 ms\n"
+      ],
+      "pass": false
+    },
+    {
+      "copy": 14,
+      "start_ms": 2317,
+      "settled_ms": 12617,
+      "probe": {
+        "healthy": false,
+        "took_ms": 12617,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2379",
+              "id": 14599918980949680838,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n2:2379",
+              "id": 2515984324526084426,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n3:2379",
+              "id": 4777607906485333720,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            }
+          ],
+          "leader": 0,
+          "hash_at": 50,
+          "hash_agree": true
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:18.874800Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":2505869027389146172,\"retry-timeout\":\"500ms\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:19.197886Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:19.199043Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:19.199109Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 received MsgPreVoteResp from ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:19.199138Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:19.211080Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n",
+        "n2: {\"level\":\"info\",\"ts\":\"2026-12-21T21:44:18.006646Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a received MsgPreVoteResp from 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:18.006663Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:18.006704Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:18.348919Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":1245987031632244030,\"retry-timeout\":\"500ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:18.849078Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":1245987031632244030,\"retry-timeout\":\"500ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:19.349657Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":1245987031632244030,\"retry-timeout\":\"500ms\"}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T21:44:15.742953Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:17.650170Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:17.650260Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:17.650275Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 received MsgPreVoteResp from 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:17.650296Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:17.650371Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n",
+        "addresses: n1=10.64.0.59 n2=10.64.0.58 n3=10.64.0.60 c=10.64.0.61",
+        "from n1: Name:\tn1\nAddress: 10.64.0.59\nName:\tn2\nAddress: 10.64.0.58\nName:\tn3\nAddress: 10.64.0.60\nName:\tc\nAddress: 10.64.0.61\nActive Internet connections (w/o servers)\nProto Recv-Q Send-Q Local Address           Foreign Address         State       \ntcp        0      0 10.64.0.59:50616        10.64.0.60:2380         ESTABLISHED \ntcp        0      0 10.64.0.59:50618        10.64.0.60:2380         TIME_WAIT   \ntcp        0      0 10.64.0.4:54880         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:54892         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:55336         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:55352         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 10.64.0.59:46248        10.64.0.58:2380         TIME_WAIT   \ntcp        0      0 10.64.0.59:46252        10.64.0.58:2380         TIME_WAIT   \ntcp        0      0 10.64.0.59:39242        10.64.0.60:2380         TIME_WAIT   \ntcp        0      0 10.64.0.59:39256        10.64.0.60:2380         TIME_WAIT   \ntcp        0      0 127.0.0.1:47314         127.0.0.1:2379          ESTABLISHED \ntcp        0      0 10.64.0.59:36722        10.64.0.58:2380         TIME_WAIT   \ntcp        0      0 10.64.0.59:36732        10.64.0.58:2380         ESTABLISHED \ntcp        0      0 10.64.0.59:36738        10.64.0.58:2380         TIME_WAIT   \ntcp        0   1311 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50568  ESTABLISHED \ntcp        0     54 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50582  ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.59:2380  ::ffff:10.64.0.60:49096 ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.59:2380  ::ffff:10.64.0.58:43728 ESTABLISHED \ntcp        0   1311 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34354  ESTABLISHED \ntcp        0     54 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34356  ESTABLISHED \ntcp        0      0 ::ffff:127.0.0.1:2379   ::ffff:127.0.0.1:47314  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50564  FIN_WAIT1   \ntcp        0     17 ::ffff:10.64.0.4:2379   ::ffff:10.64.0.5:33200  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34342  FIN_WAIT1   \ntcp        0      0 ::ffff:10.64.0.59:2379  ::ffff:10.64.0.61:49652 ESTABLISHED \n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (10.64.0.58): 56 data bytes\n64 bytes from 10.64.0.58: seq=0 ttl=64 time=4.939 ms\n"
+      ],
+      "pass": false
+    },
+    {
+      "copy": 15,
+      "start_ms": 1699,
+      "settled_ms": 12778,
+      "probe": {
+        "healthy": false,
+        "took_ms": 12778,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2379",
+              "id": 14599918980949680838,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n2:2379",
+              "id": 2515984324526084426,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n3:2379",
+              "id": 4777607906485333720,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            }
+          ],
+          "leader": 0,
+          "hash_at": 50,
+          "hash_agree": true
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"info\",\"ts\":\"2026-12-21T21:44:18.968927Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:18.968995Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:18.969011Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 received MsgPreVoteResp from ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:18.969030Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:18.969042Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:19.004381Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":2505869027389146172,\"retry-timeout\":\"500ms\"}\n",
+        "n2: {\"level\":\"info\",\"ts\":\"2026-12-21T21:44:18.761896Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:18.761987Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:18.762002Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a received MsgPreVoteResp from 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:18.762053Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:18.762061Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:18.986498Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":1245987031632244030,\"retry-timeout\":\"500ms\"}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T21:44:16.530705Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:18.429571Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:18.433780Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:18.433806Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 received MsgPreVoteResp from 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:18.433827Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:18.433836Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n",
+        "addresses: n1=10.64.0.62 n2=10.64.0.63 n3=10.64.0.64 c=10.64.0.65",
+        "from n1: Name:\tn1\nAddress: 10.64.0.62\nName:\tn2\nAddress: 10.64.0.63\nName:\tn3\nAddress: 10.64.0.64\nName:\tc\nAddress: 10.64.0.65\nActive Internet connections (w/o servers)\nProto Recv-Q Send-Q Local Address           Foreign Address         State       \ntcp        0      0 10.64.0.4:54880         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:54892         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.62:42910        10.64.0.63:2380         TIME_WAIT   \ntcp        0      0 10.64.0.62:42922        10.64.0.63:2380         TIME_WAIT   \ntcp        0      0 10.64.0.62:47058        10.64.0.63:2380         TIME_WAIT   \ntcp        0      0 10.64.0.62:47064        10.64.0.63:2380         ESTABLISHED \ntcp        0      0 10.64.0.4:55336         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:55352         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 127.0.0.1:47314         127.0.0.1:2379          ESTABLISHED \ntcp        0      0 10.64.0.62:40032        10.64.0.64:2380         TIME_WAIT   \ntcp        0      0 10.64.0.62:40036        10.64.0.64:2380         TIME_WAIT   \ntcp        0      0 10.64.0.62:60720        10.64.0.64:2380         ESTABLISHED \ntcp        0      0 10.64.0.62:60734        10.64.0.64:2380         TIME_WAIT   \ntcp        0   1206 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50568  ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.62:2380  ::ffff:10.64.0.64:34820 ESTABLISHED \ntcp        0     48 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50582  ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.62:2379  ::ffff:10.64.0.65:34814 ESTABLISHED \ntcp        0   1206 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34354  ESTABLISHED \ntcp        0     48 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34356  ESTABLISHED \ntcp        0      0 ::ffff:127.0.0.1:2379   ::ffff:127.0.0.1:47314  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50564  FIN_WAIT1   \ntcp        0     17 ::ffff:10.64.0.4:2379   ::ffff:10.64.0.5:33200  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34342  FIN_WAIT1   \ntcp        0      0 ::ffff:10.64.0.62:2380  ::ffff:10.64.0.63:56122 ESTABLISHED \n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (10.64.0.63): 56 data bytes\n64 bytes from 10.64.0.63: seq=0 ttl=64 time=13.655 ms\n"
+      ],
+      "pass": false
+    },
+    {
+      "copy": 16,
+      "start_ms": 1798,
+      "settled_ms": 12251,
+      "probe": {
+        "healthy": false,
+        "took_ms": 12251,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2379",
+              "id": 14599918980949680838,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n2:2379",
+              "id": 2515984324526084426,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n3:2379",
+              "id": 4777607906485333720,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            }
+          ],
+          "leader": 0,
+          "hash_at": 50,
+          "hash_agree": true
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:19.592620Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":2505869027389146172,\"retry-timeout\":\"500ms\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:19.820150Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:19.820226Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:19.820242Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 received MsgPreVoteResp from ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:19.820260Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:19.820268Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n",
+        "n2: {\"level\":\"info\",\"ts\":\"2026-12-21T21:44:18.613283Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:18.613310Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a received MsgPreVoteResp from 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:18.613329Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:18.613339Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:18.988632Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":1245987031632244027,\"retry-timeout\":\"500ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:19.453604Z\",\"caller\":\"etcdserver/v3_server.go:932\",\"msg\":\"timed out waiting for read index response (local node might have slow network)\",\"timeout\":\"7s\"}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T21:44:17.689749Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:19.590870Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:19.590932Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:19.590950Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 received MsgPreVoteResp from 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:19.590977Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:19.590986Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n",
+        "addresses: n1=10.64.0.66 n2=10.64.0.68 n3=10.64.0.67 c=10.64.0.69",
+        "from n1: Name:\tn1\nAddress: 10.64.0.66\nName:\tn2\nAddress: 10.64.0.68\nName:\tn3\nAddress: 10.64.0.67\nName:\tc\nAddress: 10.64.0.69\nActive Internet connections (w/o servers)\nProto Recv-Q Send-Q Local Address           Foreign Address         State       \ntcp        0      0 10.64.0.4:54880         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:54892         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.66:43870        10.64.0.68:2380         TIME_WAIT   \ntcp        0      0 10.64.0.66:43878        10.64.0.68:2380         TIME_WAIT   \ntcp        0      0 10.64.0.4:55336         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:55352         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 127.0.0.1:47314         127.0.0.1:2379          ESTABLISHED \ntcp        0      0 10.64.0.66:48794        10.64.0.67:2380         ESTABLISHED \ntcp        0      0 10.64.0.66:48800        10.64.0.67:2380         TIME_WAIT   \ntcp        0      0 10.64.0.66:38698        10.64.0.67:2380         TIME_WAIT   \ntcp        0      0 10.64.0.66:38702        10.64.0.67:2380         TIME_WAIT   \ntcp        0      0 10.64.0.66:59624        10.64.0.68:2380         ESTABLISHED \ntcp        0      0 10.64.0.66:59632        10.64.0.68:2380         TIME_WAIT   \ntcp        0   1311 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50568  ESTABLISHED \ntcp        0     54 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50582  ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.66:2380  ::ffff:10.64.0.68:36040 ESTABLISHED \ntcp        0   1311 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34354  ESTABLISHED \ntcp        0     54 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34356  ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.66:2379  ::ffff:10.64.0.69:53130 ESTABLISHED \ntcp        0      0 ::ffff:127.0.0.1:2379   ::ffff:127.0.0.1:47314  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50564  FIN_WAIT1   \ntcp        0     17 ::ffff:10.64.0.4:2379   ::ffff:10.64.0.5:33200  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34342  FIN_WAIT1   \ntcp        0      0 ::ffff:10.64.0.66:2380  ::ffff:10.64.0.67:40612 ESTABLISHED \n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (10.64.0.68): 56 data bytes\n64 bytes from 10.64.0.68: seq=0 ttl=64 time=10.342 ms\n"
+      ],
+      "pass": false
+    },
+    {
+      "copy": 17,
+      "start_ms": 1394,
+      "settled_ms": 273,
+      "probe": {
+        "healthy": true,
+        "took_ms": 273,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2379",
+              "id": 14599918980949680838,
+              "leader": 2515984324526084426,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n2:2379",
+              "id": 2515984324526084426,
+              "leader": 2515984324526084426,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n3:2379",
+              "id": 4777607906485333720,
+              "leader": 2515984324526084426,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            }
+          ],
+          "leader": 2515984324526084426,
+          "hash_at": 50,
+          "hash_agree": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "copy": 18,
+      "start_ms": 1443,
+      "settled_ms": 12040,
+      "probe": {
+        "healthy": false,
+        "took_ms": 12040,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2379",
+              "id": 14599918980949680838,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n2:2379",
+              "id": 2515984324526084426,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n3:2379",
+              "id": 4777607906485333720,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            }
+          ],
+          "leader": 0,
+          "hash_at": 50,
+          "hash_agree": true
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"info\",\"ts\":\"2026-12-21T21:44:30.060927Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:30.060968Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:30.060979Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 received MsgPreVoteResp from ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:30.061026Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:30.061033Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:30.373827Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":2505869027389146172,\"retry-timeout\":\"500ms\"}\n",
+        "n2: {\"level\":\"info\",\"ts\":\"2026-12-21T21:44:29.416232Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:29.416250Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a received MsgPreVoteResp from 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:29.416269Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:29.416312Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:29.825454Z\",\"caller\":\"etcdserver/v3_server.go:932\",\"msg\":\"timed out waiting for read index response (local node might have slow network)\",\"timeout\":\"7s\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:30.326124Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":1245987031632244030,\"retry-timeout\":\"500ms\"}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T21:44:26.807075Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:28.707194Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:28.707284Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:28.707298Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 received MsgPreVoteResp from 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:28.707360Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:28.707372Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n",
+        "addresses: n1=10.64.0.74 n2=10.64.0.76 n3=10.64.0.75 c=10.64.0.77",
+        "from n1: Name:\tn1\nAddress: 10.64.0.74\nName:\tn2\nAddress: 10.64.0.76\nName:\tn3\nAddress: 10.64.0.75\nName:\tc\nAddress: 10.64.0.77\nActive Internet connections (w/o servers)\nProto Recv-Q Send-Q Local Address           Foreign Address         State       \ntcp        0      0 10.64.0.4:54880         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:54892         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:55336         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:55352         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 10.64.0.74:51574        10.64.0.76:2380         TIME_WAIT   \ntcp        0      0 10.64.0.74:51576        10.64.0.76:2380         TIME_WAIT   \ntcp        0      0 10.64.0.74:43538        10.64.0.76:2380         TIME_WAIT   \ntcp        0      0 10.64.0.74:43548        10.64.0.76:2380         ESTABLISHED \ntcp        0      0 10.64.0.74:43560        10.64.0.76:2380         TIME_WAIT   \ntcp        0      0 127.0.0.1:47314         127.0.0.1:2379          ESTABLISHED \ntcp        0      0 10.64.0.74:33236        10.64.0.75:2380         ESTABLISHED \ntcp        0      0 10.64.0.74:33252        10.64.0.75:2380         TIME_WAIT   \ntcp        0      0 10.64.0.74:33264        10.64.0.75:2380         TIME_WAIT   \ntcp        0      0 10.64.0.74:43792        10.64.0.75:2380         TIME_WAIT   \ntcp        0      0 10.64.0.74:43806        10.64.0.75:2380         TIME_WAIT   \ntcp        0   1145 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50568  ESTABLISHED \ntcp        0     48 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50582  ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.74:2379  ::ffff:10.64.0.77:53576 ESTABLISHED \ntcp        0   1145 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34354  ESTABLISHED \ntcp        0     48 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34356  ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.74:2380  ::ffff:10.64.0.76:48728 ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.74:2380  ::ffff:10.64.0.75:53394 ESTABLISHED \ntcp        0      0 ::ffff:127.0.0.1:2379   ::ffff:127.0.0.1:47314  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50564  FIN_WAIT1   \ntcp        0     17 ::ffff:10.64.0.4:2379   ::ffff:10.64.0.5:33200  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34342  FIN_WAIT1   \n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (10.64.0.76): 56 data bytes\n64 bytes from 10.64.0.76: seq=0 ttl=64 time=1.847 ms\n"
+      ],
+      "pass": false
+    },
+    {
+      "copy": 19,
+      "start_ms": 1615,
+      "settled_ms": 12015,
+      "probe": {
+        "healthy": false,
+        "took_ms": 12015,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2379",
+              "id": 14599918980949680838,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n2:2379",
+              "id": 2515984324526084426,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n3:2379",
+              "id": 4777607906485333720,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            }
+          ],
+          "leader": 0,
+          "hash_at": 50,
+          "hash_agree": true
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"info\",\"ts\":\"2026-12-21T21:44:31.225524Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:31.225602Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:31.225616Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 received MsgPreVoteResp from ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:31.225631Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:31.225637Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:31.404091Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":2505869027389146172,\"retry-timeout\":\"500ms\"}\n",
+        "n2: {\"level\":\"info\",\"ts\":\"2026-12-21T21:44:31.038170Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:31.038204Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a received MsgPreVoteResp from 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:31.038216Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:31.038222Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:31.191786Z\",\"caller\":\"etcdserver/v3_server.go:932\",\"msg\":\"timed out waiting for read index response (local node might have slow network)\",\"timeout\":\"7s\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:31.693010Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":1245987031632244030,\"retry-timeout\":\"500ms\"}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T21:44:29.811027Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:31.711052Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:31.711137Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:31.711153Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 received MsgPreVoteResp from 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:31.711169Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:31.711176Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n",
+        "addresses: n1=10.64.0.78 n2=10.64.0.81 n3=10.64.0.79 c=10.64.0.80",
+        "from n1: Name:\tn1\nAddress: 10.64.0.78\nName:\tn2\nAddress: 10.64.0.81\nName:\tn3\nAddress: 10.64.0.79\nName:\tc\nAddress: 10.64.0.80\nActive Internet connections (w/o servers)\nProto Recv-Q Send-Q Local Address           Foreign Address         State       \ntcp        0      0 10.64.0.4:54880         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:54892         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.78:34570        10.64.0.81:2380         TIME_WAIT   \ntcp        0      0 10.64.0.78:34582        10.64.0.81:2380         TIME_WAIT   \ntcp        0      0 10.64.0.78:48352        10.64.0.79:2380         TIME_WAIT   \ntcp        0      0 10.64.0.78:48360        10.64.0.79:2380         TIME_WAIT   \ntcp        0      0 10.64.0.4:55336         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:55352         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 10.64.0.78:44326        10.64.0.79:2380         ESTABLISHED \ntcp        0      0 10.64.0.78:44334        10.64.0.79:2380         TIME_WAIT   \ntcp        0      0 10.64.0.78:44348        10.64.0.79:2380         TIME_WAIT   \ntcp        0      0 127.0.0.1:47314         127.0.0.1:2379          ESTABLISHED \ntcp        0      0 10.64.0.78:53838        10.64.0.81:2380         ESTABLISHED \ntcp        0      0 10.64.0.78:53854        10.64.0.81:2380         TIME_WAIT   \ntcp        0      0 10.64.0.78:53868        10.64.0.81:2380         TIME_WAIT   \ntcp        0   1145 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50568  ESTABLISHED \ntcp        0     48 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50582  ESTABLISHED \ntcp        0   1145 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34354  ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.78:2380  ::ffff:10.64.0.81:48926 ESTABLISHED \ntcp        0     48 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34356  ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.78:2380  ::ffff:10.64.0.79:44996 ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.78:2379  ::ffff:10.64.0.80:43024 ESTABLISHED \ntcp        0      0 ::ffff:127.0.0.1:2379   ::ffff:127.0.0.1:47314  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50564  FIN_WAIT1   \ntcp        0     17 ::ffff:10.64.0.4:2379   ::ffff:10.64.0.5:33200  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34342  FIN_WAIT1   \n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (10.64.0.81): 56 data bytes\n64 bytes from 10.64.0.81: seq=0 ttl=64 time=1.827 ms\n"
+      ],
+      "pass": false
+    },
+    {
+      "copy": 20,
+      "start_ms": 1431,
+      "settled_ms": 12022,
+      "probe": {
+        "healthy": false,
+        "took_ms": 12022,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2379",
+              "id": 14599918980949680838,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n2:2379",
+              "id": 2515984324526084426,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n3:2379",
+              "id": 4777607906485333720,
+              "leader": 0,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            }
+          ],
+          "leader": 0,
+          "hash_at": 50,
+          "hash_agree": true
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"info\",\"ts\":\"2026-12-21T21:44:33.259002Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:33.259162Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:33.259179Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 received MsgPreVoteResp from ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:33.259193Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:33.259202Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ca9d54f5a0fd22c6 [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:33.421606Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":2505869027389146172,\"retry-timeout\":\"500ms\"}\n",
+        "n2: {\"level\":\"info\",\"ts\":\"2026-12-21T21:44:32.637953Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:32.637964Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a received MsgPreVoteResp from 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:32.637993Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:32.637998Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"22ea9269b3d4114a [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:32.680323Z\",\"caller\":\"etcdserver/v3_server.go:932\",\"msg\":\"timed out waiting for read index response (local node might have slow network)\",\"timeout\":\"7s\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:44:33.181106Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":1245987031632244030,\"retry-timeout\":\"500ms\"}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T21:44:30.036042Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:31.935238Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:31.935327Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:31.935342Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 received MsgPreVoteResp from 424d7913fe27eed8 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:31.935362Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to 22ea9269b3d4114a at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:44:31.935370Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"424d7913fe27eed8 [logterm: 2, index: 80] sent MsgPreVote request to ca9d54f5a0fd22c6 at term 2\"}\n",
+        "addresses: n1=10.64.0.83 n2=10.64.0.84 n3=10.64.0.82 c=10.64.0.85",
+        "from n1: Name:\tn1\nAddress: 10.64.0.83\nName:\tn2\nAddress: 10.64.0.84\nName:\tn3\nAddress: 10.64.0.82\nName:\tc\nAddress: 10.64.0.85\nActive Internet connections (w/o servers)\nProto Recv-Q Send-Q Local Address           Foreign Address         State       \ntcp        0      0 10.64.0.83:53524        10.64.0.82:2380         TIME_WAIT   \ntcp        0      0 10.64.0.83:53532        10.64.0.82:2380         TIME_WAIT   \ntcp        0      0 10.64.0.4:54880         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.4:54892         10.64.0.2:2380          ESTABLISHED \ntcp        0      0 10.64.0.83:59984        10.64.0.82:2380         ESTABLISHED \ntcp        0      0 10.64.0.83:59988        10.64.0.82:2380         TIME_WAIT   \ntcp        0      0 10.64.0.4:55336         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 10.64.0.83:56332        10.64.0.84:2380         ESTABLISHED \ntcp        0      0 10.64.0.4:55352         10.64.0.3:2380          ESTABLISHED \ntcp        0      0 10.64.0.83:56340        10.64.0.84:2380         TIME_WAIT   \ntcp        0      0 10.64.0.83:40002        10.64.0.84:2380         TIME_WAIT   \ntcp        0      0 10.64.0.83:40016        10.64.0.84:2380         TIME_WAIT   \ntcp        0      0 127.0.0.1:47314         127.0.0.1:2379          ESTABLISHED \ntcp        0   1145 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50568  ESTABLISHED \ntcp        0     48 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50582  ESTABLISHED \ntcp        0   1145 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34354  ESTABLISHED \ntcp        0     48 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34356  ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.83:2380  ::ffff:10.64.0.84:47376 ESTABLISHED \ntcp        0      0 ::ffff:10.64.0.83:2380  ::ffff:10.64.0.82:35392 ESTABLISHED \ntcp        0      0 ::ffff:127.0.0.1:2379   ::ffff:127.0.0.1:47314  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:50564  FIN_WAIT1   \ntcp        0     17 ::ffff:10.64.0.4:2379   ::ffff:10.64.0.5:33200  ESTABLISHED \ntcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.2:34342  FIN_WAIT1   \ntcp        0      0 ::ffff:10.64.0.83:2379  ::ffff:10.64.0.85:53440 ESTABLISHED \n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (10.64.0.84): 56 data bytes\n64 bytes from 10.64.0.84: seq=0 ttl=64 time=1.330 ms\n"
+      ],
+      "pass": false
+    }
+  ],
+  "settled_p50_ms": 273,
+  "settled_max_ms": 273,
+  "all_copies_started_ms": 62967
+}
