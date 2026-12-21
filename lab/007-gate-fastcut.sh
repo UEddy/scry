@@ -8,7 +8,7 @@ V=v3.5.17; T=$(mktemp -d)
 curl -fsSL -o $T/s.tgz https://github.com/etcd-io/etcd/releases/download/$V/etcd-$V-linux-amd64.tar.gz
 tar -xzf $T/s.tgz -C $T --strip-components=1
 echo "=== 3 copies, kick"
-timeout 8m out/scry gate --store $T/etcd --self out/scry --copies 3 --parallel 3 --out out/gate-kick3.json 2>&1 | grep -v '"level"'
+timeout 8m out/scry gate --store $T/etcd --self out/scry --copies 3 --parallel 3 --out out/gate-kick3.json 2>&1 | grep --line-buffered -v '"level"'
 echo "=== 20 copies, kick"
-timeout 12m out/scry gate --store $T/etcd --self out/scry --copies 20 --parallel 4 --memory 256M --out out/gate-20.json 2>&1 | grep -v '"level"'
+timeout 12m out/scry gate --store $T/etcd --self out/scry --copies 20 --parallel 4 --memory 256M --out out/gate-20.json 2>&1 | grep --line-buffered -v '"level"'
 free -m

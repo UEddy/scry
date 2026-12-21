@@ -14,6 +14,7 @@ Usage:
   scry probe   [flags]                            wait for a healthy cluster (inside a client machine)
   scry kick    --old ADDRS                        reset connections to the original's addresses (inside a copy)
   scry gate    [flags]                            cut a loaded cluster, start copies, check each copy settles
+  scry sweep   [flags]                            cut, copy, break each copy its own way, check every copy
   scry check   [flags] HISTORY...                 check recorded histories
   scry local   [flags]                            run the workload and pauses against local processes
 `
@@ -33,6 +34,8 @@ func main() {
 		err = kickCmd(os.Args[2:])
 	case "gate":
 		err = gateCmd(os.Args[2:])
+	case "sweep":
+		err = sweepCmd(os.Args[2:])
 	case "check":
 		err = checkCmd(os.Args[2:])
 	case "local":
