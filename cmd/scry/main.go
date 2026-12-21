@@ -11,6 +11,7 @@ const usage = `scry: copy a whole running cluster, break each copy, check for lo
 
 Usage:
   scry run     [flags]                            the whole thing: cut, settle check, fault sweep, replay, report, cleanup
+  scry clean   [--prefix scry]                    remove everything an interrupted run left behind
   scry client  register|lockset|readset [flags]   run a workload (inside a client machine)
   scry probe   [flags]                            wait for a healthy cluster (inside a client machine)
   scry relay   [flags]                            pass peer traffic on, dropping it when the machine becomes a copy
@@ -38,6 +39,8 @@ func main() {
 		err = kickCmd(os.Args[2:])
 	case "gate":
 		err = gateCmd(os.Args[2:])
+	case "clean":
+		err = cleanCmd(os.Args[2:])
 	case "run":
 		err = runCmd(os.Args[2:])
 	case "sweep":
