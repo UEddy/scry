@@ -9,7 +9,7 @@ on:
         description: "End after this many minutes with no new lab script"
         default: "20"
       pool_size:
-        description: "virtax file pool size"
+        description: "Disk pool size"
         default: "10GiB"
 
 permissions:
@@ -27,12 +27,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Install virtax on this runner
+      - name: Set up the host
         env:
+          PLATFORM: ${{ vars.PLATFORM }}
           POOL_SIZE: ${{ inputs.pool_size }}
         run: ci/host-setup.sh
       - name: Lab loop
         env:
+          PLATFORM: ${{ vars.PLATFORM }}
           MAX_MIN: ${{ inputs.max_min }}
           IDLE_MIN: ${{ inputs.idle_min }}
         run: ci/lab.sh

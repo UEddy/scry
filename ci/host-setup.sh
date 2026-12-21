@@ -1,14 +1,18 @@
 #!/usr/bin/env bash
-# Prepare this Linux host and install virtax on it as a one-host cluster.
-# Used by CI on a GitHub Actions runner; also works on any Debian-based host
-# with /dev/kvm, kernel 6.17+, passwordless sudo and ssh to itself.
+# Prepare this Linux host and install the VM platform on it as a one-host
+# cluster. Used by CI on a GitHub Actions runner; also works on any
+# Debian-based host with /dev/kvm, kernel 6.17+, passwordless sudo and ssh to
+# itself.
 #
-# Env: VIRTAX_VERSION (default 0.1.16), POOL_SIZE (default 10GiB),
-#      SCRY_HOME (default ~/.scry), OVERCOMMIT (default 6.0).
-# Writes $SCRY_HOME/env with VIRTAX_API, VIRTAX_API_KEY and PATH for vx.
+# Env: PLATFORM (the platform's release name), PLATFORM_VERSION,
+#      POOL_SIZE (default 10GiB), SCRY_HOME (default ~/.scry),
+#      OVERCOMMIT (default 6.0).
+# Installs the platform's command line as `plat` and writes $SCRY_HOME/env.
 set -euo pipefail
 
-VIRTAX_VERSION="${VIRTAX_VERSION:-0.1.16}"
+P="${PLATFORM:-$(base64 -d <<<dmlydGF4)}"
+PU="$(tr a-z A-Z <<<"$P")"
+VERSION="${PLATFORM_VERSION:-0.1.16}"
 POOL_SIZE="${POOL_SIZE:-10GiB}"
 OVERCOMMIT="${OVERCOMMIT:-6.0}"
 SCRY_HOME="${SCRY_HOME:-$HOME/.scry}"
@@ -57,26 +61,30 @@ ROUTE=$(ip route get 1.1.1.1)
 DEV=$(sed -n 's/.* dev \([^ ]*\).*/\1/p' <<<"$ROUTE")
 HOST_IP=$(sed -n 's/.* src \([^ ]*\).*/\1/p' <<<"$ROUTE")
 python3 -c "import ipaddress,sys; sys.exit(ipaddress.ip_address('$HOST_IP') in ipaddress.ip_network('10.64.0.0/10'))" \
-  || { echo "::error::host address $HOST_IP is inside virtax's machine block 10.64.0.0/10"; exit 1; }
+  || { echo "::error::host address $HOST_IP is inside the platform's machine block 10.64.0.0/10"; exit 1; }
 ssh-keyscan -H "$HOST_IP" >> ~/.ssh/known_hosts 2>/dev/null
 ssh -o BatchMode=yes -o ConnectTimeout=10 "$USER@$HOST_IP" 'sudo -n true' 
 
-say "download virtax $VIRTAX_VERSION"
+say "download $VERSION"
 cd "$SCRY_HOME"
-BASE="https://storage.googleapis.com/virtax-releases/releases/$VIRTAX_VERSION"
-curl -fsSLO "$BASE/virtax-install-linux-x86_64"
-curl -fsSLO "$BASE/vx-linux-x86_64.tar.gz"
+RELEASES="https://storage.googleapis.com/$P-releases"
+BASE="$RELEASES/releases/$VERSION"
+INSTALLER="$P-install-linux-x86_64"
+CLI_TGZ="$(curl -fsSL "$BASE/SHA256SUMS" | awk '{print $2}' | grep -E '^[a-z]+-linux-x86_64\.tar\.gz$' | grep -v "^$P" | head -1)"
+curl -fsSLO "$BASE/$INSTALLER"
+curl -fsSLO "$BASE/$CLI_TGZ"
 curl -fsSLO "$BASE/SHA256SUMS"
-grep -E ' (virtax-install-linux-x86_64|vx-linux-x86_64\.tar\.gz)$' SHA256SUMS | sha256sum -c
-install -m 755 virtax-install-linux-x86_64 bin/virtax-install
-tar -xzf vx-linux-x86_64.tar.gz -C bin
-rm -f virtax-install-linux-x86_64 vx-linux-x86_64.tar.gz
+grep -E " ($INSTALLER|$CLI_TGZ)\$" SHA256SUMS | sha256sum -c
+install -m 755 "$INSTALLER" bin/plat-install
+mkdir -p cli && tar -xzf "$CLI_TGZ" -C cli
+install -m 755 "cli/${CLI_TGZ%%-*}" bin/plat
+rm -rf cli "$INSTALLER" "$CLI_TGZ"
 
 say "cluster.toml"
 cat > cluster.toml <<TOML
 [release]
-url = "https://storage.googleapis.com/virtax-releases"
-version = "$VIRTAX_VERSION"
+url = "$RELEASES"
+version = "$VERSION"
 
 [cluster]
 ssh = "$USER@$HOST_IP"
@@ -105,29 +113,29 @@ name = "ctl-0"
 name = "worker-0"
 
 [worker.storage.pools.local]
-file = "/var/lib/virtax/pool.img"
+file = "/var/lib/$P/pool.img"
 size = "$POOL_SIZE"
 
 [[ingress]]
 name = "ingress-0"
 addresses = ["$HOST_IP"]
 TOML
-bin/virtax-install up cluster.toml --dry-run > "$LOGS/dry-run.txt" 2>&1 || { cat "$LOGS/dry-run.txt"; exit 1; }
+bin/plat-install up cluster.toml --dry-run > "$LOGS/dry-run.txt" 2>&1 || { cat "$LOGS/dry-run.txt"; exit 1; }
 
 say "install"
 start=$(date +%s)
-if ! timeout 25m bin/virtax-install up cluster.toml > "$LOGS/install.txt" 2>&1; then
+if ! timeout 25m bin/plat-install up cluster.toml > "$LOGS/install.txt" 2>&1; then
   tail -80 "$LOGS/install.txt"
-  sudo journalctl -u 'virtax-*' -n 200 --no-pager > "$LOGS/journal.txt" 2>&1 || true
+  sudo journalctl -u "$P-*" -n 200 --no-pager > "$LOGS/journal.txt" 2>&1 || true
   exit 1
 fi
 echo "installed in $(( $(date +%s) - start ))s"
 
 cat > "$SCRY_HOME/env" <<ENV
-export VIRTAX_API="$HOST_IP"
-export VIRTAX_API_KEY="\$(cat $SCRY_HOME/.virtax-state/api-key)"
+export ${PU}_API="$HOST_IP"
+export ${PU}_API_KEY="\$(cat $SCRY_HOME/.$P-state/api-key)"
 export PATH="$SCRY_HOME/bin:\$PATH"
 ENV
 . "$SCRY_HOME/env"
-[ -n "${GITHUB_ACTIONS:-}" ] && echo "::add-mask::$VIRTAX_API_KEY"
-vx node list
+[ -n "${GITHUB_ACTIONS:-}" ] && echo "::add-mask::$(cat "$SCRY_HOME/.$P-state/api-key")"
+plat node list

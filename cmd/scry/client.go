@@ -1,0 +1,63 @@
+package main
+
+import (
+	"context"
+	"flag"
+	"fmt"
+	"os"
+	"os/signal"
+	"strings"
+	"syscall"
+	"time"
+
+	"github.com/UEddy/scry/internal/history"
+	"github.com/UEddy/scry/internal/workload"
+)
+
+func workloadFlags(fs *flag.FlagSet) (*workload.Config, *string) {
+	cfg := &workload.Config{}
+	endpoints := fs.String("endpoints", "http://n1:2379,http://n2:2379,http://n3:2379", "etcd client URLs, comma separated")
+	fs.IntVar(&cfg.Processes, "processes", 6, "concurrent client processes")
+	fs.IntVar(&cfg.Keys, "keys", 4, "register keys")
+	fs.DurationVar(&cfg.Duration, "duration", 30*time.Second, "how long to run")
+	fs.DurationVar(&cfg.Timeout, "timeout", 5*time.Second, "per-operation timeout")
+	fs.IntVar(&cfg.TTL, "ttl", 2, "lock lease TTL in seconds")
+	fs.DurationVar(&cfg.Hold, "hold", 200*time.Millisecond, "lock workload: work done while holding the lock")
+	fs.Int64Var(&cfg.Seed, "seed", 1, "random seed")
+	return cfg, endpoints
+}
+
+func clientCmd(args []string) error {
+	if len(args) < 1 {
+		return fmt.Errorf("client needs register, lockset or readset")
+	}
+	kind := args[0]
+	fs := flag.NewFlagSet("client", flag.ExitOnError)
+	cfg, endpoints := workloadFlags(fs)
+	out := fs.String("out", "history.jsonl", "history file")
+	fs.Parse(args[1:])
+	cfg.Endpoints = strings.Split(*endpoints, ",")
+
+	rec, err := history.Create(*out)
+	if err != nil {
+		return err
+	}
+	defer rec.Close()
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	// Flush often: the machine may be paused, captured or stopped at any time.
+	go func() {
+		for range time.Tick(500 * time.Millisecond) {
+			rec.Flush()
+		}
+	}()
+	switch kind {
+	case "register":
+		return workload.Register(ctx, *cfg, rec)
+	case "lockset":
+		return workload.LockSet(ctx, *cfg, rec)
+	case "readset":
+		return workload.ReadSet(ctx, cfg.Endpoints, cfg.Timeout, rec)
+	}
+	return fmt.Errorf("unknown workload %q", kind)
+}

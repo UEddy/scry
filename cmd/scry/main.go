@@ -1,0 +1,39 @@
+// Command scry copies a running cluster into many copies, breaks each copy
+// differently and checks which copies lose data.
+package main
+
+import (
+	"fmt"
+	"os"
+)
+
+const usage = `scry: copy a whole running cluster, break each copy, check for lost data
+
+Usage:
+  scry client  register|lockset|readset [flags]   run a workload (inside a client machine)
+  scry check   [flags] HISTORY...                 check recorded histories
+  scry local   [flags]                            run the workload and pauses against local processes
+`
+
+func main() {
+	if len(os.Args) < 2 {
+		fmt.Fprint(os.Stderr, usage)
+		os.Exit(2)
+	}
+	var err error
+	switch os.Args[1] {
+	case "client":
+		err = clientCmd(os.Args[2:])
+	case "check":
+		err = checkCmd(os.Args[2:])
+	case "local":
+		err = localCmd(os.Args[2:])
+	default:
+		fmt.Fprint(os.Stderr, usage)
+		os.Exit(2)
+	}
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "scry:", err)
+		os.Exit(1)
+	}
+}

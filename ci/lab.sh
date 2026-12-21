@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Development lab for CI: keep one virtax host alive and run each new script
+# Development lab for CI: keep one host alive and run each new script
 # pushed to the `lab` branch (lab/NNN-name.sh), in order, once. Each script's
 # output is pushed to the `lab-out` branch as lab/NNN-name.sh.log.
 #
@@ -44,7 +44,7 @@ beat() {
     date -u +%FT%TZ
     echo "session started $START_ISO, last script finished $(date -u -d "@$last" +%FT%TZ)"
     free -m | sed -n 2p
-    vx machine list --json 2>/dev/null | jq -r '.machines | length' 2>/dev/null | sed 's/^/machines: /'
+    plat machine list --json 2>/dev/null | jq -r '.machines | length' 2>/dev/null | sed 's/^/machines: /'
   } > "$OUT/heartbeat.txt"
   push_out "heartbeat"
 }

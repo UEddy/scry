@@ -1,0 +1,244 @@
+// Package check judges recorded histories: whether the register workload's
+// operations fit one order, and lost updates in the lock workload.
+package check
+
+import (
+	"fmt"
+	"math"
+	"os"
+	"sort"
+	"strings"
+	"time"
+
+	"github.com/UEddy/scry/internal/history"
+	"github.com/UEddy/scry/internal/workload"
+	"github.com/anishathalye/porcupine"
+)
+
+type regInput struct {
+	kind, key, value, expect string
+}
+
+type regOutput struct {
+	outcome string
+	found   bool
+	read    string
+}
+
+const absent = "\x00absent"
+
+var registerModel = porcupine.Model{
+	Partition: func(history []porcupine.Operation) [][]porcupine.Operation {
+		byKey := map[string][]porcupine.Operation{}
+		var keys []string
+		for _, op := range history {
+			k := op.Input.(regInput).key
+			if _, ok := byKey[k]; !ok {
+				keys = append(keys, k)
+			}
+			byKey[k] = append(byKey[k], op)
+		}
+		sort.Strings(keys)
+		out := make([][]porcupine.Operation, 0, len(keys))
+		for _, k := range keys {
+			out = append(out, byKey[k])
+		}
+		return out
+	},
+	Init: func() interface{} { return absent },
+	Step: func(state, input, output interface{}) (bool, interface{}) {
+		s, in, out := state.(string), input.(regInput), output.(regOutput)
+		switch in.kind {
+		case "get":
+			if out.found {
+				return s == out.read, s
+			}
+			return s == absent, s
+		case "put":
+			return true, in.value
+		case "cas":
+			matches := s != absent && s == in.expect
+			switch out.outcome {
+			case history.OK:
+				if matches {
+					return true, in.value
+				}
+				return false, s
+			case history.Fail:
+				return !matches, s
+			default: // unknown: if it took effect, it did so only when it matched
+				if matches {
+					return true, in.value
+				}
+				return true, s
+			}
+		}
+		return false, s
+	},
+	DescribeOperation: func(input, output interface{}) string {
+		in, out := input.(regInput), output.(regOutput)
+		switch in.kind {
+		case "get":
+			if !out.found {
+				return "get() -> none"
+			}
+			return fmt.Sprintf("get() -> %s", out.read)
+		case "put":
+			return fmt.Sprintf("put(%s) %s", in.value, out.outcome)
+		default:
+			return fmt.Sprintf("cas(%s -> %s) %s", in.expect, in.value, out.outcome)
+		}
+	},
+	DescribeState: func(state interface{}) string {
+		if state.(string) == absent {
+			return "none"
+		}
+		return state.(string)
+	},
+}
+
+// RegisterResult is the verdict on a register history.
+type RegisterResult struct {
+	Ops     int    `json:"ops"`
+	Unknown int    `json:"unknown"`
+	Ordered string `json:"ordered"` // yes, no, or timeout
+	Visual  string `json:"visual,omitempty"`
+}
+
+// Register checks that a register history fits one order. When it does not,
+// and visual is set, a picture of the problem is written there.
+func Register(ops []history.Op, limit time.Duration, visual string) (RegisterResult, error) {
+	var pops []porcupine.Operation
+	res := RegisterResult{}
+	for _, op := range ops {
+		switch op.Kind {
+		case "get", "put", "cas":
+		default:
+			continue
+		}
+		if op.Outcome == history.Fail && op.Kind != "cas" {
+			continue // a failed get or put had no effect
+		}
+		ret := op.Return
+		if op.Outcome == history.Unknown {
+			ret = math.MaxInt64 // it may take effect at any time from its call on
+			res.Unknown++
+		}
+		pops = append(pops, porcupine.Operation{
+			ClientId: op.Process,
+			Input:    regInput{op.Kind, op.Key, op.Value, op.Expect},
+			Call:     op.Call,
+			Output:   regOutput{op.Outcome, op.Found, op.Read},
+			Return:   ret,
+		})
+	}
+	res.Ops = len(pops)
+	result, info := porcupine.CheckOperationsVerbose(registerModel, pops, limit)
+	switch result {
+	case porcupine.Ok:
+		res.Ordered = "yes"
+	case porcupine.Illegal:
+		res.Ordered = "no"
+		if visual != "" {
+			f, err := os.Create(visual)
+			if err == nil {
+				porcupine.Visualize(registerModel, info, f)
+				f.Close()
+				res.Visual = visual
+			}
+		}
+	default:
+		res.Ordered = "timeout"
+	}
+	return res, nil
+}
+
+// LockSetResult is the verdict on a lock-workload history.
+type LockSetResult struct {
+	Confirmed  int      `json:"confirmed"`  // adds the cluster confirmed
+	Unknown    int      `json:"unknown"`    // adds with no answer
+	Lost       int      `json:"lost"`       // confirmed adds missing from the final set
+	LostShare  float64  `json:"lost_share"` // lost / confirmed
+	Unexpected int      `json:"unexpected"` // elements in the set nobody added
+	Overlaps   int      `json:"overlaps"`   // times two processes held the lock at once
+	LostSample []string `json:"lost_sample,omitempty"`
+	FinalRead  bool     `json:"final_read"`
+}
+
+// LockSet counts confirmed elements missing from the final read, and times
+// two processes believed they held the lock at the same moment.
+func LockSet(ops []history.Op) LockSetResult {
+	res := LockSetResult{}
+	attempted := map[string]bool{}
+	confirmed := map[string]bool{}
+	var final []string
+	type hold struct {
+		p        int
+		from, to int64
+	}
+	var holds []hold
+	for _, op := range ops {
+		switch op.Kind {
+		case "add":
+			attempted[op.Value] = true
+			switch op.Outcome {
+			case history.OK:
+				confirmed[op.Value] = true
+				res.Confirmed++
+			case history.Unknown:
+				res.Unknown++
+			}
+		case "read-set":
+			if op.Outcome == history.OK {
+				res.FinalRead = true
+				final = workload.Elements(op.Read)
+			}
+		case "hold":
+			holds = append(holds, hold{op.Process, op.Call, op.Return})
+		}
+	}
+	in := map[string]bool{}
+	for _, e := range final {
+		in[e] = true
+		if !attempted[e] {
+			res.Unexpected++
+		}
+	}
+	var lost []string
+	for e := range confirmed {
+		if !in[e] {
+			lost = append(lost, e)
+		}
+	}
+	sort.Strings(lost)
+	res.Lost = len(lost)
+	if len(lost) > 10 {
+		lost = lost[:10]
+	}
+	res.LostSample = lost
+	if res.Confirmed > 0 {
+		res.LostShare = float64(res.Lost) / float64(res.Confirmed)
+	}
+	sort.Slice(holds, func(i, j int) bool { return holds[i].from < holds[j].from })
+	var end int64 = math.MinInt64
+	endP := -1
+	for _, h := range holds {
+		if h.from < end && h.p != endP {
+			res.Overlaps++
+		}
+		if h.to > end {
+			end, endP = h.to, h.p
+		}
+	}
+	return res
+}
+
+// Summary is a one-line verdict.
+func (r LockSetResult) Summary() string {
+	var b strings.Builder
+	fmt.Fprintf(&b, "%d confirmed adds, %d lost (%.1f%%), %d overlapping holds", r.Confirmed, r.Lost, 100*r.LostShare, r.Overlaps)
+	if !r.FinalRead {
+		b.WriteString(", no final read")
+	}
+	return b.String()
+}
