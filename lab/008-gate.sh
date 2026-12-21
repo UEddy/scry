@@ -1,6 +1,12 @@
 # timeout: 25m
 # Gate: cut resumes before points are written; 3 then 20 copies with reset.
 set -u
+echo "=== leftovers"
+for m in $(plat machine list --json | jq -r '.machines[].id'); do timeout 30 plat machine stop $m --force --wait >/dev/null 2>&1; timeout 30 plat machine remove $m >/dev/null 2>&1 || echo "could not remove $m"; done
+for p in $(plat point list --json | jq -r '.points[].id'); do timeout 30 plat point remove $p >/dev/null 2>&1; done
+for d in $(plat disk list --json | jq -r '.disks[].id' | tac); do timeout 30 plat disk remove $d >/dev/null 2>&1 || echo "could not remove disk $d"; done
+for n in $(plat network list --json | jq -r '.networks[].id'); do timeout 30 plat network remove $n >/dev/null 2>&1; done
+plat machine list
 mkdir -p out
 GOBIN_DIR=$(ls -d /opt/hostedtoolcache/go/*/x64/bin 2>/dev/null | sort -V | tail -1); [ -n "$GOBIN_DIR" ] && export PATH="$GOBIN_DIR:$PATH"
 CGO_ENABLED=0 go build -o out/scry ./cmd/scry || exit 1
