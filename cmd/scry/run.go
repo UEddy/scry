@@ -126,11 +126,10 @@ func run(o *options, version string) error {
 		if !o.Keep {
 			cctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
 			defer cancel()
-			n := len(ledger.Machines)
 			if err := ledger.Cleanup(cctx); err != nil {
 				rep.Cleanup = err.Error()
 			} else {
-				rep.Cleanup = fmt.Sprintf("removed the last %d machines and every point, disk and network made", n)
+				rep.Cleanup = "every machine, point, disk and network this run made is removed"
 			}
 			fmt.Println(rep.Cleanup)
 		}
@@ -184,7 +183,7 @@ func run(o *options, version string) error {
 		cluster.Par(o.Settle, o.SettleParallel, func(int) {
 			k := number()
 			r := copyResult{Copy: k}
-			c, took, err := cluster.Copy(ctx, cut, prefix, k, false, ledger)
+			c, took, err := cluster.Copy(ctx, cut, prefix, k, ledger)
 			r.StartMS = took.Milliseconds()
 			if err != nil {
 				r.Probe.Error = err.Error()
@@ -238,7 +237,7 @@ func run(o *options, version string) error {
 	runCopy := func(plan fault.Plan) copyRun {
 		k := number()
 		r := copyRun{Copy: k, Plan: plan}
-		c, _, err := cluster.Copy(ctx, cut, prefix, k, false, ledger)
+		c, _, err := cluster.Copy(ctx, cut, prefix, k, ledger)
 		if err != nil {
 			r.Error = err.Error()
 			return r

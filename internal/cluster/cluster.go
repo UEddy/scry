@@ -294,9 +294,7 @@ func TakeCut(ctx context.Context, c *Cluster, name string, l *Ledger) (*Cut, err
 }
 
 // Copy starts a whole copy of the cluster from the cut, on a new network.
-// With kick, each machine resets its connections to the original's
-// addresses as soon as it runs.
-func Copy(ctx context.Context, cut *Cut, prefix string, k int, kick bool, l *Ledger) (*Cluster, time.Duration, error) {
+func Copy(ctx context.Context, cut *Cut, prefix string, k int, l *Ledger) (*Cluster, time.Duration, error) {
 	start := time.Now()
 	name := fmt.Sprintf("%s-copy%02d", prefix, k)
 	net, err := plat.NetworkCreate(ctx, name)
@@ -332,11 +330,6 @@ func Copy(ctx context.Context, cut *Cut, prefix string, k int, kick bool, l *Led
 		if _, err := plat.Do(ctx, "pause", m.ID); err != nil {
 			errs[i] = err
 			return
-		}
-		if kick {
-			kctx, cancel := context.WithTimeout(ctx, 20*time.Second)
-			defer cancel()
-			_, errs[i] = plat.Exec(kctx, m.ID, "/scry", "kick", "--old", strings.Join(cut.Old, ","), "--self-old", cut.Old[i])
 		}
 	})
 	if err := first(errs); err != nil {
