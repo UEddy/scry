@@ -120,7 +120,7 @@ func sweepCmd(args []string) error {
 			rep.Copies = append(rep.Copies, r)
 			mu.Unlock()
 		}()
-		c, _, err := cluster.Copy(ctx, cut, prefix, i+1, true, ledger)
+		c, _, err := cluster.Copy(ctx, cut, prefix, i+1, false, ledger)
 		if err != nil {
 			r.Error = err.Error()
 			return

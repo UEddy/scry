@@ -22,9 +22,6 @@ var (
 	All     = []string{"n1", "n2", "n3", "c"}
 )
 
-// Endpoints are the client URLs, by name.
-const Endpoints = "http://n1:2379,http://n2:2379,http://n3:2379"
-
 const image = "docker.io/library/busybox:1.37"
 
 // Ledger remembers everything made, so all of it can be removed.
@@ -93,18 +90,45 @@ type Config struct {
 
 const waitStart = "while [ ! -x /start ]; do sleep 0.1; done; exec /start"
 
+// The store and the client reach n1, n2 and n3 through the relay on their
+// own machine: each name points at a local address, 127.0.2.N, where the
+// relay listens and passes bytes on to the real machine. Each member has
+// ports of its own (peer 238N, client 239N) so a member's listener and the
+// relays on its machine never want the same port.
+const hosts = `cat >> /etc/hosts <<EOF
+127.0.2.1 n1
+127.0.2.2 n2
+127.0.2.3 n3
+EOF
+`
+
+// Endpoints are the client URLs, by name.
+const Endpoints = "http://n1:2391,http://n2:2392,http://n3:2393"
+
+// relayLine starts the relay for every member but self (0 for none).
+func relayLine(self int) string {
+	var routes []string
+	for i := 1; i <= 3; i++ {
+		if i != self {
+			routes = append(routes, fmt.Sprintf("127.0.2.%d=real-n%d", i, i))
+		}
+	}
+	return fmt.Sprintf("/scry relay --routes %s --bases 2380,2390 > /relay.log 2>&1 &\n", strings.Join(routes, ","))
+}
+
 func startScript(name string) string {
+	i := int(name[1] - '0')
 	var peers []string
-	for _, m := range Members {
-		peers = append(peers, fmt.Sprintf("%s=http://%s:2380", m, m))
+	for j, m := range Members {
+		peers = append(peers, fmt.Sprintf("%s=http://%s:%d", m, m, 2381+j))
 	}
 	return fmt.Sprintf(`#!/bin/sh
-exec /store --name %[1]s --data-dir /data \
-  --listen-client-urls http://0.0.0.0:2379 --advertise-client-urls http://%[1]s:2379 \
-  --listen-peer-urls http://0.0.0.0:2380 --initial-advertise-peer-urls http://%[1]s:2380 \
+`+hosts+relayLine(i)+`exec /store --name %[1]s --data-dir /data \
+  --listen-client-urls http://0.0.0.0:%[3]d --advertise-client-urls http://%[1]s:%[3]d \
+  --listen-peer-urls http://0.0.0.0:%[4]d --initial-advertise-peer-urls http://%[1]s:%[4]d \
   --initial-cluster %[2]s --initial-cluster-state new --initial-cluster-token scry \
   > /store.log 2>&1
-`, name, strings.Join(peers, ","))
+`, name, strings.Join(peers, ","), 2390+i, 2380+i)
 }
 
 // Origin builds the first cluster and waits until it is healthy.
@@ -137,7 +161,7 @@ func Origin(ctx context.Context, cfg Config, l *Ledger) (*Cluster, error) {
 		l.add(&l.Disks, disk)
 		m, err := plat.MachineCreate(ctx, plat.Spec{
 			Name: cfg.Prefix + "-" + name, Disk: disk, CPUs: 1, Memory: cfg.Memory,
-			Network: net, KnownAs: name, Args: []string{"sh", "-c", waitStart},
+			Network: net, KnownAs: []string{name, "real-" + name}, Args: []string{"sh", "-c", waitStart},
 		})
 		if err != nil {
 			errs[i] = err
@@ -153,7 +177,7 @@ func Origin(ctx context.Context, cfg Config, l *Ledger) (*Cluster, error) {
 			return
 		}
 		if name == "c" {
-			os.WriteFile(script, []byte("#!/bin/sh\nexec sleep 2147483647\n"), 0o755)
+			os.WriteFile(script, []byte("#!/bin/sh\n"+hosts+relayLine(0)+"exec sleep 2147483647\n"), 0o755)
 		} else {
 			if err := plat.WriteFile(ctx, m.ID, "/store", cfg.Store, "755"); err != nil {
 				errs[i] = err
@@ -261,7 +285,7 @@ func Copy(ctx context.Context, cut *Cut, prefix string, k int, kick bool, l *Led
 		}
 		l.add(&l.Disks, disk)
 		m, err := plat.MachineCreate(ctx, plat.Spec{
-			Name: name + "-" + n, Disk: disk, Point: p.ID, Network: net, KnownAs: n,
+			Name: name + "-" + n, Disk: disk, Point: p.ID, Network: net, KnownAs: []string{n, "real-" + n},
 		})
 		if err != nil {
 			errs[i] = err

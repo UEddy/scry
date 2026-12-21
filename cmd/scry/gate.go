@@ -74,7 +74,7 @@ func gateCmd(args []string) error {
 	memory := fs.String("memory", "512M", "memory per machine")
 	out := fs.String("out", "gate.json", "report file")
 	keep := fs.Bool("keep", false, "leave everything in place at the end")
-	kick := fs.Bool("kick", true, "reset connections to the original's addresses in each copy")
+	kick := fs.Bool("kick", false, "reset connections to the original's addresses in each copy")
 	fs.Parse(args)
 	if *self == "" {
 		exe, err := os.Executable()
@@ -155,7 +155,7 @@ func gateCmd(args []string) error {
 					addrs = append(addrs, n+"="+m.Address("eth0"))
 				}
 				r.Logs = append(r.Logs, "addresses: "+strings.Join(addrs, " "))
-				out, _ := plat.Exec(ctx, c.Machines["n1"].ID, "sh", "-c", "for h in n1 n2 n3 c; do nslookup $h 2>&1 | grep -A1 Name; done; netstat -tn; wget -q -T 2 -O- http://n2:2380/version; echo; wget -q -T 2 -O- http://n2:2379/version; echo; ping -c1 -W1 n2 | head -2")
+				out, _ := plat.Exec(ctx, c.Machines["n1"].ID, "sh", "-c", "for h in n1 n2 n3 c; do nslookup $h 2>&1 | grep -A1 Name; done; cat /etc/hosts; tail -3 /relay.log; netstat -tn | grep -c ESTABLISHED; wget -q -T 2 -O- http://n2:2382/version; echo; wget -q -T 2 -O- http://real-n2:2392/version; echo; ping -c1 -W1 n2 | head -2")
 				r.Logs = append(r.Logs, "from n1: "+string(out))
 			}
 		}

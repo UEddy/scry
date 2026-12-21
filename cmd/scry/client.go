@@ -11,6 +11,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/UEddy/scry/internal/cluster"
 	"github.com/UEddy/scry/internal/history"
 	"github.com/UEddy/scry/internal/probe"
 	"github.com/UEddy/scry/internal/workload"
@@ -18,7 +19,7 @@ import (
 
 func workloadFlags(fs *flag.FlagSet) (*workload.Config, *string) {
 	cfg := &workload.Config{}
-	endpoints := fs.String("endpoints", "http://n1:2379,http://n2:2379,http://n3:2379", "etcd client URLs, comma separated")
+	endpoints := fs.String("endpoints", cluster.Endpoints, "etcd client URLs, comma separated")
 	fs.IntVar(&cfg.Processes, "processes", 6, "concurrent client processes")
 	fs.IntVar(&cfg.Keys, "keys", 4, "register keys")
 	fs.DurationVar(&cfg.Duration, "duration", 30*time.Second, "how long to run")
@@ -67,7 +68,7 @@ func clientCmd(args []string) error {
 
 func probeCmd(args []string) error {
 	fs := flag.NewFlagSet("probe", flag.ExitOnError)
-	endpoints := fs.String("endpoints", "http://n1:2379,http://n2:2379,http://n3:2379", "client URLs, comma separated")
+	endpoints := fs.String("endpoints", cluster.Endpoints, "client URLs, comma separated")
 	within := fs.Duration("within", 5*time.Second, "how long to wait for a healthy cluster")
 	fs.Parse(args)
 	c, took, ok := probe.Wait(context.Background(), strings.Split(*endpoints, ","), *within)

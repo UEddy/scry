@@ -143,7 +143,7 @@ type Spec struct {
 	Most    string // memory it may grow to
 	Network string
 	Address string
-	KnownAs string
+	KnownAs []string
 	Args    []string
 }
 
@@ -168,8 +168,8 @@ func MachineCreate(ctx context.Context, s Spec) (Machine, error) {
 		net += ":" + s.Address
 	}
 	args = append(args, "--net", net)
-	if s.KnownAs != "" {
-		args = append(args, "--known-as", "eth0="+s.KnownAs)
+	for _, name := range s.KnownAs {
+		args = append(args, "--known-as", "eth0="+name)
 	}
 	var m Machine
 	if len(s.Args) > 0 {
