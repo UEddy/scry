@@ -35,22 +35,44 @@ type Cluster struct {
 // same data at one revision.
 func (c Cluster) Healthy() bool { return c.Leader != 0 && c.HashAgree }
 
-// Ask queries every endpoint. Each endpoint is asked about itself only.
+// Ask queries every endpoint once, with new clients.
 func Ask(ctx context.Context, endpoints []string, timeout time.Duration) Cluster {
-	c := Cluster{}
-	members := make([]Member, len(endpoints))
+	cs := dial(endpoints, timeout)
+	defer closeAll(cs)
+	return ask(ctx, endpoints, cs, timeout)
+}
+
+func dial(endpoints []string, timeout time.Duration) []*clientv3.Client {
 	clients := make([]*clientv3.Client, len(endpoints))
 	for i, ep := range endpoints {
-		members[i].Endpoint = ep
 		cli, err := clientv3.New(clientv3.Config{Endpoints: []string{ep}, DialTimeout: timeout, Logger: zap.NewNop()})
-		if err != nil {
-			members[i].Error = err.Error()
+		if err == nil {
+			clients[i] = cli
+		}
+	}
+	return clients
+}
+
+func closeAll(cs []*clientv3.Client) {
+	for _, c := range cs {
+		if c != nil {
+			c.Close()
+		}
+	}
+}
+
+// ask queries each endpoint about itself, through its own client.
+func ask(ctx context.Context, endpoints []string, clients []*clientv3.Client, timeout time.Duration) Cluster {
+	c := Cluster{}
+	members := make([]Member, len(endpoints))
+	for i, ep := range endpoints {
+		members[i].Endpoint = ep
+		if clients[i] == nil {
+			members[i].Error = "no client"
 			continue
 		}
-		clients[i] = cli
-		defer cli.Close()
 		sctx, cancel := context.WithTimeout(ctx, timeout)
-		st, err := cli.Status(sctx, ep)
+		st, err := clients[i].Status(sctx, ep)
 		cancel()
 		if err != nil {
 			members[i].Error = err.Error()
@@ -59,7 +81,6 @@ func Ask(ctx context.Context, endpoints []string, timeout time.Duration) Cluster
 		members[i].ID, members[i].Leader, members[i].Term = st.Header.MemberId, st.Leader, st.RaftTerm
 		members[i].Revision = st.Header.Revision
 	}
-	// The leader everyone agrees on.
 	leader := uint64(0)
 	for i, m := range members {
 		if m.Error != "" || m.Leader == 0 || (i > 0 && leader != 0 && m.Leader != leader) {
@@ -69,7 +90,6 @@ func Ask(ctx context.Context, endpoints []string, timeout time.Duration) Cluster
 		leader = m.Leader
 	}
 	c.Leader = leader
-	// Hash every member at the lowest revision any of them has.
 	var at int64
 	for _, m := range members {
 		if m.Error == "" && (at == 0 || m.Revision < at) {
@@ -110,8 +130,10 @@ func Ask(ctx context.Context, endpoints []string, timeout time.Duration) Cluster
 func Wait(ctx context.Context, endpoints []string, within time.Duration) (Cluster, time.Duration, bool) {
 	start := time.Now()
 	deadline := start.Add(within)
+	cs := dial(endpoints, time.Second)
+	defer closeAll(cs)
 	for {
-		c := Ask(ctx, endpoints, time.Second)
+		c := ask(ctx, endpoints, cs, time.Second)
 		if c.Healthy() {
 			return c, time.Since(start), true
 		}

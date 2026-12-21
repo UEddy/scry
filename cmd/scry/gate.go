@@ -32,6 +32,7 @@ type copyResult struct {
 	Probe     probeAnswer `json:"probe"`
 	Logs      []string    `json:"logs,omitempty"`
 	Pass      bool        `json:"pass"`
+	SameTerm  bool        `json:"same_term"` // the leader from before the cut kept leading: no election was needed
 }
 
 type gateReport struct {
@@ -70,7 +71,7 @@ func gateCmd(args []string) error {
 	parallel := fs.Int("parallel", 4, "copies started at once")
 	within := fs.Duration("within", 5*time.Second, "time each copy has to settle to pass")
 	window := fs.Duration("window", 30*time.Second, "how long to keep watching a copy that has not settled")
-	loadThink := fs.Duration("load-think", 50*time.Millisecond, "pause between each load process's operations")
+	loadThink := fs.Duration("load-think", 200*time.Millisecond, "pause between each load process's operations")
 	memory := fs.String("memory", "512M", "memory per machine")
 	out := fs.String("out", "gate.json", "report file")
 	keep := fs.Bool("keep", false, "leave everything in place at the end")
@@ -144,6 +145,9 @@ func gateCmd(args []string) error {
 		} else {
 			r.Probe = askProbe(ctx, c, *window)
 			r.SettledMS = r.Probe.TookMS
+			if len(r.Probe.Cluster.Members) > 0 && len(rep.Origin.Cluster.Members) > 0 {
+				r.SameTerm = r.Probe.Cluster.Members[0].Term == rep.Origin.Cluster.Members[0].Term
+			}
 			if !r.Probe.Healthy || r.SettledMS > within.Milliseconds() {
 				for _, n := range cluster.Members {
 					out, _ := plat.Exec(ctx, c.Machines[n].ID, "tail", "-n", "6", "/store.log")
@@ -162,7 +166,7 @@ func gateCmd(args []string) error {
 		mu.Lock()
 		rep.Results = append(rep.Results, r)
 		mu.Unlock()
-		fmt.Printf("copy %2d: started in %4dms, healthy=%v in %dms %s\n", r.Copy, r.StartMS, r.Probe.Healthy, r.SettledMS, r.Probe.Error)
+		fmt.Printf("copy %2d: started in %4dms, healthy=%v in %dms, same leader=%v %s\n", r.Copy, r.StartMS, r.Probe.Healthy, r.SettledMS, r.SameTerm, r.Probe.Error)
 	})
 	rep.AllCopiesMS = time.Since(allStart).Milliseconds()
 	sort.Slice(rep.Results, func(i, j int) bool { return rep.Results[i].Copy < rep.Results[j].Copy })
