@@ -105,26 +105,19 @@ func Ask(ctx context.Context, endpoints []string, timeout time.Duration) Cluster
 }
 
 // Wait asks until the cluster is healthy or the time is up, and returns the
-// last answer and how long it took.
+// last answer and how long it took. Each ask may take up to a second, so the
+// last ask can end a little after the time is up.
 func Wait(ctx context.Context, endpoints []string, within time.Duration) (Cluster, time.Duration, bool) {
 	start := time.Now()
 	deadline := start.Add(within)
 	for {
-		left := time.Until(deadline)
-		per := time.Second
-		if left < per {
-			per = left
-		}
-		if per <= 0 {
-			per = 200 * time.Millisecond
-		}
-		c := Ask(ctx, endpoints, per)
+		c := Ask(ctx, endpoints, time.Second)
 		if c.Healthy() {
 			return c, time.Since(start), true
 		}
 		if time.Now().After(deadline) || ctx.Err() != nil {
 			return c, time.Since(start), false
 		}
-		time.Sleep(100 * time.Millisecond)
+		time.Sleep(50 * time.Millisecond)
 	}
 }

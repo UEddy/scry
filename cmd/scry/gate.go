@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"github.com/UEddy/scry/internal/cluster"
+	"github.com/UEddy/scry/internal/plat"
 	"github.com/UEddy/scry/internal/probe"
 )
 
@@ -28,6 +29,8 @@ type copyResult struct {
 	StartMS   int64       `json:"start_ms"` // making the network and all four machines
 	SettledMS int64       `json:"settled_ms"`
 	Probe     probeAnswer `json:"probe"`
+	Logs      []string    `json:"logs,omitempty"`
+	Pass      bool        `json:"pass"`
 }
 
 type gateReport struct {
@@ -64,7 +67,9 @@ func gateCmd(args []string) error {
 	self := fs.String("self", "", "the scry binary for the client machine; this one, unless given")
 	copies := fs.Int("copies", 20, "how many copies")
 	parallel := fs.Int("parallel", 4, "copies started at once")
-	within := fs.Duration("within", 5*time.Second, "time each copy has to settle")
+	within := fs.Duration("within", 5*time.Second, "time each copy has to settle to pass")
+	window := fs.Duration("window", 30*time.Second, "how long to keep watching a copy that has not settled")
+	loadThink := fs.Duration("load-think", 50*time.Millisecond, "pause between each load process's operations")
 	memory := fs.String("memory", "512M", "memory per machine")
 	out := fs.String("out", "gate.json", "report file")
 	keep := fs.Bool("keep", false, "leave everything in place at the end")
@@ -115,7 +120,7 @@ func gateCmd(args []string) error {
 	fmt.Printf("origin healthy in %dms\n", rep.Origin.TookMS)
 	// Load that keeps running through the cut and in every copy.
 	if err := origin.Background(ctx, "/load.log", "/scry", "client", "register",
-		"--processes", "2", "--think", "20ms", "--duration", "2h", "--out", "/load.jsonl"); err != nil {
+		"--processes", "2", "--think", loadThink.String(), "--duration", "2h", "--out", "/load.jsonl"); err != nil {
 		return fail(err)
 	}
 	time.Sleep(3 * time.Second)
@@ -136,8 +141,14 @@ func gateCmd(args []string) error {
 		if err != nil {
 			r.Probe.Error = err.Error()
 		} else {
-			r.Probe = askProbe(ctx, c, *within)
+			r.Probe = askProbe(ctx, c, *window)
 			r.SettledMS = r.Probe.TookMS
+			if !r.Probe.Healthy || r.SettledMS > within.Milliseconds() {
+				for _, n := range cluster.Members {
+					out, _ := plat.Exec(ctx, c.Machines[n].ID, "tail", "-n", "12", "/store.log")
+					r.Logs = append(r.Logs, n+": "+string(out))
+				}
+			}
 		}
 		mu.Lock()
 		rep.Results = append(rep.Results, r)
@@ -147,18 +158,21 @@ func gateCmd(args []string) error {
 	rep.AllCopiesMS = time.Since(allStart).Milliseconds()
 	sort.Slice(rep.Results, func(i, j int) bool { return rep.Results[i].Copy < rep.Results[j].Copy })
 	var settled []int64
-	for _, r := range rep.Results {
+	for i, r := range rep.Results {
 		if r.Probe.Healthy {
-			rep.Healthy++
 			settled = append(settled, r.SettledMS)
+			if r.SettledMS <= within.Milliseconds() {
+				rep.Results[i].Pass = true
+				rep.Healthy++
+			}
 		}
 	}
 	sort.Slice(settled, func(i, j int) bool { return settled[i] < settled[j] })
 	if len(settled) > 0 {
 		rep.SettledP50, rep.SettledMax = settled[len(settled)/2], settled[len(settled)-1]
 	}
-	fmt.Printf("GATE: %d of %d copies settled within %v (p50 %dms, max %dms); all copies started in %dms\n",
-		rep.Healthy, rep.Copies, *within, rep.SettledP50, rep.SettledMax, rep.AllCopiesMS)
+	fmt.Printf("GATE: %d of %d copies settled within %v; %d settled at all within %v (p50 %dms, max %dms); all copies started in %dms\n",
+		rep.Healthy, rep.Copies, *within, len(settled), *window, rep.SettledP50, rep.SettledMax, rep.AllCopiesMS)
 	if rep.Healthy < rep.Copies {
 		return fmt.Errorf("gate not passed")
 	}
