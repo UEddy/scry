@@ -1,0 +1,479 @@
++ mkdir -p out
++ plat --version
+error: unexpected argument '--version' found
++ plat node list
+NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0      control  x86-64        10.255.255.251                                 8d23ae4870007834  5-9
+ingress-0  ingress  x86-64        10.255.255.250  serving                alive   8d23ae4870007834  5-9
+worker-0   worker   x86-64        10.255.255.249  serving     included   alive   8d23ae4870007834  5-9
+++ plat network create --name smoke-a --json
+++ jq -r .id
++ A=net_6447233ccddfe13e4edf
++ plat network get net_6447233ccddfe13e4edf --json
++ tee out/net-a.json
+{
+  "id": "net_6447233ccddfe13e4edf",
+  "labels": {},
+  "made": "2026-12-21T20:59:28.137908423Z",
+  "name": "smoke-a",
+  "tags": []
+}
+++ plat disk from-image docker.io/library/busybox:1.37 --name smoke-bb --json
+++ jq -r .id
++ BOOT=dsk_3c7bca0d71d8db45cafa
++ t plat disk wait dsk_3c7bca0d71d8db45cafa
+++ date +%s%N
++ local s=1797886768149194106
++ plat disk wait dsk_3c7bca0d71d8db45cafa
+│ Waiting for the disk dsk_3c7bca0d71d8db45cafa…
+The disk dsk_3c7bca0d71d8db45cafa is ready.
++ local c=0
+++ date +%s%N
++ echo 'TIME 2764ms: plat disk wait dsk_3c7bca0d71d8db45cafa'
+TIME 2764ms: plat disk wait dsk_3c7bca0d71d8db45cafa
++ return 0
+++ t mk n1 net_6447233ccddfe13e4edf
++++ date +%s%N
+++ local s=1797886770916788730
+++ mk n1 net_6447233ccddfe13e4edf
+++ local d
++++ plat disk copy dsk_3c7bca0d71d8db45cafa --name n1-boot --json
++++ jq -r .id
+++ d=dsk_2532f6d3f8724dc9e109
+++ plat disk wait dsk_2532f6d3f8724dc9e109
+│ Waiting for the disk dsk_2532f6d3f8724dc9e109…
+++ plat machine create dsk_2532f6d3f8724dc9e109 --name n1 --cpus 1 --memory 256M --net eth0=net_6447233ccddfe13e4edf --known-as eth0=n1 --wait --json -- sleep 86400
+++ jq -r .id
+│ Creating machine mch_2a5fe28d44a93d3bae26
+++ local c=0
++++ date +%s%N
+++ echo 'TIME 1025ms: mk n1 net_6447233ccddfe13e4edf'
+TIME 1025ms: mk n1 net_6447233ccddfe13e4edf
+++ return 0
++ N1=mch_2a5fe28d44a93d3bae26
+++ t mk n2 net_6447233ccddfe13e4edf
++++ date +%s%N
+++ local s=1797886771946149912
+++ mk n2 net_6447233ccddfe13e4edf
+++ local d
++++ plat disk copy dsk_3c7bca0d71d8db45cafa --name n2-boot --json
++++ jq -r .id
+++ d=dsk_8b3aba8e6f59d3699594
+++ plat disk wait dsk_8b3aba8e6f59d3699594
+│ Waiting for the disk dsk_8b3aba8e6f59d3699594…
+++ plat machine create dsk_8b3aba8e6f59d3699594 --name n2 --cpus 1 --memory 256M --net eth0=net_6447233ccddfe13e4edf --known-as eth0=n2 --wait --json -- sleep 86400
+++ jq -r .id
+│ Creating machine mch_4c90738413e22b56d6f4
+++ local c=0
++++ date +%s%N
+++ echo 'TIME 1071ms: mk n2 net_6447233ccddfe13e4edf'
+TIME 1071ms: mk n2 net_6447233ccddfe13e4edf
+++ return 0
++ N2=mch_4c90738413e22b56d6f4
++ plat machine get mch_2a5fe28d44a93d3bae26 --json
++ tee out/n1.json
+{
+  "id": "mch_2a5fe28d44a93d3bae26",
+  "inside": {
+    "args": [
+      "sleep",
+      "86400"
+    ],
+    "command": [],
+    "env": {
+      "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    "envFrom": [],
+    "files": [],
+    "services": []
+  },
+  "labels": {},
+  "made": "2026-12-21T20:59:30.925657321Z",
+  "name": "n1",
+  "needs": {
+    "architecture": "x86-64"
+  },
+  "on": "worker-0",
+  "phase": "running",
+  "shape": {
+    "cpus": 1,
+    "devices": [
+      {
+        "disk": "dsk_2532f6d3f8724dc9e109",
+        "kind": "block",
+        "name": "boot"
+      },
+      {
+        "address": "10.64.0.2",
+        "egress": true,
+        "kind": "net",
+        "name": "eth0",
+        "names": [
+          "n1"
+        ],
+        "network": "net_6447233ccddfe13e4edf"
+      }
+    ],
+    "kind": "oci",
+    "memory": 268435456,
+    "most": {
+      "cpus": 1,
+      "memory": 268435456
+    }
+  },
+  "tags": [],
+  "wanted": "running"
+}
++ for m in "$N1"
++ plat machine exec mch_2a5fe28d44a93d3bae26 -- cat /etc/resolv.conf /etc/hosts
+nameserver 10.64.0.1
+127.0.0.1 localhost
+::1 localhost
+127.0.0.1 n1
++ plat machine exec mch_2a5fe28d44a93d3bae26 -- ip -4 addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue qlen 1000
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+5: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc pfifo_fast qlen 1000
+    inet 10.64.0.2/32 scope global eth0
+       valid_lft forever preferred_lft forever
++ plat machine exec mch_2a5fe28d44a93d3bae26 -- nslookup n2
+Server:		10.64.0.1
+Address:	10.64.0.1:53
+
+Name:	n2
+Address: 10.64.0.3
+
+
++ plat machine exec mch_2a5fe28d44a93d3bae26 -- ping -c 2 -W 2 n2
+PING n2 (10.64.0.3): 56 data bytes
+64 bytes from 10.64.0.3: seq=0 ttl=64 time=0.519 ms
+64 bytes from 10.64.0.3: seq=1 ttl=64 time=0.343 ms
+
+--- n2 ping statistics ---
+2 packets transmitted, 2 packets received, 0% packet loss
+round-trip min/avg/max = 0.343/0.431/0.519 ms
++ t bash -c 'plat machine pause mch_2a5fe28d44a93d3bae26 --wait & plat machine pause mch_4c90738413e22b56d6f4 --wait & wait'
+++ date +%s%N
++ local s=1797886774048144292
++ bash -c 'plat machine pause mch_2a5fe28d44a93d3bae26 --wait & plat machine pause mch_4c90738413e22b56d6f4 --wait & wait'
+│ Pausing machine mch_4c90738413e22b56d6f4
+│ Pausing machine mch_2a5fe28d44a93d3bae26
+The machine mch_4c90738413e22b56d6f4 is paused.
+The machine mch_2a5fe28d44a93d3bae26 is paused.
++ local c=0
+++ date +%s%N
++ echo 'TIME 15ms: bash -c plat machine pause mch_2a5fe28d44a93d3bae26 --wait & plat machine pause mch_4c90738413e22b56d6f4 --wait & wait'
+TIME 15ms: bash -c plat machine pause mch_2a5fe28d44a93d3bae26 --wait & plat machine pause mch_4c90738413e22b56d6f4 --wait & wait
++ return 0
++ plat machine get mch_2a5fe28d44a93d3bae26 --json
++ jq -r .phase
+paused
+++ t plat machine capture mch_2a5fe28d44a93d3bae26 --name smoke-p1 --json
+++ jq -r .id
++++ date +%s%N
+++ local s=1797886774068827863
+++ plat machine capture mch_2a5fe28d44a93d3bae26 --name smoke-p1 --json
+++ local c=0
++++ date +%s%N
+++ echo 'TIME 5ms: plat machine capture mch_2a5fe28d44a93d3bae26 --name smoke-p1 --json'
+TIME 5ms: plat machine capture mch_2a5fe28d44a93d3bae26 --name smoke-p1 --json
+++ return 0
++ P1=pnt_5f061293e2792ba0d846
+++ t plat machine capture mch_4c90738413e22b56d6f4 --name smoke-p2 --json
+++ jq -r .id
++++ date +%s%N
+++ local s=1797886774080769359
+++ plat machine capture mch_4c90738413e22b56d6f4 --name smoke-p2 --json
+++ local c=0
++++ date +%s%N
+++ echo 'TIME 13ms: plat machine capture mch_4c90738413e22b56d6f4 --name smoke-p2 --json'
+TIME 13ms: plat machine capture mch_4c90738413e22b56d6f4 --name smoke-p2 --json
+++ return 0
++ P2=pnt_c41cac1ee4e9f2370d9d
++ t plat point wait pnt_5f061293e2792ba0d846
+++ date +%s%N
++ local s=1797886774097479495
++ plat point wait pnt_5f061293e2792ba0d846
+│ Waiting for the point pnt_5f061293e2792ba0d846…
+The point pnt_5f061293e2792ba0d846 is ready.
++ local c=0
+++ date +%s%N
++ echo 'TIME 144ms: plat point wait pnt_5f061293e2792ba0d846'
+TIME 144ms: plat point wait pnt_5f061293e2792ba0d846
++ return 0
++ t plat point wait pnt_c41cac1ee4e9f2370d9d
+++ date +%s%N
++ local s=1797886774244670595
++ plat point wait pnt_c41cac1ee4e9f2370d9d
+│ Waiting for the point pnt_c41cac1ee4e9f2370d9d…
+The point pnt_c41cac1ee4e9f2370d9d is ready.
++ local c=0
+++ date +%s%N
++ echo 'TIME 4ms: plat point wait pnt_c41cac1ee4e9f2370d9d'
+TIME 4ms: plat point wait pnt_c41cac1ee4e9f2370d9d
++ return 0
++ t bash -c 'plat machine resume mch_2a5fe28d44a93d3bae26 --wait & plat machine resume mch_4c90738413e22b56d6f4 --wait & wait'
+++ date +%s%N
++ local s=1797886774251457859
++ bash -c 'plat machine resume mch_2a5fe28d44a93d3bae26 --wait & plat machine resume mch_4c90738413e22b56d6f4 --wait & wait'
+│ Resuming machine mch_4c90738413e22b56d6f4
+│ Resuming machine mch_2a5fe28d44a93d3bae26
+The machine mch_2a5fe28d44a93d3bae26 is running.
+The machine mch_4c90738413e22b56d6f4 is running.
++ local c=0
+++ date +%s%N
++ echo 'TIME 16ms: bash -c plat machine resume mch_2a5fe28d44a93d3bae26 --wait & plat machine resume mch_4c90738413e22b56d6f4 --wait & wait'
+TIME 16ms: bash -c plat machine resume mch_2a5fe28d44a93d3bae26 --wait & plat machine resume mch_4c90738413e22b56d6f4 --wait & wait
++ return 0
++ plat point get pnt_5f061293e2792ba0d846 --json
++ tee out/p1.json
+{
+  "disks": [
+    {
+      "disk": "dsk_5856d18bd45ee6748497",
+      "name": "boot"
+    }
+  ],
+  "id": "pnt_5f061293e2792ba0d846",
+  "inside": {
+    "args": [
+      "sleep",
+      "86400"
+    ],
+    "command": [],
+    "env": {
+      "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    "envFrom": [],
+    "files": [],
+    "services": []
+  },
+  "labels": {},
+  "made": "2026-12-21T20:59:34.071335382Z",
+  "name": "smoke-p1",
+  "needs": {
+    "architecture": "x86-64"
+  },
+  "of": "mch_2a5fe28d44a93d3bae26",
+  "ready": true,
+  "shape": {
+    "cpus": 1,
+    "devices": [
+      {
+        "disk": "dsk_2532f6d3f8724dc9e109",
+        "kind": "block",
+        "name": "boot"
+      },
+      {
+        "address": "10.64.0.2",
+        "egress": true,
+        "kind": "net",
+        "name": "eth0",
+        "names": [
+          "n1"
+        ],
+        "network": "net_6447233ccddfe13e4edf"
+      }
+    ],
+    "kind": "oci",
+    "memory": 268435456,
+    "most": {
+      "cpus": 1,
+      "memory": 268435456
+    }
+  },
+  "tags": []
+}
+++ plat network create --name smoke-b --json
+++ jq -r .id
++ B=net_21bc8ed97798c8f492db
+++ t copyto pnt_5f061293e2792ba0d846 n1-b net_21bc8ed97798c8f492db
++++ date +%s%N
+++ local s=1797886774279315284
+++ copyto pnt_5f061293e2792ba0d846 n1-b net_21bc8ed97798c8f492db
+++ local d net=eth0=net_21bc8ed97798c8f492db
+++ '[' -n '' ']'
++++ jq -r .id
+++++ plat point get pnt_5f061293e2792ba0d846 --json
+++++ jq -r '.disks[] | select(.name=="boot") | .disk'
++++ plat disk copy dsk_5856d18bd45ee6748497 --name n1-b-copy-boot --json
+++ d=dsk_4ff75e4e0258f2165d44
+++ plat disk wait dsk_4ff75e4e0258f2165d44
+│ Waiting for the disk dsk_4ff75e4e0258f2165d44…
+++ plat machine create dsk_4ff75e4e0258f2165d44 --point pnt_5f061293e2792ba0d846 --name n1-b --net eth0=net_21bc8ed97798c8f492db --known-as eth0=n1 --wait --json
+++ jq -r .id
+│ Creating machine mch_aa42c035c5d29911ab96
+++ local c=0
++++ date +%s%N
+++ echo 'TIME 59ms: copyto pnt_5f061293e2792ba0d846 n1-b net_21bc8ed97798c8f492db'
+TIME 59ms: copyto pnt_5f061293e2792ba0d846 n1-b net_21bc8ed97798c8f492db
+++ return 0
++ C1=mch_aa42c035c5d29911ab96
+++ t copyto pnt_c41cac1ee4e9f2370d9d n2-b net_21bc8ed97798c8f492db
++++ date +%s%N
+++ local s=1797886774342158842
+++ copyto pnt_c41cac1ee4e9f2370d9d n2-b net_21bc8ed97798c8f492db
+++ local d net=eth0=net_21bc8ed97798c8f492db
+++ '[' -n '' ']'
++++ jq -r .id
+++++ plat point get pnt_c41cac1ee4e9f2370d9d --json
+++++ jq -r '.disks[] | select(.name=="boot") | .disk'
++++ plat disk copy dsk_04b0aa95f627f8cebae1 --name n2-b-copy-boot --json
+++ d=dsk_ee0e3cfe35f62008554f
+++ plat disk wait dsk_ee0e3cfe35f62008554f
+│ Waiting for the disk dsk_ee0e3cfe35f62008554f…
+++ plat machine create dsk_ee0e3cfe35f62008554f --point pnt_c41cac1ee4e9f2370d9d --name n2-b --net eth0=net_21bc8ed97798c8f492db --known-as eth0=n2 --wait --json
+++ jq -r .id
+│ Creating machine mch_448aeef91ad7e10c8f33
+++ local c=0
++++ date +%s%N
+++ echo 'TIME 66ms: copyto pnt_c41cac1ee4e9f2370d9d n2-b net_21bc8ed97798c8f492db'
+TIME 66ms: copyto pnt_c41cac1ee4e9f2370d9d n2-b net_21bc8ed97798c8f492db
+++ return 0
++ C2=mch_448aeef91ad7e10c8f33
++ for m in "$C1"
++ plat machine exec mch_aa42c035c5d29911ab96 -- ip -4 addr
+1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue qlen 1000
+    inet 127.0.0.1/8 scope host lo
+       valid_lft forever preferred_lft forever
+5: eth0: <NO-CARRIER,BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1450 qdisc pfifo_fast qlen 1000
+    inet 10.64.0.4/32 scope global eth0
+       valid_lft forever preferred_lft forever
++ plat machine exec mch_aa42c035c5d29911ab96 -- ip neigh
++ plat machine exec mch_aa42c035c5d29911ab96 -- cat /etc/resolv.conf
+nameserver 10.64.0.1
++ plat machine exec mch_aa42c035c5d29911ab96 -- nslookup n2
+Server:		10.64.0.1
+Address:	10.64.0.1:53
+
+Name:	n2
+Address: 10.64.0.5
+
+
++ plat machine exec mch_aa42c035c5d29911ab96 -- ping -c 2 -W 2 n2
+PING n2 (10.64.0.5): 56 data bytes
+64 bytes from 10.64.0.5: seq=0 ttl=64 time=2.070 ms
+64 bytes from 10.64.0.5: seq=1 ttl=64 time=0.353 ms
+
+--- n2 ping statistics ---
+2 packets transmitted, 2 packets received, 0% packet loss
+round-trip min/avg/max = 0.353/1.211/2.070 ms
++ plat machine exec mch_aa42c035c5d29911ab96 -- sh -c 'date; cat /proc/uptime'
+Mon Dec 21 20:59:35 UTC 2026
+3.74 3.05
++ date
+Mon Dec 21 20:59:35 UTC 2026
+++ plat machine get mch_4c90738413e22b56d6f4 --json
+++ jq -r '.. | objects | .address? // empty'
+++ head -1
++ ADDR=10.64.0.3
++ echo 'original n2 address: 10.64.0.3'
+original n2 address: 10.64.0.3
++ copyto pnt_c41cac1ee4e9f2370d9d n2-c net_21bc8ed97798c8f492db 10.64.0.3
++ local d net=eth0=net_21bc8ed97798c8f492db
++ '[' -n 10.64.0.3 ']'
++ net=eth0=net_21bc8ed97798c8f492db:10.64.0.3
+++ jq -r .id
++++ plat point get pnt_c41cac1ee4e9f2370d9d --json
++++ jq -r '.disks[] | select(.name=="boot") | .disk'
+++ plat disk copy dsk_04b0aa95f627f8cebae1 --name n2-c-copy-boot --json
++ d=dsk_49bacde06d6cc8fd313e
++ plat disk wait dsk_49bacde06d6cc8fd313e
+│ Waiting for the disk dsk_49bacde06d6cc8fd313e…
++ plat machine create dsk_49bacde06d6cc8fd313e --point pnt_c41cac1ee4e9f2370d9d --name n2-c --net eth0=net_21bc8ed97798c8f492db:10.64.0.3 --known-as eth0=n2 --wait --json
++ jq -r .id
+{"address":"10.64.0.3","failure":"conflict","reason":"another net in the cluster has the address"}
++ plat network create --name r1 --range 10.70.4.0/24 --json
+{
+  "id": "net_3d4945ee59f4d6f43f91",
+  "labels": {},
+  "made": "2026-12-21T20:59:35.516235556Z",
+  "name": "r1",
+  "range": "10.70.4.0/24",
+  "tags": []
+}
++ plat network create --name r2 --range 10.70.4.0/24 --json
+{"failure":"conflict","network":"net_3d4945ee59f4d6f43f91","range":"10.70.4.0/24","reason":"the range shares addresses with another network's range, or holds an address a net already has"}
++ echo 'REFUSED overlapping range, as expected'
+REFUSED overlapping range, as expected
++ t plat machine hibernate mch_aa42c035c5d29911ab96 --wait
+++ date +%s%N
++ local s=1797886775522903852
++ plat machine hibernate mch_aa42c035c5d29911ab96 --wait
+│ Hibernating machine mch_aa42c035c5d29911ab96
+The machine mch_aa42c035c5d29911ab96 is hibernated.
++ local c=0
+++ date +%s%N
++ echo 'TIME 109ms: plat machine hibernate mch_aa42c035c5d29911ab96 --wait'
+TIME 109ms: plat machine hibernate mch_aa42c035c5d29911ab96 --wait
++ return 0
++ t plat machine wake mch_aa42c035c5d29911ab96 --wait
+++ date +%s%N
++ local s=1797886775635287553
++ plat machine wake mch_aa42c035c5d29911ab96 --wait
+│ Waking machine mch_aa42c035c5d29911ab96
+The machine mch_aa42c035c5d29911ab96 is running.
++ local c=0
+++ date +%s%N
++ echo 'TIME 50ms: plat machine wake mch_aa42c035c5d29911ab96 --wait'
+TIME 50ms: plat machine wake mch_aa42c035c5d29911ab96 --wait
++ return 0
++ plat machine exec mch_aa42c035c5d29911ab96 -- ping -c 1 -W 2 n2
+PING n2 (10.64.0.5): 56 data bytes
+64 bytes from 10.64.0.5: seq=0 ttl=64 time=0.668 ms
+
+--- n2 ping statistics ---
+1 packets transmitted, 1 packets received, 0% packet loss
+round-trip min/avg/max = 0.668/0.668/0.668 ms
++ t plat machine resize mch_aa42c035c5d29911ab96 --memory 192M
+++ date +%s%N
++ local s=1797886775777922741
++ plat machine resize mch_aa42c035c5d29911ab96 --memory 192M
+error: a running machine's memory changes in steps of 128 MiB from what it started with
+  above: 268435456
+  below: 134217728
++ local c=2
+++ date +%s%N
++ echo 'TIME 6ms: plat machine resize mch_aa42c035c5d29911ab96 --memory 192M'
+TIME 6ms: plat machine resize mch_aa42c035c5d29911ab96 --memory 192M
++ return 2
++ true
++ plat machine get mch_aa42c035c5d29911ab96 --json
++ jq '{phase, shape}'
+{
+  "phase": "running",
+  "shape": {
+    "cpus": 1,
+    "devices": [
+      {
+        "disk": "dsk_4ff75e4e0258f2165d44",
+        "kind": "block",
+        "name": "boot"
+      },
+      {
+        "address": "10.64.0.4",
+        "egress": true,
+        "kind": "net",
+        "name": "eth0",
+        "names": [
+          "n1"
+        ],
+        "network": "net_21bc8ed97798c8f492db"
+      }
+    ],
+    "kind": "oci",
+    "memory": 268435456,
+    "most": {
+      "cpus": 1,
+      "memory": 268435456
+    }
+  }
+}
++ plat machine list --json
++ free -m
+               total        used        free      shared  buff/cache   available
+Mem:           15700        2349       10842          57        2874       13350
+Swap:           3071           0        3071
+
+[exit 0 after 7s]

@@ -1,0 +1,57 @@
+{
+  "disks": [
+    {
+      "disk": "dsk_5856d18bd45ee6748497",
+      "name": "boot"
+    }
+  ],
+  "id": "pnt_5f061293e2792ba0d846",
+  "inside": {
+    "args": [
+      "sleep",
+      "86400"
+    ],
+    "command": [],
+    "env": {
+      "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    "envFrom": [],
+    "files": [],
+    "services": []
+  },
+  "labels": {},
+  "made": "2026-12-21T20:59:34.071335382Z",
+  "name": "smoke-p1",
+  "needs": {
+    "architecture": "x86-64"
+  },
+  "of": "mch_2a5fe28d44a93d3bae26",
+  "ready": true,
+  "shape": {
+    "cpus": 1,
+    "devices": [
+      {
+        "disk": "dsk_2532f6d3f8724dc9e109",
+        "kind": "block",
+        "name": "boot"
+      },
+      {
+        "address": "10.64.0.2",
+        "egress": true,
+        "kind": "net",
+        "name": "eth0",
+        "names": [
+          "n1"
+        ],
+        "network": "net_6447233ccddfe13e4edf"
+      }
+    ],
+    "kind": "oci",
+    "memory": 268435456,
+    "most": {
+      "cpus": 1,
+      "memory": 268435456
+    }
+  },
+  "tags": []
+}

@@ -1,0 +1,212 @@
+{
+  "machines": [
+    {
+      "id": "mch_2a5fe28d44a93d3bae26",
+      "inside": {
+        "args": [
+          "sleep",
+          "86400"
+        ],
+        "command": [],
+        "env": {
+          "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+        },
+        "envFrom": [],
+        "files": [],
+        "services": []
+      },
+      "labels": {},
+      "made": "2026-12-21T20:59:30.925657321Z",
+      "name": "n1",
+      "needs": {
+        "architecture": "x86-64"
+      },
+      "on": "worker-0",
+      "phase": "running",
+      "shape": {
+        "cpus": 1,
+        "devices": [
+          {
+            "disk": "dsk_2532f6d3f8724dc9e109",
+            "kind": "block",
+            "name": "boot"
+          },
+          {
+            "address": "10.64.0.2",
+            "egress": true,
+            "kind": "net",
+            "name": "eth0",
+            "names": [
+              "n1"
+            ],
+            "network": "net_6447233ccddfe13e4edf"
+          }
+        ],
+        "kind": "oci",
+        "memory": 268435456,
+        "most": {
+          "cpus": 1,
+          "memory": 268435456
+        }
+      },
+      "tags": [],
+      "wanted": "running"
+    },
+    {
+      "id": "mch_4c90738413e22b56d6f4",
+      "inside": {
+        "args": [
+          "sleep",
+          "86400"
+        ],
+        "command": [],
+        "env": {
+          "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+        },
+        "envFrom": [],
+        "files": [],
+        "services": []
+      },
+      "labels": {},
+      "made": "2026-12-21T20:59:31.955343979Z",
+      "name": "n2",
+      "needs": {
+        "architecture": "x86-64"
+      },
+      "on": "worker-0",
+      "phase": "running",
+      "shape": {
+        "cpus": 1,
+        "devices": [
+          {
+            "disk": "dsk_8b3aba8e6f59d3699594",
+            "kind": "block",
+            "name": "boot"
+          },
+          {
+            "address": "10.64.0.3",
+            "egress": true,
+            "kind": "net",
+            "name": "eth0",
+            "names": [
+              "n2"
+            ],
+            "network": "net_6447233ccddfe13e4edf"
+          }
+        ],
+        "kind": "oci",
+        "memory": 268435456,
+        "most": {
+          "cpus": 1,
+          "memory": 268435456
+        }
+      },
+      "tags": [],
+      "wanted": "running"
+    },
+    {
+      "id": "mch_aa42c035c5d29911ab96",
+      "inside": {
+        "args": [
+          "sleep",
+          "86400"
+        ],
+        "command": [],
+        "env": {
+          "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+        },
+        "envFrom": [],
+        "files": [],
+        "services": []
+      },
+      "labels": {},
+      "made": "2026-12-21T20:59:34.290722150Z",
+      "name": "n1-b",
+      "needs": {
+        "architecture": "x86-64"
+      },
+      "on": "worker-0",
+      "phase": "running",
+      "shape": {
+        "cpus": 1,
+        "devices": [
+          {
+            "disk": "dsk_4ff75e4e0258f2165d44",
+            "kind": "block",
+            "name": "boot"
+          },
+          {
+            "address": "10.64.0.4",
+            "egress": true,
+            "kind": "net",
+            "name": "eth0",
+            "names": [
+              "n1"
+            ],
+            "network": "net_21bc8ed97798c8f492db"
+          }
+        ],
+        "kind": "oci",
+        "memory": 268435456,
+        "most": {
+          "cpus": 1,
+          "memory": 268435456
+        }
+      },
+      "tags": [],
+      "wanted": "running"
+    },
+    {
+      "id": "mch_448aeef91ad7e10c8f33",
+      "inside": {
+        "args": [
+          "sleep",
+          "86400"
+        ],
+        "command": [],
+        "env": {
+          "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+        },
+        "envFrom": [],
+        "files": [],
+        "services": []
+      },
+      "labels": {},
+      "made": "2026-12-21T20:59:34.356275418Z",
+      "name": "n2-b",
+      "needs": {
+        "architecture": "x86-64"
+      },
+      "on": "worker-0",
+      "phase": "running",
+      "shape": {
+        "cpus": 1,
+        "devices": [
+          {
+            "disk": "dsk_ee0e3cfe35f62008554f",
+            "kind": "block",
+            "name": "boot"
+          },
+          {
+            "address": "10.64.0.5",
+            "egress": true,
+            "kind": "net",
+            "name": "eth0",
+            "names": [
+              "n2"
+            ],
+            "network": "net_21bc8ed97798c8f492db"
+          }
+        ],
+        "kind": "oci",
+        "memory": 268435456,
+        "most": {
+          "cpus": 1,
+          "memory": 268435456
+        }
+      },
+      "tags": [],
+      "wanted": "running"
+    }
+  ]
+}
