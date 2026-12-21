@@ -7,3 +7,138 @@ copy  5: started in 3174ms, healthy=false in 12002ms
 copy  2: started in 3268ms, healthy=false in 12011ms 
 copy  3: started in 3168ms, healthy=false in 12025ms 
 copy  6: started in 1257ms, healthy=false in 12018ms 
+copy  9: started in 3075ms, healthy=false in 12005ms 
+copy 10: started in 3037ms, healthy=false in 12054ms 
+copy  7: started in 3202ms, healthy=false in 12086ms 
+copy  8: started in 3105ms, healthy=false in 12073ms 
+GATE: 0 of 10 copies settled within 5s; 0 settled at all within 12s (p50 0ms, max 0ms); all copies started in 31620ms
+removed 44 machines, 4 points, 11 networks
+scry: gate not passed
+[
+  "10.64.0.4",
+  "10.64.0.3",
+  "10.64.0.5",
+  "10.64.0.2"
+]
+
+
+
+addresses: n1=10.64.0.13 n2=10.64.0.12 n3=10.64.0.23 c=10.64.0.25
+from n1: Name:	n1
+Address: 10.64.0.13
+Name:	n2
+Address: 10.64.0.12
+Name:	n3
+Address: 10.64.0.23
+Name:	c
+Address: 10.64.0.25
+Active Internet connections (w/o servers)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       
+tcp        0      0 10.64.0.4:58968         10.64.0.5:2380          ESTABLISHED 
+tcp        0      0 10.64.0.4:58972         10.64.0.5:2380          ESTABLISHED 
+tcp        0      0 10.64.0.13:32824        10.64.0.12:2380         ESTABLISHED 
+tcp        0      0 10.64.0.13:32838        10.64.0.12:2380         TIME_WAIT   
+tcp        0      0 127.0.0.1:41932         127.0.0.1:2379          ESTABLISHED 
+tcp        0      0 10.64.0.13:49338        10.64.0.23:2380         TIME_WAIT   
+tcp        0      0 10.64.0.13:49342        10.64.0.23:2380         TIME_WAIT   
+tcp        0      0 10.64.0.4:56550         10.64.0.3:2380          ESTABLISHED 
+tcp        0      0 10.64.0.4:56556         10.64.0.3:2380          ESTABLISHED 
+tcp        0      0 10.64.0.13:37142        10.64.0.23:2380         ESTABLISHED 
+tcp        0      0 10.64.0.13:37152        10.64.0.23:2380         TIME_WAIT   
+tcp        0      0 10.64.0.13:42588        10.64.0.12:2380         TIME_WAIT   
+tcp        0      0 10.64.0.13:42594        10.64.0.12:2380         TIME_WAIT   
+tcp        0      0 ::ffff:10.64.0.13:2379  ::ffff:10.64.0.25:52248 ESTABLISHED 
+tcp        0     54 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.5:59260  ESTABLISHED 
+tcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.5:51548  FIN_WAIT1   
+tcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:60706  FIN_WAIT1   
+tcp        0     17 ::ffff:10.64.0.4:2379   ::ffff:10.64.0.2:50500  ESTABLISHED 
+tcp        0     54 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:60728  ESTABLISHED 
+tcp        0      0 ::ffff:10.64.0.13:2380  ::ffff:10.64.0.23:44156 ESTABLISHED 
+tcp        0      0 ::ffff:10.64.0.13:2380  ::ffff:10.64.0.12:43080 ESTABLISHED 
+tcp        0      0 ::ffff:127.0.0.1:2379   ::ffff:127.0.0.1:41932  ESTABLISHED 
+tcp        0    945 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:60714  ESTABLISHED 
+tcp        0    945 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.5:59246  ESTABLISHED 
+{"etcdserver":"3.5.17","etcdcluster":"3.5.0"}
+{"etcdserver":"3.5.17","etcdcluster":"3.5.0"}
+PING n2 (10.64.0.12): 56 data bytes
+64 bytes from 10.64.0.12: seq=0 ttl=64 time=2.000 ms
+
+
+
+
+addresses: n1=10.64.0.9 n2=10.64.0.24 n3=10.64.0.6 c=10.64.0.8
+from n1: Name:	n1
+Address: 10.64.0.9
+Name:	n2
+Address: 10.64.0.24
+Name:	n3
+Address: 10.64.0.6
+Name:	c
+Address: 10.64.0.8
+Active Internet connections (w/o servers)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       
+tcp        0      0 10.64.0.4:58968         10.64.0.5:2380          ESTABLISHED 
+tcp        0      0 10.64.0.4:58972         10.64.0.5:2380          ESTABLISHED 
+tcp        0      0 10.64.0.9:52566         10.64.0.6:2380          ESTABLISHED 
+tcp        0      0 10.64.0.9:52568         10.64.0.6:2380          TIME_WAIT   
+tcp        0      0 127.0.0.1:41932         127.0.0.1:2379          ESTABLISHED 
+tcp        0      0 10.64.0.4:56550         10.64.0.3:2380          ESTABLISHED 
+tcp        0      0 10.64.0.4:56556         10.64.0.3:2380          ESTABLISHED 
+tcp        0      0 10.64.0.9:48790         10.64.0.24:2380         TIME_WAIT   
+tcp        0      0 10.64.0.9:48792         10.64.0.24:2380         ESTABLISHED 
+tcp        0      0 10.64.0.9:48794         10.64.0.24:2380         TIME_WAIT   
+tcp        0      0 10.64.0.9:50920         10.64.0.24:2380         TIME_WAIT   
+tcp        0      0 10.64.0.9:50936         10.64.0.24:2380         TIME_WAIT   
+tcp        0      0 10.64.0.9:45344         10.64.0.6:2380          TIME_WAIT   
+tcp        0      0 10.64.0.9:45356         10.64.0.6:2380          TIME_WAIT   
+tcp        0      0 ::ffff:10.64.0.9:2380   ::ffff:10.64.0.6:39740  ESTABLISHED 
+tcp        0     54 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.5:59260  ESTABLISHED 
+tcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.5:51548  FIN_WAIT1   
+tcp        0      0 ::ffff:10.64.0.9:2380   ::ffff:10.64.0.24:49356 ESTABLISHED 
+tcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:60706  FIN_WAIT1   
+tcp        0      0 ::ffff:10.64.0.9:2379   ::ffff:10.64.0.8:57616  ESTABLISHED 
+tcp        0     17 ::ffff:10.64.0.4:2379   ::ffff:10.64.0.2:50500  ESTABLISHED 
+tcp        0     54 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:60728  ESTABLISHED 
+tcp        0      0 ::ffff:127.0.0.1:2379   ::ffff:127.0.0.1:41932  ESTABLISHED 
+tcp        0   1006 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:60714  ESTABLISHED 
+tcp        0   1006 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.5:59246  ESTABLISHED 
+{"etcdserver":"3.5.17","etcdcluster":"3.5.0"}
+{"etcdserver":"3.5.17","etcdcluster":"3.5.0"}
+PING n2 (10.64.0.24): 56 data bytes
+64 bytes from 10.64.0.24: seq=0 ttl=64 time=2.606 ms
+
+
+
+
+addresses: n1=10.64.0.17 n2=10.64.0.11 n3=10.64.0.20 c=10.64.0.16
+from n1: Name:	n1
+Address: 10.64.0.17
+Name:	n2
+Address: 10.64.0.11
+Name:	n3
+Address: 10.64.0.20
+Name:	c
+Address: 10.64.0.16
+Active Internet connections (w/o servers)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       
+tcp        0      0 10.64.0.4:58968         10.64.0.5:2380          ESTABLISHED 
+tcp        0      0 10.64.0.4:58972         10.64.0.5:2380          ESTABLISHED 
+tcp        0      0 10.64.0.17:44488        10.64.0.20:2380         ESTABLISHED 
+tcp        0      0 10.64.0.17:44502        10.64.0.20:2380         TIME_WAIT   
+tcp        0      0 10.64.0.17:44898        10.64.0.20:2380         TIME_WAIT   
+tcp        0      0 10.64.0.17:44906        10.64.0.20:2380         TIME_WAIT   
+tcp        0      0 127.0.0.1:41932         127.0.0.1:2379          ESTABLISHED 
+tcp        0      0 10.64.0.17:51254        10.64.0.11:2380         ESTABLISHED 
+tcp        0      0 10.64.0.17:51260        10.64.0.11:2380         TIME_WAIT   
+tcp        0      0 10.64.0.4:56550         10.64.0.3:2380          ESTABLISHED 
+tcp        0      0 10.64.0.4:56556         10.64.0.3:2380          ESTABLISHED 
+tcp        0      0 10.64.0.17:39068        10.64.0.11:2380         TIME_WAIT   
+tcp        0      0 10.64.0.17:39076        10.64.0.11:2380         TIME_WAIT   
+tcp        0      0 ::ffff:10.64.0.17:2380  ::ffff:10.64.0.20:58902 ESTABLISHED 
+tcp        0      0 ::ffff:10.64.0.17:2380  ::ffff:10.64.0.11:34580 ESTABLISHED 
+tcp        0     54 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.5:59260  ESTABLISHED 
+tcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.5:51548  FIN_WAIT1   
+tcp        0      1 ::ffff:10.64.0.4:2380   ::ffff:10.64.0.3:60706  FIN_WAIT1   
+tcp        0     17 ::ffff:10.64.0.4:2379   ::ffff:10.64.0.2:50500  ESTABLISHED 
+
+[exit 0 after 49s]
