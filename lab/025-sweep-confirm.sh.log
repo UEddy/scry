@@ -1,1 +1,13 @@
 === sweep on v3.4.3
+
+copy  1 hibernate 4 faults; lock: 114 confirmed adds, 0 lost (0.0%), 27 overlapping holds; register: 4371 ops, one order: yes
+copy  2 none      0 faults; lock: 154 confirmed adds, 0 lost (0.0%), 1 overlapping holds; register: 5669 ops, one order: yes
+copy  3 none      0 faults; lock: 162 confirmed adds, 0 lost (0.0%), 1 overlapping holds; register: 5846 ops, one order: yes
+copy  4 crash     4 faults; lock: 114 confirmed adds, 2 lost (1.8%), 4 overlapping holds; register: 5418 ops, one order: yes
+copy  5 pause     4 faults; lock: 133 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 6075 ops, one order: yes
+copy  6 crash     4 faults; lock: 128 confirmed adds, 1 lost (0.8%), 22 overlapping holds; register: 6002 ops, one order: yes
+copy  7 pause     4 faults; lock: 127 confirmed adds, 14 lost (11.0%), 15 overlapping holds; register: 5309 ops, one order: yes
+copy  8 hibernate 4 faults; lock: 107 confirmed adds, 0 lost (0.0%), 26 overlapping holds; register: 4330 ops, one order: yes
+SWEEP: 3 of 8 copies lost or reordered data
+removed 36 machines, 4 points, 9 networks
+=== sweep on v3.5.17
