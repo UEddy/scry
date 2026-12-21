@@ -60,6 +60,8 @@ func clientCmd(args []string) error {
 		return workload.Register(ctx, *cfg, rec)
 	case "lockset":
 		return workload.LockSet(ctx, *cfg, rec)
+	case "seed":
+		return workload.Seed(ctx, cfg.Endpoints, cfg.Keys, cfg.Timeout)
 	case "readset":
 		return workload.ReadSet(ctx, cfg.Endpoints, cfg.Timeout, rec)
 	}

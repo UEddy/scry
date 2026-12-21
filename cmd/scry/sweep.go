@@ -110,6 +110,9 @@ func sweepCmd(args []string) error {
 	if !rep.Origin.Healthy {
 		return fail(fmt.Errorf("origin not healthy: %+v", rep.Origin))
 	}
+	if _, err := origin.Client(ctx, 2*time.Minute, "/scry", "client", "seed", "--keys", "1000"); err != nil {
+		return fail(fmt.Errorf("seed: %w", err))
+	}
 	// The register workload starts before the cut and carries on in every copy.
 	if err := origin.Background(ctx, "/reg.log", "/scry", "client", "register",
 		"--processes", "3", "--think", "10ms", "--duration", "2h", "--timeout", timeout.String(), "--out", "/reg.jsonl"); err != nil {

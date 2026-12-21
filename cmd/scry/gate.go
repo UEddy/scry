@@ -167,6 +167,9 @@ func gateCmd(args []string) error {
 		return fail(fmt.Errorf("origin not healthy: %+v %s", rep.Origin, logs))
 	}
 	fmt.Printf("origin healthy in %dms\n", rep.Origin.TookMS)
+	if _, err := origin.Client(ctx, 2*time.Minute, "/scry", "client", "seed", "--keys", "1000"); err != nil {
+		return fail(fmt.Errorf("seed: %w", err))
+	}
 	// Load that keeps running through the cut and in every copy.
 	if err := origin.Background(ctx, "/load.log", "/scry", "client", "register",
 		"--processes", "2", "--think", loadThink.String(), "--duration", "2h", "--out", "/load.jsonl"); err != nil {

@@ -265,3 +265,21 @@ func drain(errs chan error) []error {
 	}
 	return out
 }
+
+// Seed writes n keys, so checks that compare whole key spaces cover real data.
+func Seed(ctx context.Context, endpoints []string, n int, timeout time.Duration) error {
+	cli, err := client(endpoints[0], timeout)
+	if err != nil {
+		return err
+	}
+	defer cli.Close()
+	for i := 0; i < n; i++ {
+		octx, cancel := context.WithTimeout(ctx, timeout)
+		_, err := cli.Put(octx, fmt.Sprintf("/scry/seed/%05d", i), fmt.Sprintf("v%d", i*7919%100003))
+		cancel()
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
