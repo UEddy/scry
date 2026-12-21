@@ -1,0 +1,38 @@
+name: lab
+on:
+  workflow_dispatch:
+    inputs:
+      max_min:
+        description: "Longest the session may run, in minutes"
+        default: "150"
+      idle_min:
+        description: "End after this many minutes with no new lab script"
+        default: "20"
+      pool_size:
+        description: "virtax file pool size"
+        default: "10GiB"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lab
+  cancel-in-progress: false
+
+jobs:
+  lab:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install virtax on this runner
+        env:
+          POOL_SIZE: ${{ inputs.pool_size }}
+        run: ci/host-setup.sh
+      - name: Lab loop
+        env:
+          MAX_MIN: ${{ inputs.max_min }}
+          IDLE_MIN: ${{ inputs.idle_min }}
+        run: ci/lab.sh
