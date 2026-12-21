@@ -1,1 +1,23 @@
 cut held the cluster 936ms; points ready after 2749ms
+copy  1 none      0 faults; lock: 186 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5964 ops, one order: yes
+copy  8 hibernate 4 faults; lock: 124 confirmed adds, 22 lost (17.7%), 2 overlapping holds; register: 4062 ops, one order: yes
+copy  5 none      0 faults; lock: 182 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5874 ops, one order: yes
+copy  2 pause     4 faults; lock: 136 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4714 ops, one order: yes
+copy  6 pause     4 faults; lock: 125 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4172 ops, one order: yes
+copy  4 hibernate 4 faults; lock: 125 confirmed adds, 22 lost (17.6%), 10 overlapping holds; register: 4312 ops, one order: yes
+copy  3 crash     4 faults; lock: 137 confirmed adds, 0 lost (0.0%), 11 overlapping holds; register: 5259 ops, one order: yes
+copy  7 crash     4 faults; lock: 135 confirmed adds, 2 lost (1.5%), 18 overlapping holds; register: 6039 ops, one order: yes
+
+copy  1 none      0 faults; lock: 186 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5964 ops, one order: yes
+copy  2 pause     4 faults; lock: 136 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4714 ops, one order: yes
+copy  3 crash     4 faults; lock: 137 confirmed adds, 0 lost (0.0%), 11 overlapping holds; register: 5259 ops, one order: yes
+copy  4 hibernate 4 faults; lock: 125 confirmed adds, 22 lost (17.6%), 10 overlapping holds; register: 4312 ops, one order: yes
+copy  5 none      0 faults; lock: 182 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5874 ops, one order: yes
+copy  6 pause     4 faults; lock: 125 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4172 ops, one order: yes
+copy  7 crash     4 faults; lock: 135 confirmed adds, 2 lost (1.5%), 18 overlapping holds; register: 6039 ops, one order: yes
+copy  8 hibernate 4 faults; lock: 124 confirmed adds, 22 lost (17.7%), 2 overlapping holds; register: 4062 ops, one order: yes
+SWEEP: 3 of 8 copies lost or reordered data
+removed 36 machines, 4 points, 9 networks
+ 21:37:34 up 11 min,  0 users,  load average: 30.47, 18.27, 8.90
+
+[exit 0 after 133s]
