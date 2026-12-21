@@ -155,7 +155,7 @@ func gateCmd(args []string) error {
 					addrs = append(addrs, n+"="+m.Address("eth0"))
 				}
 				r.Logs = append(r.Logs, "addresses: "+strings.Join(addrs, " "))
-				out, _ := plat.Exec(ctx, c.Machines["n1"].ID, "sh", "-c", "for h in n1 n2 n3 c; do nslookup $h 2>&1 | tail -2; done; ip -4 addr show eth0; ip neigh; ping -c1 -W1 n2; ping -c1 -W1 n3")
+				out, _ := plat.Exec(ctx, c.Machines["n1"].ID, "sh", "-c", "for h in n1 n2 n3 c; do nslookup $h 2>&1 | grep -A1 Name; done; netstat -tn; wget -q -T 2 -O- http://n2:2380/version; echo; wget -q -T 2 -O- http://n2:2379/version; echo; ping -c1 -W1 n2 | head -2")
 				r.Logs = append(r.Logs, "from n1: "+string(out))
 			}
 		}
