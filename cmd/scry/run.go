@@ -1,0 +1,388 @@
+package main
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"os"
+	"os/signal"
+	"path/filepath"
+	"sort"
+	"strings"
+	"sync"
+	"syscall"
+	"time"
+
+	"github.com/UEddy/scry/internal/cluster"
+	"github.com/UEddy/scry/internal/fault"
+	"github.com/UEddy/scry/internal/plat"
+)
+
+// options for one whole run.
+type options struct {
+	Store, Self, Extra, Memory     string
+	LoadThink                      time.Duration
+	Settle, SettleParallel         int
+	Within, Window                 time.Duration
+	Sweep, SweepParallel, Replay   int
+	Faults                         []string
+	Duration, Every, For, Hold, Op time.Duration
+	TTL                            int
+	Seed                           int64
+	Out                            string
+	Keep                           bool
+}
+
+type settleReport struct {
+	Copies     int          `json:"copies"`
+	Passed     int          `json:"settled_within"`
+	WithinMS   int64        `json:"within_ms"`
+	KeptLeader int          `json:"kept_leader"`
+	SettledP50 int64        `json:"settled_p50_ms"`
+	SettledMax int64        `json:"settled_max_ms"`
+	StartedMS  int64        `json:"all_started_ms"`
+	Identical  *identity    `json:"identical,omitempty"`
+	MemoryNom  int64        `json:"memory_given_bytes"` // what the copies' machines were given
+	MemoryUsed int64        `json:"memory_used_bytes"`  // what the host lost while they ran
+	Results    []copyResult `json:"results"`
+}
+
+type runReport struct {
+	Started string         `json:"started"`
+	Options options        `json:"options"`
+	Origin  probeAnswer    `json:"origin"`
+	PreCut  int64          `json:"pre_cut_revision"`
+	Cut     *cluster.Cut   `json:"cut"`
+	Settle  *settleReport  `json:"settle,omitempty"`
+	Copies  []copyRun      `json:"sweep,omitempty"`
+	Replays []replayResult `json:"replays,omitempty"`
+	Cleanup string         `json:"cleanup"`
+	Error   string         `json:"error,omitempty"`
+}
+
+func runFlags(fs *flag.FlagSet) (*options, *string, *string) {
+	o := &options{}
+	version := fs.String("store-version", "v3.4.3", "store release to fetch, when --store is not given")
+	fs.StringVar(&o.Store, "store", "", "the store's server binary; fetched by --store-version, unless given")
+	fs.StringVar(&o.Self, "self", "", "the scry binary for the machines; this one, unless given")
+	fs.StringVar(&o.Extra, "store-flags", "--heartbeat-interval=300 --election-timeout=3000", "more flags for the store's server")
+	fs.StringVar(&o.Memory, "memory", "256M", "memory per machine")
+	fs.DurationVar(&o.LoadThink, "load-think", 2*time.Second, "pause between operations of the load that runs through the cut")
+	fs.IntVar(&o.Settle, "settle", 20, "copies started to check that each settles")
+	fs.IntVar(&o.SettleParallel, "settle-parallel", 4, "of those, how many start at once")
+	fs.DurationVar(&o.Within, "within", 5*time.Second, "time a copy has to settle")
+	fs.DurationVar(&o.Window, "window", 30*time.Second, "how long to watch a copy that has not settled")
+	fs.IntVar(&o.Sweep, "sweep", 8, "copies broken each their own way")
+	fs.IntVar(&o.SweepParallel, "sweep-parallel", 8, "of those, how many run at once")
+	fs.IntVar(&o.Replay, "replay", 4, "times each failing copy is started again from the same cut")
+	faults := fs.String("faults", "none,pause,crash,hibernate", "fault kinds, given to the sweep's copies in turn")
+	fs.DurationVar(&o.Duration, "duration", 80*time.Second, "how long each sweep copy runs under faults")
+	fs.DurationVar(&o.Every, "every", 10*time.Second, "time between faults")
+	fs.DurationVar(&o.For, "for", 8*time.Second, "how long each fault lasts")
+	fs.IntVar(&o.TTL, "ttl", 5, "lock lease in seconds")
+	fs.DurationVar(&o.Hold, "hold", 200*time.Millisecond, "work done while holding the lock")
+	fs.DurationVar(&o.Op, "timeout", 15*time.Second, "client operation timeout")
+	fs.Int64Var(&o.Seed, "seed", 1, "seed for the fault plans")
+	fs.StringVar(&o.Out, "out", "scry-out", "directory for histories and the report")
+	fs.BoolVar(&o.Keep, "keep", false, "leave every machine, point, disk and network in place")
+	return o, version, faults
+}
+
+func runCmd(args []string) error {
+	fs := flag.NewFlagSet("run", flag.ExitOnError)
+	o, version, faults := runFlags(fs)
+	fs.Parse(args)
+	o.Faults = strings.Split(*faults, ",")
+	return run(o, *version)
+}
+
+func run(o *options, version string) error {
+	os.MkdirAll(o.Out, 0o755)
+	if o.Self == "" {
+		exe, err := os.Executable()
+		if err != nil {
+			return err
+		}
+		o.Self = exe
+	}
+	if o.Store == "" {
+		bin, err := fetchStore(version, filepath.Join(o.Out, "store"))
+		if err != nil {
+			return err
+		}
+		o.Store = bin
+	}
+	if _, err := plat.Run(context.Background(), "node", "list"); err != nil {
+		return fmt.Errorf("the platform's command line does not answer: %w", err)
+	}
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	prefix := fmt.Sprintf("scry%d", time.Now().Unix()%100000)
+	ledger := &cluster.Ledger{}
+	rep := runReport{Started: time.Now().UTC().Format(time.RFC3339), Options: *o}
+	defer func() {
+		if !o.Keep {
+			cctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
+			defer cancel()
+			n := len(ledger.Machines)
+			if err := ledger.Cleanup(cctx); err != nil {
+				rep.Cleanup = err.Error()
+			} else {
+				rep.Cleanup = fmt.Sprintf("removed the last %d machines and every point, disk and network made", n)
+			}
+			fmt.Println(rep.Cleanup)
+		}
+		writeReport(o.Out, &rep)
+	}()
+	fail := func(err error) error { rep.Error = err.Error(); return err }
+
+	// The original cluster, with data and a load that runs through the cut.
+	origin, err := cluster.Origin(ctx, cluster.Config{Prefix: prefix, Store: o.Store, Self: o.Self, Memory: o.Memory, Extra: o.Extra}, ledger)
+	if err != nil {
+		return fail(err)
+	}
+	rep.Origin = askProbe(ctx, origin, 60*time.Second)
+	if !rep.Origin.Healthy {
+		return fail(fmt.Errorf("the original cluster did not become healthy"))
+	}
+	if _, err := origin.Client(ctx, 2*time.Minute, "/scry", "client", "seed", "--keys", "1000"); err != nil {
+		return fail(fmt.Errorf("seed: %w", err))
+	}
+	if err := origin.Background(ctx, "/reg.log", "/scry", "client", "register", "--processes", "2",
+		"--think", o.LoadThink.String(), "--duration", "4h", "--timeout", o.Op.String(), "--out", "/reg.jsonl"); err != nil {
+		return fail(err)
+	}
+	time.Sleep(3 * time.Second)
+	before := askProbe(ctx, origin, 10*time.Second)
+	for _, m := range before.Cluster.Members {
+		if m.Revision > 0 && (rep.PreCut == 0 || m.Revision < rep.PreCut) {
+			rep.PreCut = m.Revision
+		}
+	}
+
+	// One cut of the whole cluster.
+	cut, err := cluster.TakeCut(ctx, origin, prefix+"-cut", ledger)
+	rep.Cut = cut
+	if err != nil {
+		return fail(err)
+	}
+	fmt.Printf("cut: cluster held still %dms; points ready after %dms\n", cut.HeldMS, cut.ReadyMS)
+	next := 0
+	var mu sync.Mutex
+	number := func() int { mu.Lock(); defer mu.Unlock(); next++; return next }
+
+	// Settle: many copies at once; each must have one leader and one data
+	// hash quickly, and all must start from the same data.
+	if o.Settle > 0 {
+		s := &settleReport{Copies: o.Settle, WithinMS: o.Within.Milliseconds()}
+		rep.Settle = s
+		memBefore := memAvailable()
+		var copies []*cluster.Cluster
+		start := time.Now()
+		cluster.Par(o.Settle, o.SettleParallel, func(int) {
+			k := number()
+			r := copyResult{Copy: k}
+			c, took, err := cluster.Copy(ctx, cut, prefix, k, false, ledger)
+			r.StartMS = took.Milliseconds()
+			if err != nil {
+				r.Probe.Error = err.Error()
+			} else {
+				mu.Lock()
+				copies = append(copies, c)
+				mu.Unlock()
+				r.Probe = askProbe(ctx, c, o.Window)
+				r.SettledMS = r.Probe.TookMS
+				if len(r.Probe.Cluster.Members) > 0 && len(rep.Origin.Cluster.Members) > 0 {
+					r.SameTerm = r.Probe.Cluster.Members[0].Term == rep.Origin.Cluster.Members[0].Term
+				}
+				r.Pass = r.Probe.Healthy && r.SettledMS <= o.Within.Milliseconds()
+			}
+			mu.Lock()
+			s.Results = append(s.Results, r)
+			mu.Unlock()
+			fmt.Printf("settle copy %2d: started in %4dms, settled=%v in %dms, kept leader=%v\n", k, r.StartMS, r.Probe.Healthy, r.SettledMS, r.SameTerm)
+		})
+		s.StartedMS = time.Since(start).Milliseconds()
+		s.MemoryUsed = memBefore - memAvailable()
+		s.MemoryNom = int64(len(copies)*len(cluster.All)) * parseSize(o.Memory)
+		sort.Slice(s.Results, func(i, j int) bool { return s.Results[i].Copy < s.Results[j].Copy })
+		var settled []int64
+		for _, r := range s.Results {
+			if r.Probe.Healthy {
+				settled = append(settled, r.SettledMS)
+			}
+			if r.Pass {
+				s.Passed++
+			}
+			if r.SameTerm {
+				s.KeptLeader++
+			}
+		}
+		sort.Slice(settled, func(i, j int) bool { return settled[i] < settled[j] })
+		if len(settled) > 0 {
+			s.SettledP50, s.SettledMax = settled[len(settled)/2], settled[len(settled)-1]
+		}
+		if rep.PreCut > 0 {
+			s.Identical = checkIdentity(ctx, append([]*cluster.Cluster{origin}, copies...), rep.PreCut)
+		}
+		fmt.Printf("settle: %d of %d copies settled within %v (median %dms, slowest %dms); %d kept their leader; identical start: %v\n",
+			s.Passed, s.Copies, o.Within, s.SettledP50, s.SettledMax, s.KeptLeader, s.Identical != nil && s.Identical.Agree)
+		for _, c := range copies {
+			ledger.Remove(context.Background(), c)
+		}
+	}
+
+	// Sweep: copies broken each their own way while workloads run.
+	runCopy := func(plan fault.Plan) copyRun {
+		k := number()
+		r := copyRun{Copy: k, Plan: plan}
+		c, _, err := cluster.Copy(ctx, cut, prefix, k, false, ledger)
+		if err != nil {
+			r.Error = err.Error()
+			return r
+		}
+		defer ledger.Remove(context.Background(), c)
+		r.Settled = askProbe(ctx, c, 30*time.Second)
+		if err := c.Background(ctx, "/lock.log", "/scry", "client", "lockset", "--processes", "6",
+			"--ttl", fmt.Sprint(o.TTL), "--hold", o.Hold.String(), "--timeout", o.Op.String(),
+			"--duration", o.Duration.String(), "--out", "/lock.jsonl"); err != nil {
+			r.Error = err.Error()
+			return r
+		}
+		members := map[string]string{}
+		for _, n := range cluster.Members {
+			members[n] = c.Machines[n].ID
+		}
+		fctx, cancel := context.WithTimeout(ctx, o.Duration)
+		r.Events = fault.Run(fctx, plan, members, cluster.Members)
+		cancel()
+		fault.Heal(members)
+		time.Sleep(o.Op + 2*time.Second)
+		r.Healed = askProbe(ctx, c, 60*time.Second)
+		c.Client(ctx, 30*time.Second, "sh", "-c", "pkill -TERM -f 'client register'; sleep 1")
+		if _, err := c.Client(ctx, 2*time.Minute, "/scry", "client", "readset", "--timeout", "5s", "--out", "/final.jsonl"); err != nil {
+			r.Error = "final read: " + err.Error()
+		}
+		dir := filepath.Join(o.Out, fmt.Sprintf("copy%02d", k))
+		os.MkdirAll(dir, 0o755)
+		var lock bytes.Buffer
+		for _, f := range []string{"/lock.jsonl", "/final.jsonl", "/reg.jsonl"} {
+			b, err := plat.ReadFile(ctx, c.Machines["c"].ID, f)
+			if err != nil {
+				continue
+			}
+			os.WriteFile(filepath.Join(dir, strings.TrimPrefix(f, "/")), b, 0o644)
+			if f != "/reg.jsonl" {
+				lock.Write(b)
+			}
+		}
+		os.WriteFile(filepath.Join(dir, "lockset.jsonl"), lock.Bytes(), 0o644)
+		for _, h := range []string{"lockset.jsonl", "reg.jsonl"} {
+			v, err := checkHistory(filepath.Join(dir, h), 2*time.Minute)
+			if err != nil {
+				r.Error += " check " + h + ": " + err.Error()
+				continue
+			}
+			r.Verdicts = append(r.Verdicts, v)
+			if (v.LockSet != nil && v.LockSet.Lost > 0) || (v.Register != nil && v.Register.Ordered == "no") {
+				r.Broken = true
+			}
+		}
+		fmt.Printf("sweep copy %2d %-9s %s\n", k, plan.Kind, summary(r))
+		return r
+	}
+	cluster.Par(o.Sweep, o.SweepParallel, func(i int) {
+		r := runCopy(fault.Plan{Kind: o.Faults[i%len(o.Faults)], Every: o.Every, For: o.For, Seed: o.Seed + int64(i)})
+		mu.Lock()
+		rep.Copies = append(rep.Copies, r)
+		mu.Unlock()
+	})
+	sort.Slice(rep.Copies, func(i, j int) bool { return rep.Copies[i].Copy < rep.Copies[j].Copy })
+
+	// Replay: each failing copy again, from the same cut, with the same plan.
+	if o.Replay > 0 {
+		for _, f := range rep.Copies {
+			if !f.Broken {
+				continue
+			}
+			rp := replayResult{Of: f.Copy, Plan: f.Plan, Runs: o.Replay}
+			cluster.Par(o.Replay, o.SweepParallel, func(int) {
+				r := runCopy(f.Plan)
+				mu.Lock()
+				rp.Copies = append(rp.Copies, r.Copy)
+				if r.Broken {
+					rp.Again++
+				}
+				mu.Unlock()
+			})
+			sort.Ints(rp.Copies)
+			rep.Replays = append(rep.Replays, rp)
+			fmt.Printf("replay of copy %d (%s): failed again in %d of %d\n", f.Copy, f.Plan.Kind, rp.Again, rp.Runs)
+		}
+	}
+	return nil
+}
+
+func parseSize(s string) int64 {
+	var n int64
+	var unit string
+	fmt.Sscanf(s, "%d%s", &n, &unit)
+	switch strings.ToUpper(strings.TrimSuffix(strings.TrimSuffix(unit, "iB"), "B")) {
+	case "K":
+		return n << 10
+	case "M":
+		return n << 20
+	case "G":
+		return n << 30
+	}
+	return n
+}
+
+// writeReport saves the report as JSON and as a short Markdown summary.
+func writeReport(dir string, r *runReport) {
+	b, _ := json.MarshalIndent(r, "", "  ")
+	os.WriteFile(filepath.Join(dir, "report.json"), b, 0o644)
+	var m strings.Builder
+	fmt.Fprintf(&m, "# Scry run %s\n\n", r.Started)
+	if r.Cut != nil {
+		fmt.Fprintf(&m, "- Cut: the whole cluster was held still for %d ms; the points were ready after %d ms.\n", r.Cut.HeldMS, r.Cut.ReadyMS)
+	}
+	if s := r.Settle; s != nil {
+		fmt.Fprintf(&m, "- Settle: %d of %d copies had one leader and one data hash within %d ms (median %d ms, slowest %d ms). %d kept the original's leader. All copies were started in %d ms.\n",
+			s.Passed, s.Copies, s.WithinMS, s.SettledP50, s.SettledMax, s.KeptLeader, s.StartedMS)
+		if s.Identical != nil {
+			fmt.Fprintf(&m, "- Identical start: %d members of the original and every copy hash their data at revision %d: agree = %v.\n", s.Identical.Members, s.Identical.Revision, s.Identical.Agree)
+		}
+		if s.MemoryNom > 0 {
+			fmt.Fprintf(&m, "- Memory: the copies' machines were given %.1f GiB; the host's available memory fell by %.1f GiB while they ran.\n",
+				float64(s.MemoryNom)/(1<<30), float64(s.MemoryUsed)/(1<<30))
+		}
+	}
+	if len(r.Copies) > 0 {
+		fmt.Fprintf(&m, "\n| copy | fault | faults done | lock adds confirmed | lost | register ops | one order | broken |\n|---|---|---|---|---|---|---|---|\n")
+		for _, c := range r.Copies {
+			var conf, lost, ops int
+			order := "-"
+			for _, v := range c.Verdicts {
+				if v.LockSet != nil {
+					conf, lost = v.LockSet.Confirmed, v.LockSet.Lost
+				}
+				if v.Register != nil {
+					ops, order = v.Register.Ops, v.Register.Ordered
+				}
+			}
+			fmt.Fprintf(&m, "| %d | %s | %d | %d | %d | %d | %s | %v |\n", c.Copy, c.Plan.Kind, len(c.Events), conf, lost, ops, order, c.Broken)
+		}
+	}
+	for _, rp := range r.Replays {
+		fmt.Fprintf(&m, "\n- Replay of copy %d (%s, seed %d): failed again in %d of %d runs (copies %v).", rp.Of, rp.Plan.Kind, rp.Plan.Seed, rp.Again, rp.Runs, rp.Copies)
+	}
+	if r.Error != "" {
+		fmt.Fprintf(&m, "\n\nError: %s\n", r.Error)
+	}
+	fmt.Fprintf(&m, "\n\nCleanup: %s\n", r.Cleanup)
+	os.WriteFile(filepath.Join(dir, "report.md"), []byte(m.String()), 0o644)
+	fmt.Print("\n" + m.String())
+}
