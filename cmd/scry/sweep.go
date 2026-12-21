@@ -50,6 +50,7 @@ func sweepCmd(args []string) error {
 	duration := fs.Duration("duration", 60*time.Second, "how long each copy runs its workload under faults")
 	every := fs.Duration("every", 7*time.Second, "time between faults")
 	length := fs.Duration("for", 5*time.Second, "how long each fault lasts")
+	extra := fs.String("store-flags", "", "more flags for the store's server")
 	memory := fs.String("memory", "256M", "memory per machine")
 	ttl := fs.Int("ttl", 2, "lock lease TTL in seconds")
 	hold := fs.Duration("hold", 200*time.Millisecond, "lock workload: work while holding the lock")
@@ -90,7 +91,7 @@ func sweepCmd(args []string) error {
 	defer save()
 	fail := func(err error) error { rep.Error = err.Error(); return err }
 
-	origin, err := cluster.Origin(ctx, cluster.Config{Prefix: prefix, Store: *store, Self: *self, Memory: *memory}, ledger)
+	origin, err := cluster.Origin(ctx, cluster.Config{Prefix: prefix, Store: *store, Self: *self, Memory: *memory, Extra: *extra}, ledger)
 	if err != nil {
 		return fail(err)
 	}

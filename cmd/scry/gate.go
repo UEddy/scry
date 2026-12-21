@@ -72,6 +72,7 @@ func gateCmd(args []string) error {
 	within := fs.Duration("within", 5*time.Second, "time each copy has to settle to pass")
 	window := fs.Duration("window", 30*time.Second, "how long to keep watching a copy that has not settled")
 	loadThink := fs.Duration("load-think", 200*time.Millisecond, "pause between each load process's operations")
+	extra := fs.String("store-flags", "", "more flags for the store's server")
 	memory := fs.String("memory", "512M", "memory per machine")
 	out := fs.String("out", "gate.json", "report file")
 	keep := fs.Bool("keep", false, "leave everything in place at the end")
@@ -109,7 +110,7 @@ func gateCmd(args []string) error {
 	fail := func(err error) error { rep.Error = err.Error(); return err }
 
 	t0 := time.Now()
-	origin, err := cluster.Origin(ctx, cluster.Config{Prefix: prefix, Store: *store, Self: *self, Memory: *memory}, ledger)
+	origin, err := cluster.Origin(ctx, cluster.Config{Prefix: prefix, Store: *store, Self: *self, Memory: *memory, Extra: *extra}, ledger)
 	if err != nil {
 		return fail(err)
 	}

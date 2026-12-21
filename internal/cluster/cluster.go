@@ -86,6 +86,7 @@ type Config struct {
 	Store  string // path of the store's server binary here
 	Self   string // path of the scry binary here, for the client machine
 	Memory string
+	Extra  string // more flags for the store's server, such as timing
 }
 
 const waitStart = "while [ ! -x /start ]; do sleep 0.1; done; exec /start"
@@ -116,7 +117,7 @@ func relayLine(self int) string {
 	return fmt.Sprintf("/scry relay --routes %s --bases 2380,2390 > /relay.log 2>&1 &\n", strings.Join(routes, ","))
 }
 
-func startScript(name string) string {
+func startScript(name, extra string) string {
 	i := int(name[1] - '0')
 	var peers []string
 	for j, m := range Members {
@@ -183,7 +184,7 @@ func Origin(ctx context.Context, cfg Config, l *Ledger) (*Cluster, error) {
 				errs[i] = err
 				return
 			}
-			os.WriteFile(script, []byte(startScript(name)), 0o755)
+			os.WriteFile(script, []byte(startScript(name, cfg.Extra)), 0o755)
 		}
 		errs[i] = plat.WriteFile(ctx, m.ID, "/start", script, "755")
 	})
