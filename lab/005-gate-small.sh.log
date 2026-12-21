@@ -21,3 +21,14 @@ origin machines up in 3.174s
 origin healthy in 531ms
 cut: paused in 35ms, captured in 3762ms, resumed in 435ms, held 4234ms
 copy  2: started in  742ms, healthy=true in 139ms 
+copy  1: started in  740ms, healthy=false in 5053ms 
+copy  3: started in  739ms, healthy=false in 5111ms 
+GATE: 1 of 3 copies settled within 5s (p50 139ms, max 139ms); all copies started in 6759ms
+removed 16 machines, 4 points, 4 networks
+scry: gate not passed
+exit 1
+               total        used        free      shared  buff/cache   available
+Mem:           15983        3683        7506          57        5195       12299
+Swap:           3071           0        3071
+
+[exit 0 after 47s]
