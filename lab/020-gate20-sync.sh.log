@@ -30,3 +30,11 @@ copy 15: started in 2993ms, healthy=false in 12417ms, same leader=false
 copy 16: started in 4714ms, healthy=false in 13873ms, same leader=false 
 copy 17: started in 4853ms, healthy=false in 13506ms, same leader=false 
 copy 18: started in 4600ms, healthy=false in 12786ms, same leader=false 
+copy 19: started in 3905ms, healthy=false in 12761ms, same leader=false 
+copy 20: started in 3806ms, healthy=false in 13029ms, same leader=false 
+GATE: 3 of 20 copies settled within 5s; 9 settled at all within 12s (p50 5412ms, max 9819ms); all copies started in 215616ms
+removed 84 machines, 4 points, 21 networks
+scry: gate not passed
+ 22:03:34 up 37 min,  0 users,  load average: 85.74, 69.18, 46.12
+
+[exit 0 after 259s]

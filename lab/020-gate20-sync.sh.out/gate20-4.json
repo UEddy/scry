@@ -1,0 +1,1158 @@
+{
+  "copies": 20,
+  "healthy_within": 3,
+  "within_ms": 5000,
+  "origin": {
+    "healthy": true,
+    "took_ms": 623,
+    "cluster": {
+      "members": [
+        {
+          "endpoint": "http://n1:2391",
+          "id": 14499361240451957469,
+          "leader": 14499361240451957469,
+          "raft_term": 2,
+          "revision": 1,
+          "compact_revision": -1,
+          "hash": 1084519789
+        },
+        {
+          "endpoint": "http://n2:2392",
+          "id": 11609991866889541024,
+          "leader": 14499361240451957469,
+          "raft_term": 2,
+          "revision": 1,
+          "compact_revision": -1,
+          "hash": 1084519789
+        },
+        {
+          "endpoint": "http://n3:2393",
+          "id": 17055257279420551426,
+          "leader": 14499361240451957469,
+          "raft_term": 2,
+          "revision": 1,
+          "compact_revision": -1,
+          "hash": 1084519789
+        }
+      ],
+      "leader": 14499361240451957469,
+      "hash_at": 1,
+      "hash_agree": true
+    }
+  },
+  "cut": {
+    "Points": {
+      "c": {
+        "id": "pnt_100139f7938420a7e7b7",
+        "of": "mch_95c3000486f46084d681",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_eddb70259152f299a8ce"
+          }
+        ]
+      },
+      "n1": {
+        "id": "pnt_72fc1587d2d0b0896f3a",
+        "of": "mch_4b02a73d3fc1a79834a7",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_78c2f11b1b64d6091cf2"
+          }
+        ]
+      },
+      "n2": {
+        "id": "pnt_ee32f9ddcc0d54542989",
+        "of": "mch_58bb91b00139e3ae1a57",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_365f656905616be2dcf7"
+          }
+        ]
+      },
+      "n3": {
+        "id": "pnt_467360af35cb54f37f0d",
+        "of": "mch_13b1e705418b592e3729",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_3e7be1870bccd01d6919"
+          }
+        ]
+      }
+    },
+    "Old": [
+      "10.64.0.3",
+      "10.64.0.4",
+      "10.64.0.2",
+      "10.64.0.5"
+    ],
+    "PauseMS": 24,
+    "CaptureMS": 9,
+    "ResumeMS": 244,
+    "HeldMS": 279,
+    "ReadyMS": 2515
+  },
+  "results": [
+    {
+      "copy": 1,
+      "start_ms": 1597,
+      "settled_ms": 5412,
+      "probe": {
+        "healthy": true,
+        "took_ms": 5412,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 11609991866889541024,
+              "raft_term": 3,
+              "revision": 15,
+              "compact_revision": -1,
+              "hash": 2991312183
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 11609991866889541024,
+              "raft_term": 3,
+              "revision": 16,
+              "compact_revision": -1,
+              "hash": 2991312183
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 11609991866889541024,
+              "raft_term": 3,
+              "revision": 17,
+              "compact_revision": -1,
+              "hash": 2991312183
+            }
+          ],
+          "leader": 11609991866889541024,
+          "hash_at": 15,
+          "hash_agree": true
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"info\",\"ts\":\"2026-12-21T21:59:54.101040Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"c938143a2f34c2dd [logterm: 2, index: 33, vote: 0] cast MsgVote for a11efa172f2015a0 [logterm: 2, index: 33] at term 3\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:59:54.235203Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"4.272549163s\",\"expected-duration\":\"100ms\",\"prefix\":\"read-only range \",\"request\":\"key:\\\"r3\\\" \",\"response\":\"\",\"error\":\"context canceled\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:59:54.251485Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[485872100] range\",\"detail\":\"{range_begin:r3; range_end:; }\",\"duration\":\"4.28007262s\",\"start\":\"2026-12-21T21:59:49.961320Z\",\"end\":\"2026-12-21T21:59:54.241392Z\",\"steps\":[\"trace[485872100] 'agreement among raft nodes before linearized reading'  (duration: 4.272945893s)\"],\"step_count\":1}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:59:54.274618Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T21:59:49.960567Z\",\"time spent\":\"4.30626982s\",\"remote\":\"10.64.0.6:57978\",\"response type\":\"/etcdserverpb.KV/Range\",\"request count\":0,\"request size\":4,\"response count\":0,\"response size\":0,\"request content\":\"key:\\\"r3\\\" \"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:59:54.277094Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"raft.node: c938143a2f34c2dd elected leader a11efa172f2015a0 at term 3\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:59:54.542528Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1833284939] put\",\"detail\":\"{key:r1; req_size:10; response_revision:16; }\",\"duration\":\"104.501348ms\",\"start\":\"2026-12-21T21:59:54.437965Z\",\"end\":\"2026-12-21T21:59:54.542466Z\",\"steps\":[\"trace[1833284939] 'process raft request'  (duration: 59.236476ms)\",\"trace[1833284939] 'attach lease to kv pair'  (duration: 22.236152ms)\"],\"step_count\":2}\n",
+        "n2: {\"level\":\"warn\",\"ts\":\"2026-12-21T21:59:54.309121Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"1.970061352s\",\"expected-duration\":\"100ms\",\"prefix\":\"read-only range \",\"request\":\"key:\\\"r0\\\" \",\"response\":\"range_response_count:1 size:24\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:59:54.309613Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[294798916] range\",\"detail\":\"{range_begin:r0; range_end:; response_count:1; response_revision:15; }\",\"duration\":\"1.970945847s\",\"start\":\"2026-12-21T21:59:52.338613Z\",\"end\":\"2026-12-21T21:59:54.309559Z\",\"steps\":[\"trace[294798916] 'agreement among raft nodes before linearized reading'  (duration: 1.958821019s)\"],\"step_count\":1}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:59:54.309722Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T21:59:52.338589Z\",\"time spent\":\"1.971109871s\",\"remote\":\"10.64.0.6:37566\",\"response type\":\"/etcdserverpb.KV/Range\",\"request count\":0,\"request size\":4,\"response count\":1,\"response size\":48,\"request content\":\"key:\\\"r0\\\" \"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:59:54.723788Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1494605695] put\",\"detail\":\"{key:r3; req_size:10; response_revision:17; }\",\"duration\":\"105.573833ms\",\"start\":\"2026-12-21T21:59:54.618163Z\",\"end\":\"2026-12-21T21:59:54.723737Z\",\"steps\":[\"trace[1494605695] 'process raft request'  (duration: 84.146434ms)\"],\"step_count\":1}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:59:55.640899Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"ecb072220cc1d102\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"24.401813ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:59:55.641115Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"c938143a2f34c2dd\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"24.585926ms\"}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T21:59:54.032399Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 [logterm: 2, index: 33, vote: c938143a2f34c2dd] cast MsgPreVote for a11efa172f2015a0 [logterm: 2, index: 33] at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:59:54.130749Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 [term: 2] received a MsgVote message with higher term from a11efa172f2015a0 [term: 3]\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:59:54.132270Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 became follower at term 3\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:59:54.132989Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 [logterm: 2, index: 33, vote: 0] cast MsgVote for a11efa172f2015a0 [logterm: 2, index: 33] at term 3\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:59:54.260745Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"raft.node: ecb072220cc1d102 elected leader a11efa172f2015a0 at term 3\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:59:55.682225Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"157.50062ms\",\"expected-duration\":\"100ms\",\"prefix\":\"\",\"request\":\"header:\u003cID:1558424256030766871 \u003e put:\u003ckey:\\\"r1\\\" value_size:4 \u003e\",\"response\":\"size:4\"}\n",
+        "addresses: n1=10.64.0.10 n2=10.64.0.9 n3=10.64.0.13 c=10.64.0.6",
+        "from n1: Name:\tn1\nAddress: 10.64.0.10\nName:\tn2\nAddress: 10.64.0.9\nName:\tn3\nAddress: 10.64.0.13\nName:\tc\nAddress: 10.64.0.6\n127.0.0.1 localhost\n::1 localhost\n127.0.0.1 scry90375-copy01-n1\n127.0.2.1 n1\n127.0.2.2 n2\n127.0.2.3 n3\n21:59:39.881982 relay up; eth0 has 10.64.0.3\n21:59:49.294151 eth0 changed from 10.64.0.3 to 10.64.0.10: closed 12 connections\n30\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (127.0.2.2): 56 data bytes\n64 bytes from 127.0.2.2: seq=0 ttl=64 time=29.205 ms\n"
+      ],
+      "pass": false,
+      "same_term": false
+    },
+    {
+      "copy": 2,
+      "start_ms": 1597,
+      "settled_ms": 1193,
+      "probe": {
+        "healthy": true,
+        "took_ms": 1193,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 15,
+              "compact_revision": -1,
+              "hash": 2991312183
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 15,
+              "compact_revision": -1,
+              "hash": 2991312183
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 15,
+              "compact_revision": -1,
+              "hash": 2991312183
+            }
+          ],
+          "leader": 14499361240451957469,
+          "hash_at": 15,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": true
+    },
+    {
+      "copy": 3,
+      "start_ms": 1509,
+      "settled_ms": 6435,
+      "probe": {
+        "healthy": true,
+        "took_ms": 6435,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 17055257279420551426,
+              "raft_term": 3,
+              "revision": 19,
+              "compact_revision": -1,
+              "hash": 1402780654
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 17055257279420551426,
+              "raft_term": 3,
+              "revision": 19,
+              "compact_revision": -1,
+              "hash": 1402780654
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 17055257279420551426,
+              "raft_term": 3,
+              "revision": 20,
+              "compact_revision": -1,
+              "hash": 1402780654
+            }
+          ],
+          "leader": 17055257279420551426,
+          "hash_at": 19,
+          "hash_agree": true
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"warn\",\"ts\":\"2026-12-21T21:59:53.285073Z\",\"caller\":\"rafthttp/stream.go:265\",\"msg\":\"closed TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream MsgApp v2\",\"local-member-id\":\"c938143a2f34c2dd\",\"remote-peer-id\":\"a11efa172f2015a0\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:59:53.285091Z\",\"caller\":\"rafthttp/stream.go:274\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream MsgApp v2\",\"local-member-id\":\"c938143a2f34c2dd\",\"remote-peer-id\":\"a11efa172f2015a0\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:59:53.947612Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[116001545] transaction\",\"detail\":\"{read_only:false; response_revision:18; number_of_response:1; }\",\"duration\":\"928.769694ms\",\"start\":\"2026-12-21T21:59:53.018763Z\",\"end\":\"2026-12-21T21:59:53.947532Z\",\"steps\":[\"trace[116001545] 'process raft request'  (duration: 928.499682ms)\"],\"step_count\":1}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:59:54.039647Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T21:59:53.018159Z\",\"time spent\":\"929.664274ms\",\"remote\":\"10.64.0.12:49976\",\"response type\":\"/etcdserverpb.KV/Txn\",\"request count\":1,\"request size\":12,\"response count\":0,\"response size\":38,\"request content\":\"compare:\u003ctarget:VALUE key:\\\"r1\\\" value_size:4 \u003e success:\u003crequest_put:\u003ckey:\\\"r1\\\" value_size:4 \u003e\u003e failure:\u003c\u003e\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:59:55.219792Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[171549936] transaction\",\"detail\":\"{read_only:false; response_revision:21; number_of_response:1; }\",\"duration\":\"153.226875ms\",\"start\":\"2026-12-21T21:59:55.066482Z\",\"end\":\"2026-12-21T21:59:55.219709Z\",\"steps\":[\"trace[171549936] 'process raft request'  (duration: 151.735157ms)\"],\"step_count\":1}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:59:56.173688Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[983322402] put\",\"detail\":\"{key:r3; req_size:10; response_revision:25; }\",\"duration\":\"109.085544ms\",\"start\":\"2026-12-21T21:59:56.064553Z\",\"end\":\"2026-12-21T21:59:56.173638Z\",\"steps\":[\"trace[983322402] 'process raft request'  (duration: 84.606016ms)\",\"trace[983322402] 'store kv pair into bolt db'  (duration: 24.410074ms)\"],\"step_count\":2}\n",
+        "n2: {\"level\":\"info\",\"ts\":\"2026-12-21T21:59:54.288630Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[294798916] linearizableReadLoop\",\"detail\":\"{readStateIndex:37; appliedIndex:34; }\",\"duration\":\"190.890816ms\",\"start\":\"2026-12-21T21:59:54.083933Z\",\"end\":\"2026-12-21T21:59:54.274824Z\",\"steps\":[\"trace[294798916] 'read index received'  (duration: 113.068696ms)\",\"trace[294798916] 'applied index is now lower than readState.Index'  (duration: 77.820438ms)\"],\"step_count\":2}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:59:54.346229Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"1.848243828s\",\"expected-duration\":\"100ms\",\"prefix\":\"read-only range \",\"request\":\"key:\\\"r0\\\" \",\"response\":\"range_response_count:1 size:24\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:59:54.346346Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1494605695] range\",\"detail\":\"{range_begin:r0; range_end:; response_count:1; response_revision:18; }\",\"duration\":\"1.848383746s\",\"start\":\"2026-12-21T21:59:52.497928Z\",\"end\":\"2026-12-21T21:59:54.346312Z\",\"steps\":[\"trace[1494605695] 'agreement among raft nodes before linearized reading'  (duration: 1.791456323s)\",\"trace[1494605695] 'range keys from in-memory index tree'  (duration: 52.392731ms)\"],\"step_count\":2}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:59:54.346381Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T21:59:52.497905Z\",\"time spent\":\"1.848464646s\",\"remote\":\"10.64.0.12:34794\",\"response type\":\"/etcdserverpb.KV/Range\",\"request count\":0,\"request size\":4,\"response count\":1,\"response size\":48,\"request content\":\"key:\\\"r0\\\" \"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:59:55.008032Z\",\"caller\":\"etcdserver/v3_server.go:897\",\"msg\":\"ignored out-of-date read index response; local node read indexes queueing up and waiting to be in sync with leader\",\"sent-request-id\":1558424256030766868,\"received-request-id\":1558424256030766867}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:59:55.443052Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[229429670] put\",\"detail\":\"{key:r1; req_size:10; response_revision:22; }\",\"duration\":\"203.020121ms\",\"start\":\"2026-12-21T21:59:55.239782Z\",\"end\":\"2026-12-21T21:59:55.442802Z\",\"steps\":[\"trace[229429670] 'process raft request'  (duration: 193.971297ms)\"],\"step_count\":1}\n",
+        "n3: {\"level\":\"warn\",\"ts\":\"2026-12-21T21:59:53.829078Z\",\"caller\":\"rafthttp/stream.go:265\",\"msg\":\"closed TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream MsgApp v2\",\"local-member-id\":\"ecb072220cc1d102\",\"remote-peer-id\":\"a11efa172f2015a0\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:59:53.829090Z\",\"caller\":\"rafthttp/stream.go:274\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream MsgApp v2\",\"local-member-id\":\"ecb072220cc1d102\",\"remote-peer-id\":\"a11efa172f2015a0\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:59:53.879693Z\",\"caller\":\"rafthttp/stream.go:249\",\"msg\":\"set message encoder\",\"from\":\"ecb072220cc1d102\",\"to\":\"a11efa172f2015a0\",\"stream-type\":\"stream Message\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:59:53.879779Z\",\"caller\":\"rafthttp/stream.go:265\",\"msg\":\"closed TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream Message\",\"local-member-id\":\"ecb072220cc1d102\",\"remote-peer-id\":\"a11efa172f2015a0\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:59:53.879791Z\",\"caller\":\"rafthttp/stream.go:274\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream Message\",\"local-member-id\":\"ecb072220cc1d102\",\"remote-peer-id\":\"a11efa172f2015a0\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:59:53.960485Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"118.910022ms\",\"expected-duration\":\"100ms\",\"prefix\":\"\",\"request\":\"header:\u003cID:14041557998171624475 \u003e txn:\u003ccompare:\u003ctarget:VALUE key:\\\"r1\\\" value_size:4 \u003e success:\u003crequest_put:\u003ckey:\\\"r1\\\" value_size:4 \u003e\u003e failure:\u003c\u003e\u003e\",\"response\":\"size:14\"}\n",
+        "addresses: n1=10.64.0.17 n2=10.64.0.7 n3=10.64.0.18 c=10.64.0.12",
+        "from n1: Name:\tn1\nAddress: 10.64.0.17\nName:\tn2\nAddress: 10.64.0.7\nName:\tn3\nAddress: 10.64.0.18\nName:\tc\nAddress: 10.64.0.12\n127.0.0.1 localhost\n::1 localhost\n127.0.0.1 scry90375-copy03-n1\n127.0.2.1 n1\n127.0.2.2 n2\n127.0.2.3 n3\n21:59:39.881982 relay up; eth0 has 10.64.0.3\n21:59:49.387130 eth0 changed from 10.64.0.3 to 10.64.0.17: closed 12 connections\n32\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (127.0.2.2): 56 data bytes\n64 bytes from 127.0.2.2: seq=0 ttl=64 time=32.320 ms\n"
+      ],
+      "pass": false,
+      "same_term": false
+    },
+    {
+      "copy": 4,
+      "start_ms": 1597,
+      "settled_ms": 2361,
+      "probe": {
+        "healthy": true,
+        "took_ms": 2361,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 15,
+              "compact_revision": -1,
+              "hash": 2991312183
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 15,
+              "compact_revision": -1,
+              "hash": 2991312183
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 15,
+              "compact_revision": -1,
+              "hash": 2991312183
+            }
+          ],
+          "leader": 14499361240451957469,
+          "hash_at": 15,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": true
+    },
+    {
+      "copy": 5,
+      "start_ms": 901,
+      "settled_ms": 5204,
+      "probe": {
+        "healthy": true,
+        "took_ms": 5204,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 11609991866889541024,
+              "raft_term": 3,
+              "revision": 16,
+              "compact_revision": -1,
+              "hash": 1814284510
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 11609991866889541024,
+              "raft_term": 3,
+              "revision": 16,
+              "compact_revision": -1,
+              "hash": 1814284510
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 11609991866889541024,
+              "raft_term": 3,
+              "revision": 18,
+              "compact_revision": -1,
+              "hash": 1814284510
+            }
+          ],
+          "leader": 11609991866889541024,
+          "hash_at": 16,
+          "hash_agree": true
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"info\",\"ts\":\"2026-12-21T21:59:57.019079Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1833284939] put\",\"detail\":\"{key:r1; req_size:10; response_revision:18; }\",\"duration\":\"530.608347ms\",\"start\":\"2026-12-21T21:59:56.488420Z\",\"end\":\"2026-12-21T21:59:57.019028Z\",\"steps\":[\"trace[1833284939] 'process raft request'  (duration: 481.706597ms)\",\"trace[1833284939] 'get key's previous created_revision and leaseID'  (duration: 48.761982ms)\"],\"step_count\":2}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:59:57.019210Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T21:59:56.488360Z\",\"time spent\":\"530.819ms\",\"remote\":\"10.64.0.24:59814\",\"response type\":\"/etcdserverpb.KV/Put\",\"request count\":1,\"request size\":10,\"response count\":0,\"response size\":28,\"request content\":\"key:\\\"r1\\\" value_size:4 \"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:59:57.401797Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[2117545602] linearizableReadLoop\",\"detail\":\"{readStateIndex:37; appliedIndex:38; }\",\"duration\":\"171.674645ms\",\"start\":\"2026-12-21T21:59:57.225139Z\",\"end\":\"2026-12-21T21:59:57.396814Z\",\"steps\":[\"trace[2117545602] 'read index received'  (duration: 171.669728ms)\",\"trace[2117545602] 'applied index is now lower than readState.Index'  (duration: 3.315µs)\"],\"step_count\":2}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:59:57.414497Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"180.108605ms\",\"expected-duration\":\"100ms\",\"prefix\":\"read-only range \",\"request\":\"key:\\\"r1\\\" \",\"response\":\"range_response_count:1 size:24\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:59:57.414720Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[116001545] range\",\"detail\":\"{range_begin:r1; range_end:; response_count:1; response_revision:18; }\",\"duration\":\"189.523974ms\",\"start\":\"2026-12-21T21:59:57.225092Z\",\"end\":\"2026-12-21T21:59:57.414615Z\",\"steps\":[\"trace[116001545] 'agreement among raft nodes before linearized reading'  (duration: 179.759666ms)\"],\"step_count\":1}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:59:58.424863Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[171549936] range\",\"detail\":\"{range_begin:r2; range_end:; response_count:1; response_revision:20; }\",\"duration\":\"122.591716ms\",\"start\":\"2026-12-21T21:59:58.302218Z\",\"end\":\"2026-12-21T21:59:58.424810Z\",\"steps\":[\"trace[171549936] 'agreement among raft nodes before linearized reading'  (duration: 122.112593ms)\"],\"step_count\":1}\n",
+        "n2: {\"level\":\"info\",\"ts\":\"2026-12-21T21:59:59.012175Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1455595277] range\",\"detail\":\"{range_begin:r1; range_end:; response_count:1; response_revision:21; }\",\"duration\":\"274.113437ms\",\"start\":\"2026-12-21T21:59:58.738017Z\",\"end\":\"2026-12-21T21:59:59.012130Z\",\"steps\":[\"trace[1455595277] 'agreement among raft nodes before linearized reading'  (duration: 119.649702ms)\",\"trace[1455595277] 'range keys from in-memory index tree'  (duration: 126.532865ms)\",\"trace[1455595277] 'range keys from bolt db'  (duration: 27.705374ms)\"],\"step_count\":3}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:59:59.832474Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"ecb072220cc1d102\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"260.982964ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:59:59.832573Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"c938143a2f34c2dd\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"261.109022ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:00.060922Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"160.514631ms\",\"expected-duration\":\"100ms\",\"prefix\":\"\",\"request\":\"header:\u003cID:14041557998171624475 \u003e txn:\u003ccompare:\u003ctarget:VALUE key:\\\"r1\\\" value_size:4 \u003e success:\u003crequest_put:\u003ckey:\\\"r1\\\" value_size:4 \u003e\u003e failure:\u003c\u003e\u003e\",\"response\":\"size:14\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:00.070570Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[633235306] put\",\"detail\":\"{key:r1; req_size:10; response_revision:24; }\",\"duration\":\"613.431053ms\",\"start\":\"2026-12-21T21:59:59.457077Z\",\"end\":\"2026-12-21T22:00:00.070509Z\",\"steps\":[\"trace[633235306] 'process raft request'  (duration: 613.0727ms)\"],\"step_count\":1}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:00.070709Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T21:59:59.457057Z\",\"time spent\":\"613.622987ms\",\"remote\":\"10.64.0.24:42536\",\"response type\":\"/etcdserverpb.KV/Put\",\"request count\":1,\"request size\":10,\"response count\":0,\"response size\":28,\"request content\":\"key:\\\"r1\\\" value_size:4 \"}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T21:59:55.602588Z\",\"caller\":\"rafthttp/stream.go:249\",\"msg\":\"set message encoder\",\"from\":\"ecb072220cc1d102\",\"to\":\"c938143a2f34c2dd\",\"stream-type\":\"stream MsgApp v2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:59:55.602840Z\",\"caller\":\"rafthttp/stream.go:265\",\"msg\":\"closed TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream MsgApp v2\",\"local-member-id\":\"ecb072220cc1d102\",\"remote-peer-id\":\"c938143a2f34c2dd\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:59:55.602854Z\",\"caller\":\"rafthttp/stream.go:274\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream MsgApp v2\",\"local-member-id\":\"ecb072220cc1d102\",\"remote-peer-id\":\"c938143a2f34c2dd\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:59:56.076653Z\",\"caller\":\"rafthttp/stream.go:249\",\"msg\":\"set message encoder\",\"from\":\"ecb072220cc1d102\",\"to\":\"c938143a2f34c2dd\",\"stream-type\":\"stream Message\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T21:59:56.077021Z\",\"caller\":\"rafthttp/stream.go:265\",\"msg\":\"closed TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream Message\",\"local-member-id\":\"ecb072220cc1d102\",\"remote-peer-id\":\"c938143a2f34c2dd\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T21:59:56.077038Z\",\"caller\":\"rafthttp/stream.go:274\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream Message\",\"local-member-id\":\"ecb072220cc1d102\",\"remote-peer-id\":\"c938143a2f34c2dd\"}\n",
+        "addresses: n1=10.64.0.23 n2=10.64.0.25 n3=10.64.0.22 c=10.64.0.24",
+        "from n1: Name:\tn1\nAddress: 10.64.0.23\nName:\tn2\nAddress: 10.64.0.25\nName:\tn3\nAddress: 10.64.0.22\nName:\tc\nAddress: 10.64.0.24\n127.0.0.1 localhost\n::1 localhost\n127.0.0.1 scry90375-copy05-n1\n127.0.2.1 n1\n127.0.2.2 n2\n127.0.2.3 n3\n21:59:39.881982 relay up; eth0 has 10.64.0.3\n21:59:54.559872 eth0 changed from 10.64.0.3 to 10.64.0.23: closed 12 connections\n36\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (127.0.2.2): 56 data bytes\n64 bytes from 127.0.2.2: seq=0 ttl=64 time=40.431 ms\n"
+      ],
+      "pass": false,
+      "same_term": false
+    },
+    {
+      "copy": 6,
+      "start_ms": 1147,
+      "settled_ms": 1445,
+      "probe": {
+        "healthy": true,
+        "took_ms": 1445,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 15,
+              "compact_revision": -1,
+              "hash": 2991312183
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 15,
+              "compact_revision": -1,
+              "hash": 2991312183
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 15,
+              "compact_revision": -1,
+              "hash": 2991312183
+            }
+          ],
+          "leader": 14499361240451957469,
+          "hash_at": 15,
+          "hash_agree": true
+        }
+      },
+      "pass": true,
+      "same_term": true
+    },
+    {
+      "copy": 7,
+      "start_ms": 1075,
+      "settled_ms": 14385,
+      "probe": {
+        "healthy": false,
+        "took_ms": 14385,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 0,
+              "leader": 0,
+              "raft_term": 0,
+              "revision": 0,
+              "compact_revision": 0,
+              "hash": 0,
+              "error": "context deadline exceeded"
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 11609991866889541024,
+              "raft_term": 3,
+              "revision": 27,
+              "compact_revision": 0,
+              "hash": 0,
+              "error": "hashkv: context deadline exceeded"
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 11609991866889541024,
+              "raft_term": 3,
+              "revision": 28,
+              "compact_revision": -1,
+              "hash": 273063471
+            }
+          ],
+          "leader": 0,
+          "hash_at": 27,
+          "hash_agree": false
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"info\",\"ts\":\"2026-12-21T22:00:13.155752Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[166868086] put\",\"detail\":\"{key:r3; req_size:10; response_revision:34; }\",\"duration\":\"121.871935ms\",\"start\":\"2026-12-21T22:00:13.033860Z\",\"end\":\"2026-12-21T22:00:13.155732Z\",\"steps\":[\"trace[166868086] 'process raft request'  (duration: 68.237489ms)\",\"trace[166868086] 'store kv pair into bolt db'  (duration: 38.512112ms)\"],\"step_count\":2}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:13.791705Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1928174252] put\",\"detail\":\"{key:r3; req_size:10; response_revision:36; }\",\"duration\":\"242.63986ms\",\"start\":\"2026-12-21T22:00:13.549046Z\",\"end\":\"2026-12-21T22:00:13.791685Z\",\"steps\":[\"trace[1928174252] 'process raft request'  (duration: 242.504489ms)\"],\"step_count\":1}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:15.787091Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"119.994614ms\",\"expected-duration\":\"100ms\",\"prefix\":\"\",\"request\":\"header:\u003cID:14041557998171624489 \u003e txn:\u003ccompare:\u003ctarget:VALUE key:\\\"r2\\\" value_size:4 \u003e success:\u003crequest_put:\u003ckey:\\\"r2\\\" value_size:4 \u003e\u003e failure:\u003c\u003e\u003e\",\"response\":\"size:4\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:15.923139Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1904866712] transaction\",\"detail\":\"{read_only:false; number_of_response:0; response_revision:37; }\",\"duration\":\"1.278474494s\",\"start\":\"2026-12-21T22:00:14.644508Z\",\"end\":\"2026-12-21T22:00:15.922983Z\",\"steps\":[\"trace[1904866712] 'process raft request'  (duration: 494.218781ms)\",\"trace[1904866712] 'compare'  (duration: 119.926232ms)\"],\"step_count\":2}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:15.923281Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T22:00:14.644484Z\",\"time spent\":\"1.278745046s\",\"remote\":\"10.64.0.31:42260\",\"response type\":\"/etcdserverpb.KV/Txn\",\"request count\":0,\"request size\":0,\"response count\":0,\"response size\":28,\"request content\":\"compare:\u003ctarget:VALUE key:\\\"r2\\\" value_size:4 \u003e success:\u003crequest_put:\u003ckey:\\\"r2\\\" value_size:4 \u003e\u003e failure:\u003c\u003e\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:15.923795Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"136.600164ms\",\"expected-duration\":\"100ms\",\"prefix\":\"\",\"request\":\"header:\u003cID:1558424256030766896 \u003e put:\u003ckey:\\\"r3\\\" value_size:4 \u003e\",\"response\":\"size:4\"}\n",
+        "n2: {\"level\":\"info\",\"ts\":\"2026-12-21T22:00:10.880593Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[633235306] linearizableReadLoop\",\"detail\":\"{readStateIndex:49; appliedIndex:49; }\",\"duration\":\"118.729553ms\",\"start\":\"2026-12-21T22:00:10.761824Z\",\"end\":\"2026-12-21T22:00:10.880553Z\",\"steps\":[\"trace[633235306] 'read index received'  (duration: 118.724035ms)\",\"trace[633235306] 'applied index is now lower than readState.Index'  (duration: 4.597µs)\"],\"step_count\":2}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:10.880935Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"119.092333ms\",\"expected-duration\":\"100ms\",\"prefix\":\"read-only range \",\"request\":\"key:\\\"r1\\\" \",\"response\":\"range_response_count:1 size:24\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:10.881025Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1832588601] range\",\"detail\":\"{range_begin:r1; range_end:; response_count:1; response_revision:27; }\",\"duration\":\"119.183529ms\",\"start\":\"2026-12-21T22:00:10.761778Z\",\"end\":\"2026-12-21T22:00:10.880962Z\",\"steps\":[\"trace[1832588601] 'agreement among raft nodes before linearized reading'  (duration: 118.913467ms)\"],\"step_count\":1}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:11.616044Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[2043754333] transaction\",\"detail\":\"{read_only:false; number_of_response:0; response_revision:28; }\",\"duration\":\"108.20137ms\",\"start\":\"2026-12-21T22:00:11.507732Z\",\"end\":\"2026-12-21T22:00:11.615934Z\",\"steps\":[\"trace[2043754333] 'process raft request'  (duration: 67.217513ms)\"],\"step_count\":1}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:16.910059Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"160.236979ms\",\"expected-duration\":\"100ms\",\"prefix\":\"read-only range \",\"request\":\"key:\\\"r2\\\" \",\"response\":\"range_response_count:1 size:24\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:16.910469Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1507280653] range\",\"detail\":\"{range_begin:r2; range_end:; response_count:1; response_revision:41; }\",\"duration\":\"160.390607ms\",\"start\":\"2026-12-21T22:00:16.749745Z\",\"end\":\"2026-12-21T22:00:16.910136Z\",\"steps\":[\"trace[1507280653] 'agreement among raft nodes before linearized reading'  (duration: 56.220672ms)\",\"trace[1507280653] 'range keys from in-memory index tree'  (duration: 103.956098ms)\"],\"step_count\":2}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T22:00:03.695957Z\",\"caller\":\"rafthttp/stream.go:274\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream MsgApp v2\",\"local-member-id\":\"ecb072220cc1d102\",\"remote-peer-id\":\"c938143a2f34c2dd\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:04.463735Z\",\"caller\":\"rafthttp/stream.go:249\",\"msg\":\"set message encoder\",\"from\":\"ecb072220cc1d102\",\"to\":\"c938143a2f34c2dd\",\"stream-type\":\"stream Message\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:04.475049Z\",\"caller\":\"rafthttp/stream.go:265\",\"msg\":\"closed TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream Message\",\"local-member-id\":\"ecb072220cc1d102\",\"remote-peer-id\":\"c938143a2f34c2dd\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:04.475210Z\",\"caller\":\"rafthttp/stream.go:274\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream Message\",\"local-member-id\":\"ecb072220cc1d102\",\"remote-peer-id\":\"c938143a2f34c2dd\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:05.339411Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 [logterm: 3, index: 36, vote: a11efa172f2015a0] ignored MsgPreVote from c938143a2f34c2dd [logterm: 3, index: 36] at term 3: lease is not expired (remaining ticks: 7)\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:11.031014Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"289.838167ms\",\"expected-duration\":\"100ms\",\"prefix\":\"\",\"request\":\"header:\u003cID:1558424256030766884 \u003e txn:\u003ccompare:\u003ctarget:VALUE key:\\\"r2\\\" \u003e success:\u003crequest_put:\u003ckey:\\\"r2\\\" value_size:4 \u003e\u003e failure:\u003c\u003e\u003e\",\"response\":\"size:4\"}\n",
+        "addresses: n1=10.64.0.32 n2=10.64.0.30 n3=10.64.0.33 c=10.64.0.31",
+        "from n1: Name:\tn1\nAddress: 10.64.0.32\nName:\tn2\nAddress: 10.64.0.30\nName:\tn3\nAddress: 10.64.0.33\nName:\tc\nAddress: 10.64.0.31\n127.0.0.1 localhost\n::1 localhost\n127.0.0.1 scry90375-copy07-n1\n127.0.2.1 n1\n127.0.2.2 n2\n127.0.2.3 n3\n21:59:39.881982 relay up; eth0 has 10.64.0.3\n21:59:58.807953 eth0 changed from 10.64.0.3 to 10.64.0.32: closed 12 connections\n29\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (127.0.2.2): 56 data bytes\n64 bytes from 127.0.2.2: seq=0 ttl=64 time=142.684 ms\n"
+      ],
+      "pass": false,
+      "same_term": false
+    },
+    {
+      "copy": 8,
+      "start_ms": 2199,
+      "settled_ms": 9819,
+      "probe": {
+        "healthy": true,
+        "took_ms": 9819,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 17055257279420551426,
+              "raft_term": 3,
+              "revision": 19,
+              "compact_revision": -1,
+              "hash": 2972303306
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 17055257279420551426,
+              "raft_term": 3,
+              "revision": 19,
+              "compact_revision": -1,
+              "hash": 2972303306
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 17055257279420551426,
+              "raft_term": 3,
+              "revision": 19,
+              "compact_revision": -1,
+              "hash": 2972303306
+            }
+          ],
+          "leader": 17055257279420551426,
+          "hash_at": 19,
+          "hash_agree": true
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:13.649746Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"112.124723ms\",\"expected-duration\":\"100ms\",\"prefix\":\"read-only range \",\"request\":\"key:\\\"r2\\\" \",\"response\":\"range_response_count:1 size:24\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:13.649773Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[2124439269] range\",\"detail\":\"{range_begin:r2; range_end:; response_count:1; response_revision:19; }\",\"duration\":\"112.202509ms\",\"start\":\"2026-12-21T22:00:13.537563Z\",\"end\":\"2026-12-21T22:00:13.649765Z\",\"steps\":[\"trace[2124439269] 'agreement among raft nodes before linearized reading'  (duration: 112.117753ms)\"],\"step_count\":1}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:14.067727Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"134.962765ms\",\"expected-duration\":\"100ms\",\"prefix\":\"\",\"request\":\"header:\u003cID:1558424256030766874 \u003e put:\u003ckey:\\\"r0\\\" value_size:4 \u003e\",\"response\":\"size:4\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:14.355113Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1239132302] transaction\",\"detail\":\"{read_only:false; response_revision:21; number_of_response:1; }\",\"duration\":\"222.313858ms\",\"start\":\"2026-12-21T22:00:14.132675Z\",\"end\":\"2026-12-21T22:00:14.354989Z\",\"steps\":[\"trace[1239132302] 'process raft request'  (duration: 220.657585ms)\"],\"step_count\":1}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:14.927561Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[652465402] put\",\"detail\":\"{key:r2; req_size:10; response_revision:22; }\",\"duration\":\"204.864197ms\",\"start\":\"2026-12-21T22:00:14.722663Z\",\"end\":\"2026-12-21T22:00:14.927527Z\",\"steps\":[\"trace[652465402] 'process raft request'  (duration: 112.333998ms)\",\"trace[652465402] 'store kv pair into bolt db'  (duration: 92.445402ms)\"],\"step_count\":2}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:15.169337Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T22:00:14.722644Z\",\"time spent\":\"446.648851ms\",\"remote\":\"10.64.0.37:48274\",\"response type\":\"/etcdserverpb.KV/Put\",\"request count\":1,\"request size\":10,\"response count\":0,\"response size\":28,\"request content\":\"key:\\\"r2\\\" value_size:4 \"}\n",
+        "n2: {\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:15.151567Z\",\"caller\":\"etcdserver/v3_server.go:897\",\"msg\":\"ignored out-of-date read index response; local node read indexes queueing up and waiting to be in sync with leader\",\"sent-request-id\":1558424256030766871,\"received-request-id\":1558424256030766869}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:15.437432Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1337769381] linearizableReadLoop\",\"detail\":\"{readStateIndex:40; appliedIndex:40; }\",\"duration\":\"309.759997ms\",\"start\":\"2026-12-21T22:00:15.127626Z\",\"end\":\"2026-12-21T22:00:15.437386Z\",\"steps\":[\"trace[1337769381] 'read index received'  (duration: 309.754148ms)\",\"trace[1337769381] 'applied index is now lower than readState.Index'  (duration: 4.757µs)\"],\"step_count\":2}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:15.438227Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"132.289916ms\",\"expected-duration\":\"100ms\",\"prefix\":\"\",\"request\":\"header:\u003cID:14041557998171624475 \u003e txn:\u003ccompare:\u003ctarget:VALUE key:\\\"r1\\\" value_size:4 \u003e success:\u003crequest_put:\u003ckey:\\\"r1\\\" value_size:4 \u003e\u003e failure:\u003c\u003e\u003e\",\"response\":\"size:14\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:15.456782Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"329.021417ms\",\"expected-duration\":\"100ms\",\"prefix\":\"read-only range \",\"request\":\"key:\\\"r1\\\" \",\"response\":\"range_response_count:1 size:24\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:15.464383Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[2029223827] range\",\"detail\":\"{range_begin:r1; range_end:; response_count:1; response_revision:21; }\",\"duration\":\"336.773733ms\",\"start\":\"2026-12-21T22:00:15.127580Z\",\"end\":\"2026-12-21T22:00:15.464354Z\",\"steps\":[\"trace[2029223827] 'agreement among raft nodes before linearized reading'  (duration: 309.944782ms)\",\"trace[2029223827] 'range keys from in-memory index tree'  (duration: 18.518915ms)\"],\"step_count\":2}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:15.475079Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T22:00:15.127504Z\",\"time spent\":\"347.2235ms\",\"remote\":\"10.64.0.37:40394\",\"response type\":\"/etcdserverpb.KV/Range\",\"request count\":0,\"request size\":4,\"response count\":1,\"response size\":48,\"request content\":\"key:\\\"r1\\\" \"}\n",
+        "n3: {\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:11.593811Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"c938143a2f34c2dd\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"7.407464ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:11.593930Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"a11efa172f2015a0\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"7.546531ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:11.881029Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"648.859529ms\",\"expected-duration\":\"100ms\",\"prefix\":\"\",\"request\":\"header:\u003cID:1558424256030766870 \u003e put:\u003ckey:\\\"r3\\\" value_size:4 \u003e\",\"response\":\"size:4\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:13.432831Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"105.413174ms\",\"expected-duration\":\"100ms\",\"prefix\":\"\",\"request\":\"header:\u003cID:14041557998171624472 \u003e put:\u003ckey:\\\"r1\\\" value_size:4 \u003e\",\"response\":\"size:4\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:14.062236Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"c938143a2f34c2dd\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"36.163801ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:14.083573Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"a11efa172f2015a0\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"57.527626ms\"}\n",
+        "addresses: n1=10.64.0.34 n2=10.64.0.35 n3=10.64.0.36 c=10.64.0.37",
+        "from n1: Name:\tn1\nAddress: 10.64.0.34\nName:\tn2\nAddress: 10.64.0.35\nName:\tn3\nAddress: 10.64.0.36\nName:\tc\nAddress: 10.64.0.37\n127.0.0.1 localhost\n::1 localhost\n127.0.0.1 scry90375-copy08-n1\n127.0.2.1 n1\n127.0.2.2 n2\n127.0.2.3 n3\n21:59:39.881982 relay up; eth0 has 10.64.0.3\n22:00:04.510782 eth0 changed from 10.64.0.3 to 10.64.0.34: closed 12 connections\n32\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (127.0.2.2): 56 data bytes\n64 bytes from 127.0.2.2: seq=0 ttl=64 time=50.357 ms\n"
+      ],
+      "pass": false,
+      "same_term": false
+    },
+    {
+      "copy": 9,
+      "start_ms": 2104,
+      "settled_ms": 8914,
+      "probe": {
+        "healthy": true,
+        "took_ms": 8914,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 23,
+              "compact_revision": -1,
+              "hash": 4292482263
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 24,
+              "compact_revision": -1,
+              "hash": 4292482263
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 14499361240451957469,
+              "raft_term": 2,
+              "revision": 24,
+              "compact_revision": -1,
+              "hash": 4292482263
+            }
+          ],
+          "leader": 14499361240451957469,
+          "hash_at": 23,
+          "hash_agree": true
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"info\",\"ts\":\"2026-12-21T22:00:11.532392Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[171549936] transaction\",\"detail\":\"{read_only:false; number_of_response:0; response_revision:19; }\",\"duration\":\"106.973865ms\",\"start\":\"2026-12-21T22:00:11.425335Z\",\"end\":\"2026-12-21T22:00:11.532309Z\",\"steps\":[\"trace[171549936] 'process raft request'  (duration: 82.283554ms)\"],\"step_count\":1}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:12.750828Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[983322402] transaction\",\"detail\":\"{read_only:false; response_revision:21; number_of_response:1; }\",\"duration\":\"156.884004ms\",\"start\":\"2026-12-21T22:00:12.593920Z\",\"end\":\"2026-12-21T22:00:12.750804Z\",\"steps\":[\"trace[983322402] 'process raft request'  (duration: 117.203595ms)\",\"trace[983322402] 'store kv pair into bolt db' {req_type:put; key:r1; req_size:10; } (duration: 39.585618ms)\"],\"step_count\":2}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:13.216122Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[191590090] put\",\"detail\":\"{key:r0; req_size:10; response_revision:23; }\",\"duration\":\"150.367405ms\",\"start\":\"2026-12-21T22:00:13.065732Z\",\"end\":\"2026-12-21T22:00:13.216100Z\",\"steps\":[\"trace[191590090] 'process raft request'  (duration: 64.663626ms)\",\"trace[191590090] 'store kv pair into bolt db'  (duration: 67.777725ms)\"],\"step_count\":2}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:15.305253Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[2124439269] linearizableReadLoop\",\"detail\":\"{readStateIndex:49; appliedIndex:49; }\",\"duration\":\"151.759575ms\",\"start\":\"2026-12-21T22:00:15.153465Z\",\"end\":\"2026-12-21T22:00:15.305224Z\",\"steps\":[\"trace[2124439269] 'read index received'  (duration: 151.755178ms)\",\"trace[2124439269] 'applied index is now lower than readState.Index'  (duration: 3.485µs)\"],\"step_count\":2}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:15.366692Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"213.229922ms\",\"expected-duration\":\"100ms\",\"prefix\":\"read-only range \",\"request\":\"key:\\\"r1\\\" \",\"response\":\"range_response_count:1 size:24\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:15.366765Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1239132302] range\",\"detail\":\"{range_begin:r1; range_end:; response_count:1; response_revision:27; }\",\"duration\":\"213.378131ms\",\"start\":\"2026-12-21T22:00:15.153370Z\",\"end\":\"2026-12-21T22:00:15.366748Z\",\"steps\":[\"trace[1239132302] 'agreement among raft nodes before linearized reading'  (duration: 151.998499ms)\",\"trace[1239132302] 'range keys from in-memory index tree'  (duration: 61.26986ms)\"],\"step_count\":2}\n",
+        "n2: {\"level\":\"info\",\"ts\":\"2026-12-21T22:00:16.510517Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1507280653] range\",\"detail\":\"{range_begin:r3; range_end:; response_count:1; response_revision:27; }\",\"duration\":\"132.994253ms\",\"start\":\"2026-12-21T22:00:16.361031Z\",\"end\":\"2026-12-21T22:00:16.494025Z\",\"steps\":[\"trace[1507280653] 'agreement among raft nodes before linearized reading'  (duration: 132.626627ms)\"],\"step_count\":1}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:17.054670Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1337769381] put\",\"detail\":\"{key:r3; req_size:10; response_revision:29; }\",\"duration\":\"283.746089ms\",\"start\":\"2026-12-21T22:00:16.769875Z\",\"end\":\"2026-12-21T22:00:17.053621Z\",\"steps\":[\"trace[1337769381] 'process raft request'  (duration: 283.023695ms)\"],\"step_count\":1}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:17.098750Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T22:00:16.769859Z\",\"time spent\":\"328.850772ms\",\"remote\":\"10.64.0.41:45720\",\"response type\":\"/etcdserverpb.KV/Put\",\"request count\":1,\"request size\":10,\"response count\":0,\"response size\":28,\"request content\":\"key:\\\"r3\\\" value_size:4 \"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:17.495608Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[2029223827] transaction\",\"detail\":\"{read_only:false; number_of_response:0; response_revision:30; }\",\"duration\":\"110.257407ms\",\"start\":\"2026-12-21T22:00:17.385333Z\",\"end\":\"2026-12-21T22:00:17.495590Z\",\"steps\":[\"trace[2029223827] 'process raft request'  (duration: 110.144649ms)\"],\"step_count\":1}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:18.358251Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1873965101] put\",\"detail\":\"{key:r0; req_size:10; response_revision:32; }\",\"duration\":\"428.452531ms\",\"start\":\"2026-12-21T22:00:17.929783Z\",\"end\":\"2026-12-21T22:00:18.358235Z\",\"steps\":[\"trace[1873965101] 'process raft request'  (duration: 426.992871ms)\"],\"step_count\":1}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:18.358361Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T22:00:17.929763Z\",\"time spent\":\"428.569194ms\",\"remote\":\"10.64.0.41:45720\",\"response type\":\"/etcdserverpb.KV/Put\",\"request count\":1,\"request size\":10,\"response count\":0,\"response size\":28,\"request content\":\"key:\\\"r0\\\" value_size:4 \"}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T22:00:07.104178Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"raft.node: ecb072220cc1d102 elected leader c938143a2f34c2dd at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:08.375070Z\",\"caller\":\"rafthttp/stream.go:249\",\"msg\":\"set message encoder\",\"from\":\"ecb072220cc1d102\",\"to\":\"c938143a2f34c2dd\",\"stream-type\":\"stream MsgApp v2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:08.375159Z\",\"caller\":\"rafthttp/stream.go:265\",\"msg\":\"closed TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream MsgApp v2\",\"local-member-id\":\"ecb072220cc1d102\",\"remote-peer-id\":\"c938143a2f34c2dd\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:08.375170Z\",\"caller\":\"rafthttp/stream.go:274\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream MsgApp v2\",\"local-member-id\":\"ecb072220cc1d102\",\"remote-peer-id\":\"c938143a2f34c2dd\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:09.059737Z\",\"caller\":\"rafthttp/probing_status.go:82\",\"msg\":\"prober found high clock drift\",\"round-tripper-name\":\"ROUND_TRIPPER_RAFT_MESSAGE\",\"remote-peer-id\":\"c938143a2f34c2dd\",\"clock-drift\":\"1.494027171s\",\"rtt\":\"700.230384ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:14.541391Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"394.031037ms\",\"expected-duration\":\"100ms\",\"prefix\":\"\",\"request\":\"header:\u003cID:14041557998171624478 \u003e txn:\u003ccompare:\u003ctarget:VALUE key:\\\"r1\\\" value_size:4 \u003e success:\u003crequest_put:\u003ckey:\\\"r1\\\" value_size:4 \u003e\u003e failure:\u003c\u003e\u003e\",\"response\":\"size:14\"}\n",
+        "addresses: n1=10.64.0.38 n2=10.64.0.40 n3=10.64.0.39 c=10.64.0.41",
+        "from n1: Name:\tn1\nAddress: 10.64.0.38\nName:\tn2\nAddress: 10.64.0.40\nName:\tn3\nAddress: 10.64.0.39\nName:\tc\nAddress: 10.64.0.41\n127.0.0.1 localhost\n::1 localhost\n127.0.0.1 scry90375-copy09-n1\n127.0.2.1 n1\n127.0.2.2 n2\n127.0.2.3 n3\n21:59:39.881982 relay up; eth0 has 10.64.0.3\n22:00:05.736022 eth0 changed from 10.64.0.3 to 10.64.0.38: closed 12 connections\n38\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (127.0.2.2): 56 data bytes\n64 bytes from 127.0.2.2: seq=0 ttl=64 time=54.306 ms\n"
+      ],
+      "pass": false,
+      "same_term": true
+    },
+    {
+      "copy": 10,
+      "start_ms": 1786,
+      "settled_ms": 5945,
+      "probe": {
+        "healthy": true,
+        "took_ms": 5945,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 11609991866889541024,
+              "raft_term": 3,
+              "revision": 18,
+              "compact_revision": -1,
+              "hash": 2959218662
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 11609991866889541024,
+              "raft_term": 3,
+              "revision": 20,
+              "compact_revision": -1,
+              "hash": 2959218662
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 11609991866889541024,
+              "raft_term": 3,
+              "revision": 20,
+              "compact_revision": -1,
+              "hash": 2959218662
+            }
+          ],
+          "leader": 11609991866889541024,
+          "hash_at": 18,
+          "hash_agree": true
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"info\",\"ts\":\"2026-12-21T22:00:16.197754Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[652465402] transaction\",\"detail\":\"{read_only:false; response_revision:22; number_of_response:1; }\",\"duration\":\"139.163035ms\",\"start\":\"2026-12-21T22:00:16.058534Z\",\"end\":\"2026-12-21T22:00:16.197697Z\",\"steps\":[\"trace[652465402] 'process raft request'  (duration: 135.741998ms)\"],\"step_count\":1}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:16.906266Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[166868086] put\",\"detail\":\"{key:r2; req_size:10; response_revision:24; }\",\"duration\":\"417.895539ms\",\"start\":\"2026-12-21T22:00:16.488349Z\",\"end\":\"2026-12-21T22:00:16.906245Z\",\"steps\":[\"trace[166868086] 'process raft request'  (duration: 383.857229ms)\"],\"step_count\":1}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:16.924121Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T22:00:16.488331Z\",\"time spent\":\"435.753902ms\",\"remote\":\"10.64.0.45:51538\",\"response type\":\"/etcdserverpb.KV/Put\",\"request count\":1,\"request size\":10,\"response count\":0,\"response size\":28,\"request content\":\"key:\\\"r2\\\" value_size:4 \"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:17.440017Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1928174252] linearizableReadLoop\",\"detail\":\"{readStateIndex:45; appliedIndex:44; }\",\"duration\":\"107.382021ms\",\"start\":\"2026-12-21T22:00:17.332599Z\",\"end\":\"2026-12-21T22:00:17.439981Z\",\"steps\":[\"trace[1928174252] 'read index received'  (duration: 48.675303ms)\",\"trace[1928174252] 'applied index is now lower than readState.Index'  (duration: 58.705416ms)\"],\"step_count\":2}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:17.467556Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"134.793669ms\",\"expected-duration\":\"100ms\",\"prefix\":\"read-only range \",\"request\":\"key:\\\"r3\\\" \",\"response\":\"range_response_count:1 size:24\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:17.467722Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1904866712] range\",\"detail\":\"{range_begin:r3; range_end:; response_count:1; response_revision:25; }\",\"duration\":\"135.086194ms\",\"start\":\"2026-12-21T22:00:17.332594Z\",\"end\":\"2026-12-21T22:00:17.467680Z\",\"steps\":[\"trace[1904866712] 'agreement among raft nodes before linearized reading'  (duration: 107.500047ms)\",\"trace[1904866712] 'range keys from bolt db'  (duration: 26.821971ms)\"],\"step_count\":2}\n",
+        "n2: {\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:15.353333Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"c938143a2f34c2dd\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"612.440399ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:16.928699Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"100.690728ms\",\"expected-duration\":\"100ms\",\"prefix\":\"read-only range \",\"request\":\"key:\\\"r3\\\" \",\"response\":\"range_response_count:1 size:24\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:16.952737Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[633235306] range\",\"detail\":\"{range_begin:r3; range_end:; response_count:1; response_revision:24; }\",\"duration\":\"121.086984ms\",\"start\":\"2026-12-21T22:00:16.809833Z\",\"end\":\"2026-12-21T22:00:16.930920Z\",\"steps\":[\"trace[633235306] 'agreement among raft nodes before linearized reading'  (duration: 85.489821ms)\"],\"step_count\":1}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:18.497942Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1832588601] put\",\"detail\":\"{key:r0; req_size:10; response_revision:26; }\",\"duration\":\"358.222824ms\",\"start\":\"2026-12-21T22:00:18.139689Z\",\"end\":\"2026-12-21T22:00:18.497912Z\",\"steps\":[\"trace[1832588601] 'process raft request'  (duration: 268.939323ms)\",\"trace[1832588601] 'store kv pair into bolt db'  (duration: 37.747505ms)\"],\"step_count\":2}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:18.666443Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"ecb072220cc1d102\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"57.849174ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:18.666509Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"c938143a2f34c2dd\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"57.922613ms\"}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T22:00:12.362672Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 [logterm: 2, index: 33] sent MsgPreVote request to a11efa172f2015a0 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:12.362707Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 [logterm: 2, index: 33] sent MsgPreVote request to c938143a2f34c2dd at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:12.366872Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 [term: 2] received a MsgVote message with higher term from a11efa172f2015a0 [term: 3]\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:12.369908Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 became follower at term 3\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:12.370065Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 [logterm: 2, index: 33, vote: 0] cast MsgVote for a11efa172f2015a0 [logterm: 2, index: 33] at term 3\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:12.370672Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"raft.node: ecb072220cc1d102 elected leader a11efa172f2015a0 at term 3\"}\n",
+        "addresses: n1=10.64.0.43 n2=10.64.0.44 n3=10.64.0.42 c=10.64.0.45",
+        "from n1: Name:\tn1\nAddress: 10.64.0.43\nName:\tn2\nAddress: 10.64.0.44\nName:\tn3\nAddress: 10.64.0.42\nName:\tc\nAddress: 10.64.0.45\n127.0.0.1 localhost\n::1 localhost\n127.0.0.1 scry90375-copy10-n1\n127.0.2.1 n1\n127.0.2.2 n2\n127.0.2.3 n3\n21:59:39.881982 relay up; eth0 has 10.64.0.3\n22:00:08.758280 eth0 changed from 10.64.0.3 to 10.64.0.43: closed 12 connections\n29\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (127.0.2.2): 56 data bytes\n64 bytes from 127.0.2.2: seq=0 ttl=64 time=76.319 ms\n"
+      ],
+      "pass": false,
+      "same_term": false
+    },
+    {
+      "copy": 11,
+      "start_ms": 2366,
+      "settled_ms": 15281,
+      "probe": {
+        "healthy": false,
+        "took_ms": 15281,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 0,
+              "leader": 0,
+              "raft_term": 0,
+              "revision": 0,
+              "compact_revision": 0,
+              "hash": 0,
+              "error": "context deadline exceeded"
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 0,
+              "leader": 0,
+              "raft_term": 0,
+              "revision": 0,
+              "compact_revision": 0,
+              "hash": 0,
+              "error": "context deadline exceeded"
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 14499361240451957469,
+              "raft_term": 5,
+              "revision": 17,
+              "compact_revision": 0,
+              "hash": 0,
+              "error": "hashkv: context deadline exceeded"
+            }
+          ],
+          "leader": 0,
+          "hash_at": 17,
+          "hash_agree": false
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:40.706446Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T22:00:40.171252Z\",\"time spent\":\"535.134737ms\",\"remote\":\"10.64.0.48:57236\",\"response type\":\"/etcdserverpb.KV/Put\",\"request count\":1,\"request size\":10,\"response count\":0,\"response size\":28,\"request content\":\"key:\\\"r2\\\" value_size:4 \"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:41.116546Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"ecb072220cc1d102\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"117.604281ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:41.131754Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"a11efa172f2015a0\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"132.811201ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:41.462321Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"ecb072220cc1d102\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"66.443202ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:41.462409Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"a11efa172f2015a0\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"66.533576ms\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:41.570704Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[983322402] linearizableReadLoop\",\"detail\":\"{readStateIndex:43; appliedIndex:43; }\",\"duration\":\"108.445172ms\",\"start\":\"2026-12-21T22:00:41.462212Z\",\"end\":\"2026-12-21T22:00:41.570657Z\",\"steps\":[\"trace[983322402] 'read index received'  (duration: 108.440966ms)\",\"trace[983322402] 'applied index is now lower than readState.Index'  (duration: 3.045µs)\"],\"step_count\":2}\n",
+        "n2: {\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:39.748799Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"497.890915ms\",\"expected-duration\":\"100ms\",\"prefix\":\"read-only range \",\"request\":\"key:\\\"r0\\\" \",\"response\":\"range_response_count:1 size:24\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:39.748879Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1337769381] range\",\"detail\":\"{range_begin:r0; range_end:; response_count:1; response_revision:21; }\",\"duration\":\"498.042851ms\",\"start\":\"2026-12-21T22:00:39.250820Z\",\"end\":\"2026-12-21T22:00:39.748863Z\",\"steps\":[\"trace[1337769381] 'agreement among raft nodes before linearized reading'  (duration: 420.686569ms)\",\"trace[1337769381] 'range keys from in-memory index tree'  (duration: 77.193601ms)\"],\"step_count\":2}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:39.748939Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T22:00:39.250794Z\",\"time spent\":\"498.131773ms\",\"remote\":\"10.64.0.48:58074\",\"response type\":\"/etcdserverpb.KV/Range\",\"request count\":0,\"request size\":4,\"response count\":1,\"response size\":48,\"request content\":\"key:\\\"r0\\\" \"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:40.735834Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"155.584952ms\",\"expected-duration\":\"100ms\",\"prefix\":\"\",\"request\":\"header:\u003cID:1558424256030766876 \u003e txn:\u003ccompare:\u003ctarget:VALUE key:\\\"r0\\\" value_size:4 \u003e success:\u003crequest_put:\u003ckey:\\\"r0\\\" value_size:4 \u003e\u003e failure:\u003c\u003e\u003e\",\"response\":\"size:14\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:41.188341Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[2029223827] transaction\",\"detail\":\"{read_only:false; response_revision:23; number_of_response:1; }\",\"duration\":\"1.222906042s\",\"start\":\"2026-12-21T22:00:39.964135Z\",\"end\":\"2026-12-21T22:00:41.187041Z\",\"steps\":[\"trace[2029223827] 'process raft request'  (duration: 615.849588ms)\",\"trace[2029223827] 'get key's previous created_revision and leaseID' {req_type:put; key:r0; req_size:10; } (duration: 153.859978ms)\"],\"step_count\":2}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:41.530350Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T22:00:39.963699Z\",\"time spent\":\"1.566589168s\",\"remote\":\"10.64.0.48:58074\",\"response type\":\"/etcdserverpb.KV/Txn\",\"request count\":1,\"request size\":12,\"response count\":0,\"response size\":38,\"request content\":\"compare:\u003ctarget:VALUE key:\\\"r0\\\" value_size:4 \u003e success:\u003crequest_put:\u003ckey:\\\"r0\\\" value_size:4 \u003e\u003e failure:\u003c\u003e\"}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T22:00:36.569454Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 [logterm: 4, index: 36] sent MsgVote request to c938143a2f34c2dd at term 5\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:36.611431Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 [logterm: 4, index: 36, vote: ecb072220cc1d102] rejected MsgVote from c938143a2f34c2dd [logterm: 4, index: 36] at term 5\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:36.611501Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 received MsgVoteResp rejection from c938143a2f34c2dd at term 5\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:36.611513Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 has received 1 MsgVoteResp votes and 1 vote rejections\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:36.978778Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 became follower at term 5\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:36.978885Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"raft.node: ecb072220cc1d102 elected leader c938143a2f34c2dd at term 5\"}\n",
+        "addresses: n1=10.64.0.49 n2=10.64.0.46 n3=10.64.0.47 c=10.64.0.48",
+        "from n1: Name:\tn1\nAddress: 10.64.0.49\nName:\tn2\nAddress: 10.64.0.46\nName:\tn3\nAddress: 10.64.0.47\nName:\tc\nAddress: 10.64.0.48\n127.0.0.1 localhost\n::1 localhost\n127.0.0.1 scry90375-copy11-n1\n127.0.2.1 n1\n127.0.2.2 n2\n127.0.2.3 n3\n21:59:39.881982 relay up; eth0 has 10.64.0.3\n22:00:23.580802 eth0 changed from 10.64.0.3 to 10.64.0.49: closed 12 connections\n34\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (127.0.2.2): 56 data bytes\n64 bytes from 127.0.2.2: seq=0 ttl=64 time=29.308 ms\n"
+      ],
+      "pass": false,
+      "same_term": false
+    },
+    {
+      "copy": 12,
+      "start_ms": 2447,
+      "settled_ms": 13407,
+      "probe": {
+        "healthy": false,
+        "took_ms": 13407,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 0,
+              "leader": 0,
+              "raft_term": 0,
+              "revision": 0,
+              "compact_revision": 0,
+              "hash": 0,
+              "error": "context deadline exceeded"
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 0,
+              "leader": 0,
+              "raft_term": 0,
+              "revision": 0,
+              "compact_revision": 0,
+              "hash": 0,
+              "error": "context deadline exceeded"
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 0,
+              "leader": 0,
+              "raft_term": 0,
+              "revision": 0,
+              "compact_revision": 0,
+              "hash": 0,
+              "error": "context deadline exceeded"
+            }
+          ],
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"info\",\"ts\":\"2026-12-21T22:00:45.042508Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1239132302] range\",\"detail\":\"{range_begin:r3; range_end:; response_count:1; response_revision:22; }\",\"duration\":\"346.493665ms\",\"start\":\"2026-12-21T22:00:44.695995Z\",\"end\":\"2026-12-21T22:00:45.042488Z\",\"steps\":[\"trace[1239132302] 'agreement among raft nodes before linearized reading'  (duration: 273.168ms)\"],\"step_count\":1}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:45.042606Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T22:00:44.695974Z\",\"time spent\":\"346.599542ms\",\"remote\":\"10.64.0.51:58144\",\"response type\":\"/etcdserverpb.KV/Range\",\"request count\":0,\"request size\":4,\"response count\":1,\"response size\":48,\"request content\":\"key:\\\"r3\\\" \"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:45.590287Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"153.115019ms\",\"expected-duration\":\"100ms\",\"prefix\":\"\",\"request\":\"header:\u003cID:1558424256030766877 \u003e txn:\u003ccompare:\u003ctarget:VALUE key:\\\"r0\\\" value_size:4 \u003e success:\u003crequest_put:\u003ckey:\\\"r0\\\" value_size:4 \u003e\u003e failure:\u003c\u003e\u003e\",\"response\":\"size:14\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:45.731086Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[652465402] linearizableReadLoop\",\"detail\":\"{readStateIndex:44; appliedIndex:44; }\",\"duration\":\"148.394381ms\",\"start\":\"2026-12-21T22:00:45.582650Z\",\"end\":\"2026-12-21T22:00:45.731044Z\",\"steps\":[\"trace[652465402] 'read index received'  (duration: 148.389043ms)\",\"trace[652465402] 'applied index is now lower than readState.Index'  (duration: 4.206µs)\"],\"step_count\":2}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:45.783505Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"200.831456ms\",\"expected-duration\":\"100ms\",\"prefix\":\"read-only range \",\"request\":\"key:\\\"r1\\\" \",\"response\":\"range_response_count:1 size:24\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:45.783611Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[166868086] range\",\"detail\":\"{range_begin:r1; range_end:; response_count:1; response_revision:23; }\",\"duration\":\"200.99448ms\",\"start\":\"2026-12-21T22:00:45.582600Z\",\"end\":\"2026-12-21T22:00:45.783595Z\",\"steps\":[\"trace[166868086] 'agreement among raft nodes before linearized reading'  (duration: 148.660126ms)\",\"trace[166868086] 'range keys from in-memory index tree'  (duration: 52.157851ms)\"],\"step_count\":2}\n",
+        "n2: {\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:44.252345Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T22:00:43.921859Z\",\"time spent\":\"330.472464ms\",\"remote\":\"10.64.0.51:33898\",\"response type\":\"/etcdserverpb.KV/Range\",\"request count\":0,\"request size\":4,\"response count\":1,\"response size\":48,\"request content\":\"key:\\\"r1\\\" \"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:44.966567Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1507280653] transaction\",\"detail\":\"{read_only:false; response_revision:23; number_of_response:1; }\",\"duration\":\"123.298527ms\",\"start\":\"2026-12-21T22:00:44.843208Z\",\"end\":\"2026-12-21T22:00:44.966507Z\",\"steps\":[\"trace[1507280653] 'process raft request'  (duration: 84.058132ms)\",\"trace[1507280653] 'store kv pair into bolt db' {req_type:put; key:r0; req_size:10; } (duration: 38.950223ms)\"],\"step_count\":2}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:45.509652Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1337769381] linearizableReadLoop\",\"detail\":\"{readStateIndex:44; appliedIndex:44; }\",\"duration\":\"183.458401ms\",\"start\":\"2026-12-21T22:00:45.326167Z\",\"end\":\"2026-12-21T22:00:45.509626Z\",\"steps\":[\"trace[1337769381] 'read index received'  (duration: 183.454084ms)\",\"trace[1337769381] 'applied index is now lower than readState.Index'  (duration: 3.005µs)\"],\"step_count\":2}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:45.605214Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"279.046621ms\",\"expected-duration\":\"100ms\",\"prefix\":\"read-only range \",\"request\":\"key:\\\"r1\\\" \",\"response\":\"range_response_count:1 size:24\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:45.605439Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[2029223827] range\",\"detail\":\"{range_begin:r1; range_end:; response_count:1; response_revision:23; }\",\"duration\":\"296.288828ms\",\"start\":\"2026-12-21T22:00:45.309129Z\",\"end\":\"2026-12-21T22:00:45.605418Z\",\"steps\":[\"trace[2029223827] 'agreement among raft nodes before linearized reading'  (duration: 200.596883ms)\",\"trace[2029223827] 'range keys from in-memory index tree'  (duration: 66.052085ms)\",\"trace[2029223827] 'range keys from bolt db'  (duration: 29.39124ms)\"],\"step_count\":3}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:46.028656Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1873965101] put\",\"detail\":\"{key:r1; req_size:10; response_revision:24; }\",\"duration\":\"120.572764ms\",\"start\":\"2026-12-21T22:00:45.908048Z\",\"end\":\"2026-12-21T22:00:46.028621Z\",\"steps\":[\"trace[1873965101] 'process raft request'  (duration: 101.149685ms)\",\"trace[1873965101] 'store kv pair into bolt db'  (duration: 19.251895ms)\"],\"step_count\":2}\n",
+        "n3: {\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:43.445723Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"c938143a2f34c2dd\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"41.913349ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:43.475955Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"a11efa172f2015a0\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"42.013428ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:43.851811Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"c938143a2f34c2dd\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"32.398372ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:43.865628Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"a11efa172f2015a0\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"46.212021ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:46.976595Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"c938143a2f34c2dd\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"62.053165ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:46.976663Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"a11efa172f2015a0\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"62.142988ms\"}\n",
+        "addresses: n1=10.64.0.52 n2=10.64.0.50 n3=10.64.0.53 c=10.64.0.51",
+        "from n1: Name:\tn1\nAddress: 10.64.0.52\nName:\tn2\nAddress: 10.64.0.50\nName:\tn3\nAddress: 10.64.0.53\nName:\tc\nAddress: 10.64.0.51\n127.0.0.1 localhost\n::1 localhost\n127.0.0.1 scry90375-copy12-n1\n127.0.2.1 n1\n127.0.2.2 n2\n127.0.2.3 n3\n21:59:39.881982 relay up; eth0 has 10.64.0.3\n22:00:28.207059 eth0 changed from 10.64.0.3 to 10.64.0.52: closed 12 connections\n30\n\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (127.0.2.2): 56 data bytes\n64 bytes from 127.0.2.2: seq=0 ttl=64 time=18.918 ms\n"
+      ],
+      "pass": false,
+      "same_term": false
+    },
+    {
+      "copy": 13,
+      "start_ms": 3739,
+      "settled_ms": 12429,
+      "probe": {
+        "healthy": false,
+        "took_ms": 12429,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 0,
+              "leader": 0,
+              "raft_term": 0,
+              "revision": 0,
+              "compact_revision": 0,
+              "hash": 0,
+              "error": "context deadline exceeded"
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 0,
+              "leader": 0,
+              "raft_term": 0,
+              "revision": 0,
+              "compact_revision": 0,
+              "hash": 0,
+              "error": "context deadline exceeded"
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 0,
+              "leader": 0,
+              "raft_term": 0,
+              "revision": 0,
+              "compact_revision": 0,
+              "hash": 0,
+              "error": "context deadline exceeded"
+            }
+          ],
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"info\",\"ts\":\"2026-12-21T22:00:50.522231Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1904866712] range\",\"detail\":\"{range_begin:r1; range_end:; response_count:1; response_revision:21; }\",\"duration\":\"604.815862ms\",\"start\":\"2026-12-21T22:00:49.917408Z\",\"end\":\"2026-12-21T22:00:50.522224Z\",\"steps\":[\"trace[1904866712] 'agreement among raft nodes before linearized reading'  (duration: 604.742633ms)\"],\"step_count\":1}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:50.522260Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T22:00:49.858948Z\",\"time spent\":\"663.301832ms\",\"remote\":\"10.64.0.57:59428\",\"response type\":\"/etcdserverpb.KV/Range\",\"request count\":0,\"request size\":4,\"response count\":1,\"response size\":48,\"request content\":\"key:\\\"r1\\\" \"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:51.385557Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1641077433] transaction\",\"detail\":\"{read_only:false; response_revision:23; number_of_response:1; }\",\"duration\":\"413.328249ms\",\"start\":\"2026-12-21T22:00:50.972207Z\",\"end\":\"2026-12-21T22:00:51.385536Z\",\"steps\":[\"trace[1641077433] 'process raft request'  (duration: 413.126579ms)\"],\"step_count\":1}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:52.459988Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T22:00:50.761331Z\",\"time spent\":\"624.346547ms\",\"remote\":\"10.64.0.57:59428\",\"response type\":\"/etcdserverpb.KV/Txn\",\"request count\":1,\"request size\":12,\"response count\":0,\"response size\":38,\"request content\":\"compare:\u003ctarget:VALUE key:\\\"r1\\\" value_size:4 \u003e success:\u003crequest_put:\u003ckey:\\\"r1\\\" value_size:4 \u003e\u003e failure:\u003c\u003e\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:53.473053Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1462796995] put\",\"detail\":\"{key:r0; req_size:10; response_revision:25; }\",\"duration\":\"410.339405ms\",\"start\":\"2026-12-21T22:00:53.062697Z\",\"end\":\"2026-12-21T22:00:53.473036Z\",\"steps\":[\"trace[1462796995] 'process raft request'  (duration: 410.20202ms)\"],\"step_count\":1}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:53.473180Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T22:00:53.062679Z\",\"time spent\":\"410.468747ms\",\"remote\":\"10.64.0.57:59428\",\"response type\":\"/etcdserverpb.KV/Put\",\"request count\":1,\"request size\":10,\"response count\":0,\"response size\":28,\"request content\":\"key:\\\"r0\\\" value_size:4 \"}\n",
+        "n2: {\"level\":\"info\",\"ts\":\"2026-12-21T22:00:51.123653Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1832588601] transaction\",\"detail\":\"{read_only:false; response_revision:22; number_of_response:1; }\",\"duration\":\"171.824107ms\",\"start\":\"2026-12-21T22:00:50.951812Z\",\"end\":\"2026-12-21T22:00:51.123636Z\",\"steps\":[\"trace[1832588601] 'process raft request'  (duration: 171.736837ms)\"],\"step_count\":1}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:51.690712Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[2043754333] range\",\"detail\":\"{range_begin:r1; range_end:; response_count:1; response_revision:23; }\",\"duration\":\"122.125433ms\",\"start\":\"2026-12-21T22:00:51.567552Z\",\"end\":\"2026-12-21T22:00:51.689677Z\",\"steps\":[\"trace[2043754333] 'agreement among raft nodes before linearized reading'  (duration: 106.242528ms)\",\"trace[2043754333] 'get authentication metadata'  (duration: 15.500437ms)\"],\"step_count\":2}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:53.338036Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1507280653] put\",\"detail\":\"{key:r3; req_size:10; response_revision:26; }\",\"duration\":\"134.86183ms\",\"start\":\"2026-12-21T22:00:53.202668Z\",\"end\":\"2026-12-21T22:00:53.337530Z\",\"steps\":[\"trace[1507280653] 'process raft request'  (duration: 134.719749ms)\"],\"step_count\":1}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:53.894496Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1337769381] transaction\",\"detail\":\"{read_only:false; number_of_response:0; response_revision:26; }\",\"duration\":\"239.065285ms\",\"start\":\"2026-12-21T22:00:53.655379Z\",\"end\":\"2026-12-21T22:00:53.894444Z\",\"steps\":[\"trace[1337769381] 'process raft request'  (duration: 238.983604ms)\"],\"step_count\":1}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:54.633541Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T22:00:53.612203Z\",\"time spent\":\"455.613615ms\",\"remote\":\"10.64.0.57:58188\",\"response type\":\"/etcdserverpb.KV/Txn\",\"request count\":0,\"request size\":0,\"response count\":0,\"response size\":28,\"request content\":\"compare:\u003ctarget:VALUE key:\\\"r2\\\" \u003e success:\u003crequest_put:\u003ckey:\\\"r2\\\" value_size:4 \u003e\u003e failure:\u003c\u003e\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:54.589934Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"310.805858ms\",\"expected-duration\":\"100ms\",\"prefix\":\"\",\"request\":\"header:\u003cID:14041557998171624480 \u003e txn:\u003ccompare:\u003ctarget:VALUE key:\\\"r0\\\" value_size:3 \u003e success:\u003crequest_put:\u003ckey:\\\"r0\\\" value_size:4 \u003e\u003e failure:\u003c\u003e\u003e\",\"response\":\"size:4\"}\n",
+        "n3: {\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:56.183052Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"c938143a2f34c2dd\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"83.851355ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:56.183171Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"a11efa172f2015a0\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"83.994177ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:57.122477Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"c938143a2f34c2dd\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"21.823739ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:57.122553Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"a11efa172f2015a0\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"21.922787ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:58.057488Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"c938143a2f34c2dd\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"107.135856ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:58.057585Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"a11efa172f2015a0\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"107.252729ms\"}\n",
+        "addresses: n1=10.64.0.55 n2=10.64.0.54 n3=10.64.0.56 c=10.64.0.57",
+        "from n1: Name:\tn1\nAddress: 10.64.0.55\nName:\tn2\nAddress: 10.64.0.54\nName:\tn3\nAddress: 10.64.0.56\nName:\tc\nAddress: 10.64.0.57\n127.0.0.1 localhost\n::1 localhost\n127.0.0.1 scry90375-copy13-n1\n127.0.2.1 n1\n127.0.2.2 n2\n127.0.2.3 n3\n21:59:39.881982 relay up; eth0 has 10.64.0.3\n22:00:36.784170 eth0 changed from 10.64.0.3 to 10.64.0.55: closed 12 connections\n29\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (127.0.2.2): 56 data bytes\n64 bytes from 127.0.2.2: seq=0 ttl=64 time=12.495 ms\n"
+      ],
+      "pass": false,
+      "same_term": false
+    },
+    {
+      "copy": 14,
+      "start_ms": 3361,
+      "settled_ms": 14851,
+      "probe": {
+        "healthy": false,
+        "took_ms": 14851,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 17055257279420551426,
+              "raft_term": 4,
+              "revision": 19,
+              "compact_revision": 0,
+              "hash": 0,
+              "error": "hashkv: context deadline exceeded"
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 0,
+              "leader": 0,
+              "raft_term": 0,
+              "revision": 0,
+              "compact_revision": 0,
+              "hash": 0,
+              "error": "context deadline exceeded"
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 17055257279420551426,
+              "raft_term": 4,
+              "revision": 22,
+              "compact_revision": 0,
+              "hash": 0,
+              "error": "hashkv: context deadline exceeded"
+            }
+          ],
+          "leader": 0,
+          "hash_at": 19,
+          "hash_agree": false
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"info\",\"ts\":\"2026-12-21T22:00:50.505605Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[166868086] range\",\"detail\":\"{range_begin:r3; range_end:; response_count:1; response_revision:22; }\",\"duration\":\"114.327138ms\",\"start\":\"2026-12-21T22:00:50.390866Z\",\"end\":\"2026-12-21T22:00:50.505193Z\",\"steps\":[\"trace[166868086] 'agreement among raft nodes before linearized reading'  (duration: 57.644939ms)\",\"trace[166868086] 'range keys from bolt db'  (duration: 29.659319ms)\",\"trace[166868086] 'assemble the response'  (duration: 25.650168ms)\"],\"step_count\":3}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:51.262435Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1928174252] transaction\",\"detail\":\"{read_only:false; response_revision:23; number_of_response:1; }\",\"duration\":\"122.821262ms\",\"start\":\"2026-12-21T22:00:51.098593Z\",\"end\":\"2026-12-21T22:00:51.221414Z\",\"steps\":[\"trace[1928174252] 'process raft request'  (duration: 54.649801ms)\",\"trace[1928174252] 'store kv pair into bolt db' {req_type:put; key:r1; req_size:10; } (duration: 67.96892ms)\"],\"step_count\":2}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:51.842180Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1904866712] put\",\"detail\":\"{key:r0; req_size:10; response_revision:24; }\",\"duration\":\"232.977068ms\",\"start\":\"2026-12-21T22:00:51.548212Z\",\"end\":\"2026-12-21T22:00:51.781189Z\",\"steps\":[\"trace[1904866712] 'process raft request'  (duration: 232.753225ms)\"],\"step_count\":1}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:53.044873Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1641077433] linearizableReadLoop\",\"detail\":\"{readStateIndex:48; appliedIndex:48; }\",\"duration\":\"160.554261ms\",\"start\":\"2026-12-21T22:00:52.884298Z\",\"end\":\"2026-12-21T22:00:53.044852Z\",\"steps\":[\"trace[1641077433] 'read index received'  (duration: 160.549163ms)\",\"trace[1641077433] 'applied index is now lower than readState.Index'  (duration: 3.676µs)\"],\"step_count\":2}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:53.053305Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"168.943274ms\",\"expected-duration\":\"100ms\",\"prefix\":\"read-only range \",\"request\":\"key:\\\"r3\\\" \",\"response\":\"range_response_count:1 size:24\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:53.080306Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1462796995] range\",\"detail\":\"{range_begin:r3; range_end:; response_count:1; response_revision:26; }\",\"duration\":\"196.02467ms\",\"start\":\"2026-12-21T22:00:52.884256Z\",\"end\":\"2026-12-21T22:00:53.080281Z\",\"steps\":[\"trace[1462796995] 'agreement among raft nodes before linearized reading'  (duration: 160.839315ms)\"],\"step_count\":1}\n",
+        "n2: {\"level\":\"info\",\"ts\":\"2026-12-21T22:00:53.280367Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1873965101] range\",\"detail\":\"{range_begin:r3; range_end:; response_count:1; response_revision:26; }\",\"duration\":\"121.35669ms\",\"start\":\"2026-12-21T22:00:53.157958Z\",\"end\":\"2026-12-21T22:00:53.279315Z\",\"steps\":[\"trace[1873965101] 'agreement among raft nodes before linearized reading'  (duration: 70.440114ms)\",\"trace[1873965101] 'range keys from in-memory index tree'  (duration: 50.662187ms)\"],\"step_count\":2}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:53.891292Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[514043707] linearizableReadLoop\",\"detail\":\"{readStateIndex:49; appliedIndex:49; }\",\"duration\":\"137.99595ms\",\"start\":\"2026-12-21T22:00:53.564318Z\",\"end\":\"2026-12-21T22:00:53.702314Z\",\"steps\":[\"trace[514043707] 'read index received'  (duration: 137.991103ms)\",\"trace[514043707] 'applied index is now lower than readState.Index'  (duration: 3.215µs)\"],\"step_count\":2}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:53.891513Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"327.170985ms\",\"expected-duration\":\"100ms\",\"prefix\":\"read-only range \",\"request\":\"key:\\\"r3\\\" \",\"response\":\"range_response_count:1 size:24\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:00:53.891547Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[766540768] range\",\"detail\":\"{range_begin:r3; range_end:; response_count:1; response_revision:27; }\",\"duration\":\"327.493064ms\",\"start\":\"2026-12-21T22:00:53.564043Z\",\"end\":\"2026-12-21T22:00:53.891536Z\",\"steps\":[\"trace[766540768] 'agreement among raft nodes before linearized reading'  (duration: 228.209364ms)\",\"trace[766540768] 'range keys from in-memory index tree'  (duration: 99.124523ms)\"],\"step_count\":2}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:53.891576Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T22:00:53.564017Z\",\"time spent\":\"327.549758ms\",\"remote\":\"10.64.0.60:60290\",\"response type\":\"/etcdserverpb.KV/Range\",\"request count\":0,\"request size\":4,\"response count\":1,\"response size\":48,\"request content\":\"key:\\\"r3\\\" \"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:55.680189Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"102.840418ms\",\"expected-duration\":\"100ms\",\"prefix\":\"\",\"request\":\"header:\u003cID:14041557998171624486 \u003e put:\u003ckey:\\\"r3\\\" value_size:4 \u003e\",\"response\":\"size:4\"}\n",
+        "n3: {\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:50.058963Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"a11efa172f2015a0\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"20.857503ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:49.989357Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"713.42619ms\",\"expected-duration\":\"100ms\",\"prefix\":\"\",\"request\":\"header:\u003cID:14041557998171624474 \u003e txn:\u003ccompare:\u003ctarget:VALUE key:\\\"r1\\\" value_size:4 \u003e success:\u003crequest_put:\u003ckey:\\\"r1\\\" value_size:4 \u003e\u003e failure:\u003c\u003e\u003e\",\"response\":\"size:14\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:55.664245Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"117.619904ms\",\"expected-duration\":\"100ms\",\"prefix\":\"\",\"request\":\"header:\u003cID:14041557998171624486 \u003e put:\u003ckey:\\\"r3\\\" value_size:4 \u003e\",\"response\":\"size:4\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:55.802086Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"136.850596ms\",\"expected-duration\":\"100ms\",\"prefix\":\"\",\"request\":\"header:\u003cID:1558424256030766881 \u003e put:\u003ckey:\\\"r3\\\" value_size:4 \u003e\",\"response\":\"size:4\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:58.535844Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"c938143a2f34c2dd\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"47.584392ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:00:58.535912Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"a11efa172f2015a0\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"47.654426ms\"}\n",
+        "addresses: n1=10.64.0.58 n2=10.64.0.59 n3=10.64.0.61 c=10.64.0.60",
+        "from n1: Name:\tn1\nAddress: 10.64.0.58\nName:\tn2\nAddress: 10.64.0.59\nName:\tn3\nAddress: 10.64.0.61\nName:\tc\nAddress: 10.64.0.60\n127.0.0.1 localhost\n::1 localhost\n127.0.0.1 scry90375-copy14-n1\n127.0.2.1 n1\n127.0.2.2 n2\n127.0.2.3 n3\n21:59:39.881982 relay up; eth0 has 10.64.0.3\n22:00:35.010660 eth0 changed from 10.64.0.3 to 10.64.0.58: closed 12 connections\n29\n\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (127.0.2.2): 56 data bytes\n64 bytes from 127.0.2.2: seq=0 ttl=64 time=107.992 ms\n"
+      ],
+      "pass": false,
+      "same_term": false
+    },
+    {
+      "copy": 15,
+      "start_ms": 2993,
+      "settled_ms": 12417,
+      "probe": {
+        "healthy": false,
+        "took_ms": 12417,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 0,
+              "leader": 0,
+              "raft_term": 0,
+              "revision": 0,
+              "compact_revision": 0,
+              "hash": 0,
+              "error": "context deadline exceeded"
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 0,
+              "leader": 0,
+              "raft_term": 0,
+              "revision": 0,
+              "compact_revision": 0,
+              "hash": 0,
+              "error": "context deadline exceeded"
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 0,
+              "leader": 0,
+              "raft_term": 0,
+              "revision": 0,
+              "compact_revision": 0,
+              "hash": 0,
+              "error": "context deadline exceeded"
+            }
+          ],
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:21.525325Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"293.356989ms\",\"expected-duration\":\"100ms\",\"prefix\":\"\",\"request\":\"header:\u003cID:1558424256030766876 \u003e txn:\u003ccompare:\u003ctarget:VALUE key:\\\"r0\\\" value_size:4 \u003e success:\u003crequest_put:\u003ckey:\\\"r0\\\" value_size:4 \u003e\u003e failure:\u003c\u003e\u003e\",\"response\":\"size:14\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:23.115536Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":14041557998171624473,\"retry-timeout\":\"500ms\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:01:23.787599Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1239132302] linearizableReadLoop\",\"detail\":\"{readStateIndex:42; appliedIndex:42; }\",\"duration\":\"1.352026811s\",\"start\":\"2026-12-21T22:01:22.435521Z\",\"end\":\"2026-12-21T22:01:23.787547Z\",\"steps\":[\"trace[1239132302] 'read index received'  (duration: 1.352018188s)\",\"trace[1239132302] 'applied index is now lower than readState.Index'  (duration: 5.508µs)\"],\"step_count\":2}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:23.903754Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"1.468199452s\",\"expected-duration\":\"100ms\",\"prefix\":\"read-only range \",\"request\":\"key:\\\"r2\\\" \",\"response\":\"range_response_count:1 size:24\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:01:24.227175Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[652465402] range\",\"detail\":\"{range_begin:r2; range_end:; response_count:1; response_revision:22; }\",\"duration\":\"1.791710315s\",\"start\":\"2026-12-21T22:01:22.435414Z\",\"end\":\"2026-12-21T22:01:24.227124Z\",\"steps\":[\"trace[652465402] 'agreement among raft nodes before linearized reading'  (duration: 1.467980396s)\"],\"step_count\":1}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:24.227228Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T22:01:22.435396Z\",\"time spent\":\"1.791804195s\",\"remote\":\"10.64.0.64:49844\",\"response type\":\"/etcdserverpb.KV/Range\",\"request count\":0,\"request size\":4,\"response count\":1,\"response size\":48,\"request content\":\"key:\\\"r2\\\" \"}\n",
+        "n2: {\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:27.274668Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"ecb072220cc1d102\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"42.689102ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:27.274732Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"c938143a2f34c2dd\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"42.756983ms\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:01:27.274783Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[50516381] transaction\",\"detail\":\"{read_only:false; number_of_response:0; response_revision:24; }\",\"duration\":\"1.59006594s\",\"start\":\"2026-12-21T22:01:25.684697Z\",\"end\":\"2026-12-21T22:01:27.274763Z\",\"steps\":[\"trace[50516381] 'process raft request'  (duration: 722.777049ms)\",\"trace[50516381] 'compare'  (duration: 314.204316ms)\"],\"step_count\":2}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:27.274884Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T22:01:25.457810Z\",\"time spent\":\"1.817029936s\",\"remote\":\"10.64.0.64:47742\",\"response type\":\"/etcdserverpb.KV/Txn\",\"request count\":0,\"request size\":0,\"response count\":0,\"response size\":28,\"request content\":\"compare:\u003ctarget:VALUE key:\\\"r2\\\" \u003e success:\u003crequest_put:\u003ckey:\\\"r2\\\" value_size:4 \u003e\u003e failure:\u003c\u003e\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:28.170973Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"ecb072220cc1d102\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"254.358975ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:28.171060Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"c938143a2f34c2dd\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"254.450741ms\"}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T22:01:13.902887Z\",\"caller\":\"rafthttp/stream.go:274\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream Message\",\"local-member-id\":\"ecb072220cc1d102\",\"remote-peer-id\":\"c938143a2f34c2dd\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:01:16.893099Z\",\"caller\":\"rafthttp/stream.go:249\",\"msg\":\"set message encoder\",\"from\":\"ecb072220cc1d102\",\"to\":\"c938143a2f34c2dd\",\"stream-type\":\"stream MsgApp v2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:16.899864Z\",\"caller\":\"rafthttp/stream.go:265\",\"msg\":\"closed TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream MsgApp v2\",\"local-member-id\":\"ecb072220cc1d102\",\"remote-peer-id\":\"c938143a2f34c2dd\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:01:16.899886Z\",\"caller\":\"rafthttp/stream.go:274\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream MsgApp v2\",\"local-member-id\":\"ecb072220cc1d102\",\"remote-peer-id\":\"c938143a2f34c2dd\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:01:17.070429Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 [logterm: 3, index: 36, vote: a11efa172f2015a0] ignored MsgPreVote from c938143a2f34c2dd [logterm: 3, index: 36] at term 3: lease is not expired (remaining ticks: 10)\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:17.268866Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"1.383269198s\",\"expected-duration\":\"100ms\",\"prefix\":\"\",\"request\":\"header:\u003cID:1558424256030766869 \u003e put:\u003ckey:\\\"r3\\\" value_size:4 \u003e\",\"response\":\"size:4\"}\n",
+        "addresses: n1=10.64.0.63 n2=10.64.0.62 n3=10.64.0.65 c=10.64.0.64",
+        "from n1: Name:\tn1\nAddress: 10.64.0.63\nName:\tn2\nAddress: 10.64.0.62\n127.0.0.1 localhost\n::1 localhost\n127.0.0.1 scry90375-copy15-n1\n127.0.2.1 n1\n127.0.2.2 n2\n127.0.2.3 n3\n21:59:39.881982 relay up; eth0 has 10.64.0.3\n22:01:08.711792 eth0 changed from 10.64.0.3 to 10.64.0.63: closed 12 connections\n33\n\n\nPING n2 (127.0.2.2): 56 data bytes\n64 bytes from 127.0.2.2: seq=0 ttl=64 time=1.502 ms\n"
+      ],
+      "pass": false,
+      "same_term": false
+    },
+    {
+      "copy": 16,
+      "start_ms": 4714,
+      "settled_ms": 13873,
+      "probe": {
+        "healthy": false,
+        "took_ms": 13873,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 0,
+              "leader": 0,
+              "raft_term": 0,
+              "revision": 0,
+              "compact_revision": 0,
+              "hash": 0,
+              "error": "context deadline exceeded"
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 0,
+              "leader": 0,
+              "raft_term": 0,
+              "revision": 0,
+              "compact_revision": 0,
+              "hash": 0,
+              "error": "context deadline exceeded"
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 0,
+              "leader": 0,
+              "raft_term": 0,
+              "revision": 0,
+              "compact_revision": 0,
+              "hash": 0,
+              "error": "context deadline exceeded"
+            }
+          ],
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"info\",\"ts\":\"2026-12-21T22:01:29.031920Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"found conflict at index 34 [existing term: 2, conflicting term: 3]\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:01:30.088132Z\",\"caller\":\"rafthttp/peer_status.go:53\",\"msg\":\"peer became active\",\"peer-id\":\"a11efa172f2015a0\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:01:30.088221Z\",\"caller\":\"rafthttp/stream.go:412\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-reader-type\":\"stream Message\",\"local-member-id\":\"c938143a2f34c2dd\",\"remote-peer-id\":\"a11efa172f2015a0\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:01:28.967915Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[485872100] range\",\"detail\":\"{range_begin:r1; range_end:; }\",\"duration\":\"6.815553522s\",\"start\":\"2026-12-21T22:01:22.151775Z\",\"end\":\"2026-12-21T22:01:28.967328Z\",\"steps\":[\"trace[485872100] 'agreement among raft nodes before linearized reading'  (duration: 5.018961478s)\"],\"step_count\":1}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:30.140054Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T22:01:22.151755Z\",\"time spent\":\"7.988259368s\",\"remote\":\"10.64.0.69:50112\",\"response type\":\"/etcdserverpb.KV/Range\",\"request count\":0,\"request size\":4,\"response count\":0,\"response size\":0,\"request content\":\"key:\\\"r1\\\" \"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:01:29.032071Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"replace the unstable entries from index 34\"}\n",
+        "n2: {\"level\":\"info\",\"ts\":\"2026-12-21T22:01:33.704583Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"a11efa172f2015a0 [logterm: 4, index: 40, vote: 0] cast MsgVote for ecb072220cc1d102 [logterm: 4, index: 40] at term 5\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:01:33.704597Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"raft.node: a11efa172f2015a0 elected leader ecb072220cc1d102 at term 5\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:33.855490Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":1558424256030766875,\"retry-timeout\":\"500ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:34.115752Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"3.414627614s\",\"expected-duration\":\"100ms\",\"prefix\":\"read-only range \",\"request\":\"key:\\\"r1\\\" \",\"response\":\"\",\"error\":\"context canceled\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:01:34.115924Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1507280653] range\",\"detail\":\"{range_begin:r1; range_end:; }\",\"duration\":\"3.414928682s\",\"start\":\"2026-12-21T22:01:30.700976Z\",\"end\":\"2026-12-21T22:01:34.115904Z\",\"steps\":[\"trace[1507280653] 'agreement among raft nodes before linearized reading'  (duration: 3.414642216s)\"],\"step_count\":1}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:34.675405Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T22:01:30.700952Z\",\"time spent\":\"3.415138885s\",\"remote\":\"10.64.0.69:60086\",\"response type\":\"/etcdserverpb.KV/Range\",\"request count\":0,\"request size\":4,\"response count\":0,\"response size\":0,\"request content\":\"key:\\\"r1\\\" \"}\n",
+        "n3: {\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:37.718510Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"a11efa172f2015a0\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"50.583832ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:38.089664Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"c938143a2f34c2dd\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"171.109225ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:38.089724Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"a11efa172f2015a0\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"171.174111ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:38.493703Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"c938143a2f34c2dd\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"203.965988ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:38.493814Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"a11efa172f2015a0\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"204.080558ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:38.495246Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"1.027195028s\",\"expected-duration\":\"100ms\",\"prefix\":\"\",\"request\":\"header:\u003cID:14041557998171624476 \u003e put:\u003ckey:\\\"r2\\\" value_size:4 \u003e\",\"response\":\"size:4\"}\n",
+        "addresses: n1=10.64.0.66 n2=10.64.0.67 n3=10.64.0.68 c=10.64.0.69",
+        "from n1: 127.0.0.1 localhost\n::1 localhost\n127.0.0.1 scry90375-copy16-n1\n127.0.2.1 n1\n127.0.2.2 n2\n127.0.2.3 n3\n21:59:39.881982 relay up; eth0 has 10.64.0.3\n22:01:16.817744 eth0 changed from 10.64.0.3 to 10.64.0.66: closed 12 connections\n28\n\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (127.0.2.2): 56 data bytes\n64 bytes from 127.0.2.2: seq=0 ttl=64 time=73.211 ms\n"
+      ],
+      "pass": false,
+      "same_term": false
+    },
+    {
+      "copy": 17,
+      "start_ms": 4853,
+      "settled_ms": 13506,
+      "probe": {
+        "healthy": false,
+        "took_ms": 13506,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 0,
+              "leader": 0,
+              "raft_term": 0,
+              "revision": 0,
+              "compact_revision": 0,
+              "hash": 0,
+              "error": "context deadline exceeded"
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 0,
+              "leader": 0,
+              "raft_term": 0,
+              "revision": 0,
+              "compact_revision": 0,
+              "hash": 0,
+              "error": "context deadline exceeded"
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 0,
+              "leader": 0,
+              "raft_term": 0,
+              "revision": 0,
+              "compact_revision": 0,
+              "hash": 0,
+              "error": "context deadline exceeded"
+            }
+          ],
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:36.912290Z\",\"caller\":\"rafthttp/probing_status.go:68\",\"msg\":\"prober detected unhealthy status\",\"round-tripper-name\":\"ROUND_TRIPPER_RAFT_MESSAGE\",\"remote-peer-id\":\"ecb072220cc1d102\",\"rtt\":\"269.604323ms\",\"error\":\"read tcp 127.0.0.1:56838-\u003e127.0.2.3:2383: read: connection reset by peer\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:36.912384Z\",\"caller\":\"rafthttp/probing_status.go:68\",\"msg\":\"prober detected unhealthy status\",\"round-tripper-name\":\"ROUND_TRIPPER_RAFT_MESSAGE\",\"remote-peer-id\":\"a11efa172f2015a0\",\"rtt\":\"0s\",\"error\":\"read tcp 127.0.0.1:35354-\u003e127.0.2.2:2382: read: connection reset by peer\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:01:37.691333Z\",\"caller\":\"rafthttp/peer_status.go:53\",\"msg\":\"peer became active\",\"peer-id\":\"a11efa172f2015a0\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:01:37.691392Z\",\"caller\":\"rafthttp/stream.go:412\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-reader-type\":\"stream MsgApp v2\",\"local-member-id\":\"c938143a2f34c2dd\",\"remote-peer-id\":\"a11efa172f2015a0\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:01:37.860912Z\",\"caller\":\"rafthttp/peer_status.go:53\",\"msg\":\"peer became active\",\"peer-id\":\"ecb072220cc1d102\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:01:37.860994Z\",\"caller\":\"rafthttp/stream.go:412\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-reader-type\":\"stream Message\",\"local-member-id\":\"c938143a2f34c2dd\",\"remote-peer-id\":\"ecb072220cc1d102\"}\n",
+        "n2: {\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:37.847223Z\",\"caller\":\"rafthttp/stream.go:265\",\"msg\":\"closed TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream MsgApp v2\",\"local-member-id\":\"a11efa172f2015a0\",\"remote-peer-id\":\"c938143a2f34c2dd\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:01:37.847239Z\",\"caller\":\"rafthttp/stream.go:274\",\"msg\":\"established TCP streaming connection with remote peer\",\"stream-writer-type\":\"stream MsgApp v2\",\"local-member-id\":\"a11efa172f2015a0\",\"remote-peer-id\":\"c938143a2f34c2dd\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:38.303206Z\",\"caller\":\"etcdserver/cluster_util.go:294\",\"msg\":\"failed to reach the peer URL\",\"address\":\"http://n1:2381/version\",\"remote-member-id\":\"c938143a2f34c2dd\",\"error\":\"Get \\\"http://n1:2381/version\\\": read tcp 127.0.0.1:51004-\u003e127.0.2.1:2381: read: connection reset by peer\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:38.303403Z\",\"caller\":\"etcdserver/cluster_util.go:158\",\"msg\":\"failed to get version\",\"remote-member-id\":\"c938143a2f34c2dd\",\"error\":\"Get \\\"http://n1:2381/version\\\": read tcp 127.0.0.1:51004-\u003e127.0.2.1:2381: read: connection reset by peer\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:40.365464Z\",\"caller\":\"etcdserver/cluster_util.go:294\",\"msg\":\"failed to reach the peer URL\",\"address\":\"http://n3:2383/version\",\"remote-member-id\":\"ecb072220cc1d102\",\"error\":\"Get \\\"http://n3:2383/version\\\": read tcp 127.0.0.1:49388-\u003e127.0.2.3:2383: read: connection reset by peer\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:40.365557Z\",\"caller\":\"etcdserver/cluster_util.go:158\",\"msg\":\"failed to get version\",\"remote-member-id\":\"ecb072220cc1d102\",\"error\":\"Get \\\"http://n3:2383/version\\\": read tcp 127.0.0.1:49388-\u003e127.0.2.3:2383: read: connection reset by peer\"}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T22:01:41.932518Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 [logterm: 4, index: 35] sent MsgVote request to a11efa172f2015a0 at term 5\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:01:41.932525Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 [logterm: 4, index: 35] sent MsgVote request to c938143a2f34c2dd at term 5\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:01:42.211472Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 received MsgVoteResp from c938143a2f34c2dd at term 5\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:01:42.211568Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 has received 2 MsgVoteResp votes and 0 vote rejections\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:01:42.211603Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 became leader at term 5\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:01:42.211616Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"raft.node: ecb072220cc1d102 elected leader ecb072220cc1d102 at term 5\"}\n",
+        "addresses: n1=10.64.0.70 n2=10.64.0.72 n3=10.64.0.73 c=10.64.0.71",
+        "from n1: 127.0.0.1 localhost\n::1 localhost\n127.0.0.1 scry90375-copy17-n1\n127.0.2.1 n1\n127.0.2.2 n2\n127.0.2.3 n3\n21:59:39.881982 relay up; eth0 has 10.64.0.3\n22:01:21.150507 eth0 changed from 10.64.0.3 to 10.64.0.70: closed 12 connections\n31\n\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (127.0.2.2): 56 data bytes\n64 bytes from 127.0.2.2: seq=0 ttl=64 time=314.237 ms\n"
+      ],
+      "pass": false,
+      "same_term": false
+    },
+    {
+      "copy": 18,
+      "start_ms": 4600,
+      "settled_ms": 12786,
+      "probe": {
+        "healthy": false,
+        "took_ms": 12786,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 0,
+              "leader": 0,
+              "raft_term": 0,
+              "revision": 0,
+              "compact_revision": 0,
+              "hash": 0,
+              "error": "context deadline exceeded"
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 0,
+              "leader": 0,
+              "raft_term": 0,
+              "revision": 0,
+              "compact_revision": 0,
+              "hash": 0,
+              "error": "context deadline exceeded"
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 0,
+              "leader": 0,
+              "raft_term": 0,
+              "revision": 0,
+              "compact_revision": 0,
+              "hash": 0,
+              "error": "context deadline exceeded"
+            }
+          ],
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"info\",\"ts\":\"2026-12-21T22:01:37.179367Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[1239132302] linearizableReadLoop\",\"detail\":\"{readStateIndex:44; appliedIndex:44; }\",\"duration\":\"446.478398ms\",\"start\":\"2026-12-21T22:01:36.732866Z\",\"end\":\"2026-12-21T22:01:37.179345Z\",\"steps\":[\"trace[1239132302] 'read index received'  (duration: 446.473481ms)\",\"trace[1239132302] 'applied index is now lower than readState.Index'  (duration: 3.735µs)\"],\"step_count\":2}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:37.300582Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"567.660428ms\",\"expected-duration\":\"100ms\",\"prefix\":\"read-only range \",\"request\":\"key:\\\"r3\\\" \",\"response\":\"range_response_count:1 size:24\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:01:37.348475Z\",\"caller\":\"traceutil/trace.go:171\",\"msg\":\"trace[652465402] range\",\"detail\":\"{range_begin:r3; range_end:; response_count:1; response_revision:24; }\",\"duration\":\"567.829689ms\",\"start\":\"2026-12-21T22:01:36.732831Z\",\"end\":\"2026-12-21T22:01:37.300661Z\",\"steps\":[\"trace[652465402] 'agreement among raft nodes before linearized reading'  (duration: 446.687288ms)\",\"trace[652465402] 'range keys from in-memory index tree'  (duration: 120.981391ms)\"],\"step_count\":2}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:37.348640Z\",\"caller\":\"v3rpc/interceptor.go:197\",\"msg\":\"request stats\",\"start time\":\"2026-12-21T22:01:36.732810Z\",\"time spent\":\"615.794426ms\",\"remote\":\"10.64.0.75:58634\",\"response type\":\"/etcdserverpb.KV/Range\",\"request count\":0,\"request size\":4,\"response count\":1,\"response size\":48,\"request content\":\"key:\\\"r3\\\" \"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:38.065113Z\",\"caller\":\"rafthttp/probing_status.go:68\",\"msg\":\"prober detected unhealthy status\",\"round-tripper-name\":\"ROUND_TRIPPER_RAFT_MESSAGE\",\"remote-peer-id\":\"ecb072220cc1d102\",\"rtt\":\"912.883677ms\",\"error\":\"read tcp 127.0.0.1:56780-\u003e127.0.2.3:2383: read: connection reset by peer\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:38.065227Z\",\"caller\":\"rafthttp/probing_status.go:82\",\"msg\":\"prober found high clock drift\",\"round-tripper-name\":\"ROUND_TRIPPER_RAFT_MESSAGE\",\"remote-peer-id\":\"ecb072220cc1d102\",\"clock-drift\":\"2.119183245s\",\"rtt\":\"912.883677ms\",\"error\":\"read tcp 127.0.0.1:56780-\u003e127.0.2.3:2383: read: connection reset by peer\"}\n",
+        "n2: {\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:39.705805Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"ecb072220cc1d102\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"116.949848ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:39.705947Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"c938143a2f34c2dd\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"117.127923ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:39.974226Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"ecb072220cc1d102\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"68.451778ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:40.326113Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"c938143a2f34c2dd\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"420.156811ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:40.326162Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"ecb072220cc1d102\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"151.943708ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:40.745002Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"227.168416ms\",\"expected-duration\":\"100ms\",\"prefix\":\"\",\"request\":\"header:\u003cID:14041557998171624479 \u003e put:\u003ckey:\\\"r0\\\" value_size:4 \u003e\",\"response\":\"size:4\"}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T22:01:26.357397Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 became follower at term 4\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:01:26.367176Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 [logterm: 2, index: 33, vote: 0] cast MsgVote for a11efa172f2015a0 [logterm: 2, index: 33] at term 4\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:26.397557Z\",\"caller\":\"rafthttp/probing_status.go:82\",\"msg\":\"prober found high clock drift\",\"round-tripper-name\":\"ROUND_TRIPPER_SNAPSHOT\",\"remote-peer-id\":\"c938143a2f34c2dd\",\"clock-drift\":\"1.130732841s\",\"rtt\":\"1.071229138s\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:01:26.391301Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"raft.node: ecb072220cc1d102 elected leader a11efa172f2015a0 at term 4\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:29.542748Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"851.948542ms\",\"expected-duration\":\"100ms\",\"prefix\":\"\",\"request\":\"header:\u003cID:1558424256030766868 \u003e put:\u003ckey:\\\"r3\\\" value_size:4 \u003e\",\"response\":\"size:4\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:01:35.084595Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"333.263493ms\",\"expected-duration\":\"100ms\",\"prefix\":\"\",\"request\":\"header:\u003cID:1558424256030766877 \u003e put:\u003ckey:\\\"r1\\\" value_size:4 \u003e\",\"response\":\"size:4\"}\n",
+        "addresses: n1=10.64.0.74 n2=10.64.0.77 n3=10.64.0.76 c=10.64.0.75",
+        "from n1: 127.0.0.1 localhost\n::1 localhost\n127.0.0.1 scry90375-copy18-n1\n127.0.2.1 n1\n127.0.2.2 n2\n127.0.2.3 n3\n21:59:39.881982 relay up; eth0 has 10.64.0.3\n22:01:18.461780 eth0 changed from 10.64.0.3 to 10.64.0.74: closed 12 connections\n32\n\n{\"etcdserver\":\"3.5.17\",\"etcdcluster\":\"3.5.0\"}\nPING n2 (127.0.2.2): 56 data bytes\n64 bytes from 127.0.2.2: seq=0 ttl=64 time=214.750 ms\n"
+      ],
+      "pass": false,
+      "same_term": false
+    },
+    {
+      "copy": 19,
+      "start_ms": 3905,
+      "settled_ms": 12761,
+      "probe": {
+        "healthy": false,
+        "took_ms": 12761,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 0,
+              "leader": 0,
+              "raft_term": 0,
+              "revision": 0,
+              "compact_revision": 0,
+              "hash": 0,
+              "error": "context deadline exceeded"
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 0,
+              "leader": 0,
+              "raft_term": 0,
+              "revision": 0,
+              "compact_revision": 0,
+              "hash": 0,
+              "error": "context deadline exceeded"
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 0,
+              "leader": 0,
+              "raft_term": 0,
+              "revision": 0,
+              "compact_revision": 0,
+              "hash": 0,
+              "error": "context deadline exceeded"
+            }
+          ],
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"warn\",\"ts\":\"2026-12-21T22:02:30.979021Z\",\"caller\":\"rafthttp/probing_status.go:68\",\"msg\":\"prober detected unhealthy status\",\"round-tripper-name\":\"ROUND_TRIPPER_RAFT_MESSAGE\",\"remote-peer-id\":\"ecb072220cc1d102\",\"rtt\":\"0s\",\"error\":\"read tcp 127.0.0.1:56832-\u003e127.0.2.3:2383: read: connection reset by peer\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:02:31.226063Z\",\"caller\":\"rafthttp/probing_status.go:68\",\"msg\":\"prober detected unhealthy status\",\"round-tripper-name\":\"ROUND_TRIPPER_SNAPSHOT\",\"remote-peer-id\":\"ecb072220cc1d102\",\"rtt\":\"0s\",\"error\":\"read tcp 127.0.0.1:56846-\u003e127.0.2.3:2383: read: connection reset by peer\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:02:31.226183Z\",\"caller\":\"rafthttp/probing_status.go:68\",\"msg\":\"prober detected unhealthy status\",\"round-tripper-name\":\"ROUND_TRIPPER_RAFT_MESSAGE\",\"remote-peer-id\":\"a11efa172f2015a0\",\"rtt\":\"0s\",\"error\":\"read tcp 127.0.0.1:35320-\u003e127.0.2.2:2382: read: connection reset by peer\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:02:31.226203Z\",\"caller\":\"rafthttp/probing_status.go:68\",\"msg\":\"prober detected unhealthy status\",\"round-tripper-name\":\"ROUND_TRIPPER_SNAPSHOT\",\"remote-peer-id\":\"a11efa172f2015a0\",\"rtt\":\"0s\",\"error\":\"read tcp 127.0.0.1:35316-\u003e127.0.2.2:2382: read: connection reset by peer\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:02:31.352763Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":14041557998171624458,\"retry-timeout\":\"500ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:02:32.756157Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"6.111413354s\",\"expected-duration\":\"100ms\",\"prefix\":\"read-only range \",\"request\":\"key:\\\"r1\\\" \",\"response\":\"\",\"error\":\"etcdserver: leader changed\"}\n",
+        "n2: {\"level\":\"warn\",\"ts\":\"2026-12-21T22:02:37.911685Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"ecb072220cc1d102\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"15.964903ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:02:37.911768Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"c938143a2f34c2dd\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"16.095266ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:02:38.177898Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"ecb072220cc1d102\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"65.404889ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:02:38.182842Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"c938143a2f34c2dd\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"70.681464ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:02:38.618134Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"ecb072220cc1d102\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"240.576037ms\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:02:38.628096Z\",\"caller\":\"etcdserver/raft.go:426\",\"msg\":\"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk\",\"to\":\"c938143a2f34c2dd\",\"heartbeat-interval\":\"100ms\",\"expected-duration\":\"200ms\",\"exceeded-duration\":\"235.357548ms\"}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T22:02:29.289062Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 [logterm: 3, index: 35, vote: ecb072220cc1d102] cast MsgPreVote for a11efa172f2015a0 [logterm: 3, index: 35] at term 3\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:02:29.398027Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 [term: 3] received a MsgVote message with higher term from a11efa172f2015a0 [term: 4]\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:02:29.438285Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 became follower at term 4\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:02:29.438336Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 [logterm: 3, index: 35, vote: 0] cast MsgVote for a11efa172f2015a0 [logterm: 3, index: 35] at term 4\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:02:29.856752Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"raft.node: ecb072220cc1d102 elected leader a11efa172f2015a0 at term 4\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:02:41.331583Z\",\"caller\":\"etcdserver/util.go:170\",\"msg\":\"apply request took too long\",\"took\":\"362.532753ms\",\"expected-duration\":\"100ms\",\"prefix\":\"\",\"request\":\"header:\u003cID:1558424256030766881 \u003e put:\u003ckey:\\\"r3\\\" value_size:4 \u003e\",\"response\":\"size:4\"}\n",
+        "addresses: n1=10.64.0.81 n2=10.64.0.79 n3=10.64.0.80 c=10.64.0.78",
+        "from n1: 127.0.0.1 localhost\n::1 localhost\n127.0.0.1 scry90375-copy19-n1\n127.0.2.1 n1\n127.0.2.2 n2\n127.0.2.3 n3\n21:59:39.881982 relay up; eth0 has 10.64.0.3\n22:02:14.617839 eth0 changed from 10.64.0.3 to 10.64.0.81: closed 12 connections\n21\n\n\nPING n2 (127.0.2.2): 56 data bytes\n64 bytes from 127.0.2.2: seq=0 ttl=64 time=45.791 ms\n"
+      ],
+      "pass": false,
+      "same_term": false
+    },
+    {
+      "copy": 20,
+      "start_ms": 3806,
+      "settled_ms": 13029,
+      "probe": {
+        "healthy": false,
+        "took_ms": 13029,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 0,
+              "leader": 0,
+              "raft_term": 0,
+              "revision": 0,
+              "compact_revision": 0,
+              "hash": 0,
+              "error": "context deadline exceeded"
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 0,
+              "leader": 0,
+              "raft_term": 0,
+              "revision": 0,
+              "compact_revision": 0,
+              "hash": 0,
+              "error": "context deadline exceeded"
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 0,
+              "leader": 0,
+              "raft_term": 0,
+              "revision": 0,
+              "compact_revision": 0,
+              "hash": 0,
+              "error": "context deadline exceeded"
+            }
+          ],
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        }
+      },
+      "logs": [
+        "n1: {\"level\":\"info\",\"ts\":\"2026-12-21T22:02:37.508783Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"c938143a2f34c2dd [logterm: 2, index: 34] sent MsgPreVote request to a11efa172f2015a0 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:02:37.508794Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"c938143a2f34c2dd [logterm: 2, index: 34] sent MsgPreVote request to ecb072220cc1d102 at term 2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:02:37.688942Z\",\"caller\":\"rafthttp/probing_status.go:68\",\"msg\":\"prober detected unhealthy status\",\"round-tripper-name\":\"ROUND_TRIPPER_RAFT_MESSAGE\",\"remote-peer-id\":\"ecb072220cc1d102\",\"rtt\":\"0s\",\"error\":\"read tcp 127.0.0.1:56814-\u003e127.0.2.3:2383: read: connection reset by peer\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:02:37.689210Z\",\"caller\":\"rafthttp/probing_status.go:68\",\"msg\":\"prober detected unhealthy status\",\"round-tripper-name\":\"ROUND_TRIPPER_RAFT_MESSAGE\",\"remote-peer-id\":\"a11efa172f2015a0\",\"rtt\":\"0s\",\"error\":\"read tcp 127.0.0.1:35370-\u003e127.0.2.2:2382: read: connection reset by peer\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:02:37.689227Z\",\"caller\":\"rafthttp/probing_status.go:68\",\"msg\":\"prober detected unhealthy status\",\"round-tripper-name\":\"ROUND_TRIPPER_SNAPSHOT\",\"remote-peer-id\":\"ecb072220cc1d102\",\"rtt\":\"0s\",\"error\":\"read tcp 127.0.0.1:56812-\u003e127.0.2.3:2383: read: connection reset by peer\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:02:37.877911Z\",\"caller\":\"etcdserver/v3_server.go:920\",\"msg\":\"waiting for ReadIndex response took too long, retrying\",\"sent-request-id\":14041557998171624458,\"retry-timeout\":\"500ms\"}\n",
+        "n2: {\"level\":\"warn\",\"ts\":\"2026-12-21T22:02:40.187355Z\",\"caller\":\"rafthttp/probing_status.go:68\",\"msg\":\"prober detected unhealthy status\",\"round-tripper-name\":\"ROUND_TRIPPER_SNAPSHOT\",\"remote-peer-id\":\"ecb072220cc1d102\",\"rtt\":\"0s\",\"error\":\"read tcp 127.0.0.1:43538-\u003e127.0.2.3:2383: read: connection reset by peer\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:02:40.631855Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"a11efa172f2015a0 is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:02:40.631952Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"a11efa172f2015a0 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:02:40.631976Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"a11efa172f2015a0 received MsgPreVoteResp from a11efa172f2015a0 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:02:40.632044Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"a11efa172f2015a0 [logterm: 2, index: 33] sent MsgPreVote request to c938143a2f34c2dd at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:02:40.632054Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"a11efa172f2015a0 [logterm: 2, index: 33] sent MsgPreVote request to ecb072220cc1d102 at term 2\"}\n",
+        "n3: {\"level\":\"info\",\"ts\":\"2026-12-21T22:02:41.703914Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 is starting a new election at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:02:41.704070Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 became pre-candidate at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:02:41.704088Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 received MsgPreVoteResp from ecb072220cc1d102 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:02:41.704151Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 [logterm: 2, index: 33] sent MsgPreVote request to a11efa172f2015a0 at term 2\"}\n{\"level\":\"info\",\"ts\":\"2026-12-21T22:02:41.704163Z\",\"logger\":\"raft\",\"caller\":\"etcdserver/zap_raft.go:77\",\"msg\":\"ecb072220cc1d102 [logterm: 2, index: 33] sent MsgPreVote request to c938143a2f34c2dd at term 2\"}\n{\"level\":\"warn\",\"ts\":\"2026-12-21T22:02:43.057305Z\",\"caller\":\"rafthttp/probing_status.go:68\",\"msg\":\"prober detected unhealthy status\",\"round-tripper-name\":\"ROUND_TRIPPER_SNAPSHOT\",\"remote-peer-id\":\"a11efa172f2015a0\",\"rtt\":\"0s\",\"error\":\"read tcp 127.0.0.1:48836-\u003e127.0.2.2:2382: read: connection reset by peer\"}\n",
+        "addresses: n1=10.64.0.84 n2=10.64.0.82 n3=10.64.0.85 c=10.64.0.83",
+        "from n1: 127.0.0.1 localhost\n::1 localhost\n127.0.0.1 scry90375-copy20-n1\n127.0.2.1 n1\n127.0.2.2 n2\n127.0.2.3 n3\n21:59:39.881982 relay up; eth0 has 10.64.0.3\n22:02:23.990140 eth0 changed from 10.64.0.3 to 10.64.0.84: closed 12 connections\n15\n\n\nPING n2 (127.0.2.2): 56 data bytes\n64 bytes from 127.0.2.2: seq=0 ttl=64 time=290.590 ms\n"
+      ],
+      "pass": false,
+      "same_term": false
+    }
+  ],
+  "settled_p50_ms": 5412,
+  "settled_max_ms": 9819,
+  "all_copies_started_ms": 215616
+}
