@@ -30,3 +30,20 @@ scry: gate not passed
 origin machines up in 4.713s
 origin healthy in 730ms
 cut: paused in 123ms, captured in 10ms, resumed in 266ms, held 400ms, points ready after 2671ms
+copy  3: started in 2750ms, healthy=false in 30009ms 
+copy  5: started in 2874ms, healthy=false in 30536ms 
+copy  1: started in 2825ms, healthy=false in 30597ms 
+copy  2: started in 2934ms, healthy=false in 30526ms 
+copy  4: started in 2908ms, healthy=false in 30563ms 
+copy  6: started in 1480ms, healthy=false in 30035ms 
+copy  7: started in 2501ms, healthy=false in 30029ms 
+copy  8: started in 2501ms, healthy=false in 30033ms 
+copy  9: started in 2679ms, healthy=false in 30051ms 
+copy 10: started in 2662ms, healthy=false in 30041ms 
+GATE: 0 of 10 copies settled within 5s; 0 settled at all within 30s (p50 0ms, max 0ms); all copies started in 66812ms
+removed 44 machines, 4 points, 11 networks
+scry: gate not passed
+ 21:34:56 up 8 min,  0 users,  load average: 10.20, 10.21, 5.15
+No machines.
+
+[exit 0 after 138s]
