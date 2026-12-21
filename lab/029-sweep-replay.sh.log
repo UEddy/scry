@@ -34,3 +34,8 @@ copy 12 hibernate 4 faults; lock: 184 confirmed adds, 37 lost (20.1%), 39 overla
 copy 10 hibernate 4 faults; lock: 169 confirmed adds, 41 lost (24.3%), 1 overlapping holds; register: 8836 ops, one order: yes
 copy 11 hibernate 4 faults; lock: 193 confirmed adds, 23 lost (11.9%), 0 overlapping holds; register: 9418 ops, one order: yes
 REPLAY of copy 2 (hibernate): failed again in 4 of 4 runs
+copy 16 hibernate 4 faults; lock: 187 confirmed adds, 46 lost (24.6%), 48 overlapping holds; register: 9314 ops, one order: yes
+copy 14 hibernate 4 faults; lock: 176 confirmed adds, 0 lost (0.0%), 21 overlapping holds; register: 8972 ops, one order: yes
+copy 13 hibernate 4 faults; lock: 178 confirmed adds, 25 lost (14.0%), 0 overlapping holds; register: 9043 ops, one order: yes
+copy 15 hibernate 4 faults; lock: 190 confirmed adds, 22 lost (11.6%), 39 overlapping holds; register: 9796 ops, one order: yes
+REPLAY of copy 1 (hibernate): failed again in 3 of 4 runs
