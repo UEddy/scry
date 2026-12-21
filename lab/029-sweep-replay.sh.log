@@ -22,3 +22,10 @@ go: downloading google.golang.org/protobuf v1.33.0
 go: downloading golang.org/x/text v0.21.0
 cut held the cluster 419ms; points ready after 3694ms
 copy  2 hibernate 4 faults; lock: 114 confirmed adds, 3 lost (2.6%), 29 overlapping holds; register: 4438 ops, one order: yes
+copy  1 hibernate 4 faults; lock: 90 confirmed adds, 12 lost (13.3%), 17 overlapping holds; register: 4203 ops, one order: yes
+copy  3 pause     4 faults; lock: 112 confirmed adds, 0 lost (0.0%), 13 overlapping holds; register: 5215 ops, one order: yes
+copy  4 pause     4 faults; lock: 110 confirmed adds, 0 lost (0.0%), 17 overlapping holds; register: 4943 ops, one order: yes
+copy  6 none      0 faults; lock: 150 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5408 ops, one order: yes
+copy  7 none      0 faults; lock: 158 confirmed adds, 0 lost (0.0%), 1 overlapping holds; register: 5894 ops, one order: yes
+copy  8 crash     4 faults; lock: 95 confirmed adds, 0 lost (0.0%), 21 overlapping holds; register: 3974 ops, one order: yes
+copy  5 crash     4 faults; lock: 116 confirmed adds, 2 lost (1.7%), 17 overlapping holds; register: 5710 ops, one order: yes
