@@ -1,0 +1,16 @@
+{
+  "store": "etcd",
+  "origin": {
+    "healthy": false,
+    "took_ms": 0,
+    "cluster": {
+      "members": null,
+      "leader": 0,
+      "hash_at": 0,
+      "hash_agree": false
+    }
+  },
+  "cut": null,
+  "copies": null,
+  "error": "plat machine create dsk_a998f3a1a97a3f3ebd0a --name scry92741-n1 --wait --cpus 1 --memory 256M --net eth0=net_0fd1fb0ae39572540769 --known-as eth0=n1 --known-as eth0=real-n1 --json -- sh -c while [ ! -x /start ]; do sleep 0.1; done; exec /start: signal: killed: │ Creating machine mch_fa5e8d28d82fcfd5a53b\n│ Waiting for: its disk waits for room in the pool to be freed\n│ Waiting for: init in the machine has not begun its command after 6 tries in 121 s; the worker keeps asking: init did not answer within 20s; its disk waits for room in the pool to be freed\n│ Waiting for: init in the machine has not begun its command after 7 tries in 143 s; the worker keeps asking: init did not answer within 20s; its disk waits for room in the pool to be freed\n│ Waiting for: init in the machine has not begun its command after 8 tries in 166 s; the worker keeps asking: init did not answer within 20s; its disk waits for room in the pool to be freed"
+}
