@@ -28,6 +28,7 @@ type Config struct {
 	Timeout   time.Duration // per operation
 	TTL       int           // lock workload: lease TTL in seconds
 	Hold      time.Duration // lock workload: work done while holding the lock, between read and write
+	Think     time.Duration // pause between one process's operations
 	Seed      int64
 }
 
@@ -110,6 +111,9 @@ func Register(ctx context.Context, cfg Config, rec *history.Recorder) error {
 				op.Return = rec.Now()
 				ocancel()
 				rec.Add(op)
+				if cfg.Think > 0 {
+					time.Sleep(cfg.Think)
+				}
 			}
 		}(p)
 	}

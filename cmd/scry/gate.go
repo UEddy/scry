@@ -1,0 +1,165 @@
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"os"
+	"os/signal"
+	"sort"
+	"sync"
+	"syscall"
+	"time"
+
+	"github.com/UEddy/scry/internal/cluster"
+	"github.com/UEddy/scry/internal/probe"
+)
+
+type probeAnswer struct {
+	Healthy bool          `json:"healthy"`
+	TookMS  int64         `json:"took_ms"`
+	Cluster probe.Cluster `json:"cluster"`
+	Error   string        `json:"error,omitempty"`
+}
+
+type copyResult struct {
+	Copy      int         `json:"copy"`
+	StartMS   int64       `json:"start_ms"` // making the network and all four machines
+	SettledMS int64       `json:"settled_ms"`
+	Probe     probeAnswer `json:"probe"`
+}
+
+type gateReport struct {
+	Copies      int          `json:"copies"`
+	Healthy     int          `json:"healthy_within"`
+	WithinMS    int64        `json:"within_ms"`
+	Origin      probeAnswer  `json:"origin"`
+	Cut         *cluster.Cut `json:"cut"`
+	Results     []copyResult `json:"results"`
+	SettledP50  int64        `json:"settled_p50_ms"`
+	SettledMax  int64        `json:"settled_max_ms"`
+	AllCopiesMS int64        `json:"all_copies_started_ms"`
+	Error       string       `json:"error,omitempty"`
+}
+
+func askProbe(ctx context.Context, c *cluster.Cluster, within time.Duration) probeAnswer {
+	out, err := c.Client(ctx, within+20*time.Second, "/scry", "probe", "--within", within.String())
+	var a probeAnswer
+	if err != nil {
+		a.Error = err.Error()
+		return a
+	}
+	if err := json.Unmarshal(out, &a); err != nil {
+		a.Error = fmt.Sprintf("bad answer %q: %v", out, err)
+	}
+	return a
+}
+
+// gateCmd: build a loaded cluster, cut it, start N copies and check each
+// settles with one leader and one data hash within the time allowed.
+func gateCmd(args []string) error {
+	fs := flag.NewFlagSet("gate", flag.ExitOnError)
+	store := fs.String("store", "", "the store's server binary")
+	self := fs.String("self", "", "the scry binary for the client machine; this one, unless given")
+	copies := fs.Int("copies", 20, "how many copies")
+	parallel := fs.Int("parallel", 4, "copies started at once")
+	within := fs.Duration("within", 5*time.Second, "time each copy has to settle")
+	memory := fs.String("memory", "512M", "memory per machine")
+	out := fs.String("out", "gate.json", "report file")
+	keep := fs.Bool("keep", false, "leave everything in place at the end")
+	fs.Parse(args)
+	if *self == "" {
+		exe, err := os.Executable()
+		if err != nil {
+			return err
+		}
+		*self = exe
+	}
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	prefix := fmt.Sprintf("scry%d", time.Now().Unix()%100000)
+	ledger := &cluster.Ledger{}
+	defer func() {
+		if *keep {
+			return
+		}
+		cctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
+		defer cancel()
+		if err := ledger.Cleanup(cctx); err != nil {
+			fmt.Fprintln(os.Stderr, err)
+		} else {
+			fmt.Printf("removed %d machines, %d points, %d networks\n", len(ledger.Machines), len(ledger.Points), len(ledger.Networks))
+		}
+	}()
+	rep := gateReport{Copies: *copies, WithinMS: within.Milliseconds()}
+	save := func() {
+		b, _ := json.MarshalIndent(rep, "", "  ")
+		os.WriteFile(*out, b, 0o644)
+	}
+	defer save()
+	fail := func(err error) error { rep.Error = err.Error(); return err }
+
+	t0 := time.Now()
+	origin, err := cluster.Origin(ctx, cluster.Config{Prefix: prefix, Store: *store, Self: *self, Memory: *memory}, ledger)
+	if err != nil {
+		return fail(err)
+	}
+	fmt.Printf("origin machines up in %v\n", time.Since(t0).Round(time.Millisecond))
+	rep.Origin = askProbe(ctx, origin, 60*time.Second)
+	if !rep.Origin.Healthy {
+		logs, _ := origin.Client(ctx, 10*time.Second, "cat", "/etc/hosts")
+		return fail(fmt.Errorf("origin not healthy: %+v %s", rep.Origin, logs))
+	}
+	fmt.Printf("origin healthy in %dms\n", rep.Origin.TookMS)
+	// Load that keeps running through the cut and in every copy.
+	if err := origin.Background(ctx, "/load.log", "/scry", "client", "register",
+		"--processes", "2", "--think", "20ms", "--duration", "2h", "--out", "/load.jsonl"); err != nil {
+		return fail(err)
+	}
+	time.Sleep(3 * time.Second)
+
+	cut, err := cluster.TakeCut(ctx, origin, prefix+"-cut", ledger)
+	rep.Cut = cut
+	if err != nil {
+		return fail(err)
+	}
+	fmt.Printf("cut: paused in %dms, captured in %dms, resumed in %dms, held %dms\n", cut.PauseMS, cut.CaptureMS, cut.ResumeMS, cut.HeldMS)
+
+	var mu sync.Mutex
+	allStart := time.Now()
+	cluster.Par(*copies, *parallel, func(i int) {
+		r := copyResult{Copy: i + 1}
+		c, took, err := cluster.Copy(ctx, cut, prefix, i+1, ledger)
+		r.StartMS = took.Milliseconds()
+		if err != nil {
+			r.Probe.Error = err.Error()
+		} else {
+			r.Probe = askProbe(ctx, c, *within)
+			r.SettledMS = r.Probe.TookMS
+		}
+		mu.Lock()
+		rep.Results = append(rep.Results, r)
+		mu.Unlock()
+		fmt.Printf("copy %2d: started in %4dms, healthy=%v in %dms %s\n", r.Copy, r.StartMS, r.Probe.Healthy, r.SettledMS, r.Probe.Error)
+	})
+	rep.AllCopiesMS = time.Since(allStart).Milliseconds()
+	sort.Slice(rep.Results, func(i, j int) bool { return rep.Results[i].Copy < rep.Results[j].Copy })
+	var settled []int64
+	for _, r := range rep.Results {
+		if r.Probe.Healthy {
+			rep.Healthy++
+			settled = append(settled, r.SettledMS)
+		}
+	}
+	sort.Slice(settled, func(i, j int) bool { return settled[i] < settled[j] })
+	if len(settled) > 0 {
+		rep.SettledP50, rep.SettledMax = settled[len(settled)/2], settled[len(settled)-1]
+	}
+	fmt.Printf("GATE: %d of %d copies settled within %v (p50 %dms, max %dms); all copies started in %dms\n",
+		rep.Healthy, rep.Copies, *within, rep.SettledP50, rep.SettledMax, rep.AllCopiesMS)
+	if rep.Healthy < rep.Copies {
+		return fmt.Errorf("gate not passed")
+	}
+	return nil
+}

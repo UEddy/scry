@@ -11,6 +11,8 @@ const usage = `scry: copy a whole running cluster, break each copy, check for lo
 
 Usage:
   scry client  register|lockset|readset [flags]   run a workload (inside a client machine)
+  scry probe   [flags]                            wait for a healthy cluster (inside a client machine)
+  scry gate    [flags]                            cut a loaded cluster, start copies, check each copy settles
   scry check   [flags] HISTORY...                 check recorded histories
   scry local   [flags]                            run the workload and pauses against local processes
 `
@@ -24,6 +26,10 @@ func main() {
 	switch os.Args[1] {
 	case "client":
 		err = clientCmd(os.Args[2:])
+	case "probe":
+		err = probeCmd(os.Args[2:])
+	case "gate":
+		err = gateCmd(os.Args[2:])
 	case "check":
 		err = checkCmd(os.Args[2:])
 	case "local":

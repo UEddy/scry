@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"flag"
 	"fmt"
 	"os"
@@ -11,6 +12,7 @@ import (
 	"time"
 
 	"github.com/UEddy/scry/internal/history"
+	"github.com/UEddy/scry/internal/probe"
 	"github.com/UEddy/scry/internal/workload"
 )
 
@@ -23,6 +25,7 @@ func workloadFlags(fs *flag.FlagSet) (*workload.Config, *string) {
 	fs.DurationVar(&cfg.Timeout, "timeout", 5*time.Second, "per-operation timeout")
 	fs.IntVar(&cfg.TTL, "ttl", 2, "lock lease TTL in seconds")
 	fs.DurationVar(&cfg.Hold, "hold", 200*time.Millisecond, "lock workload: work done while holding the lock")
+	fs.DurationVar(&cfg.Think, "think", 0, "pause between one process's operations")
 	fs.Int64Var(&cfg.Seed, "seed", 1, "random seed")
 	return cfg, endpoints
 }
@@ -60,4 +63,17 @@ func clientCmd(args []string) error {
 		return workload.ReadSet(ctx, cfg.Endpoints, cfg.Timeout, rec)
 	}
 	return fmt.Errorf("unknown workload %q", kind)
+}
+
+func probeCmd(args []string) error {
+	fs := flag.NewFlagSet("probe", flag.ExitOnError)
+	endpoints := fs.String("endpoints", "http://n1:2379,http://n2:2379,http://n3:2379", "client URLs, comma separated")
+	within := fs.Duration("within", 5*time.Second, "how long to wait for a healthy cluster")
+	fs.Parse(args)
+	c, took, ok := probe.Wait(context.Background(), strings.Split(*endpoints, ","), *within)
+	return json.NewEncoder(os.Stdout).Encode(struct {
+		Healthy bool          `json:"healthy"`
+		TookMS  int64         `json:"took_ms"`
+		Cluster probe.Cluster `json:"cluster"`
+	}{ok, took.Milliseconds(), c})
 }

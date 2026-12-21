@@ -1,0 +1,307 @@
+// Package cluster builds a 3-node store cluster and a client on the platform,
+// takes a consistent cut of all its machines, and starts whole copies of it
+// from that cut, each on a network of its own.
+package cluster
+
+import (
+	"context"
+	"fmt"
+	"os"
+	"path/filepath"
+	"sort"
+	"strings"
+	"sync"
+	"time"
+
+	"github.com/UEddy/scry/internal/plat"
+)
+
+// Names of the machines, as they find each other on their network.
+var (
+	Members = []string{"n1", "n2", "n3"}
+	All     = []string{"n1", "n2", "n3", "c"}
+)
+
+// Endpoints are the client URLs, by name.
+const Endpoints = "http://n1:2379,http://n2:2379,http://n3:2379"
+
+const image = "docker.io/library/busybox:1.37"
+
+// Ledger remembers everything made, so all of it can be removed.
+type Ledger struct {
+	mu       sync.Mutex
+	Machines []string
+	Points   []string
+	Networks []string
+	Disks    []string
+}
+
+func (l *Ledger) add(list *[]string, id string) {
+	l.mu.Lock()
+	*list = append(*list, id)
+	l.mu.Unlock()
+}
+
+// Cleanup removes every machine, point, disk and network in the ledger.
+func (l *Ledger) Cleanup(ctx context.Context) error {
+	var errs []string
+	par(len(l.Machines), 8, func(i int) {
+		id := l.Machines[i]
+		plat.Run(ctx, "machine", "stop", id, "--force", "--wait")
+		if _, err := plat.Run(ctx, "machine", "remove", id, "--disks", "all"); err != nil {
+			errs = append(errs, err.Error())
+		}
+	})
+	for _, id := range l.Points {
+		if _, err := plat.Run(ctx, "point", "remove", id); err != nil {
+			errs = append(errs, err.Error())
+		}
+	}
+	for _, id := range l.Disks {
+		plat.Run(ctx, "disk", "remove", id) // most went with their machines
+	}
+	for _, id := range l.Networks {
+		if _, err := plat.Run(ctx, "network", "remove", id); err != nil {
+			errs = append(errs, err.Error())
+		}
+	}
+	if len(errs) > 0 {
+		return fmt.Errorf("cleanup: %s", strings.Join(errs, "; "))
+	}
+	return nil
+}
+
+// Cluster is one set of machines on one network.
+type Cluster struct {
+	Name     string
+	Network  string
+	Machines map[string]plat.Machine // by name: n1, n2, n3, c
+}
+
+// Config for the origin cluster.
+type Config struct {
+	Prefix string // name prefix for everything made
+	Store  string // path of the store's server binary here
+	Self   string // path of the scry binary here, for the client machine
+	Memory string
+}
+
+const waitStart = "while [ ! -x /start ]; do sleep 0.1; done; exec /start"
+
+func startScript(name string) string {
+	var peers []string
+	for _, m := range Members {
+		peers = append(peers, fmt.Sprintf("%s=http://%s:2380", m, m))
+	}
+	return fmt.Sprintf(`#!/bin/sh
+exec /store --name %[1]s --data-dir /data \
+  --listen-client-urls http://0.0.0.0:2379 --advertise-client-urls http://%[1]s:2379 \
+  --listen-peer-urls http://0.0.0.0:2380 --initial-advertise-peer-urls http://%[1]s:2380 \
+  --initial-cluster %[2]s --initial-cluster-state new --initial-cluster-token scry \
+  > /store.log 2>&1
+`, name, strings.Join(peers, ","))
+}
+
+// Origin builds the first cluster and waits until it is healthy.
+func Origin(ctx context.Context, cfg Config, l *Ledger) (*Cluster, error) {
+	net, err := plat.NetworkCreate(ctx, cfg.Prefix+"-origin")
+	if err != nil {
+		return nil, err
+	}
+	l.add(&l.Networks, net)
+	base, err := plat.DiskFromImage(ctx, image, cfg.Prefix+"-base")
+	if err != nil {
+		return nil, err
+	}
+	l.add(&l.Disks, base)
+	c := &Cluster{Name: "origin", Network: net, Machines: map[string]plat.Machine{}}
+	tmp, err := os.MkdirTemp("", "scry-")
+	if err != nil {
+		return nil, err
+	}
+	defer os.RemoveAll(tmp)
+	var mu sync.Mutex
+	errs := make([]error, len(All))
+	par(len(All), 4, func(i int) {
+		name := All[i]
+		disk, err := plat.DiskCopy(ctx, base, fmt.Sprintf("%s-%s-boot", cfg.Prefix, name))
+		if err != nil {
+			errs[i] = err
+			return
+		}
+		m, err := plat.MachineCreate(ctx, plat.Spec{
+			Name: cfg.Prefix + "-" + name, Disk: disk, CPUs: 1, Memory: cfg.Memory,
+			Network: net, KnownAs: name, Args: []string{"sh", "-c", waitStart},
+		})
+		if err != nil {
+			errs[i] = err
+			return
+		}
+		l.add(&l.Machines, m.ID)
+		mu.Lock()
+		c.Machines[name] = m
+		mu.Unlock()
+		script := filepath.Join(tmp, "start-"+name)
+		if name == "c" {
+			if err := plat.WriteFile(ctx, m.ID, "/scry", cfg.Self, "755"); err != nil {
+				errs[i] = err
+				return
+			}
+			os.WriteFile(script, []byte("#!/bin/sh\nexec sleep 2147483647\n"), 0o755)
+		} else {
+			if err := plat.WriteFile(ctx, m.ID, "/store", cfg.Store, "755"); err != nil {
+				errs[i] = err
+				return
+			}
+			os.WriteFile(script, []byte(startScript(name)), 0o755)
+		}
+		errs[i] = plat.WriteFile(ctx, m.ID, "/start", script, "755")
+	})
+	for _, err := range errs {
+		if err != nil {
+			return c, err
+		}
+	}
+	return c, nil
+}
+
+// Cut is one consistent capture of every machine of a cluster.
+type Cut struct {
+	Points    map[string]plat.Point
+	PauseMS   int64 // from the first pause call to every machine paused
+	CaptureMS int64 // capturing all of them, in parallel
+	ResumeMS  int64
+	HeldMS    int64 // how long the cluster was held still, end to end
+}
+
+// TakeCut pauses every machine, captures each, and resumes them.
+func TakeCut(ctx context.Context, c *Cluster, name string, l *Ledger) (*Cut, error) {
+	cut := &Cut{Points: map[string]plat.Point{}}
+	names := All
+	errs := make([]error, len(names))
+	start := time.Now()
+	par(len(names), len(names), func(i int) {
+		_, errs[i] = plat.Do(ctx, "pause", c.Machines[names[i]].ID)
+	})
+	paused := time.Now()
+	if err := first(errs); err != nil {
+		return nil, err
+	}
+	var mu sync.Mutex
+	par(len(names), len(names), func(i int) {
+		p, err := plat.Capture(ctx, c.Machines[names[i]].ID, fmt.Sprintf("%s-%s", name, names[i]))
+		errs[i] = err
+		if err == nil {
+			l.add(&l.Points, p.ID)
+			mu.Lock()
+			cut.Points[names[i]] = p
+			mu.Unlock()
+		}
+	})
+	captured := time.Now()
+	par(len(names), len(names), func(i int) {
+		_, err := plat.Do(ctx, "resume", c.Machines[names[i]].ID)
+		if errs[i] == nil {
+			errs[i] = err
+		}
+	})
+	done := time.Now()
+	cut.PauseMS = paused.Sub(start).Milliseconds()
+	cut.CaptureMS = captured.Sub(paused).Milliseconds()
+	cut.ResumeMS = done.Sub(captured).Milliseconds()
+	cut.HeldMS = done.Sub(start).Milliseconds()
+	return cut, first(errs)
+}
+
+// Copy starts a whole copy of the cluster from the cut, on a new network.
+func Copy(ctx context.Context, cut *Cut, prefix string, k int, l *Ledger) (*Cluster, time.Duration, error) {
+	start := time.Now()
+	name := fmt.Sprintf("%s-copy%02d", prefix, k)
+	net, err := plat.NetworkCreate(ctx, name)
+	if err != nil {
+		return nil, 0, err
+	}
+	l.add(&l.Networks, net)
+	c := &Cluster{Name: name, Network: net, Machines: map[string]plat.Machine{}}
+	var mu sync.Mutex
+	errs := make([]error, len(All))
+	par(len(All), len(All), func(i int) {
+		n := All[i]
+		p := cut.Points[n]
+		disk, err := plat.DiskCopy(ctx, p.Boot(), fmt.Sprintf("%s-%s-boot", name, n))
+		if err != nil {
+			errs[i] = err
+			return
+		}
+		m, err := plat.MachineCreate(ctx, plat.Spec{
+			Name: name + "-" + n, Disk: disk, Point: p.ID, Network: net, KnownAs: n,
+		})
+		if err != nil {
+			errs[i] = err
+			return
+		}
+		l.add(&l.Machines, m.ID)
+		mu.Lock()
+		c.Machines[n] = m
+		mu.Unlock()
+	})
+	return c, time.Since(start), first(errs)
+}
+
+// Client runs a command in the cluster's client machine.
+func (c *Cluster) Client(ctx context.Context, timeout time.Duration, cmd ...string) ([]byte, error) {
+	ctx, cancel := context.WithTimeout(ctx, timeout)
+	defer cancel()
+	return plat.Exec(ctx, c.Machines["c"].ID, cmd...)
+}
+
+// Background starts a command in the client machine and returns at once.
+func (c *Cluster) Background(ctx context.Context, logfile string, cmd ...string) error {
+	q := make([]string, len(cmd))
+	for i, a := range cmd {
+		q[i] = "'" + strings.ReplaceAll(a, "'", `'\''`) + "'"
+	}
+	line := fmt.Sprintf("nohup %s </dev/null >%s 2>&1 &", strings.Join(q, " "), logfile)
+	_, err := c.Client(ctx, 20*time.Second, "sh", "-c", line)
+	return err
+}
+
+func par(n, limit int, f func(int)) {
+	if limit < 1 {
+		limit = 1
+	}
+	sem := make(chan struct{}, limit)
+	var wg sync.WaitGroup
+	for i := 0; i < n; i++ {
+		wg.Add(1)
+		sem <- struct{}{}
+		go func(i int) {
+			defer wg.Done()
+			defer func() { <-sem }()
+			f(i)
+		}(i)
+	}
+	wg.Wait()
+}
+
+// Par runs f for 0..n-1 with at most limit at once.
+func Par(n, limit int, f func(int)) { par(n, limit, f) }
+
+func first(errs []error) error {
+	for _, e := range errs {
+		if e != nil {
+			return e
+		}
+	}
+	return nil
+}
+
+// Sorted names of a cluster's machines.
+func (c *Cluster) Sorted() []string {
+	var n []string
+	for k := range c.Machines {
+		n = append(n, k)
+	}
+	sort.Strings(n)
+	return n
+}
