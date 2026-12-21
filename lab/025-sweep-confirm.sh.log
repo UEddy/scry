@@ -11,3 +11,16 @@ copy  8 hibernate 4 faults; lock: 107 confirmed adds, 0 lost (0.0%), 26 overlapp
 SWEEP: 3 of 8 copies lost or reordered data
 removed 36 machines, 4 points, 9 networks
 === sweep on v3.5.17
+
+copy  1 hibernate 4 faults; lock: 104 confirmed adds, 1 lost (1.0%), 8 overlapping holds; register: 4510 ops, one order: yes
+copy  2 hibernate 4 faults; lock: 118 confirmed adds, 0 lost (0.0%), 48 overlapping holds; register: 5050 ops, one order: yes
+copy  3 pause     4 faults; lock: 120 confirmed adds, 0 lost (0.0%), 1 overlapping holds; register: 5043 ops, one order: yes
+copy  4 pause     4 faults; lock: 116 confirmed adds, 6 lost (5.2%), 13 overlapping holds; register: 4929 ops, one order: yes
+copy  5 none      0 faults; lock: 139 confirmed adds, 1 lost (0.7%), 1 overlapping holds; register: 5440 ops, one order: yes
+copy  6 crash     4 faults; lock: 128 confirmed adds, 1 lost (0.8%), 21 overlapping holds; register: 5758 ops, one order: yes
+copy  7 none      0 faults; lock: 153 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5943 ops, one order: yes
+copy  8 crash     4 faults; lock: 107 confirmed adds, 0 lost (0.0%), 1 overlapping holds; register: 5047 ops, one order: yes
+SWEEP: 4 of 8 copies lost or reordered data
+removed 36 machines, 4 points, 9 networks
+
+[exit 0 after 275s]
