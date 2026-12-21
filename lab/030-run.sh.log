@@ -34,3 +34,8 @@ sweep copy 30 hibernate 4 faults; lock: 248 confirmed adds, 1 lost (0.4%), 14 ov
 sweep copy 32 hibernate 4 faults; lock: 260 confirmed adds, 1 lost (0.4%), 78 overlapping holds; register: 76 ops, one order: yes
 sweep copy 29 hibernate 4 faults; lock: 285 confirmed adds, 1 lost (0.4%), 1 overlapping holds; register: 76 ops, one order: yes
 replay of copy 22 (hibernate): failed again in 3 of 4
+sweep copy 35 pause     4 faults; lock: 238 confirmed adds, 1 lost (0.4%), 32 overlapping holds; register: 73 ops, one order: yes
+sweep copy 36 pause     4 faults; lock: 253 confirmed adds, 0 lost (0.0%), 51 overlapping holds; register: 69 ops, one order: yes
+sweep copy 34 pause     4 faults; lock: 239 confirmed adds, 1 lost (0.4%), 1 overlapping holds; register: 76 ops, one order: yes
+sweep copy 33 pause     4 faults; lock: 257 confirmed adds, 2 lost (0.8%), 18 overlapping holds; register: 75 ops, one order: yes
+replay of copy 23 (pause): failed again in 3 of 4
