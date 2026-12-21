@@ -5,7 +5,7 @@
 # itself.
 #
 # Env: PLATFORM (the platform's release name), PLATFORM_VERSION,
-#      POOL_SIZE (default 10GiB), SCRY_HOME (default ~/.scry),
+#      POOL_SIZE (default 60GiB), SCRY_HOME (default ~/.scry),
 #      OVERCOMMIT (default 6.0).
 # Installs the platform's command line as `plat` and writes $SCRY_HOME/env.
 set -euo pipefail
@@ -13,7 +13,7 @@ set -euo pipefail
 P="${PLATFORM:-$(base64 -d <<<dmlydGF4)}"
 PU="$(tr a-z A-Z <<<"$P")"
 VERSION="${PLATFORM_VERSION:-0.1.16}"
-POOL_SIZE="${POOL_SIZE:-10GiB}"
+POOL_SIZE="${POOL_SIZE:-60GiB}"
 OVERCOMMIT="${OVERCOMMIT:-6.0}"
 SCRY_HOME="${SCRY_HOME:-$HOME/.scry}"
 LOGS="$SCRY_HOME/logs"

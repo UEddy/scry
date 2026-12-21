@@ -10,7 +10,7 @@ on:
         default: "20"
       pool_size:
         description: "Disk pool size"
-        default: "10GiB"
+        default: "60GiB"
 
 permissions:
   contents: write
