@@ -75,3 +75,42 @@ copy 14: started in 2425ms, healthy=false in 14244ms
 copy 15: started in 2751ms, healthy=false in 12944ms 
 copy 13: started in 2275ms, healthy=false in 14657ms 
 copy 16: started in 2044ms, healthy=false in 13424ms 
+copy 17: started in 1706ms, healthy=false in 13138ms 
+copy 18: started in 2362ms, healthy=false in 13786ms 
+copy 19: started in 4702ms, healthy=false in 12564ms 
+copy 20: started in 4908ms, healthy=false in 13637ms 
+GATE: 3 of 20 copies settled within 5s; 9 settled at all within 12s (p50 5744ms, max 8457ms); all copies started in 165026ms
+removed 84 machines, 4 points, 21 networks
+scry: gate not passed
+
+
+
+addresses: n1=10.64.0.14 n2=10.64.0.17 n3=10.64.0.16 c=10.64.0.22
+from n1: Name:	n1
+Address: 10.64.0.14
+Name:	n2
+Address: 10.64.0.17
+Name:	n3
+Address: 10.64.0.16
+Name:	c
+Address: 10.64.0.22
+127.0.0.1 localhost
+::1 localhost
+127.0.0.1 scry89693-copy01-n1
+127.0.2.1 n1
+127.0.2.2 n2
+127.0.2.3 n3
+21:48:17.784062 relay up; eth0 has 10.64.0.2
+21:48:27.306661 eth0 changed from 10.64.0.2 to 10.64.0.14: closed 14 connections
+33
+{"etcdserver":"3.5.17","etcdcluster":"3.5.0"}
+{"etcdserver":"3.5.17","etcdcluster":"3.5.0"}
+PING n2 (127.0.2.2): 56 data bytes
+64 bytes from 127.0.2.2: seq=0 ttl=64 time=31.243 ms
+
+
+
+
+ 21:51:24 up 25 min,  0 users,  load average: 79.80, 41.41, 20.28
+
+[exit 0 after 261s]

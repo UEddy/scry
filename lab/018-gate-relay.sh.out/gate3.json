@@ -1,0 +1,239 @@
+{
+  "copies": 3,
+  "healthy_within": 3,
+  "within_ms": 5000,
+  "origin": {
+    "healthy": true,
+    "took_ms": 1102,
+    "cluster": {
+      "members": [
+        {
+          "endpoint": "http://n1:2391",
+          "id": 14499361240451957469,
+          "leader": 11609991866889541024,
+          "raft_term": 2,
+          "revision": 1,
+          "compact_revision": -1,
+          "hash": 1084519789
+        },
+        {
+          "endpoint": "http://n2:2392",
+          "id": 11609991866889541024,
+          "leader": 11609991866889541024,
+          "raft_term": 2,
+          "revision": 1,
+          "compact_revision": -1,
+          "hash": 1084519789
+        },
+        {
+          "endpoint": "http://n3:2393",
+          "id": 17055257279420551426,
+          "leader": 11609991866889541024,
+          "raft_term": 2,
+          "revision": 1,
+          "compact_revision": -1,
+          "hash": 1084519789
+        }
+      ],
+      "leader": 11609991866889541024,
+      "hash_at": 1,
+      "hash_agree": true
+    }
+  },
+  "cut": {
+    "Points": {
+      "c": {
+        "id": "pnt_6d9f1b2113bf0e75bc2c",
+        "of": "mch_72717a72daf05cbb32dd",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_6e579552e3de32774994"
+          }
+        ]
+      },
+      "n1": {
+        "id": "pnt_80e2768697d1e2668734",
+        "of": "mch_c732aeab90fa56fa77c7",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_2903d9154c3810f4474e"
+          }
+        ]
+      },
+      "n2": {
+        "id": "pnt_76f6e1517c54db3cb51f",
+        "of": "mch_69b3525e9e09646d77c7",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_4e0714245c38d4ab2b0c"
+          }
+        ]
+      },
+      "n3": {
+        "id": "pnt_fd7eb64fab1baac4fb15",
+        "of": "mch_bfa38b188df6bdb45a42",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_75b70557fa52d8f9e5f1"
+          }
+        ]
+      }
+    },
+    "Old": [
+      "10.64.0.4",
+      "10.64.0.2",
+      "10.64.0.5",
+      "10.64.0.3"
+    ],
+    "PauseMS": 133,
+    "CaptureMS": 9,
+    "ResumeMS": 819,
+    "HeldMS": 962,
+    "ReadyMS": 2834
+  },
+  "results": [
+    {
+      "copy": 1,
+      "start_ms": 880,
+      "settled_ms": 901,
+      "probe": {
+        "healthy": true,
+        "took_ms": 901,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 14499361240451957469,
+              "raft_term": 3,
+              "revision": 54,
+              "compact_revision": -1,
+              "hash": 230088393
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 14499361240451957469,
+              "raft_term": 3,
+              "revision": 54,
+              "compact_revision": -1,
+              "hash": 230088393
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 14499361240451957469,
+              "raft_term": 3,
+              "revision": 54,
+              "compact_revision": -1,
+              "hash": 230088393
+            }
+          ],
+          "leader": 14499361240451957469,
+          "hash_at": 54,
+          "hash_agree": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "copy": 2,
+      "start_ms": 935,
+      "settled_ms": 1702,
+      "probe": {
+        "healthy": true,
+        "took_ms": 1702,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 17055257279420551426,
+              "raft_term": 2,
+              "revision": 50,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 17055257279420551426,
+              "raft_term": 3,
+              "revision": 51,
+              "compact_revision": -1,
+              "hash": 3970681377
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 17055257279420551426,
+              "raft_term": 3,
+              "revision": 52,
+              "compact_revision": -1,
+              "hash": 3970681377
+            }
+          ],
+          "leader": 17055257279420551426,
+          "hash_at": 50,
+          "hash_agree": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "copy": 3,
+      "start_ms": 879,
+      "settled_ms": 848,
+      "probe": {
+        "healthy": true,
+        "took_ms": 848,
+        "cluster": {
+          "members": [
+            {
+              "endpoint": "http://n1:2391",
+              "id": 14499361240451957469,
+              "leader": 17055257279420551426,
+              "raft_term": 3,
+              "revision": 52,
+              "compact_revision": -1,
+              "hash": 2533912563
+            },
+            {
+              "endpoint": "http://n2:2392",
+              "id": 11609991866889541024,
+              "leader": 17055257279420551426,
+              "raft_term": 3,
+              "revision": 52,
+              "compact_revision": -1,
+              "hash": 2533912563
+            },
+            {
+              "endpoint": "http://n3:2393",
+              "id": 17055257279420551426,
+              "leader": 17055257279420551426,
+              "raft_term": 3,
+              "revision": 52,
+              "compact_revision": -1,
+              "hash": 2533912563
+            }
+          ],
+          "leader": 17055257279420551426,
+          "hash_at": 52,
+          "hash_agree": true
+        }
+      },
+      "pass": true
+    }
+  ],
+  "settled_p50_ms": 901,
+  "settled_max_ms": 1702,
+  "all_copies_started_ms": 4093
+}
