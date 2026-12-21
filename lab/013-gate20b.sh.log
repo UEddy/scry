@@ -21,3 +21,12 @@ copy 17: started in 1354ms, healthy=true in 257ms
 copy 18: started in 1329ms, healthy=true in 268ms 
 copy 19: started in 1262ms, healthy=true in 329ms 
 copy 20: started in 1158ms, healthy=true in 269ms 
+copy 10: started in 1264ms, healthy=false in 30020ms 
+GATE: 19 of 20 copies settled within 5s; 19 settled at all within 30s (p50 257ms, max 734ms); all copies started in 38023ms
+removed 84 machines, 4 points, 21 networks
+scry: gate not passed
+ 21:33:35 up 7 min,  0 users,  load average: 12.83, 10.53, 4.79
+=== 10 copies, 5 at a time
+origin machines up in 4.713s
+origin healthy in 730ms
+cut: paused in 123ms, captured in 10ms, resumed in 266ms, held 400ms, points ready after 2671ms
