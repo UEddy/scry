@@ -1,0 +1,244 @@
+total 75204
+drwx------  3 runner runner     4096 Dec 21 21:09 .
+drwxrwxrwt 12 root   root       4096 Dec 21 21:09 ..
+drwxr-xr-x  3 runner runner     4096 Nov 12  2024 Documentation
+-rw-r--r--  1 runner runner    42066 Nov 12  2024 README-etcdctl.md
+-rw-r--r--  1 runner runner     7359 Nov 12  2024 README-etcdutl.md
+-rw-r--r--  1 runner runner     9210 Nov 12  2024 README.md
+-rw-r--r--  1 runner runner     7896 Nov 12  2024 READMEv2-etcdctl.md
+-rw-r--r--  1 runner runner 20488380 Dec 21 21:09 e.tgz
+-rwxr-xr-x  1 runner runner 23625880 Nov 12  2024 etcd
+-rwxr-xr-x  1 runner runner 17899672 Nov 12  2024 etcdctl
+-rwxr-xr-x  1 runner runner 14893208 Nov 12  2024 etcdutl
+│ Waiting for the disk dsk_9e97ee7175949f101bfa…
+│ Waiting for the disk dsk_a8b9ff5780a970bb6442…
+│ Creating machine mch_40b01ec9d0bc58fb9669
+│ Waiting for the disk dsk_876564f7e8f370b5b993…
+│ Creating machine mch_6cc8ff9affd8c5df3877
+│ Waiting for the disk dsk_ecbb6b1e3c3e1e8e7ee0…
+│ Creating machine mch_6446fffe2da87dea8938
+│ Waiting for the disk dsk_28e75e6edc9f7147c487…
+│ Creating machine mch_0c52c3ae9190e3aa354e
+Wrote 22.5 MiB to /etcd.
+TIME 210ms: plat machine fs
+Wrote 358 B to /start.
+Wrote 22.5 MiB to /etcd.
+TIME 232ms: plat machine fs
+Wrote 358 B to /start.
+Wrote 22.5 MiB to /etcd.
+TIME 161ms: plat machine fs
+Wrote 358 B to /start.
+Wrote 17.1 MiB to /etcdctl.
+Wrote 27 B to /start.
+http://n1:2379 is healthy: successfully committed proposal: took = 22.619421ms
+http://n2:2379 is healthy: successfully committed proposal: took = 22.823706ms
+http://n3:2379 is healthy: successfully committed proposal: took = 24.27947ms
+--- n1 log
+{"level":"info","ts":"2026-12-21T21:09:59.101525Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"ca9d54f5a0fd22c6 [logterm: 1, index: 3] sent MsgVote request to 424d7913fe27eed8 at term 2"}
+{"level":"info","ts":"2026-12-21T21:09:59.102549Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"ca9d54f5a0fd22c6 received MsgVoteResp from 424d7913fe27eed8 at term 2"}
+{"level":"info","ts":"2026-12-21T21:09:59.102566Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"ca9d54f5a0fd22c6 has received 2 MsgVoteResp votes and 0 vote rejections"}
+{"level":"info","ts":"2026-12-21T21:09:59.102573Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"ca9d54f5a0fd22c6 became leader at term 2"}
+{"level":"info","ts":"2026-12-21T21:09:59.102582Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"raft.node: ca9d54f5a0fd22c6 elected leader ca9d54f5a0fd22c6 at term 2"}
+{"level":"info","ts":"2026-12-21T21:09:59.104932Z","caller":"etcdserver/server.go:2140","msg":"published local member to cluster through raft","local-member-id":"ca9d54f5a0fd22c6","local-member-attributes":"{Name:n1 ClientURLs:[http://n1:2379]}","request-path":"/0/members/ca9d54f5a0fd22c6/attributes
+{"level":"info","ts":"2026-12-21T21:09:59.105252Z","caller":"embed/serve.go:103","msg":"ready to serve client requests"}
+{"level":"info","ts":"2026-12-21T21:09:59.105896Z","caller":"etcdmain/main.go:44","msg":"notifying init daemon"}
+{"level":"info","ts":"2026-12-21T21:09:59.105932Z","caller":"etcdmain/main.go:50","msg":"successfully notified init daemon"}
+{"level":"info","ts":"2026-12-21T21:09:59.106203Z","caller":"v3rpc/health.go:61","msg":"grpc service status changed","service":"","status":"SERVING"}
+{"level":"info","ts":"2026-12-21T21:09:59.106765Z","caller":"embed/serve.go:187","msg":"serving client traffic insecurely; this is strongly discouraged!","traffic":"grpc+http","address":"[::]:2379"}
+{"level":"info","ts":"2026-12-21T21:09:59.118153Z","caller":"etcdserver/server.go:2651","msg":"setting up initial cluster version using v2 API","cluster-version":"3.5"}
+{"level":"info","ts":"2026-12-21T21:09:59.124699Z","caller":"membership/cluster.go:584","msg":"set initial cluster version","cluster-id":"63c6c1aff8381466","local-member-id":"ca9d54f5a0fd22c6","cluster-version":"3.5"}
+{"level":"info","ts":"2026-12-21T21:09:59.124995Z","caller":"api/capability.go:75","msg":"enabled capabilities for version","cluster-version":"3.5"}
+{"level":"info","ts":"2026-12-21T21:09:59.125020Z","caller":"etcdserver/server.go:2675","msg":"cluster version is updated","cluster-version":"3.5"}
+127.0.0.1 localhost
+::1 localhost
+127.0.0.1 s-n1
+--- n2 log
+{"level":"info","ts":"2026-12-21T21:09:59.017175Z","caller":"rafthttp/stream.go:274","msg":"established TCP streaming connection with remote peer","stream-writer-type":"stream MsgApp v2","local-member-id":"22ea9269b3d4114a","remote-peer-id":"424d7913fe27eed8"}
+{"level":"info","ts":"2026-12-21T21:09:59.046472Z","caller":"etcdserver/server.go:796","msg":"initialized peer connections; fast-forwarding election ticks","local-member-id":"22ea9269b3d4114a","forward-ticks":8,"forward-duration":"800ms","election-ticks":10,"election-timeout":"1s","active-remote-mem
+{"level":"info","ts":"2026-12-21T21:09:59.099947Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"22ea9269b3d4114a [logterm: 1, index: 3, vote: 0] cast MsgPreVote for ca9d54f5a0fd22c6 [logterm: 1, index: 3] at term 1"}
+{"level":"info","ts":"2026-12-21T21:09:59.100916Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"22ea9269b3d4114a [term: 1] received a MsgVote message with higher term from ca9d54f5a0fd22c6 [term: 2]"}
+{"level":"info","ts":"2026-12-21T21:09:59.100939Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"22ea9269b3d4114a became follower at term 2"}
+{"level":"info","ts":"2026-12-21T21:09:59.100946Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"22ea9269b3d4114a [logterm: 1, index: 3, vote: 0] cast MsgVote for ca9d54f5a0fd22c6 [logterm: 1, index: 3] at term 2"}
+{"level":"info","ts":"2026-12-21T21:09:59.101832Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"raft.node: 22ea9269b3d4114a elected leader ca9d54f5a0fd22c6 at term 2"}
+{"level":"info","ts":"2026-12-21T21:09:59.104377Z","caller":"etcdserver/server.go:2140","msg":"published local member to cluster through raft","local-member-id":"22ea9269b3d4114a","local-member-attributes":"{Name:n2 ClientURLs:[http://n2:2379]}","request-path":"/0/members/22ea9269b3d4114a/attributes
+{"level":"info","ts":"2026-12-21T21:09:59.104534Z","caller":"embed/serve.go:103","msg":"ready to serve client requests"}
+{"level":"info","ts":"2026-12-21T21:09:59.104916Z","caller":"etcdmain/main.go:44","msg":"notifying init daemon"}
+{"level":"info","ts":"2026-12-21T21:09:59.104928Z","caller":"etcdmain/main.go:50","msg":"successfully notified init daemon"}
+{"level":"info","ts":"2026-12-21T21:09:59.105171Z","caller":"v3rpc/health.go:61","msg":"grpc service status changed","service":"","status":"SERVING"}
+{"level":"info","ts":"2026-12-21T21:09:59.105579Z","caller":"embed/serve.go:187","msg":"serving client traffic insecurely; this is strongly discouraged!","traffic":"grpc+http","address":"[::]:2379"}
+{"level":"info","ts":"2026-12-21T21:09:59.124323Z","caller":"membership/cluster.go:584","msg":"set initial cluster version","cluster-id":"63c6c1aff8381466","local-member-id":"22ea9269b3d4114a","cluster-version":"3.5"}
+{"level":"info","ts":"2026-12-21T21:09:59.124866Z","caller":"api/capability.go:75","msg":"enabled capabilities for version","cluster-version":"3.5"}
+127.0.0.1 localhost
+::1 localhost
+127.0.0.1 s-n2
+--- n3 log
+{"level":"info","ts":"2026-12-21T21:09:59.037980Z","caller":"rafthttp/stream.go:274","msg":"established TCP streaming connection with remote peer","stream-writer-type":"stream Message","local-member-id":"424d7913fe27eed8","remote-peer-id":"ca9d54f5a0fd22c6"}
+{"level":"info","ts":"2026-12-21T21:09:59.066312Z","caller":"etcdserver/server.go:796","msg":"initialized peer connections; fast-forwarding election ticks","local-member-id":"424d7913fe27eed8","forward-ticks":8,"forward-duration":"800ms","election-ticks":10,"election-timeout":"1s","active-remote-mem
+{"level":"info","ts":"2026-12-21T21:09:59.102623Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"424d7913fe27eed8 [logterm: 1, index: 3, vote: 0] cast MsgPreVote for ca9d54f5a0fd22c6 [logterm: 1, index: 3] at term 1"}
+{"level":"info","ts":"2026-12-21T21:09:59.103586Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"424d7913fe27eed8 [term: 1] received a MsgVote message with higher term from ca9d54f5a0fd22c6 [term: 2]"}
+{"level":"info","ts":"2026-12-21T21:09:59.103603Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"424d7913fe27eed8 became follower at term 2"}
+{"level":"info","ts":"2026-12-21T21:09:59.103611Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"424d7913fe27eed8 [logterm: 1, index: 3, vote: 0] cast MsgVote for ca9d54f5a0fd22c6 [logterm: 1, index: 3] at term 2"}
+{"level":"info","ts":"2026-12-21T21:09:59.104468Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"raft.node: 424d7913fe27eed8 elected leader ca9d54f5a0fd22c6 at term 2"}
+{"level":"info","ts":"2026-12-21T21:09:59.107066Z","caller":"etcdserver/server.go:2140","msg":"published local member to cluster through raft","local-member-id":"424d7913fe27eed8","local-member-attributes":"{Name:n3 ClientURLs:[http://n3:2379]}","request-path":"/0/members/424d7913fe27eed8/attributes
+{"level":"info","ts":"2026-12-21T21:09:59.107302Z","caller":"embed/serve.go:103","msg":"ready to serve client requests"}
+{"level":"info","ts":"2026-12-21T21:09:59.107805Z","caller":"etcdmain/main.go:44","msg":"notifying init daemon"}
+{"level":"info","ts":"2026-12-21T21:09:59.107873Z","caller":"etcdmain/main.go:50","msg":"successfully notified init daemon"}
+{"level":"info","ts":"2026-12-21T21:09:59.108247Z","caller":"v3rpc/health.go:61","msg":"grpc service status changed","service":"","status":"SERVING"}
+{"level":"info","ts":"2026-12-21T21:09:59.108935Z","caller":"embed/serve.go:187","msg":"serving client traffic insecurely; this is strongly discouraged!","traffic":"grpc+http","address":"[::]:2379"}
+{"level":"info","ts":"2026-12-21T21:09:59.126897Z","caller":"membership/cluster.go:584","msg":"set initial cluster version","cluster-id":"63c6c1aff8381466","local-member-id":"424d7913fe27eed8","cluster-version":"3.5"}
+{"level":"info","ts":"2026-12-21T21:09:59.127476Z","caller":"api/capability.go:75","msg":"enabled capabilities for version","cluster-version":"3.5"}
+127.0.0.1 localhost
+::1 localhost
+127.0.0.1 s-n3
++----------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+|    ENDPOINT    |        ID        | VERSION | DB SIZE | IS LEADER | IS LEARNER | RAFT TERM | RAFT INDEX | RAFT APPLIED INDEX | ERRORS |
++----------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+| http://n1:2379 | ca9d54f5a0fd22c6 |  3.5.17 |   33 kB |      true |      false |         2 |         11 |                 11 |        |
+| http://n2:2379 | 22ea9269b3d4114a |  3.5.17 |   20 kB |     false |      false |         2 |         11 |                 11 |        |
+| http://n3:2379 | 424d7913fe27eed8 |  3.5.17 |   37 kB |     false |      false |         2 |         11 |                 11 |        |
++----------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+{"level":"info","ts":"2026-12-21T21:09:59.106765Z","caller":"embed/serve.go:187","msg":"serving client traffic insecurely; this is strongly discouraged!","traffic":"grpc+http","address":"[::]:2379"}
+{"level":"info","ts":"2026-12-21T21:09:59.118153Z","caller":"etcdserver/server.go:2651","msg":"setting up initial cluster version using v2 API","cluster-version":"3.5"}
+{"level":"info","ts":"2026-12-21T21:09:59.124699Z","caller":"membership/cluster.go:584","msg":"set initial cluster version","cluster-id":"63c6c1aff8381466","local-member-id":"ca9d54f5a0fd22c6","cluster-version":"3.5"}
+{"level":"info","ts":"2026-12-21T21:09:59.124995Z","caller":"api/capability.go:75","msg":"enabled capabilities for version","cluster-version":"3.5"}
+{"level":"info","ts":"2026-12-21T21:09:59.125020Z","caller":"etcdserver/server.go:2675","msg":"cluster version is updated","cluster-version":"3.5"}
+loaded
+load
+132
+│ Pausing machine mch_0c52c3ae9190e3aa354e
+│ Pausing machine mch_6cc8ff9affd8c5df3877
+│ Pausing machine mch_40b01ec9d0bc58fb9669
+│ Pausing machine mch_6446fffe2da87dea8938
+│ Waiting for the point pnt_096747901cc355d03702…
+│ Waiting for the point pnt_37eb95cf323251d65bf6…
+│ Waiting for the point pnt_e3714161e8777d76dd4d…
+│ Waiting for the point pnt_979629f9d1ca67691e48…
+│ Resuming machine mch_6cc8ff9affd8c5df3877
+│ Resuming machine mch_0c52c3ae9190e3aa354e
+│ Resuming machine mch_6446fffe2da87dea8938
+│ Resuming machine mch_40b01ec9d0bc58fb9669
+CUT pause=38ms capture=3331ms resume=23ms held=3393ms
+│ Waiting for the disk dsk_f267051e03f787d8d2b2…
+│ Waiting for the disk dsk_b72a9690d462c987dd63…
+│ Waiting for the disk dsk_46dac9d10a291d84ab1c…
+│ Creating machine mch_3fed309b79bfb89b446c
+│ Waiting for the disk dsk_b7c6259f8443ddc47164…
+│ Creating machine mch_9c71024144f2710427fd
+│ Creating machine mch_0d53233c25aff535a93d
+│ Creating machine mch_71a62fd39782fc9952df
+COPY 1 started in 333ms
+COPY 1 healthy 1439ms after start, leader null, distinct hashes 1
++----------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+-----------------------+
+|    ENDPOINT    |        ID        | VERSION | DB SIZE | IS LEADER | IS LEARNER | RAFT TERM | RAFT INDEX | RAFT APPLIED INDEX |        ERRORS         |
++----------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+-----------------------+
+| http://n1:2379 | ca9d54f5a0fd22c6 |  3.5.17 |   45 kB |     false |      false |         2 |        245 |                245 | etcdserver: no leader |
+| http://n2:2379 | 22ea9269b3d4114a |  3.5.17 |   45 kB |     false |      false |         2 |        245 |                245 | etcdserver: no leader |
+| http://n3:2379 | 424d7913fe27eed8 |  3.5.17 |   45 kB |     false |      false |         2 |        245 |                245 | etcdserver: no leader |
++----------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+-----------------------+
+{"level":"warn","ts":"2026-12-21T21:10:11.086327Z","logger":"etcd-client","caller":"v3@v3.5.17/retry_interceptor.go:63","msg":"retrying of unary invoker failed","target":"etcd-endpoints://0xc000266780/n1:2379","attempt":0,"error":"rpc error: code = DeadlineExceeded desc = context deadline exceeded"}
+Error: context deadline exceeded
+{"level":"info","ts":"2026-12-21T21:09:59.104932Z","caller":"etcdserver/server.go:2140","msg":"published local member to cluster through raft","local-member-id":"ca9d54f5a0fd22c6","local-member-attributes":"{Name:n1 ClientURLs:[http://n1:2379]}","request-path":"/0/members/ca9d54f5a0fd22c6/attributes
+{"level":"info","ts":"2026-12-21T21:09:59.105252Z","caller":"embed/serve.go:103","msg":"ready to serve client requests"}
+{"level":"info","ts":"2026-12-21T21:09:59.105896Z","caller":"etcdmain/main.go:44","msg":"notifying init daemon"}
+{"level":"info","ts":"2026-12-21T21:09:59.105932Z","caller":"etcdmain/main.go:50","msg":"successfully notified init daemon"}
+{"level":"info","ts":"2026-12-21T21:09:59.106203Z","caller":"v3rpc/health.go:61","msg":"grpc service status changed","service":"","status":"SERVING"}
+{"level":"info","ts":"2026-12-21T21:09:59.106765Z","caller":"embed/serve.go:187","msg":"serving client traffic insecurely; this is strongly discouraged!","traffic":"grpc+http","address":"[::]:2379"}
+{"level":"info","ts":"2026-12-21T21:09:59.118153Z","caller":"etcdserver/server.go:2651","msg":"setting up initial cluster version using v2 API","cluster-version":"3.5"}
+{"level":"info","ts":"2026-12-21T21:09:59.124699Z","caller":"membership/cluster.go:584","msg":"set initial cluster version","cluster-id":"63c6c1aff8381466","local-member-id":"ca9d54f5a0fd22c6","cluster-version":"3.5"}
+{"level":"info","ts":"2026-12-21T21:09:59.124995Z","caller":"api/capability.go:75","msg":"enabled capabilities for version","cluster-version":"3.5"}
+{"level":"info","ts":"2026-12-21T21:09:59.125020Z","caller":"etcdserver/server.go:2675","msg":"cluster version is updated","cluster-version":"3.5"}
+{"level":"warn","ts":"2026-12-21T21:10:06.690212Z","caller":"etcdserver/raft.go:426","msg":"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk","to":"424d7913fe27eed8","heartbeat-interval":"100ms","expected-duration":"200ms","exceeded-duration":"35
+{"level":"warn","ts":"2026-12-21T21:10:06.760537Z","caller":"etcdserver/raft.go:426","msg":"leader failed to send out heartbeat on time; took too long, leader is overloaded likely from slow disk","to":"22ea9269b3d4114a","heartbeat-interval":"100ms","expected-duration":"200ms","exceeded-duration":"10
+{"level":"warn","ts":"2026-12-21T21:10:07.826334Z","logger":"raft","caller":"etcdserver/zap_raft.go:85","msg":"ca9d54f5a0fd22c6 stepped down to follower since quorum is not active"}
+{"level":"info","ts":"2026-12-21T21:10:07.826872Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"ca9d54f5a0fd22c6 became follower at term 2"}
+{"level":"info","ts":"2026-12-21T21:10:07.827365Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"raft.node: ca9d54f5a0fd22c6 lost leader ca9d54f5a0fd22c6 at term 2"}
+{"level":"info","ts":"2026-12-21T21:10:09.726479Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"ca9d54f5a0fd22c6 is starting a new election at term 2"}
+{"level":"info","ts":"2026-12-21T21:10:09.727409Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"ca9d54f5a0fd22c6 became pre-candidate at term 2"}
+{"level":"info","ts":"2026-12-21T21:10:09.728103Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"ca9d54f5a0fd22c6 received MsgPreVoteResp from ca9d54f5a0fd22c6 at term 2"}
+{"level":"info","ts":"2026-12-21T21:10:09.728213Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"ca9d54f5a0fd22c6 [logterm: 2, index: 245] sent MsgPreVote request to 22ea9269b3d4114a at term 2"}
+{"level":"info","ts":"2026-12-21T21:10:09.728255Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"ca9d54f5a0fd22c6 [logterm: 2, index: 245] sent MsgPreVote request to 424d7913fe27eed8 at term 2"}
+│ Waiting for the disk dsk_1cf6d857b2169f1233ed…
+│ Creating machine mch_70b2d1215f72c73c008e
+│ Waiting for the disk dsk_b01e62b0d7f355665f9d…
+│ Waiting for the disk dsk_2ed3efd3bec704d0d3b5…
+│ Waiting for the disk dsk_824cd9bf83dec76d8af5…
+│ Creating machine mch_1b0d0906dcfaeaec3535
+│ Creating machine mch_9af8179df9071364b1b6
+│ Creating machine mch_faf47ddbf39476cbb444
+COPY 2 started in 278ms
+COPY 2 healthy 473ms after start, leader 14599918980949680838, distinct hashes 1
++----------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+|    ENDPOINT    |        ID        | VERSION | DB SIZE | IS LEADER | IS LEARNER | RAFT TERM | RAFT INDEX | RAFT APPLIED INDEX | ERRORS |
++----------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+| http://n1:2379 | ca9d54f5a0fd22c6 |  3.5.17 |   45 kB |      true |      false |         2 |        245 |                245 |        |
+| http://n2:2379 | 22ea9269b3d4114a |  3.5.17 |   45 kB |     false |      false |         2 |        245 |                245 |        |
+| http://n3:2379 | 424d7913fe27eed8 |  3.5.17 |   45 kB |     false |      false |         2 |        245 |                245 |        |
++----------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+{"level":"warn","ts":"2026-12-21T21:10:14.960031Z","logger":"etcd-client","caller":"v3@v3.5.17/retry_interceptor.go:63","msg":"retrying of unary invoker failed","target":"etcd-endpoints://0xc000266780/n1:2379","attempt":0,"error":"rpc error: code = DeadlineExceeded desc = context deadline exceeded"}
+Error: context deadline exceeded
+{"level":"info","ts":"2026-12-21T21:10:12.502591Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"ca9d54f5a0fd22c6 no leader at term 2; dropping index reading msg"}
+{"level":"warn","ts":"2026-12-21T21:10:13.002996Z","caller":"etcdserver/v3_server.go:920","msg":"waiting for ReadIndex response took too long, retrying","sent-request-id":2505869026875590404,"retry-timeout":"500ms"}
+{"level":"info","ts":"2026-12-21T21:10:13.003889Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"ca9d54f5a0fd22c6 no leader at term 2; dropping index reading msg"}
+{"level":"warn","ts":"2026-12-21T21:10:13.504377Z","caller":"etcdserver/v3_server.go:920","msg":"waiting for ReadIndex response took too long, retrying","sent-request-id":2505869026875590404,"retry-timeout":"500ms"}
+{"level":"info","ts":"2026-12-21T21:10:13.504899Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"ca9d54f5a0fd22c6 no leader at term 2; dropping index reading msg"}
+{"level":"warn","ts":"2026-12-21T21:10:14.005803Z","caller":"etcdserver/v3_server.go:920","msg":"waiting for ReadIndex response took too long, retrying","sent-request-id":2505869026875590404,"retry-timeout":"500ms"}
+{"level":"info","ts":"2026-12-21T21:10:14.005898Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"ca9d54f5a0fd22c6 no leader at term 2; dropping index reading msg"}
+{"level":"info","ts":"2026-12-21T21:10:14.351759Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"ca9d54f5a0fd22c6 is starting a new election at term 2"}
+{"level":"info","ts":"2026-12-21T21:10:14.352189Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"ca9d54f5a0fd22c6 became pre-candidate at term 2"}
+{"level":"info","ts":"2026-12-21T21:10:14.352592Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"ca9d54f5a0fd22c6 received MsgPreVoteResp from ca9d54f5a0fd22c6 at term 2"}
+{"level":"info","ts":"2026-12-21T21:10:14.352681Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"ca9d54f5a0fd22c6 [logterm: 2, index: 246] sent MsgPreVote request to 22ea9269b3d4114a at term 2"}
+{"level":"info","ts":"2026-12-21T21:10:14.352689Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"ca9d54f5a0fd22c6 [logterm: 2, index: 246] sent MsgPreVote request to 424d7913fe27eed8 at term 2"}
+{"level":"warn","ts":"2026-12-21T21:10:14.506026Z","caller":"etcdserver/v3_server.go:920","msg":"waiting for ReadIndex response took too long, retrying","sent-request-id":2505869026875590404,"retry-timeout":"500ms"}
+{"level":"warn","ts":"2026-12-21T21:10:14.691253Z","caller":"v3rpc/interceptor.go:197","msg":"request stats","start time":"2026-12-21T21:10:11.767829Z","time spent":"2.916163327s","remote":"10.64.0.12:54882","response type":"/etcdserverpb.KV/Put","request count":1,"request size":11,"response count":
+2026/12/21 21:10:14 WARNING: [core] [Server #5] grpc: Server.processUnaryRPC failed to write status: connection error: desc = "transport is closing"
+{"level":"warn","ts":"2026-12-21T21:10:14.996749Z","caller":"etcdserver/util.go:170","msg":"apply request took too long","took":"2.995422123s","expected-duration":"100ms","prefix":"read-only range ","request":"key:\"load\" ","response":"","error":"context canceled"}
+{"level":"info","ts":"2026-12-21T21:10:14.997279Z","caller":"traceutil/trace.go:171","msg":"trace[384429629] range","detail":"{range_begin:load; range_end:; }","duration":"2.995841146s","start":"2026-12-21T21:10:12.001050Z","end":"2026-12-21T21:10:14.996891Z","steps":["trace[384429629] 'agreement am
+{"level":"warn","ts":"2026-12-21T21:10:14.998754Z","caller":"v3rpc/interceptor.go:197","msg":"request stats","start time":"2026-12-21T21:10:12.000926Z","time spent":"2.997805316s","remote":"10.64.0.12:54928","response type":"/etcdserverpb.KV/Range","request count":0,"request size":6,"response count"
+2026/12/21 21:10:14 WARNING: [core] [Server #5] grpc: Server.processUnaryRPC failed to write status: connection error: desc = "transport is closing"
+{"level":"warn","ts":"2026-12-21T21:10:15.006678Z","caller":"etcdserver/v3_server.go:920","msg":"waiting for ReadIndex response took too long, retrying","sent-request-id":2505869026875590404,"retry-timeout":"500ms"}
+│ Waiting for the disk dsk_f2d799edd0774313319e…
+│ Waiting for the disk dsk_a52d3e6f06200538564c…
+│ Waiting for the disk dsk_b75d92d4bef354193f6a…
+│ Creating machine mch_f3141e36e068113b02f2
+│ Creating machine mch_0a277604971389c8176a
+│ Waiting for the disk dsk_55c9bc8de921dd9b7e7b…
+│ Creating machine mch_c34e866d7a440f33ba2c
+│ Creating machine mch_b9d11004641872380b70
+COPY 3 started in 286ms
+COPY 3 healthy 439ms after start, leader 14599918980949680838, distinct hashes 1
++----------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+|    ENDPOINT    |        ID        | VERSION | DB SIZE | IS LEADER | IS LEARNER | RAFT TERM | RAFT INDEX | RAFT APPLIED INDEX | ERRORS |
++----------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+| http://n1:2379 | ca9d54f5a0fd22c6 |  3.5.17 |   45 kB |      true |      false |         2 |        245 |                245 |        |
+| http://n2:2379 | 22ea9269b3d4114a |  3.5.17 |   45 kB |     false |      false |         2 |        245 |                245 |        |
+| http://n3:2379 | 424d7913fe27eed8 |  3.5.17 |   45 kB |     false |      false |         2 |        245 |                245 |        |
++----------------+------------------+---------+---------+-----------+------------+-----------+------------+--------------------+--------+
+{"level":"warn","ts":"2026-12-21T21:10:18.844396Z","logger":"etcd-client","caller":"v3@v3.5.17/retry_interceptor.go:63","msg":"retrying of unary invoker failed","target":"etcd-endpoints://0xc000266780/n1:2379","attempt":0,"error":"rpc error: code = DeadlineExceeded desc = context deadline exceeded"}
+Error: context deadline exceeded
+{"level":"info","ts":"2026-12-21T21:09:59.102573Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"ca9d54f5a0fd22c6 became leader at term 2"}
+{"level":"info","ts":"2026-12-21T21:09:59.102582Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"raft.node: ca9d54f5a0fd22c6 elected leader ca9d54f5a0fd22c6 at term 2"}
+{"level":"info","ts":"2026-12-21T21:09:59.104932Z","caller":"etcdserver/server.go:2140","msg":"published local member to cluster through raft","local-member-id":"ca9d54f5a0fd22c6","local-member-attributes":"{Name:n1 ClientURLs:[http://n1:2379]}","request-path":"/0/members/ca9d54f5a0fd22c6/attributes
+{"level":"info","ts":"2026-12-21T21:09:59.105252Z","caller":"embed/serve.go:103","msg":"ready to serve client requests"}
+{"level":"info","ts":"2026-12-21T21:09:59.105896Z","caller":"etcdmain/main.go:44","msg":"notifying init daemon"}
+{"level":"info","ts":"2026-12-21T21:09:59.105932Z","caller":"etcdmain/main.go:50","msg":"successfully notified init daemon"}
+{"level":"info","ts":"2026-12-21T21:09:59.106203Z","caller":"v3rpc/health.go:61","msg":"grpc service status changed","service":"","status":"SERVING"}
+{"level":"info","ts":"2026-12-21T21:09:59.106765Z","caller":"embed/serve.go:187","msg":"serving client traffic insecurely; this is strongly discouraged!","traffic":"grpc+http","address":"[::]:2379"}
+{"level":"info","ts":"2026-12-21T21:09:59.118153Z","caller":"etcdserver/server.go:2651","msg":"setting up initial cluster version using v2 API","cluster-version":"3.5"}
+{"level":"info","ts":"2026-12-21T21:09:59.124699Z","caller":"membership/cluster.go:584","msg":"set initial cluster version","cluster-id":"63c6c1aff8381466","local-member-id":"ca9d54f5a0fd22c6","cluster-version":"3.5"}
+{"level":"info","ts":"2026-12-21T21:09:59.124995Z","caller":"api/capability.go:75","msg":"enabled capabilities for version","cluster-version":"3.5"}
+{"level":"info","ts":"2026-12-21T21:09:59.125020Z","caller":"etcdserver/server.go:2675","msg":"cluster version is updated","cluster-version":"3.5"}
+{"level":"warn","ts":"2026-12-21T21:10:16.339765Z","logger":"raft","caller":"etcdserver/zap_raft.go:85","msg":"ca9d54f5a0fd22c6 stepped down to follower since quorum is not active"}
+{"level":"info","ts":"2026-12-21T21:10:16.345472Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"ca9d54f5a0fd22c6 became follower at term 2"}
+{"level":"info","ts":"2026-12-21T21:10:16.345976Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"raft.node: ca9d54f5a0fd22c6 lost leader ca9d54f5a0fd22c6 at term 2"}
+{"level":"info","ts":"2026-12-21T21:10:18.239917Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"ca9d54f5a0fd22c6 is starting a new election at term 2"}
+{"level":"info","ts":"2026-12-21T21:10:18.240453Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"ca9d54f5a0fd22c6 became pre-candidate at term 2"}
+{"level":"info","ts":"2026-12-21T21:10:18.241020Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"ca9d54f5a0fd22c6 received MsgPreVoteResp from ca9d54f5a0fd22c6 at term 2"}
+{"level":"info","ts":"2026-12-21T21:10:18.241554Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"ca9d54f5a0fd22c6 [logterm: 2, index: 245] sent MsgPreVote request to 22ea9269b3d4114a at term 2"}
+{"level":"info","ts":"2026-12-21T21:10:18.241568Z","logger":"raft","caller":"etcdserver/zap_raft.go:77","msg":"ca9d54f5a0fd22c6 [logterm: 2, index: 245] sent MsgPreVote request to 424d7913fe27eed8 at term 2"}
+load
+861
+               total        used        free      shared  buff/cache   available
+Mem:           15983        3183        9589          57        3596       12799
+Swap:           3071           0        3071
+
+[exit 0 after 28s]
