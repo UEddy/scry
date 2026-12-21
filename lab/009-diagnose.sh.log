@@ -1,0 +1,142 @@
++ plat node list
+NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0      control  x86-64        10.255.255.251                                 8d23ae4870007834  5-9
+ingress-0  ingress  x86-64        10.255.255.250  serving                alive   8d23ae4870007834  5-9
+worker-0   worker   x86-64        10.255.255.249  serving     included   alive   8d23ae4870007834  5-9
++ plat machine list
+ID                        NAME                 KIND  PHASE              CPUS  MEMORY   WORKER
+mch_40b01ec9d0bc58fb9669  s-n1                 oci   running → stopped  1     512 MiB  worker-0
+mch_6cc8ff9affd8c5df3877  s-n2                 oci   running → stopped  1     512 MiB  worker-0
+mch_6446fffe2da87dea8938  s-n3                 oci   running → stopped  1     512 MiB  worker-0
+mch_9c71024144f2710427fd  s-n3-copy1           oci   running → stopped  1     512 MiB  worker-0
+mch_0d53233c25aff535a93d  s-n2-copy1           oci   running → stopped  1     512 MiB  worker-0
+mch_71a62fd39782fc9952df  s-n1-copy1           oci   running            1     512 MiB  worker-0
+mch_70b2d1215f72c73c008e  s-n1-copy2           oci   running            1     512 MiB  worker-0
+mch_1b0d0906dcfaeaec3535  s-n2-copy2           oci   running            1     512 MiB  worker-0
+mch_9af8179df9071364b1b6  s-c-copy2            oci   running            1     512 MiB  worker-0
+mch_faf47ddbf39476cbb444  s-n3-copy2           oci   running            1     512 MiB  worker-0
+mch_f3141e36e068113b02f2  s-n1-copy3           oci   running            1     512 MiB  worker-0
+mch_0a277604971389c8176a  s-n3-copy3           oci   running            1     512 MiB  worker-0
+mch_c34e866d7a440f33ba2c  s-n2-copy3           oci   running            1     512 MiB  worker-0
+mch_b9d11004641872380b70  s-c-copy3            oci   running            1     512 MiB  worker-0
+mch_bcb340124918db15426a  scry87642-n3         oci   running → stopped  1     512 MiB  worker-0
+mch_cba4b75df890be3f6662  scry87642-c          oci   running → stopped  1     512 MiB  worker-0
+mch_6598fa71609e5725e574  scry87642-copy02-n2  oci   running → stopped  1     512 MiB  worker-0
+mch_3be33b8299f6516be96a  scry87642-copy01-c   oci   running → stopped  1     512 MiB  worker-0
+mch_21c04a604e6472391814  scry87642-copy03-n3  oci   running → stopped  1     512 MiB  worker-0
+mch_8a42b87c205ca7e42cb6  scry87642-copy01-n1  oci   running            1     512 MiB  worker-0
+mch_cb1bb96e402cf171c401  scry87642-copy03-n1  oci   running            1     512 MiB  worker-0
+mch_13cd34dad985a79b4709  scry87642-copy02-c   oci   running            1     512 MiB  worker-0
+mch_7b9276d477dc320e2256  scry87642-copy01-n2  oci   running → stopped  1     512 MiB  worker-0
+mch_47288bf6e623ef4a5908  scry87642-copy02-n1  oci   running → stopped  1     512 MiB  worker-0
+mch_a27654fb33170cd0d45e  scry87642-copy02-n3  oci   running → stopped  1     512 MiB  worker-0
+mch_43daf60eadcca19d3418  scry87642-copy03-n2  oci   running            1     512 MiB  worker-0
+mch_6bc555a1fbfdfba1a10d  scry87642-copy01-n3  oci   running            1     512 MiB  worker-0
+mch_b139fbafc49c44489182  scry87961-n1         oci   stopped → running  1     512 MiB  worker-0
+mch_00a1b94c885fa03d726d  scry87961-c          oci   stopped → running  1     512 MiB  worker-0
+mch_ff9bffb6580f5aeff93a  scry87961-n3         oci   stopped → running  1     512 MiB  worker-0
+mch_9d8456105edf00d6e0fd  scry87961-n2         oci   stopped → running  1     512 MiB  worker-0
+mch_dc54d17c23f0831ff2dd  scry88009-n3         oci   stopped → running  1     512 MiB  worker-0
+mch_288fffb2f73409c08026  scry88009-n2         oci   stopped → running  1     512 MiB  worker-0
+mch_f34a5d0f49d3ba1aeff2  scry88009-n1         oci   stopped → running  1     512 MiB  worker-0
+mch_8497e260ab9e0c941569  scry88009-c          oci   stopped → running  1     512 MiB  worker-0
+++ jq -r '.machines[0].id'
+++ plat machine list --json
++ M=mch_40b01ec9d0bc58fb9669
++ plat machine get mch_40b01ec9d0bc58fb9669 --json
++ jq '{phase, wanted, on}'
+{
+  "phase": "running",
+  "wanted": "stopped",
+  "on": "worker-0"
+}
++ timeout 40 plat machine stop mch_40b01ec9d0bc58fb9669 --force --wait
+│ Stopping machine mch_40b01ec9d0bc58fb9669
+│ Waiting for: its disk waits for room in the pool to be freed
+
+real	0m40.008s
+user	0m0.001s
+sys	0m0.006s
++ timeout 40 plat machine remove mch_40b01ec9d0bc58fb9669
+error: the machine cannot do this in the phase it is in
+  phase: running
+  toward: stopped
+
+real	0m0.018s
+user	0m0.002s
+sys	0m0.005s
++ plat machine get mch_40b01ec9d0bc58fb9669 --json
++ jq '{phase, wanted}'
+{
+  "phase": "running",
+  "wanted": "stopped"
+}
++ free -m
+               total        used        free      shared  buff/cache   available
+Mem:           15983        5169        2254          59        8964       10813
+Swap:           3071           0        3071
++ uptime
+ 21:25:27 up 17 min,  0 users,  load average: 177.19, 144.86, 78.48
++ sudo dmesg
++ tail -40
+[  123.435497] kvm_amd: kvm [8146]: vcpu0, guest rIP: 0xffffffff8fb73a0f Unhandled WRMSR(0x1d9) = 0x0
+[  179.533861] kvm: kvm [8105]: vcpu0, guest rIP: 0xffffffff90c08fe3 Unhandled WRMSR(0xc0010007) = 0xffff
+[  179.607598] kvm: kvm [10745]: vcpu0, guest rIP: 0xffffffffaf208fe3 Unhandled WRMSR(0xc0010007) = 0xffff
+[  179.728879] kvm: kvm [10715]: vcpu0, guest rIP: 0xffffffffa8008fe3 Unhandled WRMSR(0xc0010007) = 0xffff
+[  179.974652] kvm: kvm [8152]: vcpu0, guest rIP: 0xffffffff84808fe3 Unhandled WRMSR(0xc0010007) = 0xffff
+[  189.609144] kvm_amd: kvm [11172]: vcpu0, guest rIP: 0xffffffff91337093 Unhandled WRMSR(0x1d9) = 0x0
+[  189.609639] kvm_amd: kvm [11195]: vcpu0, guest rIP: 0xffffffffb0573a0f Unhandled WRMSR(0x1d9) = 0x0
+[  189.609647] kvm_amd: kvm [11155]: vcpu0, guest rIP: 0xffffffffa9373a0f Unhandled WRMSR(0x1d9) = 0x0
+[  189.632215] kvm_amd: kvm [11106]: vcpu0, guest rIP: 0xffffffff85b73a0f Unhandled WRMSR(0x1d9) = 0x0
+[  189.639315] kvm_amd: kvm [11118]: vcpu0, guest rIP: 0xffffffff85b73a0f Unhandled WRMSR(0x1d9) = 0x0
+[  189.640766] kvm_amd: kvm [11163]: vcpu0, guest rIP: 0xffffffff91337093 Unhandled WRMSR(0x1d9) = 0x0
+[  189.646591] kvm_amd: kvm [11184]: vcpu0, guest rIP: 0xffffffffb0573a0f Unhandled WRMSR(0x1d9) = 0x0
+[  189.698000] kvm_amd: kvm [11228]: vcpu0, guest rIP: 0xffffffffb0573a0f Unhandled WRMSR(0x1d9) = 0x0
+[  189.720264] kvm_amd: kvm [10758]: vcpu0, guest rIP: 0xffffffff85b73a0f Unhandled WRMSR(0x1d9) = 0x0
+[  189.735452] kvm_amd: kvm [10750]: vcpu0, guest rIP: 0xffffffffa9373a0f Unhandled WRMSR(0x1d9) = 0x0
+[  352.032030] kvm: kvm [11471]: vcpu0, guest rIP: 0xffffffff8ac08fe3 Unhandled WRMSR(0xc0010007) = 0xffff
+[  352.194607] kvm: kvm [11257]: vcpu0, guest rIP: 0xffffffff83008fe3 Unhandled WRMSR(0xc0010007) = 0xffff
+[  352.317317] kvm: kvm [14714]: vcpu0, guest rIP: 0xffffffff9f408fe3 Unhandled WRMSR(0xc0010007) = 0xffff
+[  352.445139] kvm: kvm [14682]: vcpu0, guest rIP: 0xffffffffaae08fe3 Unhandled WRMSR(0xc0010007) = 0xffff
+[  361.330449] kvm_pr_unimpl_wrmsr: 2 callbacks suppressed
+[  361.330455] kvm_amd: kvm [14775]: vcpu0, guest rIP: 0xffffffffac173a0f Unhandled WRMSR(0x1d9) = 0x0
+[  361.562195] kvm_amd: kvm [15046]: vcpu0, guest rIP: 0xffffffff84373a0f Unhandled WRMSR(0x1d9) = 0x0
+[  361.964711] kvm_amd: kvm [15109]: vcpu0, guest rIP: 0xffffffff84373a0f Unhandled WRMSR(0x1d9) = 0x0
+[  361.965544] kvm_amd: kvm [14721]: vcpu0, guest rIP: 0xffffffffac173a0f Unhandled WRMSR(0x1d9) = 0x0
+[  361.972060] kvm_amd: kvm [15325]: vcpu0, guest rIP: 0xffffffffa0773a0f Unhandled WRMSR(0x1d9) = 0x0
+[  361.979913] kvm_amd: kvm [15118]: vcpu0, guest rIP: 0xffffffffac173a0f Unhandled WRMSR(0x1d9) = 0x0
+[  362.011625] kvm_amd: kvm [15331]: vcpu0, guest rIP: 0xffffffff8bf73a0f Unhandled WRMSR(0x1d9) = 0x0
+[  362.016470] kvm_amd: kvm [15336]: vcpu0, guest rIP: 0xffffffffa0773a0f Unhandled WRMSR(0x1d9) = 0x0
+[  362.026272] kvm_amd: kvm [15326]: vcpu0, guest rIP: 0xffffffff8bf73a0f Unhandled WRMSR(0x1d9) = 0x0
+[  362.041825] kvm_amd: kvm [15123]: vcpu0, guest rIP: 0xffffffffa0773a0f Unhandled WRMSR(0x1d9) = 0x0
+[  672.445831] kvm: kvm [15192]: vcpu0, guest rIP: 0xffffffff8a408fe3 Unhandled WRMSR(0xc0010007) = 0xffff
+[  672.481860] kvm: kvm [16317]: vcpu0, guest rIP: 0xffffffffa5008fe3 Unhandled WRMSR(0xc0010007) = 0xffff
+[  672.832421] kvm: kvm [16329]: vcpu0, guest rIP: 0xffffffff95608fe3 Unhandled WRMSR(0xc0010007) = 0xffff
+[  672.852591] workqueue: drm_fb_helper_damage_work hogged CPU for >10000us 11 times, consider switching to WQ_UNBOUND
+[  673.097045] kvm: kvm [15655]: vcpu0, guest rIP: 0xffffffffb3e08fe3 Unhandled WRMSR(0xc0010007) = 0xffff
+[  720.241777] kvm: kvm [16744]: vcpu0, guest rIP: 0xffffffffb1208fe3 Unhandled WRMSR(0xc0010007) = 0xffff
+[  720.286045] kvm: kvm [16348]: vcpu0, guest rIP: 0xffffffff81808fe3 Unhandled WRMSR(0xc0010007) = 0xffff
+[  720.316795] kvm: kvm [16372]: vcpu0, guest rIP: 0xffffffff94e08fe3 Unhandled WRMSR(0xc0010007) = 0xffff
+[  720.554308] kvm: kvm [16760]: vcpu0, guest rIP: 0xffffffffb1c08fe3 Unhandled WRMSR(0xc0010007) = 0xffff
+[  869.882377] hrtimer: interrupt took 9724 ns
+++ base64 -d
++ P=virtax
++ systemctl list-units 'virtax*' --no-pager
+  UNIT                       LOAD   ACTIVE SUB     DESCRIPTION
+  virtax-console.service     loaded active running Virtax web console
+  virtax-control.service     loaded active running Virtax control plane
+  virtax-ingress.service     loaded active running Virtax ingress node
+  virtax-single-node.service loaded active exited  Virtax: a single node's network, the ingress node set apart from the worker on this host
+  virtax-storage.service     loaded active running Virtax worker storage server
+  virtax-worker.service      loaded active running Virtax worker node
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+6 loaded units listed. Pass --all to see loaded but inactive units, too.
+To show all installed unit files use 'systemctl list-unit-files'.
++ sudo journalctl -u 'virtax-worker*' --since '-20 min' --no-pager
++ grep -iE 'error|warn|fail|panic'
++ tail -60
++ cut -c1-400
