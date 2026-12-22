@@ -34,3 +34,6 @@ replay of copy 4 (isolate): failed again in 1 of 2
 sweep copy 13 pause     4 faults; lock: 250 confirmed adds, 1 lost (0.4%), 64 overlapping holds; register: 84 ops, one order: yes
 sweep copy 14 pause     4 faults; lock: 252 confirmed adds, 1 lost (0.4%), 1 overlapping holds; register: 77 ops, one order: yes
 replay of copy 5 (pause): failed again in 2 of 2
+sweep copy 16 slow      4 faults; lock: 260 confirmed adds, 8 lost (3.1%), 18 overlapping holds; register: 98 ops, one order: yes
+sweep copy 15 slow      4 faults; lock: 247 confirmed adds, 2 lost (0.8%), 6 overlapping holds; register: 98 ops, one order: yes
+replay of copy 6 (slow): failed again in 2 of 2
