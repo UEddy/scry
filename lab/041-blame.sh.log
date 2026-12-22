@@ -31,3 +31,6 @@ replay of copy 2 (crash): failed again in 2 of 2
 sweep copy 12 isolate   4 faults; lock: 139 confirmed adds, 18 lost (12.9%), 34 overlapping holds; register: 55 ops, one order: yes
 sweep copy 11 isolate   4 faults; lock: 124 confirmed adds, 0 lost (0.0%), 17 overlapping holds; register: 58 ops, one order: yes
 replay of copy 4 (isolate): failed again in 1 of 2
+sweep copy 13 pause     4 faults; lock: 250 confirmed adds, 1 lost (0.4%), 64 overlapping holds; register: 84 ops, one order: yes
+sweep copy 14 pause     4 faults; lock: 252 confirmed adds, 1 lost (0.4%), 1 overlapping holds; register: 77 ops, one order: yes
+replay of copy 5 (pause): failed again in 2 of 2
