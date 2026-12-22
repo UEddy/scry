@@ -9,6 +9,7 @@ import (
 	"os"
 	"os/signal"
 	"path/filepath"
+	"runtime"
 	"sort"
 	"strings"
 	"sync"
@@ -70,12 +71,12 @@ func runFlags(fs *flag.FlagSet) (*options, *string, *string) {
 	fs.StringVar(&o.Extra, "store-flags", "--heartbeat-interval=300 --election-timeout=3000", "more flags for the store's server")
 	fs.StringVar(&o.Memory, "memory", "256M", "memory per machine")
 	fs.DurationVar(&o.LoadThink, "load-think", 2*time.Second, "pause between operations of the load that runs through the cut")
-	fs.IntVar(&o.Settle, "settle", 20, "copies started to check that each settles")
-	fs.IntVar(&o.SettleParallel, "settle-parallel", 4, "of those, how many start at once")
+	fs.IntVar(&o.Settle, "settle", -1, "copies started to check that each settles (-1: five per host CPU, at most 20; 0: skip)")
+	fs.IntVar(&o.SettleParallel, "settle-parallel", -1, "of those, how many start at once (-1: one per host CPU, at most 4)")
 	fs.DurationVar(&o.Within, "within", 5*time.Second, "time a copy has to settle")
 	fs.DurationVar(&o.Window, "window", 30*time.Second, "how long to watch a copy that has not settled")
-	fs.IntVar(&o.Sweep, "sweep", 8, "copies broken each their own way")
-	fs.IntVar(&o.SweepParallel, "sweep-parallel", 8, "of those, how many run at once")
+	fs.IntVar(&o.Sweep, "sweep", -1, "copies broken each their own way (-1: two per host CPU, at most 8; 0: skip)")
+	fs.IntVar(&o.SweepParallel, "sweep-parallel", -1, "of those, how many run at once (-1: all of them)")
 	fs.IntVar(&o.Replay, "replay", 4, "times each failing copy is started again from the same cut")
 	faults := fs.String("faults", "none,pause,crash,hibernate", "fault kinds, given to the sweep's copies in turn")
 	fs.DurationVar(&o.Duration, "duration", 80*time.Second, "how long each sweep copy runs under faults")
@@ -95,6 +96,7 @@ func runCmd(args []string) error {
 	o, version, faults := runFlags(fs)
 	fs.Parse(args)
 	o.Faults = strings.Split(*faults, ",")
+	fit(o, runtime.NumCPU())
 	return run(o, *version)
 }
 
@@ -384,4 +386,28 @@ func writeReport(dir string, r *runReport) {
 	fmt.Fprintf(&m, "\n\nCleanup: %s\n", r.Cleanup)
 	os.WriteFile(filepath.Join(dir, "report.md"), []byte(m.String()), 0o644)
 	fmt.Print("\n" + m.String())
+}
+
+// fit sizes the run to the host when sizes were left at -1, so the same
+// command runs on a 2-CPU server and on a 4-CPU one without starving the
+// machines of CPU (a starved control copy would look like a lost update).
+func fit(o *options, cpus int) {
+	pick := func(v *int, per, max int) {
+		if *v < 0 {
+			*v = per * cpus
+			if *v > max {
+				*v = max
+			}
+			if *v < 1 {
+				*v = 1
+			}
+		}
+	}
+	pick(&o.Settle, 5, 20)
+	pick(&o.SettleParallel, 1, 4)
+	pick(&o.Sweep, 2, 8)
+	if o.SweepParallel < 1 {
+		o.SweepParallel = o.Sweep
+	}
+	fmt.Printf("host: %d CPUs; settle %d copies (%d at once), sweep %d copies\n", cpus, o.Settle, o.SettleParallel, o.Sweep)
 }
