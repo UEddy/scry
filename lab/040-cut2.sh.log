@@ -18,3 +18,8 @@ go: downloading google.golang.org/protobuf v1.33.0
 go: downloading golang.org/x/text v0.21.0
 === checked cut, light load
 cut: traffic held 2077ms (asking the relays 36ms); machines paused 1710ms; points ready after 1680ms; origin counts: 22 connections, 596447 bytes, consistent=true
+settle: 11 of 20 copies settled within 5s (median 4517ms, slowest 16061ms); 16 kept their leader; identical start: true
+cut check: 20 of 20 copies' points consistent; 440 connections, 11928940 bytes compared, 0 bytes in flight at the cut
+Cleanup: every machine, point, disk and network this run made is removed
+=== checked cut, bulk writes through the cut
+cut: traffic held 2759ms (asking the relays 63ms); machines paused 2347ms; points ready after 2316ms; origin counts: 26 connections, 56160524 bytes, consistent=true
