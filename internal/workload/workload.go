@@ -314,3 +314,44 @@ func Bulk(ctx context.Context, cfg Config, size int) error {
 	wg.Wait()
 	return nil
 }
+
+// Fill writes mb MiB of data to distinct keys, so the cluster takes real
+// time to reach its state: what a copy starts from and a booted cluster
+// has to build again.
+func Fill(ctx context.Context, cfg Config, mb int) error {
+	const size = 64 << 10
+	n := mb << 20 / size
+	var wg sync.WaitGroup
+	errs := make(chan error, cfg.Processes)
+	for p := 0; p < cfg.Processes; p++ {
+		wg.Add(1)
+		go func(p int) {
+			defer wg.Done()
+			c, err := client(cfg.Endpoints[p%len(cfg.Endpoints)], cfg.Timeout)
+			if err != nil {
+				errs <- err
+				return
+			}
+			defer c.Close()
+			val := make([]byte, size)
+			rand.New(rand.NewSource(int64(p))).Read(val)
+			for i := p; i < n; i += cfg.Processes {
+				for try := 0; ; try++ {
+					octx, cancel := context.WithTimeout(ctx, cfg.Timeout)
+					_, err := c.Put(octx, fmt.Sprintf("warm/%06d", i), string(val))
+					cancel()
+					if err == nil {
+						break
+					}
+					if try > 5 || ctx.Err() != nil {
+						errs <- err
+						return
+					}
+				}
+			}
+		}(p)
+	}
+	wg.Wait()
+	close(errs)
+	return <-errs
+}

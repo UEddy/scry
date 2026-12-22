@@ -40,9 +40,13 @@ func clientCmd(args []string) error {
 	cfg, endpoints := workloadFlags(fs)
 	out := fs.String("out", "history.jsonl", "history file")
 	size := fs.Int("size", 32<<10, "bulk: bytes per value")
+	mb := fs.Int("mb", 256, "fill: MiB to write")
 	fs.Parse(args[1:])
 	cfg.Endpoints = strings.Split(*endpoints, ",")
 
+	if kind == "fill" {
+		return workload.Fill(context.Background(), *cfg, *mb)
+	}
 	if kind == "bulk" {
 		ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 		defer stop()

@@ -24,7 +24,7 @@ import (
 // options for one whole run.
 type options struct {
 	Store, Self, Extra, Memory     string
-	Bulk, Blame, BlameRuns         int
+	Bulk, Blame, BlameRuns, WarmMB int
 	Tail                           time.Duration
 	LoadThink                      time.Duration
 	Settle, SettleParallel         int
@@ -67,6 +67,9 @@ type runReport struct {
 	Copies  []copyRun      `json:"sweep,omitempty"`
 	Replays []replayResult `json:"replays,omitempty"`
 	Blames  []blameResult  `json:"blames,omitempty"`
+	BootMS  int64          `json:"boot_ms"`  // making the original cluster until it was healthy
+	WarmMS  int64          `json:"warm_ms"`  // writing --warm-mb into it
+	ReachMS int64          `json:"reach_ms"` // from nothing to the state the cut is taken of
 	Cleanup string         `json:"cleanup"`
 	Error   string         `json:"error,omitempty"`
 }
@@ -100,6 +103,7 @@ func runFlags(fs *flag.FlagSet) (*options, *string, *string) {
 	fs.IntVar(&o.Blame, "blame", 1, "broken copies whose faults are narrowed down to the guilty one")
 	fs.IntVar(&o.BlameRuns, "blame-runs", 3, "copies started for each set of faults tried")
 	fs.DurationVar(&o.Tail, "tail", 15*time.Second, "how long a narrowed-down copy runs on after its last fault")
+	fs.IntVar(&o.WarmMB, "warm-mb", 0, "MiB of data written into the original before the cut, so its state takes time to reach")
 	fs.IntVar(&o.Bulk, "bulk", 0, "background processes writing large values through the cut (0: none)")
 	return o, version, faults
 }
@@ -156,17 +160,28 @@ func run(o *options, version string) error {
 	fail := func(err error) error { rep.Error = err.Error(); return err }
 
 	// The original cluster, with data and a load that runs through the cut.
+	t0 := time.Now()
 	origin, err := cluster.Origin(ctx, cluster.Config{Prefix: prefix, Store: o.Store, Self: o.Self, Memory: o.Memory, Extra: o.Extra}, ledger)
 	if err != nil {
 		return fail(err)
 	}
 	rep.Origin = askProbe(ctx, origin, 60*time.Second)
+	rep.BootMS = time.Since(t0).Milliseconds()
 	if !rep.Origin.Healthy {
 		return fail(fmt.Errorf("the original cluster did not become healthy"))
 	}
 	if _, err := origin.Client(ctx, 2*time.Minute, "/scry", "client", "seed", "--keys", "1000"); err != nil {
 		return fail(fmt.Errorf("seed: %w", err))
 	}
+	if o.WarmMB > 0 {
+		t := time.Now()
+		if _, err := origin.Client(ctx, time.Hour, "/scry", "client", "fill", "--mb", fmt.Sprint(o.WarmMB), "--processes", "4", "--timeout", "30s"); err != nil {
+			return fail(fmt.Errorf("fill: %w", err))
+		}
+		rep.WarmMS = time.Since(t).Milliseconds()
+		fmt.Printf("warm: %d MiB written in %dms\n", o.WarmMB, rep.WarmMS)
+	}
+	rep.ReachMS = time.Since(t0).Milliseconds()
 	if err := origin.Background(ctx, "/reg.log", "/scry", "client", "register", "--processes", "2",
 		"--think", o.LoadThink.String(), "--duration", "4h", "--timeout", o.Op.String(), "--out", "/reg.jsonl"); err != nil {
 		return fail(err)
@@ -446,6 +461,16 @@ func writeReport(dir string, r *runReport) {
 	}
 	for _, rp := range r.Replays {
 		fmt.Fprintf(&m, "\n- Replay of copy %d (%s, seed %d): failed again in %d of %d runs (copies %v).", rp.Of, rp.Plan.Kind, rp.Plan.Seed, rp.Again, rp.Runs, rp.Copies)
+	}
+	if s := r.Settle; s != nil && len(s.Results) > 0 && r.ReachMS > 0 {
+		var t []int64
+		for _, c := range s.Results {
+			t = append(t, c.StartMS+c.SettledMS)
+		}
+		sort.Slice(t, func(i, j int) bool { return t[i] < t[j] })
+		fork := t[len(t)/2]
+		fmt.Fprintf(&m, "- Fork or boot: reaching the state of the cut took %.1f s by booting and filling a cluster (%.1f s of it writing %d MiB), and %.1f s by starting a copy (median, until it settled): %.0f times faster per try.\n",
+			float64(r.ReachMS)/1000, float64(r.WarmMS)/1000, r.Options.WarmMB, float64(fork)/1000, float64(r.ReachMS)/float64(max(fork, 1)))
 	}
 	for _, b := range r.Blames {
 		fmt.Fprintf(&m, "\n\n## Which fault broke copy %d\n\n", b.Of)
