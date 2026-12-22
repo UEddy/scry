@@ -1,0 +1,33 @@
+g0: ok
+gen  1 capture   764ms fork    71ms -          -> 1
+gen  2 capture   159ms fork    61ms -          -> 2
+gen  3 capture   159ms fork    67ms hibernated -> 3
+gen  4 capture   212ms fork    66ms -          -> 4
+gen  5 capture   298ms fork    64ms -          -> 5
+gen  6 capture   194ms fork   111ms hibernated -> 6
+gen  7 capture   162ms fork    55ms -          -> 7
+gen  8 capture   229ms fork   105ms -          -> 8
+gen  9 capture   220ms fork    59ms hibernated -> 9
+gen 10 capture   237ms fork    85ms -          -> 10
+gen 11 capture   356ms fork    60ms -          -> BAD /dev/shm/s10 11
+gen 12 capture   179ms fork   127ms hibernated -> BAD /dev/shm/s10 BAD /dev/shm/s11 12
+chain: generations with a bad checksum: 2
+sibling 4 -> BAD /dev/shm/s10 BAD /dev/shm/s11 BAD /dev/shm/s12 13
+sibling 5 -> BAD /dev/shm/s10 BAD /dev/shm/s11 BAD /dev/shm/s12 13
+sibling 2 -> BAD /dev/shm/s10 BAD /dev/shm/s11 BAD /dev/shm/s12 13
+sibling 3 -> BAD /dev/shm/s10 BAD /dev/shm/s11 BAD /dev/shm/s12 13
+sibling 6 -> BAD /dev/shm/s10 BAD /dev/shm/s11 BAD /dev/shm/s12 13
+sibling 1 -> BAD /dev/shm/s10 BAD /dev/shm/s11 BAD /dev/shm/s12 13
+race: 0 of 40 points were taken after the resume
+ID                        NAME     KIND  PHASE    CPUS  MEMORY   WORKER
+mch_aec99353733f9f429a6b  lp-g12   oci   running  1     256 MiB  worker-0
+mch_a3d24fd860089ce1fc1e  lp-s2    oci   running  1     256 MiB  worker-0
+mch_536f5bb04e6cac1763c4  lp-s1    oci   running  1     256 MiB  worker-0
+mch_214df84f05b3492a5376  lp-s6    oci   running  1     256 MiB  worker-0
+mch_8b1714544656466f1aa6  lp-s3    oci   running  1     256 MiB  worker-0
+mch_f63359d7408575d2373a  lp-s5    oci   running  1     256 MiB  worker-0
+mch_e208171f45a4633c9d06  lp-s4    oci   running  1     256 MiB  worker-0
+mch_7c7eec784f3a5981a3b3  lp-race  oci   running  1     256 MiB  worker-0
+
+
+[exit 0 after 48s]
