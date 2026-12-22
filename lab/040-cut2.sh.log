@@ -29,3 +29,15 @@ Cleanup: every machine, point, disk and network this run made is removed
 === every fault kind, one copy each
 cut: traffic held 1907ms (asking the relays 41ms); machines paused 1552ms; points ready after 1521ms; origin counts: 22 connections, 597384 bytes, consistent=true
 sweep copy  1 none      0 faults; lock: 69 confirmed adds, 2 lost (2.9%), 2 overlapping holds; register: 76 ops, one order: yes
+sweep copy  3 shrink    3 faults; lock: 71 confirmed adds, 1 lost (1.4%), 2 overlapping holds; register: 76 ops, one order: yes
+sweep copy  8 clock     3 faults; lock: 68 confirmed adds, 1 lost (1.5%), 5 overlapping holds; register: 81 ops, one order: yes
+sweep copy  5 pause     3 faults; lock: 49 confirmed adds, 0 lost (0.0%), 2 overlapping holds; register: 63 ops, one order: yes
+sweep copy  9 slow      3 faults; lock: 53 confirmed adds, 3 lost (5.7%), 4 overlapping holds; register: 76 ops, one order: yes
+sweep copy  7 isolate   3 faults; lock: 39 confirmed adds, 1 lost (2.6%), 1 overlapping holds; register: 61 ops, one order: yes
+sweep copy 10 deafen    3 faults; lock: 51 confirmed adds, 3 lost (5.9%), 3 overlapping holds; register: 70 ops, one order: yes
+sweep copy  6 hibernate 3 faults; lock: 44 confirmed adds, 2 lost (4.5%), 7 overlapping holds; register: 55 ops, one order: yes
+sweep copy  4 crash     3 faults; lock: 53 confirmed adds, 0 lost (0.0%), 1 overlapping holds; register: 72 ops, one order: yes
+sweep copy  2 diskfull  1 faults; lock: 71 confirmed adds, 5 lost (7.0%), 8 overlapping holds; register: 99 ops, one order: yes
+Cleanup: every machine, point, disk and network this run made is removed
+
+[exit 0 after 390s]
