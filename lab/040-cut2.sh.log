@@ -28,3 +28,4 @@ cut check: 20 of 20 copies' points consistent; 520 connections, 1123210480 bytes
 Cleanup: every machine, point, disk and network this run made is removed
 === every fault kind, one copy each
 cut: traffic held 1907ms (asking the relays 41ms); machines paused 1552ms; points ready after 1521ms; origin counts: 22 connections, 597384 bytes, consistent=true
+sweep copy  1 none      0 faults; lock: 69 confirmed adds, 2 lost (2.9%), 2 overlapping holds; register: 76 ops, one order: yes
