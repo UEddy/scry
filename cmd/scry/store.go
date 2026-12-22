@@ -17,18 +17,29 @@ import (
 // fetchStore downloads a release of the store for linux/amd64, checks it
 // against the release's published SHA-256 sums, and returns the path of its
 // server binary. A release already fetched into dir is used again.
-func fetchStore(version, dir string) (string, error) {
-	bin := filepath.Join(dir, version, "server")
+func fetchStore(target, version, dir string) (string, error) {
+	bin := filepath.Join(dir, target+"-"+version, "server")
 	if _, err := os.Stat(bin); err == nil {
 		return bin, nil
 	}
 	name := fmt.Sprintf("etcd-%s-linux-amd64.tar.gz", version)
 	base := "https://github.com/etcd-io/etcd/releases/download/" + version + "/"
+	want := "etcd"
+	if target == "nats" {
+		name = fmt.Sprintf("nats-server-%s-linux-amd64.tar.gz", version)
+		base = "https://github.com/nats-io/nats-server/releases/download/" + version + "/"
+		want = "nats-server"
+	}
+	return fetchRelease(base, name, want, bin)
+}
+
+func fetchRelease(base, name, binName, bin string) (string, error) {
 	sums, err := get(base + "SHA256SUMS")
 	if err != nil {
 		return "", err
 	}
 	want := ""
+	_ = want
 	sc := bufio.NewScanner(strings.NewReader(string(sums)))
 	for sc.Scan() {
 		f := strings.Fields(sc.Text())
@@ -60,7 +71,7 @@ func fetchStore(version, dir string) (string, error) {
 		if err != nil {
 			return "", err
 		}
-		if filepath.Base(h.Name) == "etcd" && h.Typeflag == tar.TypeReg {
+		if filepath.Base(h.Name) == binName && h.Typeflag == tar.TypeReg {
 			os.MkdirAll(filepath.Dir(bin), 0o755)
 			f, err := os.OpenFile(bin+".part", os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0o755)
 			if err != nil {

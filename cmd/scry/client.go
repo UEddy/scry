@@ -72,6 +72,10 @@ func clientCmd(args []string) error {
 		return workload.LockSet(ctx, *cfg, rec)
 	case "seed":
 		return workload.Seed(ctx, cfg.Endpoints, cfg.Keys, cfg.Timeout)
+	case "streampub":
+		return workload.StreamPub(ctx, *cfg, rec)
+	case "streamread":
+		return workload.StreamRead(ctx, cfg.Endpoints, cfg.Timeout, rec)
 	case "readset":
 		return workload.ReadSet(ctx, cfg.Endpoints, cfg.Timeout, rec)
 	}
@@ -83,7 +87,23 @@ func probeCmd(args []string) error {
 	endpoints := fs.String("endpoints", cluster.Endpoints, "client URLs, comma separated")
 	within := fs.Duration("within", 5*time.Second, "how long to wait for a healthy cluster")
 	hashAt := fs.Int64("hash-at", 0, "only ask each member for its hash at this revision")
+	isNats := fs.Bool("nats", false, "the cluster is nats: healthy once JetStream answers")
 	fs.Parse(args)
+	if *isNats {
+		start := time.Now()
+		var err error
+		for time.Since(start) < *within {
+			if err = workload.StreamUp(strings.Split(*endpoints, ","), time.Second); err == nil {
+				break
+			}
+			time.Sleep(100 * time.Millisecond)
+		}
+		return json.NewEncoder(os.Stdout).Encode(struct {
+			Healthy bool   `json:"healthy"`
+			TookMS  int64  `json:"took_ms"`
+			Error   string `json:"error,omitempty"`
+		}{err == nil, time.Since(start).Milliseconds(), fmt.Sprint(err)})
+	}
 	if *hashAt > 0 {
 		return json.NewEncoder(os.Stdout).Encode(probe.HashAt(context.Background(), strings.Split(*endpoints, ","), *hashAt, 20*time.Second))
 	}

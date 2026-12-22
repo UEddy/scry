@@ -74,12 +74,14 @@ type runReport struct {
 	Error   string         `json:"error,omitempty"`
 }
 
+const defaultStoreFlags = "--heartbeat-interval=300 --election-timeout=3000"
+
 func runFlags(fs *flag.FlagSet) (*options, *string, *string) {
 	o := &options{}
 	version := fs.String("store-version", "v3.4.3", "store release to fetch, when --store is not given")
 	fs.StringVar(&o.Store, "store", "", "the store's server binary; fetched by --store-version, unless given")
 	fs.StringVar(&o.Self, "self", "", "the scry binary for the machines; this one, unless given")
-	fs.StringVar(&o.Extra, "store-flags", "--heartbeat-interval=300 --election-timeout=3000", "more flags for the store's server")
+	fs.StringVar(&o.Extra, "store-flags", defaultStoreFlags, "more flags for the store's server (for nats: lines for its jetstream config, such as \"sync_interval: always\")")
 	fs.StringVar(&o.Memory, "memory", "256M", "memory per machine")
 	fs.DurationVar(&o.LoadThink, "load-think", 2*time.Second, "pause between operations of the load that runs through the cut")
 	fs.IntVar(&o.Settle, "settle", -1, "copies started to check that each settles (-1: five per host CPU, at most 20; 0: skip)")
@@ -99,6 +101,7 @@ func runFlags(fs *flag.FlagSet) (*options, *string, *string) {
 	fs.Int64Var(&o.Seed, "seed", 1, "seed for the fault plans")
 	fs.StringVar(&o.Out, "out", "scry-out", "directory for histories and the report")
 	fs.BoolVar(&o.Keep, "keep", false, "leave every machine, point, disk and network in place")
+	fs.StringVar(&cluster.Target, "target", "etcd", "what the cluster runs: etcd, or nats (JetStream, checked for confirmed messages that are lost)")
 	fs.BoolVar(&cluster.Unsafe, "unsafe-cut", false, "take the cut the plain way (pause, capture, resume at once), to see the cut check catch it")
 	fs.IntVar(&o.Blame, "blame", 1, "broken copies whose faults are narrowed down to the guilty one")
 	fs.IntVar(&o.BlameRuns, "blame-runs", 3, "copies started for each set of faults tried")
@@ -112,6 +115,14 @@ func runCmd(args []string) error {
 	fs := flag.NewFlagSet("run", flag.ExitOnError)
 	o, version, faults := runFlags(fs)
 	fs.Parse(args)
+	if cluster.Target == "nats" {
+		if *version == "v3.4.3" {
+			*version = "v2.10.22"
+		}
+		if o.Extra == defaultStoreFlags {
+			o.Extra = ""
+		}
+	}
 	o.Faults = strings.Split(*faults, ",")
 	if *faults == "all" {
 		o.Faults = fault.Kinds
@@ -130,7 +141,7 @@ func run(o *options, version string) error {
 		o.Self = exe
 	}
 	if o.Store == "" {
-		bin, err := fetchStore(version, filepath.Join(o.Out, "store"))
+		bin, err := fetchStore(cluster.Target, version, filepath.Join(o.Out, "store"))
 		if err != nil {
 			return err
 		}
@@ -170,8 +181,11 @@ func run(o *options, version string) error {
 	if !rep.Origin.Healthy {
 		return fail(fmt.Errorf("the original cluster did not become healthy"))
 	}
-	if _, err := origin.Client(ctx, 2*time.Minute, "/scry", "client", "seed", "--keys", "1000"); err != nil {
-		return fail(fmt.Errorf("seed: %w", err))
+	nats := cluster.Target == "nats"
+	if !nats {
+		if _, err := origin.Client(ctx, 2*time.Minute, "/scry", "client", "seed", "--keys", "1000"); err != nil {
+			return fail(fmt.Errorf("seed: %w", err))
+		}
 	}
 	if o.WarmMB > 0 {
 		t := time.Now()
@@ -182,8 +196,14 @@ func run(o *options, version string) error {
 		fmt.Printf("warm: %d MiB written in %dms\n", o.WarmMB, rep.WarmMS)
 	}
 	rep.ReachMS = time.Since(t0).Milliseconds()
-	if err := origin.Background(ctx, "/reg.log", "/scry", "client", "register", "--processes", "2",
-		"--think", o.LoadThink.String(), "--duration", "4h", "--timeout", o.Op.String(), "--out", "/reg.jsonl"); err != nil {
+	load := []string{"/scry", "client", "register", "--processes", "2",
+		"--think", o.LoadThink.String(), "--duration", "4h", "--timeout", o.Op.String(), "--out", "/reg.jsonl"}
+	if nats {
+		// The publishes that run through the cut, checked in every copy.
+		load = []string{"/scry", "client", "streampub", "--endpoints", cluster.TargetEndpoints(), "--processes", "2", "--seed", "0",
+			"--think", o.LoadThink.String(), "--duration", "4h", "--timeout", o.Op.String(), "--out", "/reg.jsonl"}
+	}
+	if err := origin.Background(ctx, "/reg.log", load...); err != nil {
 		return fail(err)
 	}
 	if o.Bulk > 0 {
@@ -300,9 +320,14 @@ func run(o *options, version string) error {
 		}
 		defer ledger.Remove(context.Background(), c)
 		r.Settled = askProbe(ctx, c, 30*time.Second)
-		if err := c.Background(ctx, "/lock.log", "/scry", "client", "lockset", "--processes", "6",
+		work := []string{"/scry", "client", "lockset", "--processes", "6",
 			"--ttl", fmt.Sprint(o.TTL), "--hold", o.Hold.String(), "--timeout", o.Op.String(),
-			"--duration", dur.String(), "--out", "/lock.jsonl"); err != nil {
+			"--duration", dur.String(), "--out", "/lock.jsonl"}
+		if nats {
+			work = []string{"/scry", "client", "streampub", "--endpoints", cluster.TargetEndpoints(), "--processes", "4",
+				"--seed", fmt.Sprint(k), "--timeout", o.Op.String(), "--duration", dur.String(), "--out", "/lock.jsonl"}
+		}
+		if err := c.Background(ctx, "/lock.log", work...); err != nil {
 			r.Error = err.Error()
 			return r
 		}
@@ -316,8 +341,12 @@ func run(o *options, version string) error {
 		fault.Heal(members)
 		time.Sleep(o.Op + 2*time.Second)
 		r.Healed = askProbe(ctx, c, 60*time.Second)
-		c.Client(ctx, 30*time.Second, "sh", "-c", "pkill -TERM -f 'client register'; sleep 1")
-		if _, err := c.Client(ctx, 2*time.Minute, "/scry", "client", "readset", "--timeout", "5s", "--out", "/final.jsonl"); err != nil {
+		c.Client(ctx, 30*time.Second, "sh", "-c", "pkill -TERM -f 'client register'; pkill -TERM -f 'client streampub'; sleep 1")
+		final := []string{"/scry", "client", "readset", "--timeout", "5s", "--out", "/final.jsonl"}
+		if nats {
+			final = []string{"/scry", "client", "streamread", "--endpoints", cluster.TargetEndpoints(), "--timeout", "10s", "--out", "/final.jsonl"}
+		}
+		if _, err := c.Client(ctx, 3*time.Minute, final...); err != nil {
 			r.Error = "final read: " + err.Error()
 		}
 		dir := filepath.Join(o.Out, fmt.Sprintf("copy%02d", k))
@@ -329,18 +358,28 @@ func run(o *options, version string) error {
 				continue
 			}
 			os.WriteFile(filepath.Join(dir, strings.TrimPrefix(f, "/")), b, 0o644)
-			if f != "/reg.jsonl" {
+			// For nats, the publishes made before the cut are part of the
+			// same set: every one confirmed must still be in every copy.
+			if f != "/reg.jsonl" || nats {
 				lock.Write(b)
 			}
 		}
 		os.WriteFile(filepath.Join(dir, "lockset.jsonl"), lock.Bytes(), 0o644)
-		for _, h := range []string{"lockset.jsonl", "reg.jsonl"} {
+		checks := []string{"lockset.jsonl", "reg.jsonl"}
+		if nats {
+			checks = checks[:1]
+		}
+		for _, h := range checks {
 			v, err := checkHistory(filepath.Join(dir, h), 2*time.Minute)
 			if err != nil {
 				r.Error += " check " + h + ": " + err.Error()
 				continue
 			}
 			r.Verdicts = append(r.Verdicts, v)
+			if nats && v.LockSet != nil && !v.LockSet.FinalRead {
+				r.Broken = true // the stream itself could not be read back: lost whole
+				r.Error += " the stream could not be read back"
+			}
 			if (v.LockSet != nil && v.LockSet.Lost > 0) || (v.Register != nil && v.Register.Ordered == "no") {
 				r.Broken = true
 			}

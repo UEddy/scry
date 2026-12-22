@@ -88,7 +88,11 @@ func checkIdentity(ctx context.Context, clusters []*cluster.Cluster, rev int64) 
 }
 
 func askProbe(ctx context.Context, c *cluster.Cluster, within time.Duration) probeAnswer {
-	out, err := c.Client(ctx, within+20*time.Second, "/scry", "probe", "--within", within.String())
+	args := []string{"/scry", "probe", "--within", within.String()}
+	if cluster.Target == "nats" {
+		args = append(args, "--nats", "--endpoints", cluster.TargetEndpoints())
+	}
+	out, err := c.Client(ctx, within+20*time.Second, args...)
 	var a probeAnswer
 	if err != nil {
 		a.Error = err.Error()

@@ -121,6 +121,9 @@ type Config struct {
 	Extra  string // more flags for the store's server, such as timing
 }
 
+// Target is what the cluster runs: etcd, or nats (JetStream).
+var Target = "etcd"
+
 const waitStart = "while [ ! -x /start ]; do sleep 0.1; done; exec /start"
 
 // The store and the client reach n1, n2 and n3 through the relay on their
@@ -156,6 +159,9 @@ func relayLine(self int) string {
 }
 
 func startScript(name, extra string) string {
+	if Target == "nats" {
+		return natsScript(name, extra)
+	}
 	i := int(name[1] - '0')
 	var peers []string
 	for j, m := range Members {
@@ -485,4 +491,35 @@ func takeUnsafe(ctx context.Context, c *Cluster, name string, l *Ledger, cut *Cu
 	})
 	cut.ReadyMS = time.Since(start).Milliseconds()
 	return cut, first(errs)
+}
+
+// natsScript runs a JetStream server on the same ports as the store would
+// have, so the relays need not know which one it is. extra goes into the
+// jetstream block of its config, such as "sync_interval: always".
+func natsScript(name, extra string) string {
+	i := int(name[1] - '0')
+	return fmt.Sprintf(`#!/bin/sh
+`+hosts+relayLine(i)+`cat > /nats.conf <<CONF
+server_name: %[1]s
+listen: 127.0.0.1:1%[2]d
+client_advertise: "%[1]s:%[2]d"
+jetstream { store_dir: /data
+%[4]s
+}
+cluster { name: scry, listen: 127.0.0.1:1%[3]d, advertise: "%[1]s:%[3]d",
+  routes: [nats://n1:2381, nats://n2:2382, nats://n3:2383] }
+CONF
+while :; do /store -c /nats.conf >> /store.log 2>&1
+  [ -e /store.hold ] && while [ -e /store.hold ]; do sleep 0.05; done
+  sleep 0.1
+done
+`, name, 2390+i, 2380+i, extra)
+}
+
+// TargetEndpoints are the client URLs for the target.
+func TargetEndpoints() string {
+	if Target == "nats" {
+		return "nats://n1:2391,nats://n2:2392,nats://n3:2393"
+	}
+	return Endpoints
 }
