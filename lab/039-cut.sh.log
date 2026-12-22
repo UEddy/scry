@@ -25,3 +25,6 @@ Cleanup: every machine, point, disk and network this run made is removed
 cut: traffic held 3225ms (asking the relays 77ms); machines paused 2591ms; points ready after 2557ms; origin counts: 27 connections, 65307447 bytes, consistent=true
 settle: 1 of 20 copies settled within 5s (median 9953ms, slowest 19863ms); 2 kept their leader; identical start: false
 cut check: 20 of 20 copies' points consistent; 540 connections, 1306148940 bytes compared, 5200 bytes in flight at the cut
+Cleanup: every machine, point, disk and network this run made is removed
+=== plain cut, bulk writes (the check should catch something)
+cut: traffic held 0ms (asking the relays 0ms); machines paused 590ms; points ready after 2965ms; origin counts: 0 connections, 0 bytes, consistent=false
