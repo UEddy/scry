@@ -1,0 +1,371 @@
+// Probes of the platform's data plane, run from the lab. Not part of scry.
+// Each probe prints OK or a finding, with what it did.
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	"os/exec"
+	"strings"
+	"sync"
+	"time"
+
+	"github.com/UEddy/scry/internal/plat"
+)
+
+var ctx = context.Background()
+var net, base string
+var n int
+
+func must[T any](v T, err error) T {
+	if err != nil {
+		fmt.Println("  ERROR:", err)
+		os.Exit(1)
+	}
+	return v
+}
+
+func ex(id, script string) string {
+	c, cancel := context.WithTimeout(ctx, 2*time.Minute)
+	defer cancel()
+	out, err := plat.Exec(c, id, "sh", "-c", script)
+	if err != nil {
+		return "EXEC-ERROR " + strings.ReplaceAll(err.Error(), "\n", " ")
+	}
+	return strings.TrimSpace(strings.ReplaceAll(string(out), "\n", " "))
+}
+
+func name(s string) string { n++; return fmt.Sprintf("lh-%s-%d", s, n) }
+
+func mk(mem string) (string, error) {
+	nm := name("m")
+	d, err := plat.DiskCopy(ctx, base, nm+"-d")
+	if err != nil {
+		return "", err
+	}
+	m, err := plat.MachineCreate(ctx, plat.Spec{Name: nm, Disk: d, CPUs: 1, Memory: mem, Network: net,
+		Args: []string{"sh", "-c", "mount -t tmpfs -o size=90% tmpfs /dev/shm; while :; do sleep 3600; done"}})
+	return m.ID, err
+}
+
+func fork(p plat.Point) (string, error) {
+	nm := name("f")
+	d, err := plat.DiskCopy(ctx, p.Boot(), nm+"-d")
+	if err != nil {
+		return "", err
+	}
+	m, err := plat.MachineCreate(ctx, plat.Spec{Name: nm, Disk: d, Point: p.ID, Network: net})
+	return m.ID, err
+}
+
+func kill(id string) {
+	plat.Run(ctx, "machine", "stop", id, "--force", "--wait")
+	plat.Run(ctx, "machine", "remove", id)
+}
+
+// fill writes k chunks of 8 MiB of random data to memory and to disk, with sums.
+func fill(id string, k int) string {
+	return ex(id, fmt.Sprintf(`for i in $(seq 1 %d); do head -c 8388608 /dev/urandom > /dev/shm/c$i; md5sum /dev/shm/c$i > /dev/shm/s$i; done; head -c 16777216 /dev/urandom > /disk.c; md5sum /disk.c > /disk.s; sync; echo filled`, k))
+}
+
+const check = `b=0; for f in /dev/shm/s*; do md5sum -c $f >/dev/null 2>&1 || b=$((b+1)); done; md5sum -c /disk.s >/dev/null 2>&1 || b=$((b+100)); echo bad=$b`
+
+func verdict(probe, what, out string) {
+	tag := "OK  "
+	if !strings.Contains(out, "bad=0") {
+		tag = "FIND"
+	}
+	fmt.Printf("%s %s: %s -> %s\n", tag, probe, what, out)
+}
+
+func phase(id string) string {
+	m, err := plat.Get(ctx, id)
+	if err != nil {
+		return "get-error"
+	}
+	return m.Phase
+}
+
+func timed(f func() error) (time.Duration, error) { t := time.Now(); err := f(); return time.Since(t), err }
+
+func main() {
+	which := os.Args[1:]
+	net = must(plat.NetworkCreate(ctx, "lh-net"))
+	base = must(plat.DiskFromImage(ctx, "docker.io/library/busybox:1.37", "lh-base"))
+	run := map[string]func(){
+		"sibling-hibernate": siblingHibernate, "remove-point": removePoint, "resize": resize,
+		"hibernate-cycles": hibernateCycles, "busy-capture": busyCapture, "worker-restart": workerRestart,
+		"pool-full": poolFull,
+	}
+	for _, w := range which {
+		fmt.Printf("== %s\n", w)
+		run[w]()
+	}
+	out, _ := plat.Run(ctx, "machine", "list")
+	fmt.Println(string(out))
+}
+
+// Capture one machine while its sibling hibernates and wakes, over and over.
+func siblingHibernate() {
+	a := must(mk("256M"))
+	b := must(mk("256M"))
+	fmt.Println("  fill:", fill(a, 12), fill(b, 12))
+	for i := 0; i < 12; i++ {
+		var wg sync.WaitGroup
+		var p plat.Point
+		var perr, herr error
+		wg.Add(2)
+		go func() { defer wg.Done(); p, perr = plat.Capture(ctx, a, name("p")) }()
+		go func() {
+			defer wg.Done()
+			if _, herr = plat.Do(ctx, "hibernate", b); herr == nil {
+				_, herr = plat.Do(ctx, "wake", b)
+			}
+		}()
+		wg.Wait()
+		if perr != nil || herr != nil {
+			fmt.Printf("FIND sibling-hibernate %d: capture err=%v hibernate err=%v\n", i, perr, herr)
+			continue
+		}
+		f, err := fork(p)
+		if err != nil {
+			fmt.Println("FIND sibling-hibernate fork:", err)
+			continue
+		}
+		verdict("sibling-hibernate", fmt.Sprintf("round %d fork of a", i), ex(f, check))
+		verdict("sibling-hibernate", fmt.Sprintf("round %d b after wake", i), ex(b, check))
+		kill(f)
+	}
+	kill(a)
+	kill(b)
+}
+
+// Remove a point while forks are being made from it.
+func removePoint() {
+	a := must(mk("256M"))
+	fmt.Println("  fill:", fill(a, 12))
+	for round := 0; round < 4; round++ {
+		p := must(plat.Capture(ctx, a, name("p")))
+		var wg sync.WaitGroup
+		res := make([]string, 4)
+		for i := 0; i < 4; i++ {
+			wg.Add(1)
+			go func(i int) {
+				defer wg.Done()
+				f, err := fork(p)
+				if err != nil {
+					res[i] = "fork refused: " + err.Error()
+					return
+				}
+				res[i] = ex(f, check)
+				kill(f)
+			}(i)
+		}
+		time.Sleep(time.Duration(round*150) * time.Millisecond)
+		_, rerr := plat.Run(ctx, "point", "remove", p.ID)
+		wg.Wait()
+		fmt.Printf("  round %d: remove point after %dms: err=%v\n", round, round*150, rerr)
+		for i, r := range res {
+			if strings.HasPrefix(r, "fork refused") {
+				fmt.Printf("OK   remove-point round %d fork %d: %s\n", round, i, r)
+			} else {
+				verdict("remove-point", fmt.Sprintf("round %d fork %d", round, i), r)
+			}
+		}
+	}
+	kill(a)
+}
+
+// Shrink a running machine's memory below what it holds, then grow it back.
+func resize() {
+	a := must(mk("512M"))
+	fmt.Println("  fill:", fill(a, 30)) // 240 MiB in memory
+	for _, mem := range []string{"384M", "256M", "192M", "512M"} {
+		_, err := plat.Run(ctx, "machine", "resize", a, "--memory", mem)
+		m, _ := plat.Get(ctx, a)
+		fmt.Printf("  resize to %s: err=%v phase=%s memory=%d\n", mem, err, m.Phase, m.Shape.Memory)
+		if m.Phase == "running" {
+			verdict("resize", "after resize to "+mem, ex(a, check))
+		}
+	}
+	p, err := plat.Capture(ctx, a, name("p"))
+	if err == nil {
+		f, ferr := fork(p)
+		if ferr == nil {
+			verdict("resize", "fork after resizes", ex(f, check))
+			kill(f)
+		} else {
+			fmt.Println("FIND resize: fork after resizes:", ferr)
+		}
+	} else {
+		fmt.Println("FIND resize: capture after resizes:", err)
+	}
+	kill(a)
+}
+
+// Hibernate and wake one machine many times, fast.
+func hibernateCycles() {
+	a := must(mk("256M"))
+	fmt.Println("  fill:", fill(a, 12))
+	var worst time.Duration
+	for i := 0; i < 40; i++ {
+		d, err := timed(func() error {
+			if _, err := plat.Do(ctx, "hibernate", a); err != nil {
+				return err
+			}
+			_, err := plat.Do(ctx, "wake", a)
+			return err
+		})
+		if d > worst {
+			worst = d
+		}
+		if err != nil {
+			fmt.Printf("FIND hibernate-cycles %d: %v (phase %s)\n", i, err, phase(a))
+			break
+		}
+		if i%10 == 9 {
+			verdict("hibernate-cycles", fmt.Sprintf("after %d cycles (slowest %v)", i+1, worst), ex(a, check))
+		}
+	}
+	kill(a)
+}
+
+// Capture while the host's CPUs are saturated, and fork.
+func busyCapture() {
+	a := must(mk("256M"))
+	fmt.Println("  fill:", fill(a, 12))
+	burn := exec.Command("sh", "-c", "for i in $(seq $(nproc)); do (while :; do :; done) & done; sleep 120; kill 0")
+	burn.Start()
+	go ex(a, "while :; do head -c 1048576 /dev/urandom > /dev/shm/churn; done") // the guest keeps writing memory
+	time.Sleep(2 * time.Second)
+	for i := 0; i < 10; i++ {
+		d, err := timed(func() error {
+			p, err := plat.Capture(ctx, a, name("p"))
+			if err != nil {
+				return err
+			}
+			f, err := fork(p)
+			if err != nil {
+				return err
+			}
+			verdict("busy-capture", fmt.Sprintf("round %d fork", i), ex(f, check))
+			kill(f)
+			return nil
+		})
+		if err != nil {
+			fmt.Printf("FIND busy-capture %d: %v\n", i, err)
+		} else {
+			fmt.Printf("  round %d took %v\n", i, d)
+		}
+	}
+	burn.Process.Kill()
+	exec.Command("sh", "-c", "pkill -f 'while :; do :; done'").Run()
+	kill(a)
+}
+
+// Restart the worker service while a capture, a hibernate and a fork are under way.
+func workerRestart() {
+	a := must(mk("256M"))
+	b := must(mk("256M"))
+	fmt.Println("  fill:", fill(a, 12), fill(b, 12))
+	for i := 0; i < 3; i++ {
+		var wg sync.WaitGroup
+		var p plat.Point
+		var perr, herr error
+		wg.Add(2)
+		go func() { defer wg.Done(); p, perr = plat.Capture(ctx, a, name("p")) }()
+		go func() { defer wg.Done(); _, herr = plat.Do(ctx, "hibernate", b) }()
+		time.Sleep(time.Duration(50+i*100) * time.Millisecond)
+		out, rerr := exec.Command("sudo", "systemctl", "restart", "virtax-worker").CombinedOutput()
+		wg.Wait()
+		fmt.Printf("  round %d: restart err=%v %s; capture err=%v; hibernate err=%v\n", i, rerr, strings.TrimSpace(string(out)), perr, herr)
+		time.Sleep(5 * time.Second)
+		fmt.Printf("  phases after restart: a=%s b=%s\n", phase(a), phase(b))
+		if phase(b) == "hibernated" {
+			if _, err := plat.Do(ctx, "wake", b); err != nil {
+				fmt.Println("FIND worker-restart: wake after restart:", err)
+			}
+		}
+		if phase(a) == "running" {
+			verdict("worker-restart", fmt.Sprintf("round %d a", i), ex(a, check))
+		} else {
+			fmt.Printf("FIND worker-restart round %d: a is %s\n", i, phase(a))
+		}
+		if phase(b) == "running" {
+			verdict("worker-restart", fmt.Sprintf("round %d b", i), ex(b, check))
+		} else {
+			fmt.Printf("FIND worker-restart round %d: b is %s\n", i, phase(b))
+		}
+		if perr == nil && p.ID != "" {
+			if f, err := fork(p); err == nil {
+				verdict("worker-restart", fmt.Sprintf("round %d fork of a", i), ex(f, check))
+				kill(f)
+			} else {
+				fmt.Printf("  round %d: fork of the point taken during the restart: %v\n", i, err)
+			}
+		}
+	}
+	kill(a)
+	kill(b)
+}
+
+// Fill the storage pool with points, see what fails and how, then free it
+// and see whether the platform comes back.
+func poolFull() {
+	a := must(mk("1G"))
+	fmt.Println("  fill:", fill(a, 80)) // 640 MiB in memory
+	var points []string
+	for i := 0; i < 40; i++ {
+		ex(a, "head -c 33554432 /dev/urandom > /dev/shm/c1; md5sum /dev/shm/c1 > /dev/shm/s1") // new memory each time
+		d, err := timed(func() error {
+			p, err := plat.Capture(ctx, a, name("p"))
+			if err == nil {
+				points = append(points, p.ID)
+			}
+			return err
+		})
+		if err != nil {
+			fmt.Printf("  capture %d refused after %v: %v\n", i, d, err)
+			break
+		}
+		fmt.Printf("  capture %d took %v\n", i, d)
+	}
+	st, _ := exec.Command("sh", "-c", "df -h / | tail -1").Output()
+	fmt.Println("  host disk:", strings.TrimSpace(string(st)))
+	fmt.Printf("  a is %s; check: %s\n", phase(a), ex(a, check))
+	// With the pool full: can a machine still be stopped, hibernated, removed?
+	b, err := mk("256M")
+	fmt.Printf("  new machine with the pool full: err=%v\n", err)
+	_, herr := plat.Do(ctx, "hibernate", a)
+	fmt.Printf("  hibernate with the pool full: err=%v; phase %s\n", herr, phase(a))
+	if phase(a) == "hibernated" {
+		_, werr := plat.Do(ctx, "wake", a)
+		fmt.Printf("  wake: err=%v; phase %s\n", werr, phase(a))
+	}
+	_, serr := plat.Run(ctx, "machine", "stop", a, "--force", "--wait")
+	fmt.Printf("  stop with the pool full: err=%v; phase %s\n", serr, phase(a))
+	// Free the pool.
+	for _, p := range points {
+		plat.Run(ctx, "point", "remove", p)
+	}
+	time.Sleep(10 * time.Second)
+	fmt.Printf("  after removing %d points: a is %s\n", len(points), phase(a))
+	if phase(a) != "stopped" {
+		_, serr = plat.Run(ctx, "machine", "stop", a, "--force", "--wait")
+		fmt.Printf("  stop again: err=%v; phase %s\n", serr, phase(a))
+	}
+	c, err := mk("256M")
+	if err != nil {
+		fmt.Println("FIND pool-full: no new machine after freeing the pool:", err)
+	} else {
+		fmt.Println("  new machine after freeing:", fill(c, 4), ex(c, check))
+		kill(c)
+	}
+	if b != "" {
+		kill(b)
+	}
+	kill(a)
+	out, _ := plat.Run(ctx, "machine", "list")
+	fmt.Println(string(out))
+}
