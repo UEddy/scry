@@ -18,3 +18,15 @@ go: downloading google.golang.org/protobuf v1.33.0
 go: downloading golang.org/x/text v0.21.0
 online: 0-1, nproc 2
 host: 2 CPUs; settle 10 copies (2 at once), sweep 4 copies
+cut: cluster held still 328ms; points ready after 1635ms
+settle copy  1: started in 1531ms, settled=true in 525ms, kept leader=true
+settle copy  2: started in 1488ms, settled=true in 404ms, kept leader=true
+settle copy  3: started in 1266ms, settled=true in 665ms, kept leader=true
+settle copy  4: started in 1250ms, settled=true in 593ms, kept leader=true
+settle copy  6: started in 1790ms, settled=true in 444ms, kept leader=true
+settle copy  5: started in 1922ms, settled=true in 426ms, kept leader=true
+settle copy  8: started in 1844ms, settled=true in 585ms, kept leader=true
+settle copy  7: started in 1818ms, settled=true in 3711ms, kept leader=false
+settle copy  9: started in 1561ms, settled=true in 3269ms, kept leader=true
+settle copy 10: started in 1594ms, settled=true in 736ms, kept leader=true
+settle: 10 of 10 copies settled within 5s (median 593ms, slowest 3711ms); 9 kept their leader; identical start: true
