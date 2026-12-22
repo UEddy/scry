@@ -44,3 +44,32 @@ sweep copy 20 pause     4 faults; lock: 210 confirmed adds, 1 lost (0.5%), 17 ov
 sweep copy 21 pause     4 faults; lock: 208 confirmed adds, 2 lost (1.0%), 61 overlapping holds; register: 88 ops, one order: yes
 sweep copy 19 pause     4 faults; lock: 206 confirmed adds, 0 lost (0.0%), 26 overlapping holds; register: 72 ops, one order: yes
 replay of copy 13 (pause): failed again in 3 of 4
+sweep copy 24 crash     3 faults; lock: 198 confirmed adds, 0 lost (0.0%), 5 overlapping holds; register: 75 ops, one order: yes
+sweep copy 26 crash     3 faults; lock: 194 confirmed adds, 0 lost (0.0%), 33 overlapping holds; register: 83 ops, one order: yes
+sweep copy 25 crash     4 faults; lock: 136 confirmed adds, 1 lost (0.7%), 13 overlapping holds; register: 71 ops, one order: yes
+sweep copy 23 crash     4 faults; lock: 152 confirmed adds, 0 lost (0.0%), 6 overlapping holds; register: 82 ops, one order: yes
+replay of copy 14 (crash): failed again in 1 of 4
+every machine, point, disk and network this run made is removed
+
+# Scry run 2026-12-22T08:41:35Z
+
+- Cut: the whole cluster was held still for 328 ms; the points were ready after 1635 ms.
+- Settle: 10 of 10 copies had one leader and one data hash within 5000 ms (median 593 ms, slowest 3711 ms). 9 kept the original's leader. All copies were started in 28290 ms.
+- Identical start: 33 members of the original and every copy hash their data at revision 1002: agree = true.
+- Memory: the copies' machines were given 10.0 GiB; the host's available memory fell by 0.9 GiB while they ran.
+
+| copy | fault | faults done | lock adds confirmed | lost | register ops | one order | broken |
+|---|---|---|---|---|---|---|---|
+| 11 | hibernate | 4 | 156 | 1 | 67 | yes | true |
+| 12 | none | 0 | 272 | 0 | 104 | yes | false |
+| 13 | pause | 4 | 194 | 2 | 81 | yes | true |
+| 14 | crash | 4 | 162 | 1 | 80 | yes | true |
+
+- Replay of copy 11 (hibernate, seed 4): failed again in 2 of 4 runs (copies [15 16 17 18]).
+- Replay of copy 13 (pause, seed 2): failed again in 3 of 4 runs (copies [19 20 21 22]).
+- Replay of copy 14 (crash, seed 3): failed again in 1 of 4 runs (copies [23 24 25 26]).
+
+Cleanup: every machine, point, disk and network this run made is removed
+ 08:49:48 up 10 min,  0 users,  load average: 4.87, 5.80, 3.33
+
+[exit 0 after 523s]
