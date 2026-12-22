@@ -25,3 +25,6 @@ sweep copy  8 deafen    4 faults; lock: 219 confirmed adds, 18 lost (8.2%), 18 o
 sweep copy  5 pause     4 faults; lock: 195 confirmed adds, 3 lost (1.5%), 3 overlapping holds; register: 79 ops, one order: yes
 sweep copy  3 kill      4 faults; lock: 143 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 70 ops, one order: yes
 sweep copy  2 crash     4 faults; lock: 174 confirmed adds, 2 lost (1.1%), 2 overlapping holds; register: 75 ops, one order: yes
+sweep copy  9 crash     4 faults; lock: 184 confirmed adds, 1 lost (0.5%), 10 overlapping holds; register: 71 ops, one order: yes
+sweep copy 10 crash     4 faults; lock: 217 confirmed adds, 1 lost (0.5%), 1 overlapping holds; register: 68 ops, one order: yes
+replay of copy 2 (crash): failed again in 2 of 2
