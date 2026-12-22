@@ -24,7 +24,8 @@ import (
 // options for one whole run.
 type options struct {
 	Store, Self, Extra, Memory     string
-	Bulk                           int
+	Bulk, Blame, BlameRuns         int
+	Tail                           time.Duration
 	LoadThink                      time.Duration
 	Settle, SettleParallel         int
 	Within, Window                 time.Duration
@@ -65,6 +66,7 @@ type runReport struct {
 	Settle  *settleReport  `json:"settle,omitempty"`
 	Copies  []copyRun      `json:"sweep,omitempty"`
 	Replays []replayResult `json:"replays,omitempty"`
+	Blames  []blameResult  `json:"blames,omitempty"`
 	Cleanup string         `json:"cleanup"`
 	Error   string         `json:"error,omitempty"`
 }
@@ -95,6 +97,9 @@ func runFlags(fs *flag.FlagSet) (*options, *string, *string) {
 	fs.StringVar(&o.Out, "out", "scry-out", "directory for histories and the report")
 	fs.BoolVar(&o.Keep, "keep", false, "leave every machine, point, disk and network in place")
 	fs.BoolVar(&cluster.Unsafe, "unsafe-cut", false, "take the cut the plain way (pause, capture, resume at once), to see the cut check catch it")
+	fs.IntVar(&o.Blame, "blame", 1, "broken copies whose faults are narrowed down to the guilty one")
+	fs.IntVar(&o.BlameRuns, "blame-runs", 3, "copies started for each set of faults tried")
+	fs.DurationVar(&o.Tail, "tail", 15*time.Second, "how long a narrowed-down copy runs on after its last fault")
 	fs.IntVar(&o.Bulk, "bulk", 0, "background processes writing large values through the cut (0: none)")
 	return o, version, faults
 }
@@ -268,7 +273,9 @@ func run(o *options, version string) error {
 	}
 
 	// Sweep: copies broken each their own way while workloads run.
-	runCopy := func(plan fault.Plan) copyRun {
+	var runCopyFor func(plan fault.Plan, dur time.Duration) copyRun
+	runCopy := func(plan fault.Plan) copyRun { return runCopyFor(plan, o.Duration) }
+	runCopyFor = func(plan fault.Plan, dur time.Duration) copyRun {
 		k := number()
 		r := copyRun{Copy: k, Plan: plan}
 		c, _, err := cluster.Copy(ctx, cut, prefix, k, ledger)
@@ -280,7 +287,7 @@ func run(o *options, version string) error {
 		r.Settled = askProbe(ctx, c, 30*time.Second)
 		if err := c.Background(ctx, "/lock.log", "/scry", "client", "lockset", "--processes", "6",
 			"--ttl", fmt.Sprint(o.TTL), "--hold", o.Hold.String(), "--timeout", o.Op.String(),
-			"--duration", o.Duration.String(), "--out", "/lock.jsonl"); err != nil {
+			"--duration", dur.String(), "--out", "/lock.jsonl"); err != nil {
 			r.Error = err.Error()
 			return r
 		}
@@ -288,7 +295,7 @@ func run(o *options, version string) error {
 		for _, n := range cluster.Members {
 			members[n] = c.Machines[n].ID
 		}
-		fctx, cancel := context.WithTimeout(ctx, o.Duration)
+		fctx, cancel := context.WithTimeout(ctx, dur)
 		r.Events = fault.Run(fctx, plan, members, cluster.Members)
 		cancel()
 		fault.Heal(members)
@@ -355,6 +362,31 @@ func run(o *options, version string) error {
 			fmt.Printf("replay of copy %d (%s): failed again in %d of %d\n", f.Copy, f.Plan.Kind, rp.Again, rp.Runs)
 		}
 	}
+
+	// Blame: for the first broken copies, which of their faults did it,
+	// and when it has to land.
+	blamed := 0
+	for _, f := range rep.Copies {
+		if !f.Broken || blamed >= o.Blame {
+			continue
+		}
+		blamed++
+		try := func(script []fault.Step, runs int) int {
+			broke := 0
+			cluster.Par(runs, o.SweepParallel, func(int) {
+				r := runCopyFor(fault.Plan{Kind: f.Plan.Kind, Script: script}, scriptDuration(script, o.Tail))
+				if r.Broken {
+					mu.Lock()
+					broke++
+					mu.Unlock()
+				}
+			})
+			return broke
+		}
+		b := blame(f, o.BlameRuns, try)
+		rep.Blames = append(rep.Blames, b)
+		fmt.Printf("blame of copy %d: guilty: %s\n", f.Copy, describe(b.Guilty))
+	}
 	return nil
 }
 
@@ -414,6 +446,28 @@ func writeReport(dir string, r *runReport) {
 	}
 	for _, rp := range r.Replays {
 		fmt.Fprintf(&m, "\n- Replay of copy %d (%s, seed %d): failed again in %d of %d runs (copies %v).", rp.Of, rp.Plan.Kind, rp.Plan.Seed, rp.Again, rp.Runs, rp.Copies)
+	}
+	for _, b := range r.Blames {
+		fmt.Fprintf(&m, "\n\n## Which fault broke copy %d\n\n", b.Of)
+		for _, t := range b.Tests {
+			fmt.Fprintf(&m, "    %s\n", t)
+		}
+		fmt.Fprintf(&m, "\nGuilty: %s (%d copies run to find it).\n", describe(b.Guilty), b.Copies)
+		if w := b.Window; w != nil {
+			fmt.Fprintf(&m, "\nMoved earlier and later:\n\n")
+			for _, t := range w.Tried {
+				fmt.Fprintf(&m, "    %s\n", t)
+			}
+			if w.Found {
+				fmt.Fprintf(&m, "\nIt broke when it started between %.1f s and %.1f s.\n", float64(w.From)/1000, float64(w.To)/1000)
+			}
+		}
+		if sh := b.Shorter; sh != nil {
+			fmt.Fprintf(&m, "\nShorter:\n\n")
+			for _, t := range sh.Tried {
+				fmt.Fprintf(&m, "    %s\n", t)
+			}
+		}
 	}
 	if r.Error != "" {
 		fmt.Fprintf(&m, "\n\nError: %s\n", r.Error)

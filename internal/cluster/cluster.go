@@ -162,11 +162,16 @@ func startScript(name, extra string) string {
 		peers = append(peers, fmt.Sprintf("%s=http://%s:%d", m, m, 2381+j))
 	}
 	return fmt.Sprintf(`#!/bin/sh
-`+hosts+relayLine(i)+`exec /store --name %[1]s --data-dir /data \
+`+hosts+relayLine(i)+`# The store runs as a child, so a fault can kill it and it comes back,
+# with the machine, its kernel and its page cache still up.
+while :; do /store --name %[1]s --data-dir /data \
   --listen-client-urls http://127.0.0.1:1%[3]d --advertise-client-urls http://%[1]s:%[3]d \
   --listen-peer-urls http://127.0.0.1:1%[4]d --initial-advertise-peer-urls http://%[1]s:%[4]d \
   --initial-cluster %[2]s --initial-cluster-state new --initial-cluster-token scry %[5]s \
-  > /store.log 2>&1
+  >> /store.log 2>&1
+  [ -e /store.hold ] && while [ -e /store.hold ]; do sleep 0.05; done
+  sleep 0.1
+done
 `, name, strings.Join(peers, ","), 2390+i, 2380+i, extra)
 }
 
