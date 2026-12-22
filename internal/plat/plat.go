@@ -21,6 +21,11 @@ var CLI = func() string {
 	return "plat"
 }()
 
+// trace prints every call and its duration to stderr when SCRY_TRACE is set.
+var trace = os.Getenv("SCRY_TRACE") != ""
+
+var start = time.Now()
+
 // Limit is the longest one call may take when its context sets no limit.
 var Limit = 3 * time.Minute
 
@@ -34,7 +39,12 @@ func Run(ctx context.Context, args ...string) ([]byte, error) {
 	var out, errb bytes.Buffer
 	cmd := exec.CommandContext(ctx, CLI, args...)
 	cmd.Stdout, cmd.Stderr = &out, &errb
-	if err := cmd.Run(); err != nil {
+	t0 := time.Now()
+	err := cmd.Run()
+	if trace {
+		fmt.Fprintf(os.Stderr, "[%8.3fs] %s %s (%dms)\n", t0.Sub(start).Seconds(), CLI, strings.Join(args, " "), time.Since(t0).Milliseconds())
+	}
+	if err != nil {
 		msg := strings.TrimSpace(errb.String())
 		if msg == "" {
 			msg = strings.TrimSpace(out.String())
