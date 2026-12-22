@@ -49,3 +49,6 @@ blame of copy 2: 0 of 2 broken (0 to 66%)  no fault
 sweep copy 24 crash     4 faults; lock: 287 confirmed adds, 1 lost (0.3%), 43 overlapping holds; register: 84 ops, one order: yes
 sweep copy 23 crash     4 faults; lock: 256 confirmed adds, 1 lost (0.4%), 41 overlapping holds; register: 80 ops, one order: yes
 blame of copy 2: 2 of 2 broken (34 to 100%)  all its faults: crash n2 at 10.0s for 8.0s, crash n1 at 31.0s for 8.0s, crash n3 at 51.8s for 8.0s, crash n2 at 72.2s for 8.0s
+sweep copy 26 crash     2 faults; lock: 168 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 57 ops, one order: yes
+sweep copy 25 crash     2 faults; lock: 171 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 57 ops, one order: yes
+blame of copy 2: 0 of 2 broken (0 to 66%)  crash n2 at 10.0s for 8.0s, crash n1 at 31.0s for 8.0s
