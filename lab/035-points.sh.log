@@ -1,0 +1,5 @@
+g0: ok
+ERROR: plat machine create dsk_c64b16972ddf9d9cd186 --name lp-g1 --wait --point pnt_d337e7915c44dbd5d02d --net eth0=net_60851ad63d2734fa6deb --json -- sh -c while :; do sleep 3600; done: exit status 2: {"failure":"invalid","flag":"sh","reason":"a machine made from a point takes its kind, its size and what it runs from the point"}
+exit status 1
+
+[exit 0 after 12s]
