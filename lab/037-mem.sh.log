@@ -1,0 +1,41 @@
+== 256M x 10 chunks of 8 MiB: Mem:            210          24          99          80          86          99 tmpfs                      199        80       119  40% /dev/shm
+   origin before: bad=0 of 10
+   origin after capture: bad=0 of 10
+   fork: bad=0 of 10
+   fork of fork: bad=0 of 10
+   origin after hibernate: bad=0 of 10
+== 256M x 14 chunks of 8 MiB: Mem:            210          24          68         112         118          68 tmpfs                      199       112        87  56% /dev/shm
+   origin before: bad=0 of 14
+   origin after capture: bad=0 of 14
+   fork: bad=0 of 14
+   fork of fork: bad=0 of 14
+   origin after hibernate: bad=0 of 14
+== 256M x 20 chunks of 8 MiB: Mem:            210          24          19         160         167          19 tmpfs                      199       160        39  80% /dev/shm
+   origin before: bad=0 of 20
+   origin after capture: bad=0 of 20
+   fork: bad=0 of 20
+   fork of fork: bad=0 of 20
+   origin after hibernate: bad=0 of 20
+== 512M x 20 chunks of 8 MiB: Mem:            461          24         270         160         167         268 tmpfs                      438       160       278  37% /dev/shm
+   origin before: bad=0 of 20
+   origin after capture: bad=0 of 20
+   fork: bad=0 of 20
+   fork of fork: bad=0 of 20
+   origin after hibernate: bad=0 of 20
+== 512M x 40 chunks of 8 MiB: Mem:            461          24         110         320         327         108 tmpfs                      438       320       118  73% /dev/shm
+   origin before: bad=0 of 40
+   origin after capture: bad=0 of 40
+   fork: bad=0 of 40
+   fork of fork: bad=0 of 40
+   origin after hibernate: bad=0 of 40
+== 1G x 80 chunks of 8 MiB: Mem:            965          24         292         640         648         287 tmpfs                      916       640       276  70% /dev/shm
+   origin before: bad=0 of 80
+   origin after capture: bad=0 of 80
+   fork: bad=0 of 80
+   fork of fork: bad=0 of 80
+   origin after hibernate: bad=0 of 80
+No machines.
+
+7.0.0-1024-azure
+
+[exit 0 after 81s]
