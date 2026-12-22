@@ -27,3 +27,4 @@ settle: 3 of 20 copies settled within 5s (median 10958ms, slowest 29732ms); 9 ke
 cut check: 20 of 20 copies' points consistent; 520 connections, 1123210480 bytes compared, 5200 bytes in flight at the cut
 Cleanup: every machine, point, disk and network this run made is removed
 === every fault kind, one copy each
+cut: traffic held 1907ms (asking the relays 41ms); machines paused 1552ms; points ready after 1521ms; origin counts: 22 connections, 597384 bytes, consistent=true
