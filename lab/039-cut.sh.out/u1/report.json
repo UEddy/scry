@@ -1,0 +1,1364 @@
+{
+  "started": "2026-12-22T20:55:39Z",
+  "options": {
+    "Store": "out/u1/store/v3.4.3/server",
+    "Self": "/home/runner/work/_temp/lab-work/out/scry",
+    "Extra": "--heartbeat-interval=300 --election-timeout=3000",
+    "Memory": "256M",
+    "Bulk": 4,
+    "LoadThink": 2000000000,
+    "Settle": 20,
+    "SettleParallel": 4,
+    "Within": 5000000000,
+    "Window": 30000000000,
+    "Sweep": 0,
+    "SweepParallel": 0,
+    "Replay": 0,
+    "Faults": [
+      "none",
+      "pause",
+      "crash",
+      "hibernate"
+    ],
+    "Duration": 80000000000,
+    "Every": 10000000000,
+    "For": 8000000000,
+    "Hold": 200000000,
+    "Op": 15000000000,
+    "TTL": 5,
+    "Seed": 1,
+    "Out": "out/u1",
+    "Keep": false
+  },
+  "origin": {
+    "healthy": true,
+    "took_ms": 1152,
+    "cluster": {
+      "members": [
+        {
+          "endpoint": "http://n1:2391",
+          "id": 14499361240451957469,
+          "leader": 17055257279420551426,
+          "raft_term": 2,
+          "revision": 1,
+          "compact_revision": -1,
+          "hash": 1084519789
+        },
+        {
+          "endpoint": "http://n2:2392",
+          "id": 11609991866889541024,
+          "leader": 17055257279420551426,
+          "raft_term": 2,
+          "revision": 1,
+          "compact_revision": -1,
+          "hash": 1084519789
+        },
+        {
+          "endpoint": "http://n3:2393",
+          "id": 17055257279420551426,
+          "leader": 17055257279420551426,
+          "raft_term": 2,
+          "revision": 1,
+          "compact_revision": -1,
+          "hash": 1084519789
+        }
+      ],
+      "leader": 17055257279420551426,
+      "hash_at": 1,
+      "hash_agree": true
+    }
+  },
+  "pre_cut_revision": 1534,
+  "cut": {
+    "Points": {
+      "c": {
+        "id": "pnt_7a4e347a42c8c35ff2f4",
+        "of": "mch_18843c6ace43faac0c6b",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_716f50c4947a1f008668"
+          }
+        ]
+      },
+      "n1": {
+        "id": "pnt_8e97774ad86e28823b87",
+        "of": "mch_636a1614d6992ec62ca1",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_8abc79d8e659618dcdc7"
+          }
+        ]
+      },
+      "n2": {
+        "id": "pnt_c7c8300448eecf1bd492",
+        "of": "mch_2db898be76966b03e9e7",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_f81d7906318c9a8e43b2"
+          }
+        ]
+      },
+      "n3": {
+        "id": "pnt_36456a724ceb18ee41a7",
+        "of": "mch_b6ef2bafb56fe41cc9f2",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_5038ad30caac4e4c07fd"
+          }
+        ]
+      }
+    },
+    "Old": [
+      "10.64.0.4",
+      "10.64.0.3",
+      "10.64.0.5",
+      "10.64.0.2"
+    ],
+    "PauseMS": 0,
+    "CaptureMS": 0,
+    "ResumeMS": 0,
+    "HeldMS": 590,
+    "ReadyMS": 2965,
+    "StillMS": 0,
+    "HoldMS": 0,
+    "Origin": {
+      "machines": 0,
+      "held": 0,
+      "pairs": 0,
+      "one_ended": 0,
+      "bytes": 0,
+      "in_flight": 0,
+      "violations": null,
+      "ok": false
+    }
+  },
+  "settle": {
+    "copies": 20,
+    "settled_within": 3,
+    "within_ms": 5000,
+    "kept_leader": 7,
+    "settled_p50_ms": 13582,
+    "settled_max_ms": 23176,
+    "all_started_ms": 210139,
+    "identical": {
+      "revision": 1534,
+      "hash": 0,
+      "members_checked": 0,
+      "agree": false,
+      "odd": [
+        "origin http://n1:2391: context deadline exceeded",
+        "origin http://n2:2392: context deadline exceeded",
+        "origin http://n3:2393: context deadline exceeded",
+        "scry72939-copy02 http://n1:2391: context deadline exceeded",
+        "scry72939-copy02 http://n2:2392: context deadline exceeded",
+        "scry72939-copy02 http://n3:2393: context deadline exceeded",
+        "scry72939-copy01 http://n1:2391: context deadline exceeded",
+        "scry72939-copy01 http://n2:2392: context deadline exceeded",
+        "scry72939-copy01 http://n3:2393: context deadline exceeded",
+        "scry72939-copy04 http://n1:2391: context deadline exceeded",
+        "scry72939-copy04 http://n2:2392: context deadline exceeded",
+        "scry72939-copy04 http://n3:2393: context deadline exceeded",
+        "scry72939-copy03 http://n1:2391: context deadline exceeded",
+        "scry72939-copy03 http://n2:2392: context deadline exceeded",
+        "scry72939-copy03 http://n3:2393: context deadline exceeded",
+        "scry72939-copy05 http://n1:2391: context deadline exceeded",
+        "scry72939-copy05 http://n2:2392: context deadline exceeded",
+        "scry72939-copy05 http://n3:2393: context deadline exceeded",
+        "scry72939-copy07 http://n1:2391: context deadline exceeded",
+        "scry72939-copy07 http://n2:2392: context deadline exceeded",
+        "scry72939-copy07 http://n3:2393: context deadline exceeded",
+        "scry72939-copy06 http://n1:2391: context deadline exceeded",
+        "scry72939-copy06 http://n2:2392: context deadline exceeded",
+        "scry72939-copy06 http://n3:2393: context deadline exceeded",
+        "scry72939-copy08 http://n1:2391: context deadline exceeded",
+        "scry72939-copy08 http://n2:2392: context deadline exceeded",
+        "scry72939-copy08 http://n3:2393: context deadline exceeded",
+        "scry72939-copy09 http://n1:2391: context deadline exceeded",
+        "scry72939-copy09 http://n2:2392: context deadline exceeded",
+        "scry72939-copy09 http://n3:2393: context deadline exceeded",
+        "scry72939-copy10 http://n1:2391: context deadline exceeded",
+        "scry72939-copy10 http://n2:2392: context deadline exceeded",
+        "scry72939-copy10 http://n3:2393: context deadline exceeded",
+        "scry72939-copy11 http://n1:2391: context deadline exceeded",
+        "scry72939-copy11 http://n2:2392: context deadline exceeded",
+        "scry72939-copy11 http://n3:2393: context deadline exceeded",
+        "scry72939-copy12 http://n1:2391: context deadline exceeded",
+        "scry72939-copy12 http://n2:2392: context deadline exceeded",
+        "scry72939-copy12 http://n3:2393: context deadline exceeded",
+        "scry72939-copy13 http://n1:2391: context deadline exceeded",
+        "scry72939-copy13 http://n2:2392: context deadline exceeded",
+        "scry72939-copy13 http://n3:2393: context deadline exceeded",
+        "scry72939-copy14 http://n1:2391: context deadline exceeded",
+        "scry72939-copy14 http://n2:2392: context deadline exceeded",
+        "scry72939-copy14 http://n3:2393: context deadline exceeded",
+        "scry72939-copy15 http://n1:2391: context deadline exceeded",
+        "scry72939-copy15 http://n2:2392: context deadline exceeded",
+        "scry72939-copy15 http://n3:2393: context deadline exceeded",
+        "scry72939-copy17 http://n1:2391: context deadline exceeded",
+        "scry72939-copy17 http://n2:2392: context deadline exceeded",
+        "scry72939-copy17 http://n3:2393: context deadline exceeded",
+        "scry72939-copy16 http://n1:2391: context deadline exceeded",
+        "scry72939-copy16 http://n2:2392: context deadline exceeded",
+        "scry72939-copy16 http://n3:2393: context deadline exceeded",
+        "scry72939-copy18 http://n1:2391: context deadline exceeded",
+        "scry72939-copy18 http://n2:2392: context deadline exceeded",
+        "scry72939-copy18 http://n3:2393: context deadline exceeded",
+        "scry72939-copy19 http://n1:2391: context deadline exceeded",
+        "scry72939-copy19 http://n2:2392: context deadline exceeded",
+        "scry72939-copy19 http://n3:2393: context deadline exceeded",
+        "scry72939-copy20 http://n1:2391: context deadline exceeded",
+        "scry72939-copy20 http://n2:2392: context deadline exceeded",
+        "scry72939-copy20 http://n3:2393: context deadline exceeded"
+      ]
+    },
+    "cut_checked": 20,
+    "cut_ok": 20,
+    "cut_pairs": 533,
+    "cut_bytes": 1353715943,
+    "cut_in_flight_bytes": 183155,
+    "memory_given_bytes": 21474836480,
+    "memory_used_bytes": 8662405120,
+    "results": [
+      {
+        "copy": 1,
+        "start_ms": 7552,
+        "settled_ms": 11379,
+        "probe": {
+          "healthy": true,
+          "took_ms": 11379,
+          "cluster": {
+            "members": [
+              {
+                "endpoint": "http://n1:2391",
+                "id": 14499361240451957469,
+                "leader": 17055257279420551426,
+                "raft_term": 2,
+                "revision": 1678,
+                "compact_revision": -1,
+                "hash": 2483063978
+              },
+              {
+                "endpoint": "http://n2:2392",
+                "id": 11609991866889541024,
+                "leader": 17055257279420551426,
+                "raft_term": 2,
+                "revision": 1657,
+                "compact_revision": -1,
+                "hash": 2483063978
+              },
+              {
+                "endpoint": "http://n3:2393",
+                "id": 17055257279420551426,
+                "leader": 17055257279420551426,
+                "raft_term": 2,
+                "revision": 1681,
+                "compact_revision": -1,
+                "hash": 2483063978
+              }
+            ],
+            "leader": 17055257279420551426,
+            "hash_at": 1657,
+            "hash_agree": true
+          }
+        },
+        "pass": false,
+        "same_term": true,
+        "cut_check": {
+          "machines": 4,
+          "held": 0,
+          "pairs": 27,
+          "one_ended": 0,
+          "bytes": 67681138,
+          "in_flight": 1043,
+          "violations": null,
+          "ok": true
+        }
+      },
+      {
+        "copy": 2,
+        "start_ms": 6213,
+        "settled_ms": 2211,
+        "probe": {
+          "healthy": true,
+          "took_ms": 2211,
+          "cluster": {
+            "members": [
+              {
+                "endpoint": "http://n1:2391",
+                "id": 14499361240451957469,
+                "leader": 17055257279420551426,
+                "raft_term": 2,
+                "revision": 1568,
+                "compact_revision": -1,
+                "hash": 2316895253
+              },
+              {
+                "endpoint": "http://n2:2392",
+                "id": 11609991866889541024,
+                "leader": 17055257279420551426,
+                "raft_term": 2,
+                "revision": 1569,
+                "compact_revision": -1,
+                "hash": 2316895253
+              },
+              {
+                "endpoint": "http://n3:2393",
+                "id": 17055257279420551426,
+                "leader": 17055257279420551426,
+                "raft_term": 2,
+                "revision": 1572,
+                "compact_revision": -1,
+                "hash": 2316895253
+              }
+            ],
+            "leader": 17055257279420551426,
+            "hash_at": 1568,
+            "hash_agree": true
+          }
+        },
+        "pass": true,
+        "same_term": true,
+        "cut_check": {
+          "machines": 4,
+          "held": 0,
+          "pairs": 27,
+          "one_ended": 0,
+          "bytes": 67680813,
+          "in_flight": 718,
+          "violations": null,
+          "ok": true
+        }
+      },
+      {
+        "copy": 3,
+        "start_ms": 11110,
+        "settled_ms": 3676,
+        "probe": {
+          "healthy": true,
+          "took_ms": 3676,
+          "cluster": {
+            "members": [
+              {
+                "endpoint": "http://n1:2391",
+                "id": 14499361240451957469,
+                "leader": 14499361240451957469,
+                "raft_term": 4,
+                "revision": 1564,
+                "compact_revision": -1,
+                "hash": 2845689370
+              },
+              {
+                "endpoint": "http://n2:2392",
+                "id": 11609991866889541024,
+                "leader": 14499361240451957469,
+                "raft_term": 4,
+                "revision": 1564,
+                "compact_revision": -1,
+                "hash": 2845689370
+              },
+              {
+                "endpoint": "http://n3:2393",
+                "id": 17055257279420551426,
+                "leader": 14499361240451957469,
+                "raft_term": 4,
+                "revision": 1564,
+                "compact_revision": -1,
+                "hash": 2845689370
+              }
+            ],
+            "leader": 14499361240451957469,
+            "hash_at": 1564,
+            "hash_agree": true
+          }
+        },
+        "pass": true,
+        "same_term": false,
+        "cut_check": {
+          "machines": 4,
+          "held": 0,
+          "pairs": 26,
+          "one_ended": 1,
+          "bytes": 67717209,
+          "in_flight": 37567,
+          "violations": null,
+          "ok": true
+        }
+      },
+      {
+        "copy": 4,
+        "start_ms": 7732,
+        "settled_ms": 4480,
+        "probe": {
+          "healthy": true,
+          "took_ms": 4480,
+          "cluster": {
+            "members": [
+              {
+                "endpoint": "http://n1:2391",
+                "id": 14499361240451957469,
+                "leader": 17055257279420551426,
+                "raft_term": 2,
+                "revision": 1573,
+                "compact_revision": -1,
+                "hash": 672186148
+              },
+              {
+                "endpoint": "http://n2:2392",
+                "id": 11609991866889541024,
+                "leader": 17055257279420551426,
+                "raft_term": 2,
+                "revision": 1582,
+                "compact_revision": -1,
+                "hash": 672186148
+              },
+              {
+                "endpoint": "http://n3:2393",
+                "id": 17055257279420551426,
+                "leader": 17055257279420551426,
+                "raft_term": 2,
+                "revision": 1584,
+                "compact_revision": -1,
+                "hash": 672186148
+              }
+            ],
+            "leader": 17055257279420551426,
+            "hash_at": 1573,
+            "hash_agree": true
+          }
+        },
+        "pass": true,
+        "same_term": true,
+        "cut_check": {
+          "machines": 4,
+          "held": 0,
+          "pairs": 27,
+          "one_ended": 0,
+          "bytes": 67680799,
+          "in_flight": 704,
+          "violations": null,
+          "ok": true
+        }
+      },
+      {
+        "copy": 5,
+        "start_ms": 5489,
+        "settled_ms": 13582,
+        "probe": {
+          "healthy": true,
+          "took_ms": 13582,
+          "cluster": {
+            "members": [
+              {
+                "endpoint": "http://n1:2391",
+                "id": 14499361240451957469,
+                "leader": 17055257279420551426,
+                "raft_term": 2,
+                "revision": 1597,
+                "compact_revision": -1,
+                "hash": 2064744870
+              },
+              {
+                "endpoint": "http://n2:2392",
+                "id": 11609991866889541024,
+                "leader": 17055257279420551426,
+                "raft_term": 2,
+                "revision": 1606,
+                "compact_revision": -1,
+                "hash": 2064744870
+              },
+              {
+                "endpoint": "http://n3:2393",
+                "id": 17055257279420551426,
+                "leader": 17055257279420551426,
+                "raft_term": 2,
+                "revision": 1607,
+                "compact_revision": -1,
+                "hash": 2064744870
+              }
+            ],
+            "leader": 17055257279420551426,
+            "hash_at": 1597,
+            "hash_agree": true
+          }
+        },
+        "pass": false,
+        "same_term": true,
+        "cut_check": {
+          "machines": 4,
+          "held": 0,
+          "pairs": 27,
+          "one_ended": 0,
+          "bytes": 67680940,
+          "in_flight": 845,
+          "violations": null,
+          "ok": true
+        }
+      },
+      {
+        "copy": 6,
+        "start_ms": 10806,
+        "settled_ms": 31324,
+        "probe": {
+          "healthy": false,
+          "took_ms": 31324,
+          "cluster": {
+            "members": [
+              {
+                "endpoint": "http://n1:2391",
+                "id": 0,
+                "leader": 0,
+                "raft_term": 0,
+                "revision": 0,
+                "compact_revision": 0,
+                "hash": 0,
+                "error": "context deadline exceeded"
+              },
+              {
+                "endpoint": "http://n2:2392",
+                "id": 0,
+                "leader": 0,
+                "raft_term": 0,
+                "revision": 0,
+                "compact_revision": 0,
+                "hash": 0,
+                "error": "context deadline exceeded"
+              },
+              {
+                "endpoint": "http://n3:2393",
+                "id": 0,
+                "leader": 0,
+                "raft_term": 0,
+                "revision": 0,
+                "compact_revision": 0,
+                "hash": 0,
+                "error": "context deadline exceeded"
+              }
+            ],
+            "leader": 0,
+            "hash_at": 0,
+            "hash_agree": false
+          }
+        },
+        "pass": false,
+        "same_term": false,
+        "cut_check": {
+          "machines": 4,
+          "held": 0,
+          "pairs": 26,
+          "one_ended": 1,
+          "bytes": 67680617,
+          "in_flight": 975,
+          "violations": null,
+          "ok": true
+        }
+      },
+      {
+        "copy": 7,
+        "start_ms": 8172,
+        "settled_ms": 15439,
+        "probe": {
+          "healthy": true,
+          "took_ms": 15439,
+          "cluster": {
+            "members": [
+              {
+                "endpoint": "http://n1:2391",
+                "id": 14499361240451957469,
+                "leader": 14499361240451957469,
+                "raft_term": 3,
+                "revision": 1623,
+                "compact_revision": -1,
+                "hash": 2580639464
+              },
+              {
+                "endpoint": "http://n2:2392",
+                "id": 11609991866889541024,
+                "leader": 14499361240451957469,
+                "raft_term": 3,
+                "revision": 1625,
+                "compact_revision": -1,
+                "hash": 2580639464
+              },
+              {
+                "endpoint": "http://n3:2393",
+                "id": 17055257279420551426,
+                "leader": 14499361240451957469,
+                "raft_term": 3,
+                "revision": 1614,
+                "compact_revision": -1,
+                "hash": 2580639464
+              }
+            ],
+            "leader": 14499361240451957469,
+            "hash_at": 1614,
+            "hash_agree": true
+          }
+        },
+        "pass": false,
+        "same_term": false,
+        "cut_check": {
+          "machines": 4,
+          "held": 0,
+          "pairs": 27,
+          "one_ended": 0,
+          "bytes": 67680983,
+          "in_flight": 888,
+          "violations": null,
+          "ok": true
+        }
+      },
+      {
+        "copy": 8,
+        "start_ms": 6551,
+        "settled_ms": 23176,
+        "probe": {
+          "healthy": true,
+          "took_ms": 23176,
+          "cluster": {
+            "members": [
+              {
+                "endpoint": "http://n1:2391",
+                "id": 14499361240451957469,
+                "leader": 17055257279420551426,
+                "raft_term": 2,
+                "revision": 1653,
+                "compact_revision": -1,
+                "hash": 436926564
+              },
+              {
+                "endpoint": "http://n2:2392",
+                "id": 11609991866889541024,
+                "leader": 17055257279420551426,
+                "raft_term": 2,
+                "revision": 1654,
+                "compact_revision": -1,
+                "hash": 436926564
+              },
+              {
+                "endpoint": "http://n3:2393",
+                "id": 17055257279420551426,
+                "leader": 17055257279420551426,
+                "raft_term": 2,
+                "revision": 1651,
+                "compact_revision": -1,
+                "hash": 436926564
+              }
+            ],
+            "leader": 17055257279420551426,
+            "hash_at": 1651,
+            "hash_agree": true
+          }
+        },
+        "pass": false,
+        "same_term": true,
+        "cut_check": {
+          "machines": 4,
+          "held": 0,
+          "pairs": 27,
+          "one_ended": 0,
+          "bytes": 67680411,
+          "in_flight": 316,
+          "violations": null,
+          "ok": true
+        }
+      },
+      {
+        "copy": 9,
+        "start_ms": 8241,
+        "settled_ms": 13701,
+        "probe": {
+          "healthy": true,
+          "took_ms": 13701,
+          "cluster": {
+            "members": [
+              {
+                "endpoint": "http://n1:2391",
+                "id": 14499361240451957469,
+                "leader": 17055257279420551426,
+                "raft_term": 2,
+                "revision": 1618,
+                "compact_revision": -1,
+                "hash": 1775115836
+              },
+              {
+                "endpoint": "http://n2:2392",
+                "id": 11609991866889541024,
+                "leader": 17055257279420551426,
+                "raft_term": 2,
+                "revision": 1619,
+                "compact_revision": -1,
+                "hash": 1775115836
+              },
+              {
+                "endpoint": "http://n3:2393",
+                "id": 17055257279420551426,
+                "leader": 17055257279420551426,
+                "raft_term": 2,
+                "revision": 1622,
+                "compact_revision": -1,
+                "hash": 1775115836
+              }
+            ],
+            "leader": 17055257279420551426,
+            "hash_at": 1618,
+            "hash_agree": true
+          }
+        },
+        "pass": false,
+        "same_term": true,
+        "cut_check": {
+          "machines": 4,
+          "held": 0,
+          "pairs": 27,
+          "one_ended": 0,
+          "bytes": 67680474,
+          "in_flight": 379,
+          "violations": null,
+          "ok": true
+        }
+      },
+      {
+        "copy": 10,
+        "start_ms": 17536,
+        "settled_ms": 30365,
+        "probe": {
+          "healthy": false,
+          "took_ms": 30365,
+          "cluster": {
+            "members": [
+              {
+                "endpoint": "http://n1:2391",
+                "id": 0,
+                "leader": 0,
+                "raft_term": 0,
+                "revision": 0,
+                "compact_revision": 0,
+                "hash": 0,
+                "error": "context deadline exceeded"
+              },
+              {
+                "endpoint": "http://n2:2392",
+                "id": 11609991866889541024,
+                "leader": 14499361240451957469,
+                "raft_term": 4,
+                "revision": 1649,
+                "compact_revision": -1,
+                "hash": 1993002936
+              },
+              {
+                "endpoint": "http://n3:2393",
+                "id": 17055257279420551426,
+                "leader": 14499361240451957469,
+                "raft_term": 4,
+                "revision": 1649,
+                "compact_revision": -1,
+                "hash": 1993002936
+              }
+            ],
+            "leader": 0,
+            "hash_at": 1649,
+            "hash_agree": false
+          }
+        },
+        "pass": false,
+        "same_term": false,
+        "cut_check": {
+          "machines": 4,
+          "held": 0,
+          "pairs": 27,
+          "one_ended": 0,
+          "bytes": 67681765,
+          "in_flight": 1670,
+          "violations": null,
+          "ok": true
+        }
+      },
+      {
+        "copy": 11,
+        "start_ms": 14062,
+        "settled_ms": 33268,
+        "probe": {
+          "healthy": false,
+          "took_ms": 33268,
+          "cluster": {
+            "members": [
+              {
+                "endpoint": "http://n1:2391",
+                "id": 14499361240451957469,
+                "leader": 17055257279420551426,
+                "raft_term": 2,
+                "revision": 1636,
+                "compact_revision": -1,
+                "hash": 3319516785
+              },
+              {
+                "endpoint": "http://n2:2392",
+                "id": 0,
+                "leader": 0,
+                "raft_term": 0,
+                "revision": 0,
+                "compact_revision": 0,
+                "hash": 0,
+                "error": "context deadline exceeded"
+              },
+              {
+                "endpoint": "http://n3:2393",
+                "id": 17055257279420551426,
+                "leader": 17055257279420551426,
+                "raft_term": 2,
+                "revision": 1631,
+                "compact_revision": 0,
+                "hash": 0,
+                "error": "hashkv: context deadline exceeded"
+              }
+            ],
+            "leader": 0,
+            "hash_at": 1631,
+            "hash_agree": false
+          }
+        },
+        "pass": false,
+        "same_term": true,
+        "cut_check": {
+          "machines": 4,
+          "held": 0,
+          "pairs": 27,
+          "one_ended": 0,
+          "bytes": 67680400,
+          "in_flight": 305,
+          "violations": null,
+          "ok": true
+        }
+      },
+      {
+        "copy": 12,
+        "start_ms": 15658,
+        "settled_ms": 32638,
+        "probe": {
+          "healthy": false,
+          "took_ms": 32638,
+          "cluster": {
+            "members": [
+              {
+                "endpoint": "http://n1:2391",
+                "id": 0,
+                "leader": 0,
+                "raft_term": 0,
+                "revision": 0,
+                "compact_revision": 0,
+                "hash": 0,
+                "error": "context deadline exceeded"
+              },
+              {
+                "endpoint": "http://n2:2392",
+                "id": 0,
+                "leader": 0,
+                "raft_term": 0,
+                "revision": 0,
+                "compact_revision": 0,
+                "hash": 0,
+                "error": "context deadline exceeded"
+              },
+              {
+                "endpoint": "http://n3:2393",
+                "id": 17055257279420551426,
+                "leader": 14499361240451957469,
+                "raft_term": 4,
+                "revision": 1649,
+                "compact_revision": 0,
+                "hash": 0,
+                "error": "hashkv: context deadline exceeded"
+              }
+            ],
+            "leader": 0,
+            "hash_at": 1649,
+            "hash_agree": false
+          }
+        },
+        "pass": false,
+        "same_term": false,
+        "cut_check": {
+          "machines": 4,
+          "held": 0,
+          "pairs": 27,
+          "one_ended": 0,
+          "bytes": 67680670,
+          "in_flight": 575,
+          "violations": null,
+          "ok": true
+        }
+      },
+      {
+        "copy": 13,
+        "start_ms": 18223,
+        "settled_ms": 33476,
+        "probe": {
+          "healthy": false,
+          "took_ms": 33476,
+          "cluster": {
+            "members": [
+              {
+                "endpoint": "http://n1:2391",
+                "id": 0,
+                "leader": 0,
+                "raft_term": 0,
+                "revision": 0,
+                "compact_revision": 0,
+                "hash": 0,
+                "error": "context deadline exceeded"
+              },
+              {
+                "endpoint": "http://n2:2392",
+                "id": 11609991866889541024,
+                "leader": 14499361240451957469,
+                "raft_term": 4,
+                "revision": 1654,
+                "compact_revision": -1,
+                "hash": 4068126683
+              },
+              {
+                "endpoint": "http://n3:2393",
+                "id": 0,
+                "leader": 0,
+                "raft_term": 0,
+                "revision": 0,
+                "compact_revision": 0,
+                "hash": 0,
+                "error": "context deadline exceeded"
+              }
+            ],
+            "leader": 0,
+            "hash_at": 1654,
+            "hash_agree": false
+          }
+        },
+        "pass": false,
+        "same_term": false,
+        "cut_check": {
+          "machines": 4,
+          "held": 0,
+          "pairs": 27,
+          "one_ended": 0,
+          "bytes": 67680307,
+          "in_flight": 33084,
+          "violations": null,
+          "ok": true
+        }
+      },
+      {
+        "copy": 14,
+        "start_ms": 16002,
+        "settled_ms": 32114,
+        "probe": {
+          "healthy": false,
+          "took_ms": 32114,
+          "cluster": {
+            "members": [
+              {
+                "endpoint": "http://n1:2391",
+                "id": 0,
+                "leader": 0,
+                "raft_term": 0,
+                "revision": 0,
+                "compact_revision": 0,
+                "hash": 0,
+                "error": "context deadline exceeded"
+              },
+              {
+                "endpoint": "http://n2:2392",
+                "id": 0,
+                "leader": 0,
+                "raft_term": 0,
+                "revision": 0,
+                "compact_revision": 0,
+                "hash": 0,
+                "error": "context deadline exceeded"
+              },
+              {
+                "endpoint": "http://n3:2393",
+                "id": 0,
+                "leader": 0,
+                "raft_term": 0,
+                "revision": 0,
+                "compact_revision": 0,
+                "hash": 0,
+                "error": "context deadline exceeded"
+              }
+            ],
+            "leader": 0,
+            "hash_at": 0,
+            "hash_agree": false
+          }
+        },
+        "pass": false,
+        "same_term": false,
+        "cut_check": {
+          "machines": 4,
+          "held": 0,
+          "pairs": 25,
+          "one_ended": 2,
+          "bytes": 67679631,
+          "in_flight": 617,
+          "violations": null,
+          "ok": true
+        }
+      },
+      {
+        "copy": 15,
+        "start_ms": 16977,
+        "settled_ms": 32333,
+        "probe": {
+          "healthy": false,
+          "took_ms": 32333,
+          "cluster": {
+            "members": [
+              {
+                "endpoint": "http://n1:2391",
+                "id": 0,
+                "leader": 0,
+                "raft_term": 0,
+                "revision": 0,
+                "compact_revision": 0,
+                "hash": 0,
+                "error": "context deadline exceeded"
+              },
+              {
+                "endpoint": "http://n2:2392",
+                "id": 11609991866889541024,
+                "leader": 17055257279420551426,
+                "raft_term": 6,
+                "revision": 1620,
+                "compact_revision": 0,
+                "hash": 0,
+                "error": "hashkv: context deadline exceeded"
+              },
+              {
+                "endpoint": "http://n3:2393",
+                "id": 0,
+                "leader": 0,
+                "raft_term": 0,
+                "revision": 0,
+                "compact_revision": 0,
+                "hash": 0,
+                "error": "context deadline exceeded"
+              }
+            ],
+            "leader": 0,
+            "hash_at": 1620,
+            "hash_agree": false
+          }
+        },
+        "pass": false,
+        "same_term": false,
+        "cut_check": {
+          "machines": 4,
+          "held": 0,
+          "pairs": 27,
+          "one_ended": 0,
+          "bytes": 67681002,
+          "in_flight": 907,
+          "violations": null,
+          "ok": true
+        }
+      },
+      {
+        "copy": 16,
+        "start_ms": 32627,
+        "settled_ms": 32328,
+        "probe": {
+          "healthy": false,
+          "took_ms": 32328,
+          "cluster": {
+            "members": [
+              {
+                "endpoint": "http://n1:2391",
+                "id": 0,
+                "leader": 0,
+                "raft_term": 0,
+                "revision": 0,
+                "compact_revision": 0,
+                "hash": 0,
+                "error": "context deadline exceeded"
+              },
+              {
+                "endpoint": "http://n2:2392",
+                "id": 0,
+                "leader": 0,
+                "raft_term": 0,
+                "revision": 0,
+                "compact_revision": 0,
+                "hash": 0,
+                "error": "context deadline exceeded"
+              },
+              {
+                "endpoint": "http://n3:2393",
+                "id": 17055257279420551426,
+                "leader": 11609991866889541024,
+                "raft_term": 6,
+                "revision": 1652,
+                "compact_revision": 0,
+                "hash": 0,
+                "error": "hashkv: context deadline exceeded"
+              }
+            ],
+            "leader": 0,
+            "hash_at": 1652,
+            "hash_agree": false
+          }
+        },
+        "pass": false,
+        "same_term": false,
+        "cut_check": {
+          "machines": 4,
+          "held": 0,
+          "pairs": 26,
+          "one_ended": 1,
+          "bytes": 67747259,
+          "in_flight": 67617,
+          "violations": null,
+          "ok": true
+        }
+      },
+      {
+        "copy": 17,
+        "start_ms": 18267,
+        "settled_ms": 30556,
+        "probe": {
+          "healthy": false,
+          "took_ms": 30556,
+          "cluster": {
+            "members": [
+              {
+                "endpoint": "http://n1:2391",
+                "id": 0,
+                "leader": 0,
+                "raft_term": 0,
+                "revision": 0,
+                "compact_revision": 0,
+                "hash": 0,
+                "error": "context deadline exceeded"
+              },
+              {
+                "endpoint": "http://n2:2392",
+                "id": 11609991866889541024,
+                "leader": 17055257279420551426,
+                "raft_term": 7,
+                "revision": 1609,
+                "compact_revision": -1,
+                "hash": 2931755397
+              },
+              {
+                "endpoint": "http://n3:2393",
+                "id": 0,
+                "leader": 0,
+                "raft_term": 0,
+                "revision": 0,
+                "compact_revision": 0,
+                "hash": 0,
+                "error": "context deadline exceeded"
+              }
+            ],
+            "leader": 0,
+            "hash_at": 1609,
+            "hash_agree": false
+          }
+        },
+        "pass": false,
+        "same_term": false,
+        "cut_check": {
+          "machines": 4,
+          "held": 0,
+          "pairs": 27,
+          "one_ended": 0,
+          "bytes": 67680609,
+          "in_flight": 514,
+          "violations": null,
+          "ok": true
+        }
+      },
+      {
+        "copy": 18,
+        "start_ms": 22977,
+        "settled_ms": 32176,
+        "probe": {
+          "healthy": false,
+          "took_ms": 32176,
+          "cluster": {
+            "members": [
+              {
+                "endpoint": "http://n1:2391",
+                "id": 0,
+                "leader": 0,
+                "raft_term": 0,
+                "revision": 0,
+                "compact_revision": 0,
+                "hash": 0,
+                "error": "context deadline exceeded"
+              },
+              {
+                "endpoint": "http://n2:2392",
+                "id": 0,
+                "leader": 0,
+                "raft_term": 0,
+                "revision": 0,
+                "compact_revision": 0,
+                "hash": 0,
+                "error": "context deadline exceeded"
+              },
+              {
+                "endpoint": "http://n3:2393",
+                "id": 0,
+                "leader": 0,
+                "raft_term": 0,
+                "revision": 0,
+                "compact_revision": 0,
+                "hash": 0,
+                "error": "context deadline exceeded"
+              }
+            ],
+            "leader": 0,
+            "hash_at": 0,
+            "hash_agree": false
+          }
+        },
+        "pass": false,
+        "same_term": false,
+        "cut_check": {
+          "machines": 4,
+          "held": 0,
+          "pairs": 26,
+          "one_ended": 1,
+          "bytes": 67680015,
+          "in_flight": 395,
+          "violations": null,
+          "ok": true
+        }
+      },
+      {
+        "copy": 19,
+        "start_ms": 25101,
+        "settled_ms": 32865,
+        "probe": {
+          "healthy": false,
+          "took_ms": 32865,
+          "cluster": {
+            "members": [
+              {
+                "endpoint": "http://n1:2391",
+                "id": 0,
+                "leader": 0,
+                "raft_term": 0,
+                "revision": 0,
+                "compact_revision": 0,
+                "hash": 0,
+                "error": "context deadline exceeded"
+              },
+              {
+                "endpoint": "http://n2:2392",
+                "id": 0,
+                "leader": 0,
+                "raft_term": 0,
+                "revision": 0,
+                "compact_revision": 0,
+                "hash": 0,
+                "error": "context deadline exceeded"
+              },
+              {
+                "endpoint": "http://n3:2393",
+                "id": 0,
+                "leader": 0,
+                "raft_term": 0,
+                "revision": 0,
+                "compact_revision": 0,
+                "hash": 0,
+                "error": "context deadline exceeded"
+              }
+            ],
+            "leader": 0,
+            "hash_at": 0,
+            "hash_agree": false
+          }
+        },
+        "pass": false,
+        "same_term": false,
+        "cut_check": {
+          "machines": 4,
+          "held": 0,
+          "pairs": 26,
+          "one_ended": 1,
+          "bytes": 67680431,
+          "in_flight": 789,
+          "violations": null,
+          "ok": true
+        }
+      },
+      {
+        "copy": 20,
+        "start_ms": 21057,
+        "settled_ms": 31638,
+        "probe": {
+          "healthy": false,
+          "took_ms": 31638,
+          "cluster": {
+            "members": [
+              {
+                "endpoint": "http://n1:2391",
+                "id": 0,
+                "leader": 0,
+                "raft_term": 0,
+                "revision": 0,
+                "compact_revision": 0,
+                "hash": 0,
+                "error": "context deadline exceeded"
+              },
+              {
+                "endpoint": "http://n2:2392",
+                "id": 0,
+                "leader": 0,
+                "raft_term": 0,
+                "revision": 0,
+                "compact_revision": 0,
+                "hash": 0,
+                "error": "context deadline exceeded"
+              },
+              {
+                "endpoint": "http://n3:2393",
+                "id": 0,
+                "leader": 0,
+                "raft_term": 0,
+                "revision": 0,
+                "compact_revision": 0,
+                "hash": 0,
+                "error": "context deadline exceeded"
+              }
+            ],
+            "leader": 0,
+            "hash_at": 0,
+            "hash_agree": false
+          }
+        },
+        "pass": false,
+        "same_term": false,
+        "cut_check": {
+          "machines": 4,
+          "held": 0,
+          "pairs": 27,
+          "one_ended": 0,
+          "bytes": 67680470,
+          "in_flight": 33247,
+          "violations": null,
+          "ok": true
+        }
+      }
+    ]
+  },
+  "cleanup": "every machine, point, disk and network this run made is removed"
+}
