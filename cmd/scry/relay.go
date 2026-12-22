@@ -89,6 +89,15 @@ func relayCmd(args []string) error {
 		now := addrs(*iface)
 		if now != last && now != "" {
 			n := r.closeAll()
+			// A copy wakes up holding, as its point was taken. Its counts are
+			// kept (closeAll saved them), so let traffic go at once: the
+			// copy's machines should find each other without waiting for us.
+			r.hmu.Lock()
+			if r.held {
+				r.held = false
+				r.gate.Unlock()
+			}
+			r.hmu.Unlock()
 			log.Printf("%s changed from %s to %s: closed %d connections", *iface, last, now, n)
 			os.WriteFile("/relay.generation", []byte(now+"\n"), 0o644)
 			last = now
@@ -109,7 +118,9 @@ type relay struct {
 	hmu   sync.Mutex
 	held  bool
 	dead  []*connStat
-	atCut []statView // the counts kept when a copy's relay dropped its connections while holding
+	fault atomic.Int32
+	delay atomic.Int64 // added before every write, in nanoseconds
+	atCut []statView   // the counts kept when a copy's relay dropped its connections while holding
 }
 
 // connStat counts one relayed connection. Key is the TCP connection between
@@ -118,6 +129,48 @@ type relay struct {
 type connStat struct {
 	key, dir   string // dir: out (this side dialed) or in (it was dialed)
 	sent, recv atomic.Int64
+	a, b       net.Conn
+}
+
+// Network faults the relay can put on its machine.
+const (
+	faultNone    = 0
+	faultIsolate = 1 // no connection to or from other machines
+	faultDeafen  = 2 // nothing from other machines gets in; this machine still dials out
+)
+
+// cut closes the relayed connections a fault forbids.
+func (r *relay) cut(mode int) int {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	n := 0
+	for s := range r.stats {
+		if loopbackKey(s.key) {
+			continue
+		}
+		if mode == faultIsolate || (mode == faultDeafen && s.dir == "in") {
+			s.a.Close()
+			s.b.Close()
+			n++
+		}
+	}
+	return n
+}
+
+func loopbackKey(k string) bool { return strings.HasPrefix(k, "127.") }
+
+// refuses says whether a new connection is to be dropped under the fault.
+func (r *relay) refuses(dir string, remote net.Addr) bool {
+	if strings.HasPrefix(remote.String(), "127.") {
+		return false
+	}
+	switch r.fault.Load() {
+	case faultIsolate:
+		return true
+	case faultDeafen:
+		return dir == "in"
+	}
+	return false
 }
 
 type statView struct {
@@ -160,7 +213,25 @@ func (r *relay) control() {
 		go func() {
 			defer c.Close()
 			line, _ := bufio.NewReader(c).ReadString('\n')
-			switch strings.TrimSpace(line) {
+			cmd := strings.TrimSpace(line)
+			switch {
+			case cmd == "isolate" || cmd == "deafen":
+				mode := int32(faultIsolate)
+				if cmd == "deafen" {
+					mode = faultDeafen
+				}
+				r.fault.Store(mode)
+				log.Printf("fault %s: closed %d connections", cmd, r.cut(int(mode)))
+			case strings.HasPrefix(cmd, "delay="):
+				d, err := time.ParseDuration(strings.TrimPrefix(cmd, "delay="))
+				if err == nil {
+					r.delay.Store(int64(d))
+				}
+			case cmd == "clear":
+				r.fault.Store(faultNone)
+				r.delay.Store(0)
+			}
+			switch cmd {
 			case "hold":
 				r.hmu.Lock()
 				if !r.held {
@@ -202,7 +273,7 @@ const relaySock = "/scry-relay.sock"
 // relayctlCmd sends one command to the machine's relay and prints its state.
 func relayctlCmd(args []string) error {
 	if len(args) != 1 {
-		return fmt.Errorf("usage: relayctl hold|release|count")
+		return fmt.Errorf("usage: relayctl hold|release|count|isolate|deafen|delay=D|clear")
 	}
 	c, err := net.DialTimeout("unix", relaySock, 2*time.Second)
 	if err != nil {
@@ -258,6 +329,10 @@ func (r *relay) serve(ln net.Listener, target string) {
 			continue
 		}
 		go func() {
+			if r.fault.Load() == faultIsolate {
+				in.Close()
+				return
+			}
 			out, err := net.DialTimeout("tcp", target, 2*time.Second)
 			if err != nil {
 				in.Close()
@@ -277,6 +352,10 @@ func (r *relay) serveIn(ln net.Listener, target string) {
 			continue
 		}
 		go func() {
+			if r.refuses("in", in.RemoteAddr()) {
+				in.Close()
+				return
+			}
 			out, err := net.DialTimeout("tcp", target, 2*time.Second)
 			if err != nil {
 				in.Close()
@@ -297,6 +376,7 @@ func (r *relay) join(a, b net.Conn, st *connStat, inbound bool) {
 	}
 	r.track(a)
 	r.track(b)
+	st.a, st.b = a, b
 	r.mu.Lock()
 	r.stats[st] = struct{}{}
 	r.mu.Unlock()
@@ -324,6 +404,9 @@ func (r *relay) pipe(dst, src net.Conn, n *atomic.Int64) {
 	for {
 		k, err := src.Read(buf)
 		if k > 0 {
+			if d := r.delay.Load(); d > 0 {
+				time.Sleep(time.Duration(d))
+			}
 			r.gate.RLock()
 			w, werr := dst.Write(buf[:k])
 			n.Add(int64(w))

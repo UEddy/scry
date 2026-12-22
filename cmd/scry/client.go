@@ -81,7 +81,7 @@ func probeCmd(args []string) error {
 	hashAt := fs.Int64("hash-at", 0, "only ask each member for its hash at this revision")
 	fs.Parse(args)
 	if *hashAt > 0 {
-		return json.NewEncoder(os.Stdout).Encode(probe.HashAt(context.Background(), strings.Split(*endpoints, ","), *hashAt, 5*time.Second))
+		return json.NewEncoder(os.Stdout).Encode(probe.HashAt(context.Background(), strings.Split(*endpoints, ","), *hashAt, 20*time.Second))
 	}
 	c, took, ok := probe.Wait(context.Background(), strings.Split(*endpoints, ","), *within)
 	return json.NewEncoder(os.Stdout).Encode(struct {

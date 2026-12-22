@@ -84,7 +84,7 @@ func runFlags(fs *flag.FlagSet) (*options, *string, *string) {
 	fs.IntVar(&o.Sweep, "sweep", -1, "copies broken each their own way (-1: two per host CPU, at most 8; 0: skip)")
 	fs.IntVar(&o.SweepParallel, "sweep-parallel", -1, "of those, how many run at once (-1: all of them)")
 	fs.IntVar(&o.Replay, "replay", 4, "times each failing copy is started again from the same cut")
-	faults := fs.String("faults", "none,pause,crash,hibernate", "fault kinds, given to the sweep's copies in turn")
+	faults := fs.String("faults", "none,pause,crash,hibernate", "fault kinds, given to the sweep's copies in turn, or all")
 	fs.DurationVar(&o.Duration, "duration", 80*time.Second, "how long each sweep copy runs under faults")
 	fs.DurationVar(&o.Every, "every", 10*time.Second, "time between faults")
 	fs.DurationVar(&o.For, "for", 8*time.Second, "how long each fault lasts")
@@ -104,6 +104,9 @@ func runCmd(args []string) error {
 	o, version, faults := runFlags(fs)
 	fs.Parse(args)
 	o.Faults = strings.Split(*faults, ",")
+	if *faults == "all" {
+		o.Faults = fault.Kinds
+	}
 	fit(o, runtime.NumCPU())
 	return run(o, *version)
 }
@@ -165,7 +168,7 @@ func run(o *options, version string) error {
 	}
 	if o.Bulk > 0 {
 		if err := origin.Background(ctx, "/bulk.log", "/scry", "client", "bulk", "--processes", fmt.Sprint(o.Bulk),
-			"--duration", "4h", "--timeout", o.Op.String()); err != nil {
+			"--duration", "20s", "--timeout", o.Op.String()); err != nil {
 			return fail(err)
 		}
 	}

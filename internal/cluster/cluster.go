@@ -379,13 +379,13 @@ func Copy(ctx context.Context, cut *Cut, prefix string, k int, l *Ledger) (*Clus
 	if err := first(errs); err != nil {
 		return c, time.Since(start), err
 	}
-	// The copy's relays wake up holding, as they were in the points. Their
-	// counts are the points' counts: check them, then let traffic go.
+	// The copy's relays woke up holding, as they were in the points, kept
+	// their counts and let traffic go when they saw the new addresses. The
+	// kept counts are the points' counts: check them.
 	states, err := Relays(ctx, c, "count")
 	if err == nil {
 		c.Cut = Check(states)
 	}
-	Relays(ctx, c, "release")
 	return c, time.Since(start), err
 }
 
