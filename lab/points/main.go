@@ -33,8 +33,11 @@ func ex(id, script string) string {
 var net string
 
 func mk(name, disk, point string) string {
-	m := must(plat.MachineCreate(ctx, plat.Spec{Name: name, Disk: disk, Point: point, CPUs: 1, Memory: "256M",
-		Network: net, Args: []string{"sh", "-c", "while :; do sleep 3600; done"}}))
+	s := plat.Spec{Name: name, Disk: disk, Point: point, Network: net}
+	if point == "" {
+		s.CPUs, s.Memory, s.Args = 1, "256M", []string{"sh", "-c", "mount -t tmpfs tmpfs /dev/shm 2>/dev/null; while :; do sleep 3600; done"}
+	}
+	m := must(plat.MachineCreate(ctx, s))
 	return m.ID
 }
 
