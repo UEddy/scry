@@ -109,6 +109,7 @@ type Cluster struct {
 	Name     string
 	Network  string
 	Machines map[string]plat.Machine // by name: n1, n2, n3, c
+	Cut      CutCheck                // for a copy: the check of the points it started from
 }
 
 // Config for the origin cluster.
@@ -145,7 +146,13 @@ func relayLine(self int) string {
 			routes = append(routes, fmt.Sprintf("127.0.2.%d=real-n%d", i, i))
 		}
 	}
-	return fmt.Sprintf("/scry relay --routes %s --bases 2380,2390 > /relay.log 2>&1 &\n", strings.Join(routes, ","))
+	in := ""
+	if self > 0 {
+		// The member listens on loopback only; everything from other
+		// machines reaches it through this relay, which counts it.
+		in = fmt.Sprintf(" --inbound %d=%d,%d=%d", 2380+self, 12380+self, 2390+self, 12390+self)
+	}
+	return fmt.Sprintf("/scry relay --routes %s --bases 2380,2390%s > /relay.log 2>&1 &\n", strings.Join(routes, ","), in)
 }
 
 func startScript(name, extra string) string {
@@ -156,8 +163,8 @@ func startScript(name, extra string) string {
 	}
 	return fmt.Sprintf(`#!/bin/sh
 `+hosts+relayLine(i)+`exec /store --name %[1]s --data-dir /data \
-  --listen-client-urls http://0.0.0.0:%[3]d --advertise-client-urls http://%[1]s:%[3]d \
-  --listen-peer-urls http://0.0.0.0:%[4]d --initial-advertise-peer-urls http://%[1]s:%[4]d \
+  --listen-client-urls http://127.0.0.1:1%[3]d --advertise-client-urls http://%[1]s:%[3]d \
+  --listen-peer-urls http://127.0.0.1:1%[4]d --initial-advertise-peer-urls http://%[1]s:%[4]d \
   --initial-cluster %[2]s --initial-cluster-state new --initial-cluster-token scry %[5]s \
   > /store.log 2>&1
 `, name, strings.Join(peers, ","), 2390+i, 2380+i, extra)
@@ -234,11 +241,23 @@ type Cut struct {
 	PauseMS   int64    // from the first pause call to every machine paused
 	CaptureMS int64    // capturing all of them, in parallel
 	ResumeMS  int64
-	HeldMS    int64 // how long the cluster was held still, end to end
+	HeldMS    int64 // how long the machines were paused, end to end
 	ReadyMS   int64 // from the first pause until every point was ready
+	StillMS   int64 // how long the relays held traffic between machines
+	HoldMS    int64 // asking every relay to hold
+	Origin    CutCheck
 }
 
-// TakeCut pauses every machine, captures each, and resumes them.
+// Unsafe takes cuts the plain way: pause all, capture all, resume at once,
+// without holding the relays or waiting for the points. It is there to show
+// that the cut check catches what that way can get wrong.
+var Unsafe bool
+
+// TakeCut holds the traffic between machines, pauses every machine,
+// captures each, waits until every point is ready, resumes them, and lets
+// the traffic go. Resuming only once every point is ready means no machine
+// can run on before its own point is fixed; holding the relays means the
+// byte counts in the points can be compared afterwards, in every copy.
 func TakeCut(ctx context.Context, c *Cluster, name string, l *Ledger) (*Cut, error) {
 	cut := &Cut{Points: map[string]plat.Point{}}
 	names := All
@@ -246,6 +265,21 @@ func TakeCut(ctx context.Context, c *Cluster, name string, l *Ledger) (*Cut, err
 		cut.Old = append(cut.Old, c.Machines[n].Address("eth0"))
 	}
 	errs := make([]error, len(names))
+	if Unsafe {
+		return takeUnsafe(ctx, c, name, l, cut)
+	}
+	h0 := time.Now()
+	held, err := Relays(ctx, c, "hold")
+	if err != nil {
+		Relays(ctx, c, "release")
+		return nil, err
+	}
+	cut.HoldMS = time.Since(h0).Milliseconds()
+	cut.Origin = Check(held)
+	defer func() {
+		Relays(context.Background(), c, "release")
+		cut.StillMS = time.Since(h0).Milliseconds()
+	}()
 	start := time.Now()
 	par(len(names), len(names), func(i int) {
 		_, errs[i] = plat.Do(ctx, "pause", c.Machines[names[i]].ID)
@@ -267,29 +301,33 @@ func TakeCut(ctx context.Context, c *Cluster, name string, l *Ledger) (*Cut, err
 	})
 	captured := time.Now()
 	if err := first(errs); err != nil {
+		par(len(names), len(names), func(i int) { plat.Do(ctx, "resume", c.Machines[names[i]].ID) })
 		return cut, err
 	}
-	// A point is the machine at the instant of the capture call, so the
-	// machines may run on while the points are written out.
-	par(len(names), len(names), func(i int) {
-		_, errs[i] = plat.Do(ctx, "resume", c.Machines[names[i]].ID)
-	})
-	resumed := time.Now()
+	// Resume only once every point is ready: a machine resumed while its
+	// capture is still pending could be captured at a later instant than
+	// the others.
 	par(len(names), len(names), func(i int) {
 		p, err := plat.PointWait(ctx, cut.Points[names[i]].ID)
-		if errs[i] == nil {
-			errs[i] = err
-		}
+		errs[i] = err
 		mu.Lock()
 		cut.Points[names[i]] = p
 		mu.Unlock()
 	})
-	done := time.Now()
+	ready := time.Now()
+	werr := first(errs)
+	par(len(names), len(names), func(i int) {
+		_, errs[i] = plat.Do(ctx, "resume", c.Machines[names[i]].ID)
+	})
+	resumed := time.Now()
 	cut.PauseMS = paused.Sub(start).Milliseconds()
 	cut.CaptureMS = captured.Sub(paused).Milliseconds()
-	cut.ResumeMS = resumed.Sub(captured).Milliseconds()
+	cut.ReadyMS = ready.Sub(start).Milliseconds()
+	cut.ResumeMS = resumed.Sub(ready).Milliseconds()
 	cut.HeldMS = resumed.Sub(start).Milliseconds()
-	cut.ReadyMS = done.Sub(start).Milliseconds()
+	if werr != nil {
+		return cut, werr
+	}
 	return cut, first(errs)
 }
 
@@ -338,7 +376,17 @@ func Copy(ctx context.Context, cut *Cut, prefix string, k int, l *Ledger) (*Clus
 	par(len(All), len(All), func(i int) {
 		_, errs[i] = plat.Do(ctx, "resume", c.Machines[All[i]].ID)
 	})
-	return c, time.Since(start), first(errs)
+	if err := first(errs); err != nil {
+		return c, time.Since(start), err
+	}
+	// The copy's relays wake up holding, as they were in the points. Their
+	// counts are the points' counts: check them, then let traffic go.
+	states, err := Relays(ctx, c, "count")
+	if err == nil {
+		c.Cut = Check(states)
+	}
+	Relays(ctx, c, "release")
+	return c, time.Since(start), err
 }
 
 // Client runs a command in the cluster's client machine.
@@ -397,4 +445,39 @@ func (c *Cluster) Sorted() []string {
 	}
 	sort.Strings(n)
 	return n
+}
+
+func takeUnsafe(ctx context.Context, c *Cluster, name string, l *Ledger, cut *Cut) (*Cut, error) {
+	names := All
+	errs := make([]error, len(names))
+	var mu sync.Mutex
+	start := time.Now()
+	par(len(names), len(names), func(i int) { _, errs[i] = plat.Do(ctx, "pause", c.Machines[names[i]].ID) })
+	if err := first(errs); err != nil {
+		return cut, err
+	}
+	par(len(names), len(names), func(i int) {
+		p, err := plat.CaptureStart(ctx, c.Machines[names[i]].ID, fmt.Sprintf("%s-%s", name, names[i]))
+		errs[i] = err
+		if err == nil {
+			l.add(&l.Points, p.ID)
+			mu.Lock()
+			cut.Points[names[i]] = p
+			mu.Unlock()
+		}
+	})
+	par(len(names), len(names), func(i int) { plat.Do(ctx, "resume", c.Machines[names[i]].ID) })
+	cut.HeldMS = time.Since(start).Milliseconds()
+	if err := first(errs); err != nil {
+		return cut, err
+	}
+	par(len(names), len(names), func(i int) {
+		p, err := plat.PointWait(ctx, cut.Points[names[i]].ID)
+		errs[i] = err
+		mu.Lock()
+		cut.Points[names[i]] = p
+		mu.Unlock()
+	})
+	cut.ReadyMS = time.Since(start).Milliseconds()
+	return cut, first(errs)
 }

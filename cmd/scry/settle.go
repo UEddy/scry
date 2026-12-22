@@ -18,13 +18,14 @@ type probeAnswer struct {
 }
 
 type copyResult struct {
-	Copy      int         `json:"copy"`
-	StartMS   int64       `json:"start_ms"` // making the network and all four machines
-	SettledMS int64       `json:"settled_ms"`
-	Probe     probeAnswer `json:"probe"`
-	Logs      []string    `json:"logs,omitempty"`
-	Pass      bool        `json:"pass"`
-	SameTerm  bool        `json:"same_term"` // the leader from before the cut kept leading: no election was needed
+	Copy      int              `json:"copy"`
+	StartMS   int64            `json:"start_ms"` // making the network and all four machines
+	SettledMS int64            `json:"settled_ms"`
+	Probe     probeAnswer      `json:"probe"`
+	Logs      []string         `json:"logs,omitempty"`
+	Pass      bool             `json:"pass"`
+	SameTerm  bool             `json:"same_term"` // the leader from before the cut kept leading: no election was needed
+	Cut       cluster.CutCheck `json:"cut_check"`
 }
 
 type gateReport struct {

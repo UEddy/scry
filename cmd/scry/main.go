@@ -15,6 +15,7 @@ Usage:
   scry client  register|lockset|readset [flags]   run a workload (inside a client machine)
   scry probe   [flags]                            wait for a healthy cluster (inside a client machine)
   scry relay   [flags]                            pass peer traffic on, dropping it when the machine becomes a copy
+  scry relayctl hold|release|count               hold the machine's relay still, let it go, or show its byte counts
   scry check   [flags] HISTORY...                 check recorded histories
   scry local   [flags]                            run the workload and pauses against local processes
 `
@@ -30,6 +31,8 @@ func main() {
 		err = clientCmd(os.Args[2:])
 	case "probe":
 		err = probeCmd(os.Args[2:])
+	case "relayctl":
+		err = relayctlCmd(os.Args[2:])
 	case "relay":
 		err = relayCmd(os.Args[2:])
 	case "clean":

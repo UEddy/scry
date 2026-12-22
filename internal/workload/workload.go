@@ -283,3 +283,34 @@ func Seed(ctx context.Context, endpoints []string, n int, timeout time.Duration)
 	}
 	return nil
 }
+
+// Bulk writes large values as fast as it can, so the members exchange a
+// steady stream of bytes. It records nothing: it is load, not a check.
+func Bulk(ctx context.Context, cfg Config, size int) error {
+	ctx, cancel := context.WithTimeout(ctx, cfg.Duration)
+	defer cancel()
+	var wg sync.WaitGroup
+	for p := 0; p < cfg.Processes; p++ {
+		wg.Add(1)
+		go func(p int) {
+			defer wg.Done()
+			c, err := client(cfg.Endpoints[p%len(cfg.Endpoints)], cfg.Timeout)
+			if err != nil {
+				return
+			}
+			defer c.Close()
+			val := make([]byte, size)
+			rand.New(rand.NewSource(int64(p))).Read(val)
+			for i := 0; ctx.Err() == nil; i++ {
+				octx, ocancel := context.WithTimeout(ctx, cfg.Timeout)
+				c.Put(octx, fmt.Sprintf("bulk/%d/%d", p, i%8), string(val))
+				ocancel()
+				if cfg.Think > 0 {
+					time.Sleep(cfg.Think)
+				}
+			}
+		}(p)
+	}
+	wg.Wait()
+	return nil
+}

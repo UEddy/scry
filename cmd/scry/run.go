@@ -24,6 +24,7 @@ import (
 // options for one whole run.
 type options struct {
 	Store, Self, Extra, Memory     string
+	Bulk                           int
 	LoadThink                      time.Duration
 	Settle, SettleParallel         int
 	Within, Window                 time.Duration
@@ -45,6 +46,11 @@ type settleReport struct {
 	SettledMax int64        `json:"settled_max_ms"`
 	StartedMS  int64        `json:"all_started_ms"`
 	Identical  *identity    `json:"identical,omitempty"`
+	CutChecked int          `json:"cut_checked"` // copies whose points' byte counts were compared
+	CutOK      int          `json:"cut_ok"`
+	CutPairs   int          `json:"cut_pairs"`
+	CutBytes   int64        `json:"cut_bytes"`
+	CutLost    int64        `json:"cut_in_flight_bytes"`
 	MemoryNom  int64        `json:"memory_given_bytes"` // what the copies' machines were given
 	MemoryUsed int64        `json:"memory_used_bytes"`  // what the host lost while they ran
 	Results    []copyResult `json:"results"`
@@ -88,6 +94,8 @@ func runFlags(fs *flag.FlagSet) (*options, *string, *string) {
 	fs.Int64Var(&o.Seed, "seed", 1, "seed for the fault plans")
 	fs.StringVar(&o.Out, "out", "scry-out", "directory for histories and the report")
 	fs.BoolVar(&o.Keep, "keep", false, "leave every machine, point, disk and network in place")
+	fs.BoolVar(&cluster.Unsafe, "unsafe-cut", false, "take the cut the plain way (pause, capture, resume at once), to see the cut check catch it")
+	fs.IntVar(&o.Bulk, "bulk", 0, "background processes writing large values through the cut (0: none)")
 	return o, version, faults
 }
 
@@ -155,6 +163,12 @@ func run(o *options, version string) error {
 		"--think", o.LoadThink.String(), "--duration", "4h", "--timeout", o.Op.String(), "--out", "/reg.jsonl"); err != nil {
 		return fail(err)
 	}
+	if o.Bulk > 0 {
+		if err := origin.Background(ctx, "/bulk.log", "/scry", "client", "bulk", "--processes", fmt.Sprint(o.Bulk),
+			"--duration", "4h", "--timeout", o.Op.String()); err != nil {
+			return fail(err)
+		}
+	}
 	time.Sleep(3 * time.Second)
 	before := askProbe(ctx, origin, 10*time.Second)
 	for _, m := range before.Cluster.Members {
@@ -169,7 +183,8 @@ func run(o *options, version string) error {
 	if err != nil {
 		return fail(err)
 	}
-	fmt.Printf("cut: cluster held still %dms; points ready after %dms\n", cut.HeldMS, cut.ReadyMS)
+	fmt.Printf("cut: traffic held %dms (asking the relays %dms); machines paused %dms; points ready after %dms; origin counts: %d connections, %d bytes, consistent=%v\n",
+		cut.StillMS, cut.HoldMS, cut.HeldMS, cut.ReadyMS, cut.Origin.Pairs, cut.Origin.Bytes, cut.Origin.OK)
 	next := 0
 	var mu sync.Mutex
 	number := func() int { mu.Lock(); defer mu.Unlock(); next++; return next }
@@ -187,6 +202,9 @@ func run(o *options, version string) error {
 			r := copyResult{Copy: k}
 			c, took, err := cluster.Copy(ctx, cut, prefix, k, ledger)
 			r.StartMS = took.Milliseconds()
+			if c != nil {
+				r.Cut = c.Cut
+			}
 			if err != nil {
 				r.Probe.Error = err.Error()
 			} else {
@@ -220,6 +238,15 @@ func run(o *options, version string) error {
 			if r.SameTerm {
 				s.KeptLeader++
 			}
+			if r.Cut.Machines > 0 {
+				s.CutChecked++
+				s.CutPairs += r.Cut.Pairs
+				s.CutBytes += r.Cut.Bytes
+				s.CutLost += r.Cut.InFlight
+				if r.Cut.OK {
+					s.CutOK++
+				}
+			}
 		}
 		sort.Slice(settled, func(i, j int) bool { return settled[i] < settled[j] })
 		if len(settled) > 0 {
@@ -230,6 +257,8 @@ func run(o *options, version string) error {
 		}
 		fmt.Printf("settle: %d of %d copies settled within %v (median %dms, slowest %dms); %d kept their leader; identical start: %v\n",
 			s.Passed, s.Copies, o.Within, s.SettledP50, s.SettledMax, s.KeptLeader, s.Identical != nil && s.Identical.Agree)
+		fmt.Printf("cut check: %d of %d copies' points consistent; %d connections, %d bytes compared, %d bytes in flight at the cut\n",
+			s.CutOK, s.CutChecked, s.CutPairs, s.CutBytes, s.CutLost)
 		for _, c := range copies {
 			ledger.Remove(context.Background(), c)
 		}
@@ -348,13 +377,16 @@ func writeReport(dir string, r *runReport) {
 	var m strings.Builder
 	fmt.Fprintf(&m, "# Scry run %s\n\n", r.Started)
 	if r.Cut != nil {
-		fmt.Fprintf(&m, "- Cut: the whole cluster was held still for %d ms; the points were ready after %d ms.\n", r.Cut.HeldMS, r.Cut.ReadyMS)
+		fmt.Fprintf(&m, "- Cut: traffic between machines was held for %d ms; the machines were paused for %d ms; the points were ready %d ms after the first pause.\n", r.Cut.StillMS, r.Cut.HeldMS, r.Cut.ReadyMS)
 	}
 	if s := r.Settle; s != nil {
 		fmt.Fprintf(&m, "- Settle: %d of %d copies had one leader and one data hash within %d ms (median %d ms, slowest %d ms). %d kept the original's leader. All copies were started in %d ms.\n",
 			s.Passed, s.Copies, s.WithinMS, s.SettledP50, s.SettledMax, s.KeptLeader, s.StartedMS)
 		if s.Identical != nil {
 			fmt.Fprintf(&m, "- Identical start: %d members of the original and every copy hash their data at revision %d: agree = %v.\n", s.Identical.Members, s.Identical.Revision, s.Identical.Agree)
+		}
+		if s.CutChecked > 0 {
+			fmt.Fprintf(&m, "- Cut check: in %d of %d copies, no machine's point had received a byte that the other end's point had not sent (%d connections, %d bytes compared; %d bytes were in flight and are lost at the cut).\n", s.CutOK, s.CutChecked, s.CutPairs, s.CutBytes, s.CutLost)
 		}
 		if s.MemoryNom > 0 {
 			fmt.Fprintf(&m, "- Memory: the copies' machines were given %.1f GiB; the host's available memory fell by %.1f GiB while they ran.\n",
