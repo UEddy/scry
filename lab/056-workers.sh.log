@@ -1,0 +1,73 @@
+{
+  "controls": [
+    {
+      "applies": {
+        "from": 5,
+        "to": 9
+      },
+      "architecture": "x86-64",
+      "at": "10.255.255.251",
+      "build": "8d23ae4870007834",
+      "cpus": 4,
+      "kind": "control",
+      "memoryTotal": 16759398400,
+      "name": "ctl-0"
+    }
+  ],
+  "leader": "ctl-0",
+  "members": [
+    {
+      "applies": {
+        "from": 5,
+        "to": 9
+      },
+      "at": "10.255.255.249",
+      "build": "8d23ae4870007834",
+      "cpus": 4,
+      "disk": 154993672192,
+      "diskCached": 0,
+      "diskUnpushed": 0,
+      "diskUsed": 67583852544,
+      "has": {
+        "architecture": "x86-64"
+      },
+      "health": "alive",
+      "kind": "worker",
+      "membership": "serving",
+      "memoryGiven": 0,
+      "memoryInUse": 3129073664,
+      "memoryReclaimable": 7113625600,
+      "memoryTotal": 16759398400,
+      "name": "worker-0",
+      "overcommit": 6.0,
+      "placement": "included",
+      "pool": 68719476736,
+      "poolFree": 68719476736
+    },
+    {
+      "applies": {
+        "from": 5,
+        "to": 9
+      },
+      "architecture": "x86-64",
+      "at": "10.255.255.250",
+      "build": "8d23ae4870007834",
+      "cpus": 4,
+      "health": "alive",
+      "kind": "ingress",
+      "membership": "serving",
+      "memoryTotal": 16759398400,
+      "name": "ingress-0"
+    }
+  ]
+}
+
+--- move fault on one worker (expect a clear refusal)
+workers: worker-0
+scry: fault "move" needs a second server; this platform has one worker
+--- all faults on one worker (move left out)
+workers: worker-0
+settle: 2 of 2 copies settled within 5s (median 425ms, slowest 425ms); 2 kept their leader; identical start: true
+Cleanup: every machine, point, disk and network this run made is removed
+
+[exit 0 after 23s]
