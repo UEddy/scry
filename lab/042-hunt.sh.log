@@ -43,4 +43,74 @@ OK   remove-point round 1 fork 3: fork refused: plat machine create dsk_d95eabe9
 OK   remove-point: round 2 fork 0 -> bad=0
 OK   remove-point: round 2 fork 1 -> bad=0
 OK   remove-point: round 2 fork 2 -> bad=0
-OK   remove-point: round 2 fork 3 
+OK   remove-point: round 2 fork 3 -> bad=0
+  round 3: remove point after 450ms: err=<nil>
+OK   remove-point: round 3 fork 0 -> bad=0
+OK   remove-point: round 3 fork 1 -> bad=0
+OK   remove-point: round 3 fork 2 -> bad=0
+OK   remove-point: round 3 fork 3 -> bad=0
+== resize
+  fill: filled
+  resize to 384M: err=<nil> phase=running memory=402653184
+OK   resize: after resize to 384M -> bad=0
+  resize to 256M: err=<nil> phase=running memory=268435456
+OK   resize: after resize to 256M -> bad=0
+  resize to 192M: err=plat machine resize mch_af7ee24516c5f5b07556 --memory 192M: exit status 2: error: a running machine's memory changes in steps of 128 MiB from what it started with
+  above: 268435456
+  below: 134217728 phase=running memory=268435456
+OK   resize: after resize to 192M -> bad=0
+  resize to 512M: err=<nil> phase=running memory=536870912
+OK   resize: after resize to 512M -> bad=0
+OK   resize: fork after resizes -> bad=0
+== hibernate-cycles
+  fill: filled
+OK   hibernate-cycles: after 10 cycles (slowest 618.055898ms) -> bad=0
+OK   hibernate-cycles: after 20 cycles (slowest 618.055898ms) -> bad=0
+OK   hibernate-cycles: after 30 cycles (slowest 618.055898ms) -> bad=0
+OK   hibernate-cycles: after 40 cycles (slowest 618.055898ms) -> bad=0
+== busy-capture
+  fill: filled
+OK   busy-capture: round 0 fork -> bad=0
+  round 0 took 3.404409707s
+OK   busy-capture: round 1 fork -> bad=0
+  round 1 took 2.75456935s
+OK   busy-capture: round 2 fork -> bad=0
+  round 2 took 2.815430121s
+OK   busy-capture: round 3 fork -> bad=0
+  round 3 took 2.832561288s
+OK   busy-capture: round 4 fork -> bad=0
+  round 4 took 2.945341555s
+OK   busy-capture: round 5 fork -> bad=0
+  round 5 took 2.810207902s
+OK   busy-capture: round 6 fork -> bad=0
+  round 6 took 2.941528322s
+OK   busy-capture: round 7 fork -> bad=0
+  round 7 took 2.972093163s
+OK   busy-capture: round 8 fork -> bad=0
+  round 8 took 2.869483209s
+OK   busy-capture: round 9 fork -> bad=0
+  round 9 took 3.080406747s
+== worker-restart
+  fill: filled filled
+  round 0: restart err=<nil> ; capture err=<nil>; hibernate err=<nil>
+  phases after restart: a=running b=hibernated
+OK   worker-restart: round 0 a -> bad=0
+OK   worker-restart: round 0 b -> bad=0
+OK   worker-restart: round 0 fork of a -> bad=0
+  round 1: restart err=<nil> ; capture err=<nil>; hibernate err=<nil>
+  phases after restart: a=running b=hibernated
+OK   worker-restart: round 1 a -> bad=0
+OK   worker-restart: round 1 b -> bad=0
+OK   worker-restart: round 1 fork of a -> bad=0
+  round 2: restart err=<nil> ; capture err=<nil>; hibernate err=<nil>
+  phases after restart: a=running b=hibernated
+OK   worker-restart: round 2 a -> bad=0
+OK   worker-restart: round 2 b -> bad=0
+OK   worker-restart: round 2 fork of a -> bad=0
+ID                        NAME     KIND  PHASE    CPUS  MEMORY   WORKER
+mch_0ec4e6092fcbb686e8c2  lh-f-36  oci   stopped  1     256 MiB
+mch_31a573c387e458b9e2b9  lh-f-37  oci   stopped  1     256 MiB
+mch_abde7ff28d63e211cf9c  lh-f-35  oci   stopped  1     256 MiB
+
+
+[exit 0 after 150s]
