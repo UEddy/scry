@@ -324,6 +324,11 @@ func run(o *options, version string) error {
 			"--ttl", fmt.Sprint(o.TTL), "--hold", o.Hold.String(), "--timeout", o.Op.String(),
 			"--duration", dur.String(), "--out", "/lock.jsonl"}
 		if nats {
+			// The publisher carried over from the original is stopped first:
+			// its confirmed publishes from before the cut are still checked,
+			// but after the fork its connection is the original's, which the
+			// copy's servers never knew (see the notes on it in the report).
+			c.Client(ctx, 30*time.Second, "sh", "-c", "pkill -TERM -f 'client streampub'; sleep 1")
 			work = []string{"/scry", "client", "streampub", "--endpoints", cluster.TargetEndpoints(), "--processes", "4",
 				"--seed", fmt.Sprint(k), "--timeout", o.Op.String(), "--duration", dur.String(), "--out", "/lock.jsonl"}
 		}
