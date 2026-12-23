@@ -274,33 +274,20 @@ func Workers(ctx context.Context) ([]string, error) {
 	if err != nil {
 		return nil, err
 	}
-	var v any
-	if err := json.Unmarshal(out, &v); err != nil {
+	var r struct {
+		Members []struct {
+			Kind string `json:"kind"`
+			Name string `json:"name"`
+		} `json:"members"`
+	}
+	if err := json.Unmarshal(out, &r); err != nil {
 		return nil, err
 	}
-	seen := map[string]bool{}
-	var walk func(any)
-	walk = func(v any) {
-		switch t := v.(type) {
-		case map[string]any:
-			for k, x := range t {
-				if w, ok := x.(map[string]any); ok && k == "worker" {
-					if n, ok := w["name"].(string); ok && n != "" {
-						seen[n] = true
-					}
-				}
-				walk(x)
-			}
-		case []any:
-			for _, x := range t {
-				walk(x)
-			}
+	var names []string
+	for _, m := range r.Members {
+		if m.Kind == "worker" && m.Name != "" {
+			names = append(names, m.Name)
 		}
-	}
-	walk(v)
-	names := make([]string, 0, len(seen))
-	for n := range seen {
-		names = append(names, n)
 	}
 	sort.Strings(names)
 	return names, nil
