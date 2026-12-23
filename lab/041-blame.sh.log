@@ -97,3 +97,45 @@ blame of copy 2: shorter: 0 of 2 broken (0 to 66%)  crash n1 at 31.0s for 4.0s
 sweep copy 55 crash     1 faults; lock: 164 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 64 ops, one order: yes
 sweep copy 56 crash     1 faults; lock: 164 confirmed adds, 1 lost (0.6%), 1 overlapping holds; register: 67 ops, one order: yes
 blame of copy 2: shorter: 1 of 2 broken (9 to 91%)  crash n1 at 31.0s for 2.0s
+sweep copy 57 crash     1 faults; lock: 160 confirmed adds, 0 lost (0.0%), 1 overlapping holds; register: 57 ops, one order: yes
+sweep copy 58 crash     1 faults; lock: 160 confirmed adds, 1 lost (0.6%), 1 overlapping holds; register: 66 ops, one order: yes
+blame of copy 2: shorter: 1 of 2 broken (9 to 91%)  crash n1 at 31.0s for 1.0s
+blame of copy 2: guilty: crash n1 at 31.0s for 8.0s
+Cleanup: every machine, point, disk and network this run made is removed
+## Which fault broke copy 2
+
+    0 of 2 broken (0 to 66%)  no fault
+    2 of 2 broken (34 to 100%)  all its faults: crash n2 at 10.0s for 8.0s, crash n1 at 31.0s for 8.0s, crash n3 at 51.8s for 8.0s, crash n2 at 72.2s for 8.0s
+    0 of 2 broken (0 to 66%)  crash n2 at 10.0s for 8.0s, crash n1 at 31.0s for 8.0s
+    0 of 2 broken (0 to 66%)  crash n3 at 51.8s for 8.0s, crash n2 at 72.2s for 8.0s
+    0 of 2 broken (0 to 66%)  crash n2 at 10.0s for 8.0s
+    1 of 2 broken (9 to 91%)  crash n1 at 31.0s for 8.0s
+
+Guilty: crash n1 at 31.0s for 8.0s (38 copies run to find it).
+
+Moved earlier and later:
+
+    1 of 2 broken (9 to 91%)  crash n1 at 25.0s for 8.0s
+    0 of 2 broken (0 to 66%)  crash n1 at 27.0s for 8.0s
+    1 of 2 broken (9 to 91%)  crash n1 at 29.0s for 8.0s
+    0 of 2 broken (0 to 66%)  crash n1 at 30.0s for 8.0s
+    1 of 2 broken (9 to 91%)  crash n1 at 30.5s for 8.0s
+    2 of 2 broken (34 to 100%)  crash n1 at 31.0s for 8.0s
+    0 of 2 broken (0 to 66%)  crash n1 at 31.5s for 8.0s
+    0 of 2 broken (0 to 66%)  crash n1 at 32.0s for 8.0s
+    1 of 2 broken (9 to 91%)  crash n1 at 33.0s for 8.0s
+    0 of 2 broken (0 to 66%)  crash n1 at 35.0s for 8.0s
+    0 of 2 broken (0 to 66%)  crash n1 at 37.0s for 8.0s
+
+It broke when it started between 25.0 s and 33.0 s.
+
+Shorter:
+
+    0 of 2 broken (0 to 66%)  crash n1 at 31.0s for 4.0s
+    1 of 2 broken (9 to 91%)  crash n1 at 31.0s for 2.0s
+    1 of 2 broken (9 to 91%)  crash n1 at 31.0s for 1.0s
+
+
+Cleanup: every machine, point, disk and network this run made is removed
+
+[exit 0 after 2178s]
