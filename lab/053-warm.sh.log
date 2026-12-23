@@ -21,3 +21,19 @@ go: downloading google.golang.org/genproto/googleapis/rpc v0.0.0-20230822172742-
 go: downloading golang.org/x/crypto v0.31.0
 go: downloading google.golang.org/protobuf v1.33.0
 go: downloading golang.org/x/text v0.21.0
+warm: 100 MiB written in 18598ms
+cut: traffic held 10717ms (asking the relays 34ms); machines paused 9978ms; points ready after 9950ms; origin counts: 22 connections, 292072574 bytes, consistent=true
+settle copy  1: started in 1929ms, settled=true in 7693ms, kept leader=true
+settle copy  2: started in 2271ms, settled=true in 7574ms, kept leader=true
+settle copy  3: started in 2314ms, settled=true in 8742ms, kept leader=true
+settle copy  4: started in 2353ms, settled=true in 9405ms, kept leader=true
+settle copy  5: started in 2260ms, settled=true in 8981ms, kept leader=true
+settle copy  6: started in 2282ms, settled=true in 9405ms, kept leader=true
+settle copy  7: started in 2401ms, settled=true in 9917ms, kept leader=true
+settle copy  8: started in 2340ms, settled=true in 9255ms, kept leader=true
+settle: 0 of 8 copies settled within 5s (median 9255ms, slowest 9917ms); 8 kept their leader; identical start: false
+cut check: 8 of 8 copies' points consistent; 176 connections, 2336580592 bytes compared, 0 bytes in flight at the cut
+- Fork or boot: reaching the state of the cut took 27.5 s by booting and filling a cluster (18.6 s of it writing 100 MiB), and 11.6 s by starting a copy (median, until it settled): 2 times faster per try.
+Cleanup: every machine, point, disk and network this run made is removed
+
+[exit 0 after 142s]
