@@ -23,3 +23,13 @@ go: downloading google.golang.org/protobuf v1.33.0
 go: downloading golang.org/x/text v0.21.0
 === nats v2.10.22: kills and power cuts
 cut: traffic held 1887ms (asking the relays 48ms); machines paused 1554ms; points ready after 1513ms; origin counts: 14 connections, 83219 bytes, consistent=true
+sweep copy  7 crash     3 faults; lock: 7818 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  1 kill      3 faults; lock: 9325 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  6 crash     3 faults; lock: 7695 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  5 kill      3 faults; lock: 11755 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  4 kill      3 faults; lock: 12352 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  2 kill      3 faults; lock: 12692 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  3 none      0 faults; lock: 13704 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  8 none      0 faults; lock: 13623 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+Cleanup: every machine, point, disk and network this run made is removed
+=== nats v2.10.23: kills and power cuts
