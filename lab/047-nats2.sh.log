@@ -45,3 +45,5 @@ sweep copy  4 kill      3 faults; lock: 14858 confirmed adds, 0 lost (0.0%), 0 o
 Cleanup: every machine, point, disk and network this run made is removed
 === nats v2.12.1 power cuts, store flags []
 cut: traffic held 1800ms (asking the relays 52ms); machines paused 1466ms; points ready after 1430ms; origin counts: 14 connections, 90923 bytes, consistent=true
+sweep copy  1 crash     2 faults; lock: 4394 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  6 crash     2 faults; lock: 4592 confirmed adds, 0 lost (0.0%), 0 overlapping holds
