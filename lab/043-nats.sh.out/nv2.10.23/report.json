@@ -1,0 +1,830 @@
+{
+  "started": "2026-12-23T00:25:01Z",
+  "options": {
+    "Store": "out/nv2.10.23/store/nats-v2.10.23/server",
+    "Self": "/home/runner/work/_temp/lab-work/out/scry",
+    "Extra": "",
+    "Memory": "256M",
+    "Bulk": 0,
+    "Blame": 0,
+    "BlameRuns": 4,
+    "WarmMB": 0,
+    "Tail": 15000000000,
+    "LoadThink": 2000000000,
+    "Settle": 4,
+    "SettleParallel": 4,
+    "Within": 5000000000,
+    "Window": 30000000000,
+    "Sweep": 8,
+    "SweepParallel": 8,
+    "Replay": 0,
+    "Faults": [
+      "none",
+      "crash",
+      "kill",
+      "crash"
+    ],
+    "Duration": 60000000000,
+    "Every": 10000000000,
+    "For": 8000000000,
+    "Hold": 200000000,
+    "Op": 15000000000,
+    "TTL": 5,
+    "Seed": 1,
+    "Out": "out/nv2.10.23",
+    "Keep": false
+  },
+  "origin": {
+    "healthy": true,
+    "took_ms": 1117,
+    "cluster": {
+      "members": null,
+      "leader": 0,
+      "hash_at": 0,
+      "hash_agree": false
+    },
+    "error": "\u003cnil\u003e"
+  },
+  "pre_cut_revision": 0,
+  "cut": {
+    "Points": {
+      "c": {
+        "id": "pnt_29b161a44ffecef1152b",
+        "of": "mch_17a6384b6a7e19b1cbb3",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_8eed6d6f8e617eee9dff"
+          }
+        ]
+      },
+      "n1": {
+        "id": "pnt_ea247815233c0b1a2027",
+        "of": "mch_82c7c1313eee0a0db535",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_d57a4becab0fb19f3e3d"
+          }
+        ]
+      },
+      "n2": {
+        "id": "pnt_b1ecdf0596caae444f19",
+        "of": "mch_73104237516036691201",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_85b01799d896a83edd96"
+          }
+        ]
+      },
+      "n3": {
+        "id": "pnt_a252320da5c353fb818b",
+        "of": "mch_d36d9f1dd7f821445539",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_a90576bf066ff706d561"
+          }
+        ]
+      }
+    },
+    "Old": [
+      "10.64.0.7",
+      "10.64.0.2",
+      "10.64.0.3",
+      "10.64.0.8"
+    ],
+    "PauseMS": 22,
+    "CaptureMS": 19,
+    "ResumeMS": 51,
+    "HeldMS": 1578,
+    "ReadyMS": 1527,
+    "StillMS": 1945,
+    "HoldMS": 49,
+    "Origin": {
+      "machines": 4,
+      "held": 4,
+      "pairs": 14,
+      "one_ended": 0,
+      "bytes": 85913,
+      "in_flight": 0,
+      "violations": null,
+      "ok": true
+    }
+  },
+  "settle": {
+    "copies": 4,
+    "settled_within": 4,
+    "within_ms": 5000,
+    "kept_leader": 0,
+    "settled_p50_ms": 1137,
+    "settled_max_ms": 1141,
+    "all_started_ms": 4520,
+    "cut_checked": 4,
+    "cut_ok": 4,
+    "cut_pairs": 56,
+    "cut_bytes": 343652,
+    "cut_in_flight_bytes": 0,
+    "memory_given_bytes": 4294967296,
+    "memory_used_bytes": 305086464,
+    "results": [
+      {
+        "copy": 1,
+        "start_ms": 3249,
+        "settled_ms": 1128,
+        "probe": {
+          "healthy": true,
+          "took_ms": 1128,
+          "cluster": {
+            "members": null,
+            "leader": 0,
+            "hash_at": 0,
+            "hash_agree": false
+          },
+          "error": "\u003cnil\u003e"
+        },
+        "pass": true,
+        "same_term": false,
+        "cut_check": {
+          "machines": 4,
+          "held": 0,
+          "pairs": 14,
+          "one_ended": 0,
+          "bytes": 85913,
+          "in_flight": 0,
+          "violations": null,
+          "ok": true
+        }
+      },
+      {
+        "copy": 2,
+        "start_ms": 3167,
+        "settled_ms": 1141,
+        "probe": {
+          "healthy": true,
+          "took_ms": 1141,
+          "cluster": {
+            "members": null,
+            "leader": 0,
+            "hash_at": 0,
+            "hash_agree": false
+          },
+          "error": "\u003cnil\u003e"
+        },
+        "pass": true,
+        "same_term": false,
+        "cut_check": {
+          "machines": 4,
+          "held": 0,
+          "pairs": 14,
+          "one_ended": 0,
+          "bytes": 85913,
+          "in_flight": 0,
+          "violations": null,
+          "ok": true
+        }
+      },
+      {
+        "copy": 3,
+        "start_ms": 3237,
+        "settled_ms": 1137,
+        "probe": {
+          "healthy": true,
+          "took_ms": 1137,
+          "cluster": {
+            "members": null,
+            "leader": 0,
+            "hash_at": 0,
+            "hash_agree": false
+          },
+          "error": "\u003cnil\u003e"
+        },
+        "pass": true,
+        "same_term": false,
+        "cut_check": {
+          "machines": 4,
+          "held": 0,
+          "pairs": 14,
+          "one_ended": 0,
+          "bytes": 85913,
+          "in_flight": 0,
+          "violations": null,
+          "ok": true
+        }
+      },
+      {
+        "copy": 4,
+        "start_ms": 3306,
+        "settled_ms": 1134,
+        "probe": {
+          "healthy": true,
+          "took_ms": 1134,
+          "cluster": {
+            "members": null,
+            "leader": 0,
+            "hash_at": 0,
+            "hash_agree": false
+          },
+          "error": "\u003cnil\u003e"
+        },
+        "pass": true,
+        "same_term": false,
+        "cut_check": {
+          "machines": 4,
+          "held": 0,
+          "pairs": 14,
+          "one_ended": 0,
+          "bytes": 85913,
+          "in_flight": 0,
+          "violations": null,
+          "ok": true
+        }
+      }
+    ]
+  },
+  "sweep": [
+    {
+      "copy": 5,
+      "plan": {
+        "kind": "crash",
+        "every": 10000000000,
+        "for": 8000000000,
+        "seed": 8
+      },
+      "events": [
+        {
+          "kind": "crash",
+          "member": "n2",
+          "at_ms": 10000,
+          "for_ms": 16102
+        },
+        {
+          "kind": "crash",
+          "member": "n1",
+          "at_ms": 36103,
+          "for_ms": 16328
+        }
+      ],
+      "settled": {
+        "healthy": true,
+        "took_ms": 142,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "healed": {
+        "healthy": true,
+        "took_ms": 26,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "verdicts": [
+        {
+          "history": "out/nv2.10.23/copy05/lockset.jsonl",
+          "lockset": {
+            "confirmed": 5969,
+            "unknown": 50,
+            "lost": 32,
+            "lost_share": 0.005361031998659742,
+            "unexpected": 0,
+            "overlaps": 0,
+            "lost_sample": [
+              "0-0-26",
+              "0-0-27",
+              "0-0-28",
+              "0-0-29",
+              "0-0-30",
+              "0-0-31",
+              "0-0-32",
+              "0-0-33",
+              "0-0-34",
+              "0-0-35"
+            ],
+            "final_read": true
+          }
+        }
+      ],
+      "broken": true
+    },
+    {
+      "copy": 6,
+      "plan": {
+        "kind": "none",
+        "every": 10000000000,
+        "for": 8000000000,
+        "seed": 5
+      },
+      "events": null,
+      "settled": {
+        "healthy": true,
+        "took_ms": 142,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "healed": {
+        "healthy": true,
+        "took_ms": 8,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "verdicts": [
+        {
+          "history": "out/nv2.10.23/copy06/lockset.jsonl",
+          "lockset": {
+            "confirmed": 9558,
+            "unknown": 11,
+            "lost": 31,
+            "lost_share": 0.0032433563507009836,
+            "unexpected": 0,
+            "overlaps": 0,
+            "lost_sample": [
+              "0-0-40",
+              "0-0-41",
+              "0-0-42",
+              "0-0-43",
+              "0-0-44",
+              "0-0-45",
+              "0-0-46",
+              "0-0-47",
+              "0-0-48",
+              "0-0-49"
+            ],
+            "final_read": true
+          }
+        }
+      ],
+      "broken": true
+    },
+    {
+      "copy": 7,
+      "plan": {
+        "kind": "kill",
+        "every": 10000000000,
+        "for": 8000000000,
+        "seed": 3
+      },
+      "events": [
+        {
+          "kind": "kill",
+          "member": "n2",
+          "at_ms": 10001,
+          "for_ms": 8223
+        },
+        {
+          "kind": "kill",
+          "member": "n3",
+          "at_ms": 28224,
+          "for_ms": 8496
+        },
+        {
+          "kind": "kill",
+          "member": "n1",
+          "at_ms": 46720,
+          "for_ms": 9256
+        }
+      ],
+      "settled": {
+        "healthy": true,
+        "took_ms": 550,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "healed": {
+        "healthy": true,
+        "took_ms": 12,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "verdicts": [
+        {
+          "history": "out/nv2.10.23/copy07/lockset.jsonl",
+          "lockset": {
+            "confirmed": 13710,
+            "unknown": 43,
+            "lost": 48,
+            "lost_share": 0.00350109409190372,
+            "unexpected": 0,
+            "overlaps": 0,
+            "lost_sample": [
+              "0-0-21",
+              "0-0-22",
+              "0-0-23",
+              "0-0-24",
+              "0-0-25",
+              "0-0-26",
+              "0-0-27",
+              "0-0-28",
+              "0-0-29",
+              "0-0-30"
+            ],
+            "final_read": true
+          }
+        }
+      ],
+      "broken": true
+    },
+    {
+      "copy": 8,
+      "plan": {
+        "kind": "crash",
+        "every": 10000000000,
+        "for": 8000000000,
+        "seed": 6
+      },
+      "events": [
+        {
+          "kind": "crash",
+          "member": "n1",
+          "at_ms": 10000,
+          "for_ms": 18398
+        },
+        {
+          "kind": "crash",
+          "member": "n3",
+          "at_ms": 38398,
+          "for_ms": 13754
+        }
+      ],
+      "settled": {
+        "healthy": true,
+        "took_ms": 1461,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "healed": {
+        "healthy": true,
+        "took_ms": 30,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "verdicts": [
+        {
+          "history": "out/nv2.10.23/copy08/lockset.jsonl",
+          "lockset": {
+            "confirmed": 7397,
+            "unknown": 12,
+            "lost": 38,
+            "lost_share": 0.0051372177909963495,
+            "unexpected": 0,
+            "overlaps": 0,
+            "lost_sample": [
+              "0-0-33",
+              "0-0-34",
+              "0-0-35",
+              "0-0-36",
+              "0-0-37",
+              "0-0-38",
+              "0-0-39",
+              "0-0-40",
+              "0-0-41",
+              "0-0-42"
+            ],
+            "final_read": true
+          }
+        }
+      ],
+      "broken": true
+    },
+    {
+      "copy": 9,
+      "plan": {
+        "kind": "kill",
+        "every": 10000000000,
+        "for": 8000000000,
+        "seed": 7
+      },
+      "events": [
+        {
+          "kind": "kill",
+          "member": "n3",
+          "at_ms": 10000,
+          "for_ms": 8369
+        },
+        {
+          "kind": "kill",
+          "member": "n1",
+          "at_ms": 28369,
+          "for_ms": 8619
+        },
+        {
+          "kind": "kill",
+          "member": "n1",
+          "at_ms": 46989,
+          "for_ms": 8212
+        }
+      ],
+      "settled": {
+        "healthy": true,
+        "took_ms": 3584,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "healed": {
+        "healthy": true,
+        "took_ms": 27,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "verdicts": [
+        {
+          "history": "out/nv2.10.23/copy09/lockset.jsonl",
+          "lockset": {
+            "confirmed": 11050,
+            "unknown": 15,
+            "lost": 36,
+            "lost_share": 0.003257918552036199,
+            "unexpected": 0,
+            "overlaps": 0,
+            "lost_sample": [
+              "0-0-40",
+              "0-0-41",
+              "0-0-42",
+              "0-0-43",
+              "0-0-44",
+              "0-0-45",
+              "0-0-46",
+              "0-0-47",
+              "0-0-48",
+              "0-0-49"
+            ],
+            "final_read": true
+          }
+        }
+      ],
+      "broken": true
+    },
+    {
+      "copy": 10,
+      "plan": {
+        "kind": "none",
+        "every": 10000000000,
+        "for": 8000000000,
+        "seed": 1
+      },
+      "events": null,
+      "settled": {
+        "healthy": true,
+        "took_ms": 527,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "healed": {
+        "healthy": true,
+        "took_ms": 27,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "verdicts": [
+        {
+          "history": "out/nv2.10.23/copy10/lockset.jsonl",
+          "lockset": {
+            "confirmed": 18208,
+            "unknown": 2,
+            "lost": 52,
+            "lost_share": 0.0028558875219683658,
+            "unexpected": 0,
+            "overlaps": 0,
+            "lost_sample": [
+              "0-0-36",
+              "0-0-37",
+              "0-0-38",
+              "0-0-39",
+              "0-0-40",
+              "0-0-41",
+              "0-0-42",
+              "0-0-43",
+              "0-0-44",
+              "0-0-45"
+            ],
+            "final_read": true
+          }
+        }
+      ],
+      "broken": true
+    },
+    {
+      "copy": 11,
+      "plan": {
+        "kind": "crash",
+        "every": 10000000000,
+        "for": 8000000000,
+        "seed": 2
+      },
+      "events": [
+        {
+          "kind": "crash",
+          "member": "n2",
+          "at_ms": 10001,
+          "for_ms": 15838
+        },
+        {
+          "kind": "crash",
+          "member": "n1",
+          "at_ms": 35843,
+          "for_ms": 12074
+        },
+        {
+          "kind": "crash",
+          "member": "n1",
+          "at_ms": 57917,
+          "for_ms": 9534
+        }
+      ],
+      "settled": {
+        "healthy": true,
+        "took_ms": 319,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "healed": {
+        "healthy": true,
+        "took_ms": 76,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "verdicts": [
+        {
+          "history": "out/nv2.10.23/copy11/lockset.jsonl",
+          "lockset": {
+            "confirmed": 10839,
+            "unknown": 19,
+            "lost": 40,
+            "lost_share": 0.0036903773410831256,
+            "unexpected": 0,
+            "overlaps": 0,
+            "lost_sample": [
+              "0-0-32",
+              "0-0-33",
+              "0-0-34",
+              "0-0-35",
+              "0-0-36",
+              "0-0-37",
+              "0-0-38",
+              "0-0-39",
+              "0-0-40",
+              "0-0-41"
+            ],
+            "final_read": true
+          }
+        }
+      ],
+      "broken": true
+    },
+    {
+      "copy": 12,
+      "plan": {
+        "kind": "crash",
+        "every": 10000000000,
+        "for": 8000000000,
+        "seed": 4
+      },
+      "events": [
+        {
+          "kind": "crash",
+          "member": "n2",
+          "at_ms": 10000,
+          "for_ms": 17309
+        },
+        {
+          "kind": "crash",
+          "member": "n2",
+          "at_ms": 37310,
+          "for_ms": 12042
+        },
+        {
+          "kind": "crash",
+          "member": "n2",
+          "at_ms": 59353,
+          "for_ms": 9704
+        }
+      ],
+      "settled": {
+        "healthy": true,
+        "took_ms": 321,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "healed": {
+        "healthy": true,
+        "took_ms": 88,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "verdicts": [
+        {
+          "history": "out/nv2.10.23/copy12/lockset.jsonl",
+          "lockset": {
+            "confirmed": 9464,
+            "unknown": 7,
+            "lost": 32,
+            "lost_share": 0.0033812341504649195,
+            "unexpected": 0,
+            "overlaps": 0,
+            "lost_sample": [
+              "0-0-33",
+              "0-0-34",
+              "0-0-35",
+              "0-0-36",
+              "0-0-37",
+              "0-0-38",
+              "0-0-39",
+              "0-0-40",
+              "0-0-41",
+              "0-0-42"
+            ],
+            "final_read": true
+          }
+        }
+      ],
+      "broken": true
+    }
+  ],
+  "boot_ms": 4057,
+  "warm_ms": 0,
+  "reach_ms": 4057,
+  "cleanup": "every machine, point, disk and network this run made is removed"
+}
