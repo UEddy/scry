@@ -96,7 +96,7 @@ func main() {
 	run := map[string]func(){
 		"sibling-hibernate": siblingHibernate, "remove-point": removePoint, "resize": resize,
 		"hibernate-cycles": hibernateCycles, "busy-capture": busyCapture, "worker-restart": workerRestart,
-		"pool-full": poolFull,
+		"pool-full": poolFull, "point-gone": pointGone,
 	}
 	for _, w := range which {
 		fmt.Printf("== %s\n", w)
@@ -368,4 +368,47 @@ func poolFull() {
 	kill(a)
 	out, _ := plat.Run(ctx, "machine", "list")
 	fmt.Println(string(out))
+}
+
+// A point removed while a machine is being made from it: what is left?
+func pointGone() {
+	a := must(mk("256M"))
+	fmt.Println("  fill:", fill(a, 12))
+	for round, delay := range []int{100, 150, 200, 250, 300} {
+		p := must(plat.Capture(ctx, a, name("p")))
+		nm := name("g")
+		d := must(plat.DiskCopy(ctx, p.Boot(), nm+"-d"))
+		done := make(chan string, 1)
+		go func() {
+			out, err := plat.Run(ctx, "machine", "create", d, "--name", nm, "--wait", "--point", p.ID, "--net", "eth0="+net, "--json")
+			done <- fmt.Sprintf("err=%v out=%s", err, strings.TrimSpace(string(out)))
+		}()
+		time.Sleep(time.Duration(delay) * time.Millisecond)
+		_, rerr := plat.Run(ctx, "point", "remove", p.ID)
+		res := <-done
+		fmt.Printf("  round %d (%dms): point remove err=%v; create: %.300s\n", round, delay, rerr, res)
+		ms, _ := plat.Run(ctx, "machine", "list", "--json")
+		var id string
+		for _, line := range strings.Split(string(ms), "\"id\":\"") {
+			if strings.Contains(line, "\"name\":\""+nm+"\"") {
+				id = strings.SplitN(line, "\"", 2)[0]
+			}
+		}
+		if id == "" {
+			fmt.Printf("OK   point-gone round %d: no machine left behind\n", round)
+			continue
+		}
+		g, _ := plat.Run(ctx, "machine", "get", id, "--json")
+		fmt.Printf("  left behind: %s phase=%s\n  get: %.400s\n", id, phase(id), strings.TrimSpace(string(g)))
+		_, serr := plat.Do(ctx, "start", id)
+		fmt.Printf("  start it: err=%v phase=%s\n", serr, phase(id))
+		if phase(id) == "running" {
+			verdict("point-gone", fmt.Sprintf("round %d machine made from the removed point", round), ex(id, check))
+		} else {
+			fmt.Printf("FIND point-gone round %d: point removed while a machine was being made from it; the machine is left %s\n", round, phase(id))
+		}
+		_, xerr := plat.Run(ctx, "machine", "remove", id)
+		fmt.Printf("  remove it: err=%v\n", xerr)
+	}
+	kill(a)
 }
