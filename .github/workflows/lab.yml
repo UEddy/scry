@@ -11,6 +11,9 @@ on:
       pool_size:
         description: "Disk pool size"
         default: "80GiB"
+      shared:
+        description: "1: lend a disk over the network as the pool, as two servers do"
+        default: ""
 
 permissions:
   contents: write
@@ -31,6 +34,8 @@ jobs:
         env:
           PLATFORM: ${{ vars.PLATFORM }}
           POOL_SIZE: ${{ inputs.pool_size }}
+          SHARED: ${{ inputs.shared }}
+          SHARED_SIZE: "75G"
         run: ci/host-setup.sh
       - name: Lab loop
         env:
