@@ -1,1 +1,57 @@
 /dev/root       145G   66G   80G  46% /
+== pool-full
+  fill: filled
+  capture 0 took 2.248965395s
+  capture 1 took 85.021953ms
+  capture 2 took 81.849738ms
+  capture 3 took 88.529879ms
+  capture 4 took 87.395596ms
+  capture 5 took 89.425483ms
+  capture 6 took 86.402301ms
+  capture 7 took 83.195251ms
+  capture 8 took 91.944862ms
+  capture 9 took 87.430937ms
+  capture 10 took 93.15074ms
+  capture 11 took 86.764043ms
+  capture 12 took 86.165223ms
+  capture 13 took 85.617244ms
+  capture 14 took 85.685087ms
+  capture 15 took 86.978125ms
+  capture 16 took 88.365222ms
+  capture 17 took 83.539361ms
+  capture 18 took 87.133915ms
+  capture 19 took 87.279352ms
+  capture 20 took 90.669079ms
+  capture 21 took 99.113493ms
+  capture 22 took 81.465908ms
+  capture 23 took 95.304966ms
+  capture 24 took 91.537751ms
+  capture 25 took 94.495837ms
+  capture 26 took 93.948019ms
+  capture 27 took 82.486408ms
+  capture 28 took 85.025947ms
+  capture 29 took 96.954437ms
+  capture 30 took 92.35609ms
+  capture 31 took 86.554991ms
+  capture 32 took 94.994719ms
+  capture 33 took 102.535217ms
+  capture 34 took 94.919123ms
+  capture 35 took 102.029093ms
+  capture 36 took 92.250265ms
+  capture 37 took 92.581687ms
+  capture 38 took 92.586234ms
+  capture 39 took 92.68885ms
+  host disk: /dev/root       145G   66G   79G  46% /
+  a is running; check: bad=0
+  new machine with the pool full: err=<nil>
+  hibernate with the pool full: err=<nil>; phase hibernated
+  wake: err=<nil>; phase running
+  stop with the pool full: err=<nil>; phase stopped
+  after removing 40 points: a is stopped
+  new machine after freeing: filled bad=0
+No machines.
+
+No machines.
+
+
+[exit 0 after 69s]
