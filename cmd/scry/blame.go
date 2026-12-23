@@ -223,6 +223,9 @@ func scriptDuration(s []fault.Step, tail time.Duration) time.Duration {
 			end = e
 		}
 	}
+	if len(s) == 0 {
+		end = 30000 // a control runs as long as a short script
+	}
 	return time.Duration(end)*time.Millisecond + tail
 }
 

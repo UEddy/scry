@@ -433,7 +433,11 @@ func run(o *options, version string) error {
 		try := func(script []fault.Step, runs int) int {
 			broke := 0
 			cluster.Par(runs, o.SweepParallel, func(int) {
-				r := runCopyFor(fault.Plan{Kind: f.Plan.Kind, Script: script}, scriptDuration(script, o.Tail))
+				plan := fault.Plan{Kind: f.Plan.Kind, Script: script}
+				if len(script) == 0 {
+					plan = fault.Plan{Kind: fault.None} // a control: the same time, no fault
+				}
+				r := runCopyFor(plan, scriptDuration(script, o.Tail))
 				if r.Broken {
 					mu.Lock()
 					broke++
