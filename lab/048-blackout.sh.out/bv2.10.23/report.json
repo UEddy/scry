@@ -1,0 +1,655 @@
+{
+  "started": "2026-12-23T01:14:37Z",
+  "options": {
+    "Store": "out/bv2.10.23/store/nats-v2.10.23/server",
+    "Self": "/home/runner/work/_temp/lab-work/out/scry",
+    "Extra": "",
+    "Memory": "256M",
+    "Bulk": 0,
+    "Blame": 0,
+    "BlameRuns": 4,
+    "WarmMB": 0,
+    "Tail": 15000000000,
+    "LoadThink": 2000000000,
+    "Settle": 0,
+    "SettleParallel": 4,
+    "Within": 5000000000,
+    "Window": 30000000000,
+    "Sweep": 8,
+    "SweepParallel": 8,
+    "Replay": 0,
+    "Faults": [
+      "none",
+      "blackout",
+      "blackout",
+      "blackout"
+    ],
+    "Duration": 60000000000,
+    "Every": 20000000000,
+    "For": 3000000000,
+    "Hold": 200000000,
+    "Op": 15000000000,
+    "TTL": 5,
+    "Seed": 1,
+    "Out": "out/bv2.10.23",
+    "Keep": false
+  },
+  "origin": {
+    "healthy": true,
+    "took_ms": 1117,
+    "cluster": {
+      "members": null,
+      "leader": 0,
+      "hash_at": 0,
+      "hash_agree": false
+    },
+    "error": "\u003cnil\u003e"
+  },
+  "pre_cut_revision": 0,
+  "cut": {
+    "Points": {
+      "c": {
+        "id": "pnt_18968d242db8d153c672",
+        "of": "mch_54826429b14cf132a978",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_b95e14162e34786490d3"
+          }
+        ]
+      },
+      "n1": {
+        "id": "pnt_df88fb6139a2758df0a5",
+        "of": "mch_a9374dfef1f276e78c1a",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_5e13a059997ce8b3c371"
+          }
+        ]
+      },
+      "n2": {
+        "id": "pnt_e10cbc3f9e6cdaa50fda",
+        "of": "mch_7da320987e521446470c",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_bdd4f80f1be4b468face"
+          }
+        ]
+      },
+      "n3": {
+        "id": "pnt_3605dfbcf154c61a6c35",
+        "of": "mch_e7d937a31a5aaef0dd9c",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_f72238f1461d67b2979f"
+          }
+        ]
+      }
+    },
+    "Old": [
+      "10.64.0.5",
+      "10.64.0.2",
+      "10.64.0.3",
+      "10.64.0.4"
+    ],
+    "PauseMS": 27,
+    "CaptureMS": 15,
+    "ResumeMS": 35,
+    "HeldMS": 1538,
+    "ReadyMS": 1502,
+    "StillMS": 1862,
+    "HoldMS": 49,
+    "Origin": {
+      "machines": 4,
+      "held": 4,
+      "pairs": 14,
+      "one_ended": 0,
+      "bytes": 85090,
+      "in_flight": 0,
+      "violations": null,
+      "ok": true
+    }
+  },
+  "sweep": [
+    {
+      "copy": 1,
+      "plan": {
+        "kind": "blackout",
+        "every": 20000000000,
+        "for": 3000000000,
+        "seed": 8
+      },
+      "events": [
+        {
+          "kind": "blackout",
+          "member": "all",
+          "at_ms": 20000,
+          "for_ms": 15003
+        },
+        {
+          "kind": "blackout",
+          "member": "all",
+          "at_ms": 55004,
+          "for_ms": 13295
+        }
+      ],
+      "settled": {
+        "healthy": true,
+        "took_ms": 162,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "healed": {
+        "healthy": true,
+        "took_ms": 19,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "verdicts": [
+        {
+          "history": "out/bv2.10.23/copy01/lockset.jsonl",
+          "lockset": {
+            "confirmed": 7981,
+            "unknown": 56,
+            "lost": 7981,
+            "lost_share": 1,
+            "unexpected": 0,
+            "overlaps": 0,
+            "lost_sample": [
+              "0-0-0",
+              "0-0-1",
+              "0-1-0",
+              "0-1-1",
+              "1-0-10",
+              "1-0-100",
+              "1-0-1000",
+              "1-0-1001",
+              "1-0-1002",
+              "1-0-1003"
+            ],
+            "final_read": true
+          }
+        }
+      ],
+      "broken": true
+    },
+    {
+      "copy": 2,
+      "plan": {
+        "kind": "none",
+        "every": 20000000000,
+        "for": 3000000000,
+        "seed": 5
+      },
+      "events": null,
+      "settled": {
+        "healthy": true,
+        "took_ms": 971,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "healed": {
+        "healthy": true,
+        "took_ms": 8,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "verdicts": [
+        {
+          "history": "out/bv2.10.23/copy02/lockset.jsonl",
+          "lockset": {
+            "confirmed": 17419,
+            "unknown": 14,
+            "lost": 0,
+            "lost_share": 0,
+            "unexpected": 0,
+            "overlaps": 0,
+            "final_read": true
+          }
+        }
+      ],
+      "broken": false
+    },
+    {
+      "copy": 3,
+      "plan": {
+        "kind": "blackout",
+        "every": 20000000000,
+        "for": 3000000000,
+        "seed": 3
+      },
+      "events": [
+        {
+          "kind": "blackout",
+          "member": "all",
+          "at_ms": 20000,
+          "for_ms": 15091
+        },
+        {
+          "kind": "blackout",
+          "member": "all",
+          "at_ms": 55092,
+          "for_ms": 11294
+        }
+      ],
+      "settled": {
+        "healthy": true,
+        "took_ms": 4327,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "healed": {
+        "healthy": true,
+        "took_ms": 10,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "verdicts": [
+        {
+          "history": "out/bv2.10.23/copy03/lockset.jsonl",
+          "lockset": {
+            "confirmed": 10862,
+            "unknown": 47,
+            "lost": 5255,
+            "lost_share": 0.4837967225188731,
+            "unexpected": 0,
+            "overlaps": 0,
+            "lost_sample": [
+              "3-0-1165",
+              "3-0-1166",
+              "3-0-1167",
+              "3-0-1168",
+              "3-0-1169",
+              "3-0-1170",
+              "3-0-1171",
+              "3-0-1172",
+              "3-0-1173",
+              "3-0-1174"
+            ],
+            "final_read": true
+          }
+        }
+      ],
+      "broken": true
+    },
+    {
+      "copy": 4,
+      "plan": {
+        "kind": "blackout",
+        "every": 20000000000,
+        "for": 3000000000,
+        "seed": 6
+      },
+      "events": [
+        {
+          "kind": "blackout",
+          "member": "all",
+          "at_ms": 20008,
+          "for_ms": 14839
+        },
+        {
+          "kind": "blackout",
+          "member": "all",
+          "at_ms": 54861,
+          "for_ms": 12219
+        }
+      ],
+      "settled": {
+        "healthy": true,
+        "took_ms": 103,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "healed": {
+        "healthy": true,
+        "took_ms": 20,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "verdicts": [
+        {
+          "history": "out/bv2.10.23/copy04/lockset.jsonl",
+          "lockset": {
+            "confirmed": 2219,
+            "unknown": 144,
+            "lost": 2219,
+            "lost_share": 1,
+            "unexpected": 0,
+            "overlaps": 0,
+            "lost_sample": [
+              "0-0-0",
+              "0-0-1",
+              "0-1-0",
+              "0-1-1",
+              "4-0-10",
+              "4-0-100",
+              "4-0-1000",
+              "4-0-1001",
+              "4-0-1002",
+              "4-0-1003"
+            ],
+            "final_read": false
+          }
+        }
+      ],
+      "broken": true,
+      "error": "final read: plat machine exec mch_43f23f570bd49df68c40 -- /scry client streamread --endpoints nats://n1:2391,nats://n2:2392,nats://n3:2393 --timeout 10s --out /final.jsonl: exit status 1: scry: stream: nats: stream not found the stream could not be read back"
+    },
+    {
+      "copy": 5,
+      "plan": {
+        "kind": "none",
+        "every": 20000000000,
+        "for": 3000000000,
+        "seed": 1
+      },
+      "events": null,
+      "settled": {
+        "healthy": true,
+        "took_ms": 520,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "healed": {
+        "healthy": true,
+        "took_ms": 9,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "verdicts": [
+        {
+          "history": "out/bv2.10.23/copy05/lockset.jsonl",
+          "lockset": {
+            "confirmed": 15964,
+            "unknown": 23,
+            "lost": 0,
+            "lost_share": 0,
+            "unexpected": 0,
+            "overlaps": 0,
+            "final_read": true
+          }
+        }
+      ],
+      "broken": false
+    },
+    {
+      "copy": 6,
+      "plan": {
+        "kind": "blackout",
+        "every": 20000000000,
+        "for": 3000000000,
+        "seed": 4
+      },
+      "events": [
+        {
+          "kind": "blackout",
+          "member": "all",
+          "at_ms": 20000,
+          "for_ms": 15857
+        },
+        {
+          "kind": "blackout",
+          "member": "all",
+          "at_ms": 55857,
+          "for_ms": 12230
+        }
+      ],
+      "settled": {
+        "healthy": true,
+        "took_ms": 1636,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "healed": {
+        "healthy": true,
+        "took_ms": 21,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "verdicts": [
+        {
+          "history": "out/bv2.10.23/copy06/lockset.jsonl",
+          "lockset": {
+            "confirmed": 3089,
+            "unknown": 138,
+            "lost": 3089,
+            "lost_share": 1,
+            "unexpected": 0,
+            "overlaps": 0,
+            "lost_sample": [
+              "0-0-0",
+              "0-0-1",
+              "0-0-2",
+              "0-1-0",
+              "0-1-1",
+              "0-1-2",
+              "6-0-10",
+              "6-0-100",
+              "6-0-101",
+              "6-0-102"
+            ],
+            "final_read": false
+          }
+        }
+      ],
+      "broken": true,
+      "error": "final read: plat machine exec mch_ca4e207bb7558dcffd84 -- /scry client streamread --endpoints nats://n1:2391,nats://n2:2392,nats://n3:2393 --timeout 10s --out /final.jsonl: exit status 1: scry: stream: context deadline exceeded the stream could not be read back"
+    },
+    {
+      "copy": 7,
+      "plan": {
+        "kind": "blackout",
+        "every": 20000000000,
+        "for": 3000000000,
+        "seed": 7
+      },
+      "events": [
+        {
+          "kind": "blackout",
+          "member": "all",
+          "at_ms": 20000,
+          "for_ms": 13674
+        },
+        {
+          "kind": "blackout",
+          "member": "all",
+          "at_ms": 53674,
+          "for_ms": 11521
+        }
+      ],
+      "settled": {
+        "healthy": true,
+        "took_ms": 4877,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "healed": {
+        "healthy": true,
+        "took_ms": 16,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "verdicts": [
+        {
+          "history": "out/bv2.10.23/copy07/lockset.jsonl",
+          "lockset": {
+            "confirmed": 9532,
+            "unknown": 62,
+            "lost": 9532,
+            "lost_share": 1,
+            "unexpected": 0,
+            "overlaps": 0,
+            "lost_sample": [
+              "0-0-0",
+              "0-0-1",
+              "0-1-0",
+              "0-1-1",
+              "7-0-0",
+              "7-0-1",
+              "7-0-10",
+              "7-0-100",
+              "7-0-1000",
+              "7-0-1001"
+            ],
+            "final_read": true
+          }
+        }
+      ],
+      "broken": true
+    },
+    {
+      "copy": 8,
+      "plan": {
+        "kind": "blackout",
+        "every": 20000000000,
+        "for": 3000000000,
+        "seed": 2
+      },
+      "events": [
+        {
+          "kind": "blackout",
+          "member": "all",
+          "at_ms": 20000,
+          "for_ms": 16193
+        },
+        {
+          "kind": "blackout",
+          "member": "all",
+          "at_ms": 56193,
+          "for_ms": 12344
+        }
+      ],
+      "settled": {
+        "healthy": true,
+        "took_ms": 305,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "healed": {
+        "healthy": true,
+        "took_ms": 21,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "verdicts": [
+        {
+          "history": "out/bv2.10.23/copy08/lockset.jsonl",
+          "lockset": {
+            "confirmed": 6012,
+            "unknown": 141,
+            "lost": 6012,
+            "lost_share": 1,
+            "unexpected": 0,
+            "overlaps": 0,
+            "lost_sample": [
+              "0-0-0",
+              "0-0-1",
+              "0-1-0",
+              "0-1-1",
+              "8-0-0",
+              "8-0-1",
+              "8-0-10",
+              "8-0-100",
+              "8-0-1000",
+              "8-0-1001"
+            ],
+            "final_read": false
+          }
+        }
+      ],
+      "broken": true,
+      "error": "final read: plat machine exec mch_e94d873e66dff18be2bc -- /scry client streamread --endpoints nats://n1:2391,nats://n2:2392,nats://n3:2393 --timeout 10s --out /final.jsonl: exit status 1: scry: stream: nats: stream not found the stream could not be read back"
+    }
+  ],
+  "boot_ms": 6579,
+  "warm_ms": 0,
+  "reach_ms": 6579,
+  "cleanup": "every machine, point, disk and network this run made is removed"
+}
