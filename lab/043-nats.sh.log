@@ -9,3 +9,14 @@ settle: 4 of 4 copies settled within 5s (median 1157ms, slowest 1286ms); 0 kept 
 cut check: 4 of 4 copies' points consistent; 56 connections, 349040 bytes compared, 0 bytes in flight at the cut
 sweep copy  6 kill      3 faults; lock: 9120 confirmed adds, 24 lost (0.3%), 0 overlapping holds
 sweep copy 10 kill      3 faults; lock: 10753 confirmed adds, 26 lost (0.2%), 0 overlapping holds
+sweep copy  5 crash     3 faults; lock: 7050 confirmed adds, 26 lost (0.4%), 0 overlapping holds
+sweep copy 11 crash     2 faults; lock: 14233 confirmed adds, 38 lost (0.3%), 0 overlapping holds
+sweep copy  8 crash     3 faults; lock: 10555 confirmed adds, 32 lost (0.3%), 0 overlapping holds
+sweep copy  7 none      0 faults; lock: 14649 confirmed adds, 48 lost (0.3%), 0 overlapping holds
+sweep copy 12 none      0 faults; lock: 15244 confirmed adds, 51 lost (0.3%), 0 overlapping holds
+sweep copy  9 crash     3 faults; lock: 15789 confirmed adds, 52 lost (0.3%), 0 overlapping holds
+Cleanup: every machine, point, disk and network this run made is removed
+=== nats v2.10.23: crashes and kills
+cut: traffic held 1945ms (asking the relays 49ms); machines paused 1578ms; points ready after 1527ms; origin counts: 14 connections, 85913 bytes, consistent=true
+settle: 4 of 4 copies settled within 5s (median 1137ms, slowest 1141ms); 0 kept their leader; identical start: false
+cut check: 4 of 4 copies' points consistent; 56 connections, 343652 bytes compared, 0 bytes in flight at the cut
