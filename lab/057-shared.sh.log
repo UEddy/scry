@@ -37,3 +37,25 @@ NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH 
 ctl-0      control  x86-64        10.255.255.251                                 8d23ae4870007834  5-9
 ingress-0  ingress  x86-64        10.255.255.250  serving                alive   8d23ae4870007834  5-9
 worker-0   worker   x86-64        10.255.255.249  serving     included   alive   8d23ae4870007834  5-9
+workers: worker-0
+cut: traffic held 2396ms (asking the relays 41ms); machines paused 2127ms; points ready after 2100ms; origin counts: 23 connections, 479982 bytes, consistent=true
+settle copy  2: started in  967ms, settled=true in 129ms, kept leader=true
+settle copy  1: started in 1063ms, settled=true in 356ms, kept leader=true
+settle copy  3: started in 1099ms, settled=true in 180ms, kept leader=true
+settle copy  4: started in 1025ms, settled=true in 345ms, kept leader=true
+settle copy  5: started in 1103ms, settled=true in 279ms, kept leader=true
+settle copy  6: started in  995ms, settled=true in 574ms, kept leader=true
+settle copy  7: started in 1177ms, settled=true in 311ms, kept leader=true
+settle copy  8: started in 1009ms, settled=true in 136ms, kept leader=true
+settle: 8 of 8 copies settled within 5s (median 311ms, slowest 574ms); 8 kept their leader; identical start: true
+cut check: 8 of 8 copies' points consistent; 184 connections, 3839856 bytes compared, 0 bytes in flight at the cut
+sweep copy 12 none      0 faults; lock: 350 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 104 ops, one order: yes
+sweep copy 15 pause     4 faults; lock: 225 confirmed adds, 2 lost (0.9%), 2 overlapping holds; register: 75 ops, one order: yes
+sweep copy 10 crash     4 faults; lock: 243 confirmed adds, 0 lost (0.0%), 27 overlapping holds; register: 77 ops, one order: yes
+sweep copy 11 hibernate 4 faults; lock: 231 confirmed adds, 1 lost (0.4%), 8 overlapping holds; register: 78 ops, one order: yes
+sweep copy  9 crash     4 faults; lock: 201 confirmed adds, 0 lost (0.0%), 15 overlapping holds; register: 72 ops, one order: yes
+sweep copy 14 none      0 faults; lock: 298 confirmed adds, 0 lost (0.0%), 14 overlapping holds; register: 58 ops, one order: yes
+sweep copy 13 blackout  4 faults; lock: 119 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 79 ops, one order: yes
+Cleanup: every machine, point, disk and network this run made is removed
+
+[exit 0 after 177s]
