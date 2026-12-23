@@ -1,0 +1,9 @@
+go: downloading github.com/nats-io/nats.go v1.37.0
+go: downloading github.com/nats-io/nkeys v0.4.7
+go: downloading github.com/klauspost/compress v1.17.2
+go: downloading github.com/nats-io/nuid v1.0.1
+go: downloading golang.org/x/crypto v0.31.0
+=== nats v2.10.22: crashes and kills
+cut: traffic held 1945ms (asking the relays 50ms); machines paused 1570ms; points ready after 1536ms; origin counts: 14 connections, 87260 bytes, consistent=true
+settle: 4 of 4 copies settled within 5s (median 1157ms, slowest 1286ms); 0 kept their leader; identical start: false
+cut check: 4 of 4 copies' points consistent; 56 connections, 349040 bytes compared, 0 bytes in flight at the cut
