@@ -1,0 +1,30 @@
+cut: traffic held 1996ms (asking the relays 56ms); machines paused 1601ms; points ready after 1541ms; origin counts: 14 connections, 83058 bytes, consistent=true
+sweep copy  2 none      0 faults; lock: 24972 confirmed adds, 24 lost (0.1%), 0 overlapping holds
+sweep copy  1 none      0 faults; lock: 27585 confirmed adds, 27 lost (0.1%), 0 overlapping holds
+Cleanup: every machine, point, disk and network this run made is removed
+== out/nl/copy01
+confirmed 27585 read 27558 lost 27
+lost by seed:      27 0 
+0-0-26
+0-0-27
+0-0-28
+{"p":0,"f":"add","v":"0-0-26","o":"ok","call":53056250087,"ret":53074727189}
+{"p":0,"f":"add","v":"0-0-27","o":"ok","call":55075631624,"ret":55081473112}
+{"p":0,"f":"add","v":"0-0-28","o":"ok","call":57082702409,"ret":57085792413}
+reg (origin publisher) ops: 79; last before? first lines:
+{"p":0,"f":"add","v":"0-0-0","o":"ok","call":152671519,"ret":155045457}
+{"p":1,"f":"add","v":"0-1-0","o":"ok","call":151763546,"ret":155251712}
+== out/nl/copy02
+confirmed 24972 read 24948 lost 24
+lost by seed:      24 0 
+0-0-20
+0-0-21
+0-0-22
+{"p":0,"f":"add","v":"0-0-20","o":"ok","call":55283096141,"ret":55288468642}
+{"p":0,"f":"add","v":"0-0-21","o":"ok","call":57289235400,"ret":57297883972}
+{"p":0,"f":"add","v":"0-0-22","o":"ok","call":59298131948,"ret":59302441576}
+reg (origin publisher) ops: 64; last before? first lines:
+{"p":0,"f":"add","v":"0-0-0","o":"ok","call":152671519,"ret":155045457}
+{"p":1,"f":"add","v":"0-1-0","o":"ok","call":151763546,"ret":155251712}
+
+[exit 0 after 90s]
