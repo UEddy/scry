@@ -89,3 +89,8 @@ go: downloading golang.org/x/text v0.21.0
 workers: 
 scry: fault "move" needs a second server; this platform has one worker
 --- all faults on one worker (move left out)
+workers: 
+settle: 2 of 2 copies settled within 5s (median 195ms, slowest 195ms); 2 kept their leader; identical start: true
+Cleanup: every machine, point, disk and network this run made is removed
+
+[exit 0 after 52s]

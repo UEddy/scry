@@ -1,0 +1,294 @@
+{
+  "started": "2026-12-23T06:10:45Z",
+  "options": {
+    "Store": "out/a/store/etcd-v3.4.3/server",
+    "Self": "/home/runner/work/_temp/lab-work/out/scry",
+    "Extra": "--heartbeat-interval=300 --election-timeout=3000",
+    "Memory": "256M",
+    "Bulk": 0,
+    "Blame": 0,
+    "BlameRuns": 4,
+    "WarmMB": 0,
+    "Tail": 15000000000,
+    "LoadThink": 2000000000,
+    "Settle": 2,
+    "SettleParallel": 2,
+    "Within": 5000000000,
+    "Window": 30000000000,
+    "Sweep": 0,
+    "SweepParallel": 0,
+    "Replay": 4,
+    "Faults": [
+      "none",
+      "pause",
+      "crash",
+      "hibernate",
+      "shrink",
+      "isolate",
+      "deafen",
+      "slow",
+      "clock",
+      "diskfull",
+      "kill",
+      "blackout"
+    ],
+    "Duration": 80000000000,
+    "Every": 10000000000,
+    "For": 8000000000,
+    "Hold": 200000000,
+    "Op": 15000000000,
+    "TTL": 5,
+    "Seed": 1,
+    "Out": "out/a",
+    "Keep": false
+  },
+  "workers": [],
+  "origin": {
+    "healthy": true,
+    "took_ms": 697,
+    "cluster": {
+      "members": [
+        {
+          "endpoint": "http://n1:2391",
+          "id": 14499361240451957469,
+          "leader": 17055257279420551426,
+          "raft_term": 2,
+          "revision": 1,
+          "compact_revision": -1,
+          "hash": 1084519789
+        },
+        {
+          "endpoint": "http://n2:2392",
+          "id": 11609991866889541024,
+          "leader": 17055257279420551426,
+          "raft_term": 2,
+          "revision": 1,
+          "compact_revision": -1,
+          "hash": 1084519789
+        },
+        {
+          "endpoint": "http://n3:2393",
+          "id": 17055257279420551426,
+          "leader": 17055257279420551426,
+          "raft_term": 2,
+          "revision": 1,
+          "compact_revision": -1,
+          "hash": 1084519789
+        }
+      ],
+      "leader": 17055257279420551426,
+      "hash_at": 1,
+      "hash_agree": true
+    }
+  },
+  "pre_cut_revision": 1002,
+  "cut": {
+    "Points": {
+      "c": {
+        "id": "pnt_4d56a435bea423ba5a37",
+        "of": "mch_039504938030260e7d04",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_0d68cb97a31b9bc08742"
+          }
+        ]
+      },
+      "n1": {
+        "id": "pnt_6d0630231247c33131a4",
+        "of": "mch_b49f5a4bdcb12a92baeb",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_f78028b59635f1052862"
+          }
+        ]
+      },
+      "n2": {
+        "id": "pnt_b3f87ef4d1024e256cc2",
+        "of": "mch_76da25b0f0614d7361d1",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_6695be40cd38b37a9db7"
+          }
+        ]
+      },
+      "n3": {
+        "id": "pnt_4bcfabe8211b2e2d1ef5",
+        "of": "mch_9a326ffc2640975dce9a",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_b1eb451f6e7959432b0f"
+          }
+        ]
+      }
+    },
+    "Old": [
+      "10.64.0.2",
+      "10.64.0.3",
+      "10.64.0.5",
+      "10.64.0.4"
+    ],
+    "PauseMS": 19,
+    "CaptureMS": 11,
+    "ResumeMS": 39,
+    "HeldMS": 1774,
+    "ReadyMS": 1734,
+    "StillMS": 2220,
+    "HoldMS": 48,
+    "Origin": {
+      "machines": 4,
+      "held": 4,
+      "pairs": 23,
+      "one_ended": 0,
+      "bytes": 596531,
+      "in_flight": 0,
+      "violations": null,
+      "ok": true
+    }
+  },
+  "settle": {
+    "copies": 2,
+    "settled_within": 2,
+    "within_ms": 5000,
+    "kept_leader": 2,
+    "settled_p50_ms": 195,
+    "settled_max_ms": 195,
+    "all_started_ms": 1907,
+    "identical": {
+      "revision": 1002,
+      "hash": 2164962405,
+      "members_checked": 9,
+      "agree": true
+    },
+    "cut_checked": 2,
+    "cut_ok": 2,
+    "cut_pairs": 46,
+    "cut_bytes": 1193062,
+    "cut_in_flight_bytes": 0,
+    "memory_given_bytes": 2147483648,
+    "memory_used_bytes": 163426304,
+    "results": [
+      {
+        "copy": 1,
+        "start_ms": 1667,
+        "settled_ms": 195,
+        "probe": {
+          "healthy": true,
+          "took_ms": 195,
+          "cluster": {
+            "members": [
+              {
+                "endpoint": "http://n1:2391",
+                "id": 14499361240451957469,
+                "leader": 17055257279420551426,
+                "raft_term": 2,
+                "revision": 1002,
+                "compact_revision": -1,
+                "hash": 2164962405
+              },
+              {
+                "endpoint": "http://n2:2392",
+                "id": 11609991866889541024,
+                "leader": 17055257279420551426,
+                "raft_term": 2,
+                "revision": 1002,
+                "compact_revision": -1,
+                "hash": 2164962405
+              },
+              {
+                "endpoint": "http://n3:2393",
+                "id": 17055257279420551426,
+                "leader": 17055257279420551426,
+                "raft_term": 2,
+                "revision": 1002,
+                "compact_revision": -1,
+                "hash": 2164962405
+              }
+            ],
+            "leader": 17055257279420551426,
+            "hash_at": 1002,
+            "hash_agree": true
+          }
+        },
+        "pass": true,
+        "same_term": true,
+        "cut_check": {
+          "machines": 4,
+          "held": 0,
+          "pairs": 23,
+          "one_ended": 0,
+          "bytes": 596531,
+          "in_flight": 0,
+          "violations": null,
+          "ok": true
+        }
+      },
+      {
+        "copy": 2,
+        "start_ms": 1651,
+        "settled_ms": 162,
+        "probe": {
+          "healthy": true,
+          "took_ms": 162,
+          "cluster": {
+            "members": [
+              {
+                "endpoint": "http://n1:2391",
+                "id": 14499361240451957469,
+                "leader": 17055257279420551426,
+                "raft_term": 2,
+                "revision": 1002,
+                "compact_revision": -1,
+                "hash": 2164962405
+              },
+              {
+                "endpoint": "http://n2:2392",
+                "id": 11609991866889541024,
+                "leader": 17055257279420551426,
+                "raft_term": 2,
+                "revision": 1002,
+                "compact_revision": -1,
+                "hash": 2164962405
+              },
+              {
+                "endpoint": "http://n3:2393",
+                "id": 17055257279420551426,
+                "leader": 17055257279420551426,
+                "raft_term": 2,
+                "revision": 1002,
+                "compact_revision": -1,
+                "hash": 2164962405
+              }
+            ],
+            "leader": 17055257279420551426,
+            "hash_at": 1002,
+            "hash_agree": true
+          }
+        },
+        "pass": true,
+        "same_term": true,
+        "cut_check": {
+          "machines": 4,
+          "held": 0,
+          "pairs": 23,
+          "one_ended": 0,
+          "bytes": 596531,
+          "in_flight": 0,
+          "violations": null,
+          "ok": true
+        }
+      }
+    ]
+  },
+  "boot_ms": 6366,
+  "warm_ms": 0,
+  "reach_ms": 10386,
+  "cleanup": "every machine, point, disk and network this run made is removed"
+}
