@@ -104,7 +104,7 @@ func runFlags(fs *flag.FlagSet) (*options, *string, *string) {
 	fs.StringVar(&cluster.Target, "target", "etcd", "what the cluster runs: etcd, or nats (JetStream, checked for confirmed messages that are lost)")
 	fs.BoolVar(&cluster.Unsafe, "unsafe-cut", false, "take the cut the plain way (pause, capture, resume at once), to see the cut check catch it")
 	fs.IntVar(&o.Blame, "blame", 1, "broken copies whose faults are narrowed down to the guilty one")
-	fs.IntVar(&o.BlameRuns, "blame-runs", 3, "copies started for each set of faults tried")
+	fs.IntVar(&o.BlameRuns, "blame-runs", 4, "copies started for each set of faults tried")
 	fs.DurationVar(&o.Tail, "tail", 15*time.Second, "how long a narrowed-down copy runs on after its last fault")
 	fs.IntVar(&o.WarmMB, "warm-mb", 0, "MiB of data written into the original before the cut, so its state takes time to reach")
 	fs.IntVar(&o.Bulk, "bulk", 0, "background processes writing large values through the cut (0: none)")
@@ -517,6 +517,12 @@ func writeReport(dir string, r *runReport) {
 			fmt.Fprintf(&m, "    %s\n", t)
 		}
 		fmt.Fprintf(&m, "\nGuilty: %s (%d copies run to find it).\n", describe(b.Guilty), b.Copies)
+		if len(b.Members) > 0 {
+			fmt.Fprintf(&m, "\nOn the other members:\n\n")
+			for _, t := range b.Members {
+				fmt.Fprintf(&m, "    %s\n", t)
+			}
+		}
 		if w := b.Window; w != nil {
 			fmt.Fprintf(&m, "\nMoved earlier and later:\n\n")
 			for _, t := range w.Tried {

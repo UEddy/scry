@@ -19,6 +19,7 @@ type blameResult struct {
 	Faults  []fault.Step `json:"faults"`  // all the faults of the broken copy
 	Guilty  []fault.Step `json:"guilty"`  // a smallest set of them that still breaks
 	Tests   []blameTest  `json:"tests"`   // every set and shift tried
+	Members []blameTest  `json:"members"` // the guilty fault on each other member
 	Window  *window      `json:"window"`  // when the one guilty fault has to start
 	Shorter *window      `json:"shorter"` // how short it may be and still break
 	Copies  int          `json:"copies"`  // copies run to find this
@@ -86,9 +87,22 @@ func blame(of copyRun, runs int, try func(script []fault.Step, runs int) int) bl
 		return b
 	}
 	g := b.Guilty[0]
+	// On which member must it land?
+	for _, m := range []string{"n1", "n2", "n3"} {
+		if m == g.Member {
+			continue
+		}
+		s := g
+		s.Member = m
+		k := try([]fault.Step{s}, runs)
+		t := blameTest{What: describe([]fault.Step{s}), Runs: runs, Broken: k}
+		b.Members = append(b.Members, t)
+		b.Copies += runs
+		fmt.Printf("blame of copy %d: other member: %s\n", of.Copy, t)
+	}
 	// When must it start? Move it earlier and later, keeping its length.
 	w := &window{}
-	for _, off := range []int64{-6000, -4000, -2000, -1000, -500, 500, 1000, 2000, 4000, 6000} {
+	for _, off := range []int64{-4000, -2000, -1000, 1000, 2000, 4000} {
 		s := g
 		s.AtMS += off
 		if s.AtMS < 0 {
