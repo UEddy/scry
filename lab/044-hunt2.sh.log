@@ -1,0 +1,91 @@
+== point-gone
+  fill: filled
+  round 0 (100ms): point remove err=<nil>; create: err=<nil> out={
+  "id": "mch_e25f7b1afe2b6dd8764f",
+  "inside": {
+    "args": [
+      "sh",
+      "-c",
+      "mount -t tmpfs -o size=90% tmpfs /dev/shm; while :; do sleep 3600; done"
+    ],
+    "command": [],
+    "env": {
+      "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
+OK   point-gone round 0: no machine left behind
+  round 1 (150ms): point remove err=<nil>; create: err=<nil> out={
+  "id": "mch_e6881ecef6eb43f1ad8d",
+  "inside": {
+    "args": [
+      "sh",
+      "-c",
+      "mount -t tmpfs -o size=90% tmpfs /dev/shm; while :; do sleep 3600; done"
+    ],
+    "command": [],
+    "env": {
+      "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
+OK   point-gone round 1: no machine left behind
+  round 2 (200ms): point remove err=<nil>; create: err=<nil> out={
+  "id": "mch_1ea11f08cfb6fa3bc24e",
+  "inside": {
+    "args": [
+      "sh",
+      "-c",
+      "mount -t tmpfs -o size=90% tmpfs /dev/shm; while :; do sleep 3600; done"
+    ],
+    "command": [],
+    "env": {
+      "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
+OK   point-gone round 2: no machine left behind
+  round 3 (250ms): point remove err=<nil>; create: err=<nil> out={
+  "id": "mch_bc710f8b17c4cc32520f",
+  "inside": {
+    "args": [
+      "sh",
+      "-c",
+      "mount -t tmpfs -o size=90% tmpfs /dev/shm; while :; do sleep 3600; done"
+    ],
+    "command": [],
+    "env": {
+      "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
+OK   point-gone round 3: no machine left behind
+  round 4 (300ms): point remove err=<nil>; create: err=<nil> out={
+  "id": "mch_0f92e94731708666dc41",
+  "inside": {
+    "args": [
+      "sh",
+      "-c",
+      "mount -t tmpfs -o size=90% tmpfs /dev/shm; while :; do sleep 3600; done"
+    ],
+    "command": [],
+    "env": {
+      "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
+OK   point-gone round 4: no machine left behind
+ID                        NAME                 KIND  PHASE    CPUS  MEMORY   WORKER
+mch_0ec4e6092fcbb686e8c2  lh-f-36              oci   stopped  1     256 MiB
+mch_31a573c387e458b9e2b9  lh-f-37              oci   stopped  1     256 MiB
+mch_abde7ff28d63e211cf9c  lh-f-35              oci   stopped  1     256 MiB
+mch_0285f66c1f46f00fd23d  scry85656-n1         oci   running  1     256 MiB  worker-0
+mch_e23237f91d866cfe4658  scry85656-c          oci   running  1     256 MiB  worker-0
+mch_a4356b56f48d6072af49  scry85656-n2         oci   running  1     256 MiB  worker-0
+mch_901b54444ea962859ac8  scry85656-n3         oci   running  1     256 MiB  worker-0
+mch_268b41cf30e780c6ab63  scry85656-copy19-n2  oci   running  1     256 MiB  worker-0
+mch_a3fb72422178a69d0799  scry85656-copy19-n1  oci   running  1     256 MiB  worker-0
+mch_17b7334221018aae01a3  scry85656-copy20-c   oci   running  1     256 MiB  worker-0
+mch_ab419d2c275c8e4101bb  scry85656-copy19-c   oci   running  1     256 MiB  worker-0
+mch_930370fedfb9d08a2b98  scry85656-copy19-n3  oci   running  1     256 MiB  worker-0
+mch_f9b42f25fc2dca0b8c52  scry85656-copy20-n2  oci   running  1     256 MiB  worker-0
+mch_53b6d72011956df31519  scry85656-copy20-n1  oci   running  1     256 MiB  worker-0
+mch_80045cfe54c90f8cafc4  scry85656-copy20-n3  oci   running  1     256 MiB  worker-0
+mch_e25f7b1afe2b6dd8764f  lh-g-3               oci   running  1     256 MiB  worker-0
+mch_e6881ecef6eb43f1ad8d  lh-g-5               oci   running  1     256 MiB  worker-0
+mch_1ea11f08cfb6fa3bc24e  lh-g-7               oci   running  1     256 MiB  worker-0
+mch_bc710f8b17c4cc32520f  lh-g-9               oci   running  1     256 MiB  worker-0
+mch_0f92e94731708666dc41  lh-g-11              oci   running  1     256 MiB  worker-0
+
+
+[exit 0 after 6s]
