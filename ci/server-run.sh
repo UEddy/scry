@@ -5,6 +5,11 @@
 #
 #   curl -fsSL https://raw.githubusercontent.com/UEddy/scry/main/ci/server-run.sh | bash
 #
+# Two servers: run it on the first with the second's private address, after
+# adding the first's ssh key to the second (the script prints the line):
+#
+#   curl -fsSL https://raw.githubusercontent.com/UEddy/scry/main/ci/server-run.sh | PEER=10.x.y.z bash
+#
 # Extra arguments go to `scry run`.
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
