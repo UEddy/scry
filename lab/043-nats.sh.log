@@ -31,3 +31,10 @@ sweep copy 10 none      0 faults; lock: 18208 confirmed adds, 52 lost (0.3%), 0 
 Cleanup: every machine, point, disk and network this run made is removed
 === nats v2.12.1, default sync, power cuts
 cut: traffic held 2074ms (asking the relays 46ms); machines paused 1574ms; points ready after 1539ms; origin counts: 14 connections, 91377 bytes, consistent=true
+sweep copy  7 crash     2 faults; lock: 4900 confirmed adds, 16 lost (0.3%), 0 overlapping holds
+sweep copy  8 crash     2 faults; lock: 4587 confirmed adds, 21 lost (0.5%), 0 overlapping holds
+sweep copy  6 crash     2 faults; lock: 5106 confirmed adds, 26 lost (0.5%), 0 overlapping holds
+sweep copy  1 crash     2 faults; lock: 6402 confirmed adds, 27 lost (0.4%), 0 overlapping holds
+sweep copy  3 crash     3 faults; lock: 9063 confirmed adds, 29 lost (0.3%), 0 overlapping holds
+sweep copy  2 crash     2 faults; lock: 12329 confirmed adds, 42 lost (0.3%), 0 overlapping holds
+sweep copy  4 none      0 faults; lock: 15958 confirmed adds, 45 lost (0.3%), 0 overlapping holds
