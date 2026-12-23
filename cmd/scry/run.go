@@ -511,8 +511,17 @@ func writeReport(dir string, r *runReport) {
 		fmt.Fprintf(&m, "- Fork or boot: reaching the state of the cut took %.1f s by booting and filling a cluster (%.1f s of it writing %d MiB), and %.1f s by starting a copy (median, until it settled): %.0f times faster per try.\n",
 			float64(r.ReachMS)/1000, float64(r.WarmMS)/1000, r.Options.WarmMB, float64(fork)/1000, float64(r.ReachMS)/float64(max(fork, 1)))
 	}
+	leader := ""
+	for _, mb := range r.Origin.Cluster.Members {
+		if mb.ID != 0 && mb.ID == r.Origin.Cluster.Leader {
+			leader = strings.TrimPrefix(strings.Split(mb.Endpoint, ":")[1], "//")
+		}
+	}
 	for _, b := range r.Blames {
 		fmt.Fprintf(&m, "\n\n## Which fault broke copy %d\n\n", b.Of)
+		if leader != "" {
+			fmt.Fprintf(&m, "The leader at the cut, which copies keep, was %s.\n\n", leader)
+		}
 		for _, t := range b.Tests {
 			fmt.Fprintf(&m, "    %s\n", t)
 		}
