@@ -1,0 +1,46 @@
+== sibling-hibernate
+  fill: filled filled
+OK   sibling-hibernate: round 0 fork of a -> bad=0
+OK   sibling-hibernate: round 0 b after wake -> bad=0
+OK   sibling-hibernate: round 1 fork of a -> bad=0
+OK   sibling-hibernate: round 1 b after wake -> bad=0
+OK   sibling-hibernate: round 2 fork of a -> bad=0
+OK   sibling-hibernate: round 2 b after wake -> bad=0
+OK   sibling-hibernate: round 3 fork of a -> bad=0
+OK   sibling-hibernate: round 3 b after wake -> bad=0
+OK   sibling-hibernate: round 4 fork of a -> bad=0
+OK   sibling-hibernate: round 4 b after wake -> bad=0
+OK   sibling-hibernate: round 5 fork of a -> bad=0
+OK   sibling-hibernate: round 5 b after wake -> bad=0
+OK   sibling-hibernate: round 6 fork of a -> bad=0
+OK   sibling-hibernate: round 6 b after wake -> bad=0
+OK   sibling-hibernate: round 7 fork of a -> bad=0
+OK   sibling-hibernate: round 7 b after wake -> bad=0
+OK   sibling-hibernate: round 8 fork of a -> bad=0
+OK   sibling-hibernate: round 8 b after wake -> bad=0
+OK   sibling-hibernate: round 9 fork of a -> bad=0
+OK   sibling-hibernate: round 9 b after wake -> bad=0
+OK   sibling-hibernate: round 10 fork of a -> bad=0
+OK   sibling-hibernate: round 10 b after wake -> bad=0
+OK   sibling-hibernate: round 11 fork of a -> bad=0
+OK   sibling-hibernate: round 11 b after wake -> bad=0
+== remove-point
+  fill: filled
+  round 0: remove point after 0ms: err=<nil>
+OK   remove-point round 0 fork 0: fork refused: plat machine create dsk_c8077103d845e2fcc891 --name lh-f-29 --wait --point pnt_2e8e227da29bed891f70 --net eth0=net_7c549487d49f62267d84 --json: exit status 3: {"failure":"missing","point":"pnt_2e8e227da29bed891f70","reason":"no such point"}
+OK   remove-point round 0 fork 1: fork refused: plat disk copy dsk_1e2f50b1929fc923dbd3 --name lh-f-30-d --json: exit status 3: {"disk":"dsk_1e2f50b1929fc923dbd3","failure":"missing","reason":"no such disk"}
+OK   remove-point round 0 fork 2: fork refused: plat machine create dsk_11c1e91bfd627d8fc862 --name lh-f-32 --wait --point pnt_2e8e227da29bed891f70 --net eth0=net_7c549487d49f62267d84 --json: exit status 3: {"failure":"missing","point":"pnt_2e8e227da29bed891f70","reason":"no such point"}
+OK   remove-point round 0 fork 3: fork refused: plat machine create dsk_fe19a712a4e6032fe6c8 --name lh-f-31 --wait --point pnt_2e8e227da29bed891f70 --net eth0=net_7c549487d49f62267d84 --json: exit status 3: {"failure":"missing","point":"pnt_2e8e227da29bed891f70","reason":"no such point"}
+  round 1: remove point after 150ms: err=<nil>
+OK   remove-point round 1 fork 0: fork refused: plat machine create dsk_40be1be18b9efcb1f032 --name lh-f-35 --wait --point pnt_3d4d693822ee99bedc7e --net eth0=net_7c549487d49f62267d84 --json: exit status 4: │ Creating machine mch_abde7ff28d63e211cf9c
+{"doing":"start","failure":"conflict","machine":"mch_abde7ff28d63e211cf9c","reason":"the operation was called off","why":"the point it was to carry on from, pnt_3d4d693822ee99bedc7e, is gone"}
+OK   remove-point round 1 fork 1: fork refused: plat machine create dsk_3dc463d0c607ae1b5599 --name lh-f-36 --wait --point pnt_3d4d693822ee99bedc7e --net eth0=net_7c549487d49f62267d84 --json: exit status 4: │ Creating machine mch_0ec4e6092fcbb686e8c2
+{"doing":"start","failure":"conflict","machine":"mch_0ec4e6092fcbb686e8c2","reason":"the operation was called off","why":"the point it was to carry on from, pnt_3d4d693822ee99bedc7e, is gone"}
+OK   remove-point: round 1 fork 2 -> bad=0
+OK   remove-point round 1 fork 3: fork refused: plat machine create dsk_d95eabe93fbfbc444ce4 --name lh-f-37 --wait --point pnt_3d4d693822ee99bedc7e --net eth0=net_7c549487d49f62267d84 --json: exit status 4: │ Creating machine mch_31a573c387e458b9e2b9
+{"doing":"start","failure":"conflict","machine":"mch_31a573c387e458b9e2b9","reason":"the operation was called off","why":"the point it was to carry on from, pnt_3d4d693822ee99bedc7e, is gone"}
+  round 2: remove point after 300ms: err=<nil>
+OK   remove-point: round 2 fork 0 -> bad=0
+OK   remove-point: round 2 fork 1 -> bad=0
+OK   remove-point: round 2 fork 2 -> bad=0
+OK   remove-point: round 2 fork 3 
