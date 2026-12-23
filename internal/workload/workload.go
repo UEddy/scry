@@ -319,7 +319,7 @@ func Bulk(ctx context.Context, cfg Config, size int) error {
 // time to reach its state: what a copy starts from and a booted cluster
 // has to build again.
 func Fill(ctx context.Context, cfg Config, mb int) error {
-	const size = 64 << 10
+	const size = 16 << 10
 	n := mb << 20 / size
 	var wg sync.WaitGroup
 	errs := make(chan error, cfg.Processes)
@@ -327,9 +327,10 @@ func Fill(ctx context.Context, cfg Config, mb int) error {
 		wg.Add(1)
 		go func(p int) {
 			defer wg.Done()
-			c, err := client(cfg.Endpoints[p%len(cfg.Endpoints)], cfg.Timeout)
+			ep := cfg.Endpoints[p%len(cfg.Endpoints)]
+			c, err := client(ep, cfg.Timeout)
 			if err != nil {
-				errs <- err
+				errs <- fmt.Errorf("connect %s: %w", ep, err)
 				return
 			}
 			defer c.Close()
@@ -344,7 +345,7 @@ func Fill(ctx context.Context, cfg Config, mb int) error {
 						break
 					}
 					if try > 5 || ctx.Err() != nil {
-						errs <- err
+						errs <- fmt.Errorf("put %d through %s: %w", i, ep, err)
 						return
 					}
 				}
