@@ -27,10 +27,11 @@ const (
 	Clock     = "clock"     // a member's clock jumps 30 s back, then is set right
 	DiskFull  = "diskfull"  // a member's disk is filled, then emptied
 	Kill      = "kill"      // kill the store's process on a member; it is started again after the fault's time
+	Blackout  = "blackout"  // cut the power of every member at once, then start them all
 )
 
 // Kinds lists every fault kind, in order.
-var Kinds = []string{None, Pause, Crash, Hibernate, Shrink, Isolate, Deafen, Slow, Clock, DiskFull, Kill}
+var Kinds = []string{None, Pause, Crash, Hibernate, Shrink, Isolate, Deafen, Slow, Clock, DiskFull, Kill, Blackout}
 
 func relay(id, cmd string) error {
 	_, err := plat.Exec(context.Background(), id, "/scry", "relayctl", cmd)
@@ -86,6 +87,10 @@ func Steps(events []Event, d time.Duration) []Step {
 func Run(ctx context.Context, p Plan, members map[string]string, names []string) []Event {
 	var events []Event
 	start := time.Now()
+	var all []string
+	for _, n := range names {
+		all = append(all, members[n])
+	}
 	if p.Script != nil {
 		for _, st := range p.Script {
 			wait := time.Duration(st.AtMS)*time.Millisecond - time.Since(start)
@@ -94,7 +99,7 @@ func Run(ctx context.Context, p Plan, members map[string]string, names []string)
 				return events
 			case <-time.After(wait):
 			}
-			events = append(events, do(ctx, st.Kind, st.Member, members[st.Member], time.Duration(st.ForMS)*time.Millisecond, start))
+			events = append(events, do(ctx, st.Kind, st.Member, members[st.Member], time.Duration(st.ForMS)*time.Millisecond, start, all))
 		}
 		<-ctx.Done()
 		return events
@@ -111,11 +116,16 @@ func Run(ctx context.Context, p Plan, members map[string]string, names []string)
 		case <-time.After(p.Every):
 		}
 		name := names[rng.Intn(len(names))]
-		events = append(events, do(ctx, p.Kind, name, members[name], p.For, start))
+		events = append(events, do(ctx, p.Kind, name, members[name], p.For, start, all))
 	}
 }
 
-func do(ctx context.Context, kind, name, id string, d time.Duration, start time.Time) Event {
+// do carries out one fault; all is every member's machine, for faults that
+// hit the whole cluster.
+func do(ctx context.Context, kind, name, id string, d time.Duration, start time.Time, all []string) Event {
+	if kind == Blackout {
+		name = "all"
+	}
 	ev := Event{Kind: kind, Member: name, AtMS: time.Since(start).Milliseconds()}
 	bg := context.Background() // undoing a fault must not be cut short
 	var err error
@@ -163,6 +173,33 @@ func do(ctx context.Context, kind, name, id string, d time.Duration, start time.
 		if err = inside(id, "dd if=/dev/zero of=/data.fill bs=1M 2>/dev/null; sync; true"); err == nil {
 			sleep(ctx, d)
 			err = inside(id, "rm -f /data.fill; sync")
+		}
+	case Blackout:
+		var wg sync.WaitGroup
+		errs := make([]error, len(all))
+		for i, m := range all {
+			wg.Add(1)
+			go func(i int, m string) {
+				defer wg.Done()
+				_, errs[i] = plat.Run(bg, "machine", "stop", m, "--force", "--wait")
+			}(i, m)
+		}
+		wg.Wait()
+		sleep(ctx, d)
+		for i, m := range all {
+			wg.Add(1)
+			go func(i int, m string) {
+				defer wg.Done()
+				if _, e := plat.Do(bg, "start", m); errs[i] == nil {
+					errs[i] = e
+				}
+			}(i, m)
+		}
+		wg.Wait()
+		for _, e := range errs {
+			if e != nil && err == nil {
+				err = e
+			}
 		}
 	case Kill:
 		if err = inside(id, "touch /store.hold; kill -9 $(pidof store)"); err == nil {
