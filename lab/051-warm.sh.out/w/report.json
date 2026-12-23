@@ -1,0 +1,82 @@
+{
+  "started": "2026-12-23T01:41:26Z",
+  "options": {
+    "Store": "out/w/store/etcd-v3.4.3/server",
+    "Self": "/home/runner/work/_temp/lab-work/out/scry",
+    "Extra": "--heartbeat-interval=300 --election-timeout=3000",
+    "Memory": "256M",
+    "Bulk": 0,
+    "Blame": 0,
+    "BlameRuns": 4,
+    "WarmMB": 512,
+    "Tail": 15000000000,
+    "LoadThink": 2000000000,
+    "Settle": 8,
+    "SettleParallel": 2,
+    "Within": 5000000000,
+    "Window": 30000000000,
+    "Sweep": 0,
+    "SweepParallel": 0,
+    "Replay": 0,
+    "Faults": [
+      "none",
+      "pause",
+      "crash",
+      "hibernate"
+    ],
+    "Duration": 80000000000,
+    "Every": 10000000000,
+    "For": 8000000000,
+    "Hold": 200000000,
+    "Op": 15000000000,
+    "TTL": 5,
+    "Seed": 1,
+    "Out": "out/w",
+    "Keep": false
+  },
+  "origin": {
+    "healthy": true,
+    "took_ms": 3198,
+    "cluster": {
+      "members": [
+        {
+          "endpoint": "http://n1:2391",
+          "id": 14499361240451957469,
+          "leader": 14499361240451957469,
+          "raft_term": 2,
+          "revision": 1,
+          "compact_revision": -1,
+          "hash": 1084519789
+        },
+        {
+          "endpoint": "http://n2:2392",
+          "id": 11609991866889541024,
+          "leader": 14499361240451957469,
+          "raft_term": 2,
+          "revision": 1,
+          "compact_revision": -1,
+          "hash": 1084519789
+        },
+        {
+          "endpoint": "http://n3:2393",
+          "id": 17055257279420551426,
+          "leader": 14499361240451957469,
+          "raft_term": 2,
+          "revision": 1,
+          "compact_revision": -1,
+          "hash": 1084519789
+        }
+      ],
+      "leader": 14499361240451957469,
+      "hash_at": 1,
+      "hash_agree": true
+    }
+  },
+  "pre_cut_revision": 0,
+  "cut": null,
+  "boot_ms": 6687,
+  "warm_ms": 0,
+  "reach_ms": 0,
+  "cleanup": "every machine, point, disk and network this run made is removed",
+  "error": "fill: plat machine exec mch_e99641617e70fb90c8c5 -- /scry client fill --mb 512 --processes 4 --timeout 30s: exit status 1: scry: rpc error: code = Unknown desc = context deadline exceeded"
+}
