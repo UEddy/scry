@@ -9,3 +9,12 @@ settle: 13 of 20 copies settled within 5s (median 3914ms, slowest 19547ms); 6 ke
 cut check: 20 of 20 copies' points consistent; 453 connections, 9662694 bytes compared, 23155 bytes in flight at the cut
 Cleanup: every machine, point, disk and network this run made is removed
 === checked cut, 8 copies 2 at once
+cut: traffic held 2260ms (asking the relays 48ms); machines paused 1801ms; points ready after 1761ms; origin counts: 23 connections, 481599 bytes, consistent=true
+settle: 8 of 8 copies settled within 5s (median 793ms, slowest 1315ms); 8 kept their leader; identical start: true
+cut check: 8 of 8 copies' points consistent; 184 connections, 3852792 bytes compared, 0 bytes in flight at the cut
+Cleanup: every machine, point, disk and network this run made is removed
+s1: [1579,2622,451,488,4490,1572,10895,1541,1582,2506,7514,2082,3145,6938,10734,2688,1604,8817,1451,729]
+s2: [5905,3754,3914,418,346,4265,19547,5559,1653,697,3514,8123,5230,490,1492,6195,5295,4723,3731,3895]
+s3: [1012,381,315,793,329,1315,1081,203]
+
+[exit 0 after 170s]
