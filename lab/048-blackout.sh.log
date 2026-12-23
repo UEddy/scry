@@ -12,3 +12,13 @@ Cleanup: every machine, point, disk and network this run made is removed
 === nats v2.12.1, whole-cluster power cuts, store flags [sync_interval: always]
 cut: traffic held 1913ms (asking the relays 47ms); machines paused 1585ms; points ready after 1555ms; origin counts: 14 connections, 92914 bytes, consistent=true
 sweep copy  6 blackout  1 faults; lock: 1336 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  4 none      0 faults; lock: 2100 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  3 none      0 faults; lock: 2066 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  7 blackout  2 faults; lock: 692 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  8 blackout  2 faults; lock: 1247 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  1 blackout  2 faults; lock: 960 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  5 blackout  2 faults; lock: 762 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  2 blackout  2 faults; lock: 755 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+Cleanup: every machine, point, disk and network this run made is removed
+=== nats v2.10.22, whole-cluster power cuts
+cut: traffic held 1931ms (asking the relays 50ms); machines paused 1538ms; points ready after 1511ms; origin counts: 14 connections, 82504 bytes, consistent=true
