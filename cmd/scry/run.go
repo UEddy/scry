@@ -31,6 +31,7 @@ type options struct {
 	Within, Window                 time.Duration
 	Sweep, SweepParallel, Replay   int
 	Faults                         []string
+	allFaults                      bool
 	Duration, Every, For, Hold, Op time.Duration
 	TTL                            int
 	Seed                           int64
@@ -60,6 +61,7 @@ type settleReport struct {
 type runReport struct {
 	Started string         `json:"started"`
 	Options options        `json:"options"`
+	Workers []string       `json:"workers"`
 	Origin  probeAnswer    `json:"origin"`
 	PreCut  int64          `json:"pre_cut_revision"`
 	Cut     *cluster.Cut   `json:"cut"`
@@ -126,6 +128,7 @@ func runCmd(args []string) error {
 	o.Faults = strings.Split(*faults, ",")
 	if *faults == "all" {
 		o.Faults = fault.Kinds
+		o.allFaults = true
 	}
 	fit(o, runtime.NumCPU())
 	return run(o, *version)
@@ -150,11 +153,28 @@ func run(o *options, version string) error {
 	if _, err := plat.Run(context.Background(), "node", "list"); err != nil {
 		return fmt.Errorf("the platform's command line does not answer: %w", err)
 	}
+	ws, err := plat.Workers(context.Background())
+	if err != nil {
+		return fmt.Errorf("list workers: %w", err)
+	}
+	cluster.Workers = ws
+	fmt.Fprintf(os.Stderr, "workers: %s\n", strings.Join(ws, ", "))
+	var kept []string
+	for _, k := range o.Faults {
+		if fault.NeedsTwo[k] && len(ws) < 2 {
+			if !o.allFaults {
+				return fmt.Errorf("fault %q needs a second server; this platform has one worker", k)
+			}
+			continue
+		}
+		kept = append(kept, k)
+	}
+	o.Faults = kept
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 	prefix := fmt.Sprintf("scry%d", time.Now().Unix()%100000)
 	ledger := &cluster.Ledger{}
-	rep := runReport{Started: time.Now().UTC().Format(time.RFC3339), Options: *o}
+	rep := runReport{Started: time.Now().UTC().Format(time.RFC3339), Options: *o, Workers: ws}
 	defer func() {
 		if !o.Keep {
 			cctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
@@ -474,6 +494,9 @@ func writeReport(dir string, r *runReport) {
 	os.WriteFile(filepath.Join(dir, "report.json"), b, 0o644)
 	var m strings.Builder
 	fmt.Fprintf(&m, "# Scry run %s\n\n", r.Started)
+	if len(r.Workers) > 1 {
+		fmt.Fprintf(&m, "- Servers: %s. Members of the original were spread over them, and every member of a copy started on another server than its original.\n", strings.Join(r.Workers, ", "))
+	}
 	if r.Cut != nil {
 		fmt.Fprintf(&m, "- Cut: traffic between machines was held for %d ms; the machines were paused for %d ms; the points were ready %d ms after the first pause.\n", r.Cut.StillMS, r.Cut.HeldMS, r.Cut.ReadyMS)
 	}

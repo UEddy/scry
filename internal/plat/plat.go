@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"sort"
 	"strings"
 	"time"
 )
@@ -163,6 +164,7 @@ type Spec struct {
 	Address string
 	KnownAs []string
 	Args    []string
+	On      string // the worker it goes on; the platform picks when empty
 }
 
 // MachineCreate makes a machine and waits until it runs.
@@ -180,6 +182,9 @@ func MachineCreate(ctx context.Context, s Spec) (Machine, error) {
 		if s.Most != "" {
 			args = append(args, "--most-memory", s.Most)
 		}
+	}
+	if s.On != "" {
+		args = append(args, "--on", s.On)
 	}
 	net := "eth0=" + s.Network
 	if s.Address != "" {
@@ -261,4 +266,58 @@ func ReadFile(ctx context.Context, id, path string) ([]byte, error) {
 // Exec runs a command inside a machine and returns its output.
 func Exec(ctx context.Context, id string, cmd ...string) ([]byte, error) {
 	return Run(ctx, append([]string{"machine", "exec", id, "--"}, cmd...)...)
+}
+
+// Workers lists the names of the cluster's workers, in name order.
+func Workers(ctx context.Context) ([]string, error) {
+	out, err := Run(ctx, "node", "list", "--json")
+	if err != nil {
+		return nil, err
+	}
+	var v any
+	if err := json.Unmarshal(out, &v); err != nil {
+		return nil, err
+	}
+	seen := map[string]bool{}
+	var walk func(any)
+	walk = func(v any) {
+		switch t := v.(type) {
+		case map[string]any:
+			for k, x := range t {
+				if w, ok := x.(map[string]any); ok && k == "worker" {
+					if n, ok := w["name"].(string); ok && n != "" {
+						seen[n] = true
+					}
+				}
+				walk(x)
+			}
+		case []any:
+			for _, x := range t {
+				walk(x)
+			}
+		}
+	}
+	walk(v)
+	names := make([]string, 0, len(seen))
+	for n := range seen {
+		names = append(names, n)
+	}
+	sort.Strings(names)
+	return names, nil
+}
+
+// Move moves a running machine to another worker and waits until it runs
+// there. The platform calls a move off when the machine cannot be held still
+// briefly enough; that is tried once more.
+func Move(ctx context.Context, id, to string) (time.Duration, error) {
+	start := time.Now()
+	args := []string{"machine", "move", id, "--wait"}
+	if to != "" {
+		args = append(args, "--to", to)
+	}
+	_, err := Run(ctx, args...)
+	if err != nil && ctx.Err() == nil {
+		_, err = Run(ctx, args...)
+	}
+	return time.Since(start), err
 }

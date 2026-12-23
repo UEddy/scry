@@ -28,10 +28,14 @@ const (
 	DiskFull  = "diskfull"  // a member's disk is filled, then emptied
 	Kill      = "kill"      // kill the store's process on a member; it is started again after the fault's time
 	Blackout  = "blackout"  // cut the power of every member at once, then start them all
+	Move      = "move"      // move a member, running, to another server (needs two)
 )
 
 // Kinds lists every fault kind, in order.
-var Kinds = []string{None, Pause, Crash, Hibernate, Shrink, Isolate, Deafen, Slow, Clock, DiskFull, Kill, Blackout}
+var Kinds = []string{None, Pause, Crash, Hibernate, Shrink, Isolate, Deafen, Slow, Clock, DiskFull, Kill, Blackout, Move}
+
+// NeedsTwo lists the kinds that need more than one server.
+var NeedsTwo = map[string]bool{Move: true}
 
 func relay(id, cmd string) error {
 	_, err := plat.Exec(context.Background(), id, "/scry", "relayctl", cmd)
@@ -60,6 +64,7 @@ type Event struct {
 	AtMS   int64  `json:"at_ms"` // since the plan began
 	ForMS  int64  `json:"for_ms"`
 	Error  string `json:"error,omitempty"`
+	Detail string `json:"detail,omitempty"`
 }
 
 // Step is one fault at a set time: a plan can be given as a script of
@@ -135,6 +140,28 @@ func do(ctx context.Context, kind, name, id string, d time.Duration, start time.
 			sleep(ctx, d)
 			_, err = plat.Do(bg, "resume", id)
 		}
+	case Move:
+		var m plat.Machine
+		var ws []string
+		if m, err = plat.Get(bg, id); err == nil {
+			if ws, err = plat.Workers(bg); err == nil {
+				to := ""
+				for _, w := range ws {
+					if w != m.On {
+						to = w
+						break
+					}
+				}
+				if to == "" {
+					err = fmt.Errorf("a move needs a second server")
+				} else {
+					var took time.Duration
+					took, err = plat.Move(bg, id, to)
+					ev.Detail = fmt.Sprintf("%s to %s in %dms", m.On, to, took.Milliseconds())
+				}
+			}
+		}
+		sleep(ctx, d)
 	case Crash:
 		if _, err = plat.Run(bg, "machine", "stop", id, "--force", "--wait"); err == nil {
 			sleep(ctx, d)

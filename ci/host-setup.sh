@@ -7,6 +7,13 @@
 # Env: PLATFORM (the platform's release name), PLATFORM_VERSION,
 #      POOL_SIZE (default 80GiB), SCRY_HOME (default ~/.scry),
 #      OVERCOMMIT (default 6.0).
+#      PEER: a second server's private address. This host then runs the
+#        control node and one worker, the second server another worker and
+#        lends its disk as the shared pool. This host must reach it over ssh
+#        as PEER_SSH (default root@PEER) with passwordless sudo.
+#      SHARED=1: on one host, use a lent shared pool instead of a file pool
+#        (tests the same storage path as two servers).
+#      SHARED_SIZE: size of the lent pool (default 140G).
 # Installs the platform's command line as `plat` and writes $SCRY_HOME/env.
 set -euo pipefail
 
@@ -63,7 +70,50 @@ HOST_IP=$(sed -n 's/.* src \([^ ]*\).*/\1/p' <<<"$ROUTE")
 python3 -c "import ipaddress,sys; sys.exit(ipaddress.ip_address('$HOST_IP') in ipaddress.ip_network('10.64.0.0/10'))" \
   || { echo "::error::host address $HOST_IP is inside the platform's machine block 10.64.0.0/10"; exit 1; }
 ssh-keyscan -H "$HOST_IP" >> ~/.ssh/known_hosts 2>/dev/null
-ssh -o BatchMode=yes -o ConnectTimeout=10 "$USER@$HOST_IP" 'sudo -n true' 
+ssh -o BatchMode=yes -o ConnectTimeout=10 "$USER@$HOST_IP" 'sudo -n true'
+
+PEER="${PEER:-}"
+SHARED="${SHARED:-}"
+SHARED_SIZE="${SHARED_SIZE:-140G}"
+PUB_IP="$HOST_IP"
+if [ -n "$PEER" ]; then
+  say "second server $PEER"
+  PEER_SSH="${PEER_SSH:-root@$PEER}"
+  OWN_IP=$(ip route get "$PEER" | sed -n 's/.* src \([^ ]*\).*/\1/p')
+  ssh-keyscan -H "$PEER" "$OWN_IP" >> ~/.ssh/known_hosts 2>/dev/null
+  ssh -o BatchMode=yes -o ConnectTimeout=10 "$PEER_SSH" 'sudo -n true' || {
+    echo "::error::cannot reach $PEER_SSH over ssh with passwordless sudo; add this host's key there:"
+    echo "  echo '$(cat ~/.ssh/id_ed25519.pub)' >> ~/.ssh/authorized_keys"
+    exit 1
+  }
+  ssh -o BatchMode=yes -o ConnectTimeout=10 "$USER@$OWN_IP" 'sudo -n true'
+  PEER_DEV=$(ssh "$PEER_SSH" "ip route get 1.1.1.1" | sed -n 's/.* dev \([^ ]*\).*/\1/p')
+  ssh "$PEER_SSH" 'test -e /dev/kvm && uname -r && nproc && free -h | head -2'
+  SHARED=1
+else
+  OWN_IP="$HOST_IP"
+fi
+# Machines get addresses from 10.64.0.0/10 unless a host is inside it (a
+# private network often is); then from another block.
+MACHINES=""
+for ip in $OWN_IP $PEER; do
+  python3 -c "import ipaddress,sys; sys.exit(ipaddress.ip_address('$ip') in ipaddress.ip_network('10.64.0.0/10'))" \
+    || MACHINES="172.24.0.0/13"
+done
+if [ -n "$SHARED" ]; then
+  say "shared pool"
+  LENDER_SSH="$USER@$OWN_IP"; LEND_AT="$OWN_IP"
+  [ -n "$PEER" ] && { LENDER_SSH="$PEER_SSH"; LEND_AT="$PEER"; }
+  SUBSYS="nqn.2026-12.scry:pool"
+  [ -f "$SCRY_HOME/pool-nguid" ] || python3 -c "import uuid; print(uuid.uuid4())" > "$SCRY_HOME/pool-nguid"
+  NGUID=$(cat "$SCRY_HOME/pool-nguid")
+  HOSTS="nqn.2026-12.scry:worker-0"; [ -n "$PEER" ] && HOSTS="$HOSTS nqn.2026-12.scry:worker-1"
+  scp -q "$(dirname "$0")/lend-disk.sh" "$LENDER_SSH:/tmp/lend-disk.sh"
+  ssh "$LENDER_SSH" "sudo bash /tmp/lend-disk.sh $LEND_AT $SHARED_SIZE $NGUID $SUBSYS $HOSTS"
+  for h in "$USER@$OWN_IP" ${PEER:+$PEER_SSH}; do
+    ssh "$h" 'sudo sysctl -qw net.ipv4.conf.all.rp_filter=2'
+  done
+fi
 
 say "download $VERSION"
 cd "$SCRY_HOME"
@@ -81,45 +131,74 @@ install -m 755 "cli/${CLI_TGZ%%-*}" bin/plat
 rm -rf cli "$INSTALLER" "$CLI_TGZ"
 
 say "cluster.toml"
-cat > cluster.toml <<TOML
+hid() { python3 -c "import uuid; print(uuid.uuid5(uuid.NAMESPACE_DNS, '$1.scry'))"; }
+{
+cat <<TOML
 [release]
 url = "$RELEASES"
 version = "$VERSION"
 
 [cluster]
-ssh = "$USER@$HOST_IP"
-at = "$HOST_IP"
 name_servers = ["1.1.1.1", "8.8.8.8"]
+TOML
+[ -n "$MACHINES" ] && echo "addresses = \"$MACHINES\""
+[ -z "$PEER" ] && printf 'ssh = "%s"\nat = "%s"\n' "$USER@$HOST_IP" "$HOST_IP"
+cat <<TOML
 
 [[cluster.ranges]]
 name = "ports"
 use = "ports"
-blocks = ["$HOST_IP/32"]
+blocks = ["$PUB_IP/32"]
 only = [{ from = 30000, to = 32767 }]
 
 [[cluster.ranges]]
 name = "hosts"
 use = "hosts"
-blocks = ["$HOST_IP/32"]
+blocks = ["$PUB_IP/32"]
 
 [cluster.worker]
 outside = "$DEV"
 overcommit = $OVERCOMMIT
+TOML
+if [ -n "$SHARED" ]; then cat <<TOML
 
-[[control]]
-name = "ctl-0"
+[cluster.worker.storage]
+local = "/var/lib/$P/storage"
 
-[[worker]]
-name = "worker-0"
+[cluster.worker.storage.target]
+paths = ["$LEND_AT:4420"]
+subsystem = "$SUBSYS"
 
-[worker.storage.pools.local]
-file = "/var/lib/$P/pool.img"
-size = "$POOL_SIZE"
+[cluster.worker.storage.pools.shared]
+nguid = "$NGUID"
+TOML
+fi
+echo
+echo '[[control]]'
+echo 'name = "ctl-0"'
+[ -n "$PEER" ] && printf 'ssh = "%s"\nat = "%s"\n' "$USER@$PUB_IP" "$PUB_IP"
+echo
+echo '[[worker]]'
+echo 'name = "worker-0"'
+[ -n "$PEER" ] && printf 'ssh = "%s"\nat = "%s"\n' "$USER@$OWN_IP" "$OWN_IP"
+if [ -n "$SHARED" ]; then
+  printf '[worker.storage.target]\nhost_nqn = "nqn.2026-12.scry:worker-0"\nhost_id = "%s"\n' "$(hid worker-0)"
+else
+  printf '[worker.storage.pools.local]\nfile = "/var/lib/%s/pool.img"\nsize = "%s"\n' "$P" "$POOL_SIZE"
+fi
+if [ -n "$PEER" ]; then
+  printf '\n[[worker]]\nname = "worker-1"\nssh = "%s"\nat = "%s"\noutside = "%s"\n' "$PEER_SSH" "$PEER" "$PEER_DEV"
+  printf '[worker.storage.target]\nhost_nqn = "nqn.2026-12.scry:worker-1"\nhost_id = "%s"\n' "$(hid worker-1)"
+fi
+cat <<TOML
 
 [[ingress]]
 name = "ingress-0"
-addresses = ["$HOST_IP"]
 TOML
+[ -n "$PEER" ] && printf 'ssh = "%s"\nat = "%s"\n' "$USER@$PUB_IP" "$PUB_IP"
+echo "addresses = [\"$PUB_IP\"]"
+} > cluster.toml
+cat cluster.toml | grep -v nguid
 bin/plat-install up cluster.toml --dry-run > "$LOGS/dry-run.txt" 2>&1 || { cat "$LOGS/dry-run.txt"; exit 1; }
 
 say "install"
@@ -132,7 +211,7 @@ fi
 echo "installed in $(( $(date +%s) - start ))s"
 
 cat > "$SCRY_HOME/env" <<ENV
-export ${PU}_API="$HOST_IP"
+export ${PU}_API="$PUB_IP"
 export ${PU}_API_KEY="\$(cat $SCRY_HOME/.$P-state/api-key)"
 export PATH="$SCRY_HOME/bin:\$PATH"
 ENV

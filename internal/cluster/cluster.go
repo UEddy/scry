@@ -212,6 +212,7 @@ func Origin(ctx context.Context, cfg Config, l *Ledger) (*Cluster, error) {
 		m, err := plat.MachineCreate(ctx, plat.Spec{
 			Name: cfg.Prefix + "-" + name, Disk: disk, CPUs: 1, Memory: cfg.Memory,
 			Network: net, KnownAs: []string{name, "real-" + name}, Args: []string{"sh", "-c", waitStart},
+			On: workerFor(i, 0),
 		})
 		if err != nil {
 			errs[i] = err
@@ -257,6 +258,19 @@ type Cut struct {
 	StillMS   int64 // how long the relays held traffic between machines
 	HoldMS    int64 // asking every relay to hold
 	Origin    CutCheck
+}
+
+// Workers are the platform's workers. With more than one, members of a
+// cluster are spread over them, and every member of a copy starts on another
+// worker than the one its original ran on, so the cut and the copy cross a
+// real network.
+var Workers []string
+
+func workerFor(member, shift int) string {
+	if len(Workers) < 2 {
+		return ""
+	}
+	return Workers[(member+shift)%len(Workers)]
 }
 
 // Unsafe takes cuts the plain way: pause all, capture all, resume at once,
@@ -365,6 +379,7 @@ func Copy(ctx context.Context, cut *Cut, prefix string, k int, l *Ledger) (*Clus
 		l.add(&l.Disks, disk)
 		m, err := plat.MachineCreate(ctx, plat.Spec{
 			Name: name + "-" + n, Disk: disk, Point: p.ID, Network: net, KnownAs: []string{n, "real-" + n},
+			On: workerFor(i, 1),
 		})
 		if err != nil {
 			errs[i] = err
