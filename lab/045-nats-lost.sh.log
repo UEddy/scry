@@ -1,0 +1,14 @@
+cut: traffic held 1856ms (asking the relays 49ms); machines paused 1511ms; points ready after 1467ms; origin counts: 12 connections, 63968 bytes, consistent=true
+sweep copy  1 none      0 faults; lock: 0 confirmed adds, 0 lost (0.0%), 0 overlapping holds, no final read; error: final read: plat machine exec mch_1427a3ea5e6a5b437da2 -- /scry client streamread --endpoints nats://n1:2391,nats://n2:2392,nats://n3:2393 --timeout 10s --out /final.jsonl: exit status 1: scry: stream: nats: stream not found the stream could not be read back
+sweep copy  2 none      0 faults; lock: 0 confirmed adds, 0 lost (0.0%), 0 overlapping holds, no final read; error: final read: plat machine exec mch_b8eb06f592d681c5fbad -- /scry client streamread --endpoints nats://n1:2391,nats://n2:2392,nats://n3:2393 --timeout 10s --out /final.jsonl: exit status 1: scry: stream: nats: stream not found the stream could not be read back
+Cleanup: every machine, point, disk and network this run made is removed
+== out/nl/copy01
+confirmed 0 read 1 lost 0
+lost by seed: 
+reg (origin publisher) ops: 0; last before? first lines:
+== out/nl/copy02
+confirmed 0 read 1 lost 0
+lost by seed: 
+reg (origin publisher) ops: 0; last before? first lines:
+
+[exit 0 after 84s]
