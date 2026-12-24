@@ -28,3 +28,9 @@ cut check: 20 of 20 copies' points consistent; 520 connections, 913608300 bytes 
 carry on: of 520 connections between machines open at the cut, 360 carried on through the fork and 160 ended; 130 new; 100 bytes in flight at the cut sent again
 Cleanup: every machine, point, disk and network this run made is removed
 --- resume signal, run 2
+cut: traffic held 923ms (asking the relays 60ms; let go on every machine's resume: true); machines paused 0ms; points ready after 4028ms; origin counts: 25 connections, 50199561 bytes, consistent=true
+settle: 7 of 20 copies settled within 5s (median 8521ms, slowest 17811ms); 11 kept their leader; identical start: true
+cut check: 20 of 20 copies' points consistent; 500 connections, 1003991220 bytes compared, 2600 bytes in flight at the cut
+carry on: of 500 connections between machines open at the cut, 407 carried on through the fork and 93 ended; 60 new; 120504 bytes in flight at the cut sent again
+Cleanup: every machine, point, disk and network this run made is removed
+--- resume signal, run 3
