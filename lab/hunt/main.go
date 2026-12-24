@@ -419,7 +419,7 @@ func pointGone() {
 func instant() {
 	a := must(mk("256M"))
 	fmt.Println("  fill:", fill(a, 10))
-	ex(a, "(i=0; while :; do i=$((i+1)); echo $i > /dev/shm/count; done) > /dev/null 2>&1 &")
+	ex(a, "(i=0; while :; do i=$((i+1)); echo $i > /dev/shm/t; mv /dev/shm/t /dev/shm/count; done) > /dev/null 2>&1 &")
 	time.Sleep(time.Second)
 	read := func(id string) int64 {
 		var v int64
