@@ -41,7 +41,11 @@ func clientCmd(args []string) error {
 	out := fs.String("out", "history.jsonl", "history file")
 	size := fs.Int("size", 32<<10, "bulk: bytes per value")
 	mb := fs.Int("mb", 256, "fill: MiB to write")
+	level := fs.String("level", "", "sqlregister: the read level to ask for")
 	fs.Parse(args[1:])
+	if *level != "" {
+		os.Setenv("SCRY_SQL_LEVEL", *level)
+	}
 	cfg.Endpoints = strings.Split(*endpoints, ",")
 
 	if kind == "fill" {

@@ -33,6 +33,7 @@ type options struct {
 	Faults                         []string
 	allFaults                      bool
 	KV                             bool
+	ReadLevel                      string
 	Duration, Every, For, Hold, Op time.Duration
 	TTL                            int
 	Seed                           int64
@@ -119,6 +120,7 @@ func runFlags(fs *flag.FlagSet) (*options, *string, *string) {
 	fs.IntVar(&o.BlameRuns, "blame-runs", 4, "copies started for each set of faults tried")
 	fs.DurationVar(&o.Tail, "tail", 15*time.Second, "how long a narrowed-down copy runs on after its last fault")
 	fs.IntVar(&o.WarmMB, "warm-mb", 0, "MiB of data written into the original before the cut, so its state takes time to reach")
+	fs.StringVar(&o.ReadLevel, "read-level", "", "for rqlite: the read level its register asks for (default linearizable; weak and none are documented as possibly stale)")
 	fs.BoolVar(&o.KV, "kv", false, "for nats: also run a register on JetStream's key-value store in each copy, checked for one order")
 	fs.IntVar(&o.Bulk, "bulk", 0, "background processes writing large values through the cut (0: none)")
 	return o, version, faults
@@ -428,6 +430,9 @@ func run(o *options, version string) error {
 		if nats && o.KV {
 			kv := []string{"/scry", "client", reg, "--endpoints", cluster.TargetEndpoints(), "--processes", "3",
 				"--seed", fmt.Sprint(k), "--timeout", o.Op.String(), "--duration", dur.String(), "--out", "/kv.jsonl"}
+			if o.ReadLevel != "" {
+				kv = append(kv, "--level", o.ReadLevel)
+			}
 			if err := c.Background(ctx, "/kv.log", kv...); err != nil {
 				r.Error = err.Error()
 				return r
