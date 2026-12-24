@@ -51,7 +51,9 @@ type identity struct {
 	Revision int64    `json:"revision"`
 	Hash     uint32   `json:"hash"`
 	Members  int      `json:"members_checked"`
-	Agree    bool     `json:"agree"`
+	Agree    bool     `json:"agree"`              // every member answered, with one hash
+	Differ   int      `json:"differ"`             // members that answered with another hash
+	Silent   int      `json:"silent"`             // members or clusters whose answer did not come
 	Odd      []string `json:"odd,omitempty"`
 }
 
@@ -59,20 +61,29 @@ func checkIdentity(ctx context.Context, clusters []*cluster.Cluster, rev int64) 
 	id := &identity{Revision: rev, Agree: true}
 	first := true
 	for _, c := range clusters {
-		out, err := c.Client(ctx, 30*time.Second, "/scry", "probe", "--hash-at", fmt.Sprint(rev))
+		var out []byte
+		var err error
+		for try := 0; try < 3; try++ { // a busy host can starve one answer
+			if out, err = c.Client(ctx, 30*time.Second, "/scry", "probe", "--hash-at", fmt.Sprint(rev)); err == nil {
+				break
+			}
+		}
 		if err != nil {
+			id.Silent++
 			id.Agree = false
 			id.Odd = append(id.Odd, c.Name+": "+err.Error())
 			continue
 		}
 		var ms []probe.Member
 		if err := json.Unmarshal(out, &ms); err != nil {
+			id.Silent++
 			id.Agree = false
 			id.Odd = append(id.Odd, c.Name+": "+err.Error())
 			continue
 		}
 		for _, m := range ms {
 			if m.Error != "" {
+				id.Silent++
 				id.Agree = false
 				id.Odd = append(id.Odd, fmt.Sprintf("%s %s: %s", c.Name, m.Endpoint, m.Error))
 				continue
@@ -81,6 +92,7 @@ func checkIdentity(ctx context.Context, clusters []*cluster.Cluster, rev int64) 
 			if first {
 				id.Hash, first = m.Hash, false
 			} else if m.Hash != id.Hash {
+				id.Differ++
 				id.Agree = false
 				id.Odd = append(id.Odd, fmt.Sprintf("%s %s: hash %d", c.Name, m.Endpoint, m.Hash))
 			}

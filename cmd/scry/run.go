@@ -357,7 +357,7 @@ func run(o *options, version string) error {
 			s.Identical = checkIdentity(ctx, append([]*cluster.Cluster{origin}, copies...), rep.PreCut)
 		}
 		fmt.Printf("settle: %d of %d copies settled within %v (median %dms, slowest %dms); %d kept their leader; identical start: %v\n",
-			s.Passed, s.Copies, o.Within, s.SettledP50, s.SettledMax, s.KeptLeader, s.Identical != nil && s.Identical.Agree)
+			s.Passed, s.Copies, o.Within, s.SettledP50, s.SettledMax, s.KeptLeader, identityWord(s.Identical))
 		fmt.Printf("cut check: %d of %d copies' points consistent; %d connections, %d bytes compared, %d bytes in flight at the cut\n",
 			s.CutOK, s.CutChecked, s.CutPairs, s.CutBytes, s.CutLost)
 		if s.CarryAtCut > 0 {
@@ -566,7 +566,7 @@ func writeReport(dir string, r *runReport) {
 		fmt.Fprintf(&m, "- Settle: %d of %d copies had one leader and one data hash within %d ms (median %d ms, slowest %d ms). %d kept the original's leader. All copies were started in %d ms.\n",
 			s.Passed, s.Copies, s.WithinMS, s.SettledP50, s.SettledMax, s.KeptLeader, s.StartedMS)
 		if s.Identical != nil {
-			fmt.Fprintf(&m, "- Identical start: %d members of the original and every copy hash their data at revision %d: agree = %v.\n", s.Identical.Members, s.Identical.Revision, s.Identical.Agree)
+			fmt.Fprintf(&m, "- Identical start: %d members of the original and every copy hashed their data at revision %d; %d with another hash, %d with no answer.\n", s.Identical.Members, s.Identical.Revision, s.Identical.Differ, s.Identical.Silent)
 		}
 		if s.CutChecked > 0 {
 			fmt.Fprintf(&m, "- Cut check: in %d of %d copies, no machine's point had received a byte that the other end's point had not sent (%d connections, %d bytes compared; %d bytes were in flight and are lost at the cut).\n", s.CutOK, s.CutChecked, s.CutPairs, s.CutBytes, s.CutLost)
@@ -687,4 +687,17 @@ func fit(o *options, cpus int) {
 		o.SweepParallel = o.Sweep
 	}
 	fmt.Printf("host: %d CPUs; settle %d copies (%d at once), sweep %d copies\n", cpus, o.Settle, o.SettleParallel, o.Sweep)
+}
+
+func identityWord(id *identity) string {
+	switch {
+	case id == nil:
+		return "not checked"
+	case id.Agree:
+		return "true"
+	case id.Differ > 0:
+		return fmt.Sprintf("false (%d members differ)", id.Differ)
+	default:
+		return fmt.Sprintf("no different hash, %d answers missing", id.Silent)
+	}
 }
