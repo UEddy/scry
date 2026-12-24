@@ -22,3 +22,17 @@ go: downloading golang.org/x/crypto v0.31.0
 go: downloading google.golang.org/protobuf v1.33.0
 go: downloading golang.org/x/text v0.21.0
 --- openbao 2.7.4, hibernation held 25 s, 12 copies
+sweep copy  1 hibernate 3 faults; lock: 2669 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3291 ops, one order: yes
+sweep copy  2 hibernate 3 faults; lock: 4130 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4627 ops, one order: yes
+sweep copy  3 hibernate 3 faults; lock: 1163 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1783 ops, one order: no; 1 stale reads, the first by process 0 at 68.822s saw 3.2.97, written by 41.920s, though 3.2.122 was confirmed by 54.958s
+sweep copy  4 hibernate 3 faults; lock: 4202 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4950 ops, one order: yes
+sweep copy  5 hibernate 3 faults; lock: 3567 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3947 ops, one order: yes
+sweep copy  6 hibernate 3 faults; lock: 3487 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4048 ops, one order: yes
+sweep copy  8 hibernate 3 faults; lock: 2452 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2920 ops, one order: yes
+sweep copy  7 hibernate 3 faults; lock: 3785 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4330 ops, one order: yes
+sweep copy  9 hibernate 3 faults; lock: 2549 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3553 ops, one order: yes
+sweep copy 10 hibernate 3 faults; lock: 3889 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4421 ops, one order: yes
+sweep copy 12 hibernate 3 faults; lock: 3445 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4030 ops, one order: yes
+sweep copy 11 hibernate 3 faults; lock: 3987 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4672 ops, one order: yes
+Cleanup: every machine, point, disk and network this run made is removed
+--- openbao 2.7.4, pauses held 25 s, 12 copies
