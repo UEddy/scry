@@ -13,3 +13,18 @@ sweep copy 12 blackout  4 faults; lock: 104 confirmed adds, 0 lost (0.0%), 0 ove
 sweep copy 10 diskfull  1 faults; lock: 148 confirmed adds, 1 lost (0.7%), 1 overlapping holds; register: 116 ops, one order: yes
 Cleanup: every machine, point, disk and network this run made is removed
 --- etcd 3.6.18, seed 2
+sweep copy  1 isolate   4 faults; lock: 266 confirmed adds, 0 lost (0.0%), 35 overlapping holds; register: 92 ops, one order: yes
+sweep copy  3 none      0 faults; lock: 343 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 102 ops, one order: yes
+sweep copy  5 pause     4 faults; lock: 250 confirmed adds, 0 lost (0.0%), 47 overlapping holds; register: 87 ops, one order: yes
+sweep copy  2 hibernate 4 faults; lock: 236 confirmed adds, 12 lost (5.1%), 42 overlapping holds; register: 70 ops, one order: yes
+sweep copy  6 shrink    4 faults; lock: 341 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 104 ops, one order: yes
+sweep copy  4 crash     4 faults; lock: 207 confirmed adds, 1 lost (0.5%), 40 overlapping holds; register: 73 ops, one order: yes
+sweep copy  7 deafen    4 faults; lock: 220 confirmed adds, 1 lost (0.5%), 29 overlapping holds; register: 92 ops, one order: yes
+sweep copy 11 kill      4 faults; lock: 177 confirmed adds, 1 lost (0.6%), 19 overlapping holds; register: 80 ops, one order: yes
+sweep copy  8 slow      4 faults; lock: 210 confirmed adds, 1 lost (0.5%), 1 overlapping holds; register: 91 ops, one order: yes
+sweep copy  9 clock     4 faults; lock: 302 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 103 ops, one order: yes
+sweep copy 12 blackout  4 faults; lock: 105 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 54 ops, one order: yes
+sweep copy 10 diskfull  1 faults; lock: 176 confirmed adds, 1 lost (0.6%), 2 overlapping holds; register: 120 ops, one order: yes
+Cleanup: every machine, point, disk and network this run made is removed
+
+[exit 0 after 503s]
