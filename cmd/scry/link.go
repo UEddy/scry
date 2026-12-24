@@ -50,6 +50,7 @@ type hello struct {
 type helloReply struct {
 	Known bool  `json:"known"`
 	Recv  int64 `json:"r"`
+	Ended bool  `json:"ended,omitempty"` // the stream ended at this end, as the program closed it
 }
 
 type link struct {
@@ -73,6 +74,7 @@ type link struct {
 	appEOF   bool
 	finSent  bool
 	done     bool
+	broke    bool // ended because it could not carry on, not as a program closed it
 	lostAt   time.Time
 }
 
@@ -105,6 +107,7 @@ func (l *link) attach(wire net.Conn, rd *bufio.Reader, peerRecv int64) bool {
 		l.mu.Unlock()
 		log.Printf("link %s: other end has %d, kept %d..%d; closing", l.st.key, peerRecv, l.bufStart, l.taken)
 		l.r.lost.Add(1)
+		l.broke = true
 		l.finish()
 		wire.Close()
 		return false
@@ -336,6 +339,9 @@ func (l *link) wireLost(gen int) {
 			l.mu.Unlock()
 			if orphan {
 				l.r.lost.Add(1)
+				l.mu.Lock()
+				l.broke = true
+				l.mu.Unlock()
 				l.finish()
 			}
 		}()
@@ -354,9 +360,14 @@ func (l *link) redial() {
 			rd, rep, err := greet(wire, hello{Key: l.st.key, Recv: l.recvNow(), Again: true})
 			if err == nil {
 				if !rep.Known {
+					wire.Close()
+					if rep.Ended {
+						// The program at the other end closed it meanwhile.
+						l.finish()
+						return
+					}
 					// The other end no longer has this stream: it began
 					// again, as after a crash.
-					wire.Close()
 					break
 				}
 				l.attach(wire, rd, rep.Recv)
@@ -368,6 +379,9 @@ func (l *link) redial() {
 		wait = min(wait*2, 500*time.Millisecond)
 	}
 	l.r.lost.Add(1)
+	l.mu.Lock()
+	l.broke = true
+	l.mu.Unlock()
 	l.finish()
 }
 
@@ -380,13 +394,14 @@ func (l *link) finish() {
 		return
 	}
 	l.done = true
+	broke := l.broke
 	if l.wire != nil {
 		l.wire.Close()
 	}
 	l.cond.Broadcast()
 	l.mu.Unlock()
 	l.app.Close()
-	l.r.dropLink(l)
+	l.r.dropLink(l, broke)
 }
 
 // recvNow is how far the program has been given the stream, once no old

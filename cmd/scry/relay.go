@@ -31,11 +31,12 @@ func relayCmd(args []string) error {
 	bases := fs.String("bases", "2380,2390", "port bases: a local address 127.0.2.N carries base+N for each base")
 	iface := fs.String("iface", "eth0", "the interface whose address change marks a copy")
 	every := fs.Duration("every", time.Second, "how often to look at the interface besides address change notices")
-	inbound := fs.String("inbound", "", "PORT=LOCALPORT pairs: listen on PORT on every address and pass to 127.0.0.1:LOCALPORT")
+	inbound := fs.String("inbound", "", "PORT=LOCALPORT pairs: listen on PORT on every address (or on HOST:PORT) and pass to 127.0.0.1:LOCALPORT")
+	loopWires := fs.Bool("loopback-wires", false, "count wires on loopback as between machines (testing on one host)")
 	fs.Parse(args)
 	log.SetFlags(log.Ltime | log.Lmicroseconds)
 
-	r := &relay{stats: map[*connStat]struct{}{}, links: map[string]*link{}}
+	r := &relay{stats: map[*connStat]struct{}{}, links: map[string]*link{}, wiresOnLoopback: *loopWires}
 	go r.control()
 	if *inbound != "" {
 		for _, pair := range strings.Split(*inbound, ",") {
@@ -43,7 +44,11 @@ func relayCmd(args []string) error {
 			if !ok {
 				return fmt.Errorf("bad inbound %q", pair)
 			}
-			ln, err := net.Listen("tcp", ":"+port)
+			addr := port
+			if !strings.Contains(port, ":") {
+				addr = ":" + port
+			}
+			ln, err := net.Listen("tcp", addr)
 			if err != nil {
 				return err
 			}
@@ -51,6 +56,9 @@ func relayCmd(args []string) error {
 		}
 	}
 	for _, pair := range strings.Split(*routes, ",") {
+		if pair == "" {
+			continue
+		}
 		local, name, ok := strings.Cut(pair, "=")
 		if !ok {
 			return fmt.Errorf("bad route %q", pair)
@@ -109,6 +117,7 @@ type relay struct {
 	mu    sync.Mutex
 	stats map[*connStat]struct{}
 	links map[string]*link // by key, for wires that come to carry a stream on
+	ended map[string]time.Time
 
 	// How the links fared when wires were lost: carried on, bytes sent
 	// again from what was kept, and links that could not carry on.
@@ -238,6 +247,10 @@ func (r *relay) control() {
 				if err == nil {
 					r.delay.Store(int64(d))
 				}
+			case cmd == "carry":
+				// What becoming a copy does, without the address change:
+				// for testing that every connection carries on.
+				log.Printf("carry: carrying %d connections on", r.carryOn())
 			case cmd == "clear":
 				r.fault.Store(faultNone)
 				r.delay.Store(0)
@@ -280,7 +293,12 @@ func (r *relay) control() {
 	}
 }
 
-const relaySock = "/scry-relay.sock"
+var relaySock = func() string {
+	if s := os.Getenv("SCRY_RELAY_SOCK"); s != "" {
+		return s
+	}
+	return "/scry-relay.sock"
+}()
 
 // relayctlCmd sends one command to the machine's relay and prints its state.
 func relayctlCmd(args []string) error {
@@ -311,13 +329,27 @@ func (r *relay) addLink(l *link) {
 
 // dropLink forgets a link that ended. While holding, it keeps its counts,
 // so the counts stay those of the instant the relay began to hold.
-func (r *relay) dropLink(l *link) {
+func (r *relay) dropLink(l *link, broke bool) {
 	r.hmu.Lock()
 	defer r.hmu.Unlock()
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	if r.links[l.st.key] == l {
 		delete(r.links, l.st.key)
+	}
+	if !broke {
+		// Remembered a while, so a wire that comes to carry it on is told
+		// it ended, not that it is unknown.
+		if r.ended == nil {
+			r.ended = map[string]time.Time{}
+		}
+		now := time.Now()
+		for k, t := range r.ended {
+			if now.Sub(t) > time.Minute {
+				delete(r.ended, k)
+			}
+		}
+		r.ended[l.st.key] = now
 	}
 	if r.held {
 		r.dead = append(r.dead, l.st)
@@ -413,9 +445,13 @@ func (r *relay) serveIn(ln net.Listener, target string) {
 				return
 			}
 			if h.Again {
-				// A stream this end does not know (it began again): say so,
-				// and the other end closes its program's connection.
-				reply(wire, helloReply{Known: false})
+				// A stream this end does not know (it began again), or one
+				// whose program here closed it: say so, and the other end
+				// closes its program's connection.
+				r.mu.Lock()
+				_, ended := r.ended[h.Key]
+				r.mu.Unlock()
+				reply(wire, helloReply{Known: false, Ended: ended})
 				wire.Close()
 				return
 			}
