@@ -120,3 +120,15 @@ func TestStaleReadIsNamed(t *testing.T) {
 		t.Fatalf("got %+v", r)
 	}
 }
+
+func TestGhostWriteIsNamed(t *testing.T) {
+	h := []history.Op{
+		op(0, "put", "k", "a", "", "", false, history.OK, 1, 2),
+		op(1, "cas", "k", "b", "a", "", false, history.Fail, 3, 10),
+		op(2, "get", "k", "", "", "b", true, history.OK, 5, 6),
+	}
+	r, _ := Register(h, time.Second, "")
+	if r.Ordered != "no" || len(r.Ghosts) != 1 || r.Ghosts[0].Value != "b" {
+		t.Fatalf("got %+v", r)
+	}
+}

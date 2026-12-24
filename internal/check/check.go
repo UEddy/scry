@@ -104,6 +104,43 @@ type RegisterResult struct {
 	Ordered string      `json:"ordered"` // yes, no, or timeout
 	Visual  string      `json:"visual,omitempty"`
 	Stale   []StaleRead `json:"stale,omitempty"` // reads that plainly saw an old value
+	Ghosts  []Ghost     `json:"ghosts,omitempty"` // writes refused, but read later
+}
+
+// Ghost is a write the store answered with a refusal (a cas "not equal"),
+// whose value was read afterwards: it happened although the client was
+// told it did not.
+type Ghost struct {
+	Key     string `json:"key"`
+	Process int    `json:"process"`
+	Value   string `json:"value"`
+	Call    int64  `json:"call"`
+	Return  int64  `json:"return"`
+	ReadBy  int    `json:"read_by"`
+	ReadAt  int64  `json:"read_at"`
+}
+
+// Ghosts finds refused writes whose values were read.
+func Ghosts(ops []history.Op) []Ghost {
+	refused := map[string]history.Op{}
+	for _, op := range ops {
+		if op.Kind == "cas" && op.Outcome == history.Fail && op.Error == "" {
+			refused[op.Key+"\x00"+op.Value] = op
+		}
+	}
+	var out []Ghost
+	seen := map[string]bool{}
+	for _, r := range ops {
+		if r.Kind != "get" || r.Outcome != history.OK || !r.Found {
+			continue
+		}
+		k := r.Key + "\x00" + r.Read
+		if w, ok := refused[k]; ok && !seen[k] {
+			seen[k] = true
+			out = append(out, Ghost{w.Key, w.Process, w.Value, w.Call, w.Return, r.Process, r.Call})
+		}
+	}
+	return out
 }
 
 // StaleRead is a read that returned a value although another value was
@@ -204,8 +241,9 @@ func Register(ops []history.Op, limit time.Duration, visual string) (RegisterRes
 		}
 	}
 	res.Ops = len(pops)
-	if st := StaleReads(ops); len(st) > 0 {
-		res.Ordered, res.Stale = "no", st
+	st, gh := StaleReads(ops), Ghosts(ops)
+	if len(st) > 0 || len(gh) > 0 {
+		res.Ordered, res.Stale, res.Ghosts = "no", st, gh
 		return res, nil
 	}
 	if len(pruned) < len(pops) {
