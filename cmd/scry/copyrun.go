@@ -36,6 +36,11 @@ func summary(r copyRun) string {
 		}
 		if v.Register != nil {
 			parts = append(parts, fmt.Sprintf("register: %d ops, one order: %s", v.Register.Ops, v.Register.Ordered))
+			if n := len(v.Register.Stale); n > 0 {
+				st := v.Register.Stale[0]
+				parts = append(parts, fmt.Sprintf("%d stale reads, the first by process %d at %.3fs saw %s, written by %.3fs, though %s was confirmed by %.3fs",
+					n, st.Process, float64(st.ReadAt)/1e9, st.Got, float64(st.OldEnd)/1e9, st.Newer, float64(st.NewerEnd)/1e9))
+			}
 		}
 	}
 	if r.Error != "" {

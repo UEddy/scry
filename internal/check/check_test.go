@@ -108,3 +108,15 @@ func TestRegisterSetsAsideUnseenUnknownWrites(t *testing.T) {
 		t.Fatalf("a read of a value nobody wrote passed")
 	}
 }
+
+func TestStaleReadIsNamed(t *testing.T) {
+	h := []history.Op{
+		op(0, "put", "k", "a", "", "", false, history.OK, 1, 2),
+		op(1, "put", "k", "b", "", "", false, history.OK, 3, 4),
+		op(2, "get", "k", "", "", "a", true, history.OK, 5, 6),
+	}
+	r, _ := Register(h, time.Second, "")
+	if r.Ordered != "no" || len(r.Stale) != 1 || r.Stale[0].Newer != "b" {
+		t.Fatalf("got %+v", r)
+	}
+}

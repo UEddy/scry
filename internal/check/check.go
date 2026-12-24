@@ -99,10 +99,60 @@ var registerModel = porcupine.Model{
 
 // RegisterResult is the verdict on a register history.
 type RegisterResult struct {
-	Ops     int    `json:"ops"`
-	Unknown int    `json:"unknown"`
-	Ordered string `json:"ordered"` // yes, no, or timeout
-	Visual  string `json:"visual,omitempty"`
+	Ops     int         `json:"ops"`
+	Unknown int         `json:"unknown"`
+	Ordered string      `json:"ordered"` // yes, no, or timeout
+	Visual  string      `json:"visual,omitempty"`
+	Stale   []StaleRead `json:"stale,omitempty"` // reads that plainly saw an old value
+}
+
+// StaleRead is a read that returned a value although another value was
+// confirmed after it, and before the read began: no order explains it.
+type StaleRead struct {
+	Key      string `json:"key"`
+	Process  int    `json:"process"`
+	Got      string `json:"got"`
+	ReadAt   int64  `json:"read_at"`   // ns into the history, call
+	ReadEnd  int64  `json:"read_end"`  // and return
+	Newer    string `json:"newer"`     // the value confirmed in between
+	NewerEnd int64  `json:"newer_end"` // when its write returned
+	OldEnd   int64  `json:"old_end"`   // when the value read was written
+}
+
+// StaleReads finds reads that saw a value already replaced by a confirmed
+// write that began after it was written and ended before the read began.
+// Values are unique, so each finding is a violation on its own; the full
+// check may still find others this misses.
+func StaleReads(ops []history.Op) []StaleRead {
+	type w struct{ call, ret int64 }
+	writes := map[string]map[string]w{}
+	var byKey = map[string][]history.Op{}
+	for _, op := range ops {
+		if (op.Kind == "put" || op.Kind == "cas") && op.Outcome == history.OK {
+			if writes[op.Key] == nil {
+				writes[op.Key] = map[string]w{}
+			}
+			writes[op.Key][op.Value] = w{op.Call, op.Return}
+			byKey[op.Key] = append(byKey[op.Key], op)
+		}
+	}
+	var out []StaleRead
+	for _, r := range ops {
+		if r.Kind != "get" || r.Outcome != history.OK || !r.Found {
+			continue
+		}
+		old, ok := writes[r.Key][r.Read]
+		if !ok {
+			continue
+		}
+		for _, n := range byKey[r.Key] {
+			if n.Value != r.Read && n.Call > old.ret && n.Return < r.Call {
+				out = append(out, StaleRead{r.Key, r.Process, r.Read, r.Call, r.Return, n.Value, n.Return, old.ret})
+				break
+			}
+		}
+	}
+	return out
 }
 
 // Register checks that a register history fits one order. When it does not,
@@ -154,6 +204,10 @@ func Register(ops []history.Op, limit time.Duration, visual string) (RegisterRes
 		}
 	}
 	res.Ops = len(pops)
+	if st := StaleReads(ops); len(st) > 0 {
+		res.Ordered, res.Stale = "no", st
+		return res, nil
+	}
 	if len(pruned) < len(pops) {
 		start := time.Now()
 		if r, _ := porcupine.CheckOperationsVerbose(registerModel, pruned, limit/2); r == porcupine.Ok {

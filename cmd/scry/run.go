@@ -503,6 +503,21 @@ func run(o *options, version string) error {
 				r.Broken = true
 			}
 		}
+		odd := r.Broken
+		for _, v := range r.Verdicts {
+			odd = odd || (v.Register != nil && v.Register.Ordered != "yes")
+		}
+		if odd {
+			// Keep what each member logged, to read what it believed.
+			for _, n := range cluster.Members {
+				if b, err := plat.ReadFile(ctx, c.Machines[n].ID, "/store.log"); err == nil {
+					if len(b) > 4<<20 {
+						b = b[len(b)-4<<20:]
+					}
+					os.WriteFile(filepath.Join(dir, n+".store.log"), b, 0o644)
+				}
+			}
+		}
 		fmt.Printf("sweep copy %2d %-9s %s\n", k, plan.Kind, summary(r))
 		return r
 	}
