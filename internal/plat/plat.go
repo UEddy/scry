@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"regexp"
 	"sort"
 	"strings"
 	"time"
@@ -199,12 +200,28 @@ func MachineCreate(ctx context.Context, s Spec) (Machine, error) {
 		// JSON flag must come before the command's own arguments.
 		out, err := Run(ctx, append(append(args, "--json", "--"), s.Args...)...)
 		if err != nil {
+			m.ID = madeAnyway(err)
 			return m, err
 		}
 		return m, json.Unmarshal(out, &m)
 	}
 	err := JSON(ctx, &m, args...)
+	if err != nil {
+		m.ID = madeAnyway(err)
+	}
 	return m, err
+}
+
+var creating = regexp.MustCompile(`Creating machine (mch_[0-9a-f]+)`)
+
+// madeAnyway finds the machine a failed create made before it failed, as
+// when it was made but never came to run: it is there, stopped, and has to
+// be removed like any other.
+func madeAnyway(err error) string {
+	if m := creating.FindStringSubmatch(err.Error()); m != nil {
+		return m[1]
+	}
+	return ""
 }
 
 // Get returns a machine.

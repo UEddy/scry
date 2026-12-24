@@ -214,6 +214,9 @@ func Origin(ctx context.Context, cfg Config, l *Ledger) (*Cluster, error) {
 			Network: net, KnownAs: []string{name, "real-" + name}, Args: []string{"sh", "-c", waitStart},
 			On: workerFor(i, 0),
 		})
+		if m.ID != "" && err != nil {
+			l.add(&l.Machines, m.ID)
+		}
 		if err != nil {
 			errs[i] = err
 			return
@@ -381,6 +384,9 @@ func Copy(ctx context.Context, cut *Cut, prefix string, k int, l *Ledger) (*Clus
 			Name: name + "-" + n, Disk: disk, Point: p.ID, Network: net, KnownAs: []string{n, "real-" + n},
 			On: workerFor(i, 1),
 		})
+		if m.ID != "" && err != nil {
+			l.add(&l.Machines, m.ID)
+		}
 		if err != nil {
 			errs[i] = err
 			return
