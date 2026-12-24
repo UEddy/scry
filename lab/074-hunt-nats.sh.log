@@ -1,1 +1,14 @@
 --- nats 2.12.15 sync always, seed 1
+sweep copy  1 isolate   4 faults; lock: 1662 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  2 pause     4 faults; lock: 1770 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  5 crash     4 faults; lock: 978 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  3 hibernate 4 faults; lock: 2609 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  4 shrink    4 faults; lock: 4765 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  6 none      0 faults; lock: 5037 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  7 deafen    4 faults; lock: 3523 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  8 slow      4 faults; lock: 2593 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  9 clock     4 faults; lock: 3827 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy 11 kill      4 faults; lock: 4296 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy 10 diskfull  1 faults; lock: 4852 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+Cleanup: every machine, point, disk and network this run made is removed
+--- nats 2.12.15 sync always, seed 2
