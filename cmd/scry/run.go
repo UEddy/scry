@@ -175,7 +175,14 @@ func run(o *options, version string) error {
 	fmt.Fprintf(os.Stderr, "workers: %s\n", strings.Join(ws, ", "))
 	var kept []string
 	for _, k := range o.Faults {
-		if fault.NeedsTwo[k] && len(ws) < 2 {
+		if !fault.Known(k) {
+			return fmt.Errorf("unknown fault %q (kinds: %s, or two joined by +)", k, strings.Join(fault.Kinds, ", "))
+		}
+		two := false
+		for _, p := range fault.Pair(k) {
+			two = two || fault.NeedsTwo[p]
+		}
+		if two && len(ws) < 2 {
 			if !o.allFaults {
 				return fmt.Errorf("fault %q needs a second server; this platform has one worker", k)
 			}

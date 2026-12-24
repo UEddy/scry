@@ -8,6 +8,8 @@ import (
 	"context"
 	"fmt"
 	"math/rand"
+	"sort"
+	"strings"
 	"sync"
 	"time"
 
@@ -33,6 +35,30 @@ const (
 
 // Kinds lists every fault kind, in order.
 var Kinds = []string{None, Pause, Crash, Hibernate, Shrink, Isolate, Deafen, Slow, Clock, DiskFull, Kill, Blackout, Move}
+
+// Pair splits a kind such as "clock+deafen" into the two faults done
+// together; a single kind is returned alone.
+func Pair(kind string) []string {
+	k := strings.SplitN(kind, "+", 2)
+	if len(k) == 2 && k[0] != "" && k[1] != "" {
+		return k
+	}
+	return []string{kind}
+}
+
+// Known says whether kind is a fault kind, or a pair of two.
+func Known(kind string) bool {
+	for _, k := range Pair(kind) {
+		ok := false
+		for _, n := range Kinds {
+			ok = ok || (k == n && k != None)
+		}
+		if !ok && !(kind == None) {
+			return false
+		}
+	}
+	return true
+}
 
 // NeedsTwo lists the kinds that need more than one server.
 var NeedsTwo = map[string]bool{Move: true}
@@ -97,16 +123,30 @@ func Run(ctx context.Context, p Plan, members map[string]string, names []string)
 		all = append(all, members[n])
 	}
 	if p.Script != nil {
+		// Each step starts at its own time, so steps that overlapped when
+		// they were first done overlap again.
+		var mu sync.Mutex
+		var wg sync.WaitGroup
 		for _, st := range p.Script {
 			wait := time.Duration(st.AtMS)*time.Millisecond - time.Since(start)
 			select {
 			case <-ctx.Done():
+				wg.Wait()
 				return events
 			case <-time.After(wait):
 			}
-			events = append(events, do(ctx, st.Kind, st.Member, members[st.Member], time.Duration(st.ForMS)*time.Millisecond, start, all))
+			wg.Add(1)
+			go func(st Step) {
+				defer wg.Done()
+				ev := do(ctx, st.Kind, st.Member, members[st.Member], time.Duration(st.ForMS)*time.Millisecond, start, all)
+				mu.Lock()
+				events = append(events, ev)
+				mu.Unlock()
+			}(st)
 		}
+		wg.Wait()
 		<-ctx.Done()
+		sort.Slice(events, func(i, j int) bool { return events[i].AtMS < events[j].AtMS })
 		return events
 	}
 	if p.Kind == None {
@@ -114,14 +154,33 @@ func Run(ctx context.Context, p Plan, members map[string]string, names []string)
 		return events
 	}
 	rng := rand.New(rand.NewSource(p.Seed))
+	kinds := Pair(p.Kind)
 	for {
 		select {
 		case <-ctx.Done():
 			return events
 		case <-time.After(p.Every):
 		}
-		name := names[rng.Intn(len(names))]
-		events = append(events, do(ctx, p.Kind, name, members[name], p.For, start, all))
+		if len(kinds) == 1 {
+			name := names[rng.Intn(len(names))]
+			events = append(events, do(ctx, p.Kind, name, members[name], p.For, start, all))
+			continue
+		}
+		// A pair: both faults at once, on two different members, so that
+		// neither undoes the other.
+		order := rng.Perm(len(names))
+		evs := make([]Event, 2)
+		var wg sync.WaitGroup
+		for i := range kinds {
+			wg.Add(1)
+			go func(i int) {
+				defer wg.Done()
+				name := names[order[i%len(order)]]
+				evs[i] = do(ctx, kinds[i], name, members[name], p.For, start, all)
+			}(i)
+		}
+		wg.Wait()
+		events = append(events, evs...)
 	}
 }
 
