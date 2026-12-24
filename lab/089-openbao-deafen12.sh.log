@@ -14,3 +14,14 @@ sweep copy 10 deafen    4 faults; lock: 2936 confirmed adds, 0 lost (0.0%), 0 ov
 sweep copy 12 deafen    4 faults; lock: 1977 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2170 ops, one order: yes
 Cleanup: every machine, point, disk and network this run made is removed
 --- the same, one-way partitions held 20 s instead of 8
+sweep copy  1 deafen    3 faults; lock: 3338 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3752 ops, one order: yes
+sweep copy  3 deafen    3 faults; lock: 1547 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1941 ops, one order: yes
+sweep copy  2 deafen    3 faults; lock: 2170 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2591 ops, one order: yes
+sweep copy  4 deafen    3 faults; lock: 2860 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3177 ops, one order: yes
+sweep copy  5 deafen    3 faults; lock: 2441 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2906 ops, one order: yes
+sweep copy  6 deafen    3 faults; lock: 2496 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2929 ops, one order: yes
+sweep copy  8 deafen    3 faults; lock: 2813 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3170 ops, one order: yes
+sweep copy  7 deafen    3 faults; lock: 2089 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2407 ops, one order: yes
+Cleanup: every machine, point, disk and network this run made is removed
+
+[exit 0 after 593s]
