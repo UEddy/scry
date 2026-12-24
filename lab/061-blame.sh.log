@@ -1,0 +1,20 @@
+blame of copy 1: 0 of 4 broken (0 to 49%)  no fault
+blame of copy 1: 2 of 4 broken (15 to 85%)  all its faults: pause n2 at 10.0s for 8.0s, pause n1 at 28.1s for 8.0s, pause n3 at 46.1s for 8.0s, pause n2 at 64.3s for 8.0s
+blame of copy 1: 2 of 4 broken (15 to 85%)  pause n2 at 10.0s for 8.0s, pause n1 at 28.1s for 8.0s
+blame of copy 1: 0 of 4 broken (0 to 49%)  pause n2 at 10.0s for 8.0s
+blame of copy 1: 1 of 4 broken (5 to 70%)  pause n1 at 28.1s for 8.0s
+blame of copy 1: other member: 0 of 4 broken (0 to 49%)  pause n2 at 28.1s for 8.0s
+blame of copy 1: other member: 0 of 4 broken (0 to 49%)  pause n3 at 28.1s for 8.0s
+blame of copy 1: moved: 2 of 4 broken (15 to 85%)  pause n1 at 24.1s for 8.0s
+blame of copy 1: moved: 3 of 4 broken (30 to 95%)  pause n1 at 26.1s for 8.0s
+blame of copy 1: moved: 3 of 4 broken (30 to 95%)  pause n1 at 27.1s for 8.0s
+blame of copy 1: moved: 1 of 4 broken (5 to 70%)  pause n1 at 29.1s for 8.0s
+blame of copy 1: moved: 3 of 4 broken (30 to 95%)  pause n1 at 30.1s for 8.0s
+blame of copy 1: moved: 3 of 4 broken (30 to 95%)  pause n1 at 32.1s for 8.0s
+blame of copy 1: shorter: 2 of 4 broken (15 to 85%)  pause n1 at 28.1s for 4.0s
+blame of copy 1: shorter: 0 of 4 broken (0 to 49%)  pause n1 at 28.1s for 2.0s
+blame of copy 1: shorter: 0 of 4 broken (0 to 49%)  pause n1 at 28.1s for 1.0s
+blame of copy 1: guilty: pause n1 at 28.1s for 8.0s
+Cleanup: every machine, point, disk and network this run made is removed
+
+[exit 0 after 1302s]
