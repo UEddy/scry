@@ -166,3 +166,25 @@ func HashAt(ctx context.Context, endpoints []string, rev int64, timeout time.Dur
 	}
 	return out
 }
+
+// Ready waits until the cluster answers a linearizable read (one that goes
+// through the leader's quorum) and returns how long that took: the cluster
+// is then serving, at its state. Agreement of every member's data is a
+// separate, slower check.
+func Ready(ctx context.Context, endpoints []string, within time.Duration) (time.Duration, bool) {
+	start := time.Now()
+	cs := dial(endpoints, time.Second)
+	defer closeAll(cs)
+	for time.Since(start) < within && ctx.Err() == nil {
+		for _, c := range cs {
+			rctx, cancel := context.WithTimeout(ctx, 500*time.Millisecond)
+			_, err := c.Get(rctx, "scry/ready")
+			cancel()
+			if err == nil {
+				return time.Since(start), true
+			}
+		}
+		time.Sleep(20 * time.Millisecond)
+	}
+	return time.Since(start), false
+}

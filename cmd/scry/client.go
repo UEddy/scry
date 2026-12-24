@@ -107,10 +107,14 @@ func probeCmd(args []string) error {
 	if *hashAt > 0 {
 		return json.NewEncoder(os.Stdout).Encode(probe.HashAt(context.Background(), strings.Split(*endpoints, ","), *hashAt, 20*time.Second))
 	}
-	c, took, ok := probe.Wait(context.Background(), strings.Split(*endpoints, ","), *within)
+	eps := strings.Split(*endpoints, ",")
+	start := time.Now()
+	ready, _ := probe.Ready(context.Background(), eps, *within)
+	c, _, ok := probe.Wait(context.Background(), eps, *within-ready)
 	return json.NewEncoder(os.Stdout).Encode(struct {
 		Healthy bool          `json:"healthy"`
 		TookMS  int64         `json:"took_ms"`
+		ReadyMS int64         `json:"ready_ms"`
 		Cluster probe.Cluster `json:"cluster"`
-	}{ok, took.Milliseconds(), c})
+	}{ok, time.Since(start).Milliseconds(), ready.Milliseconds(), c})
 }

@@ -12,14 +12,70 @@ import (
 // RelayState is what a machine's relay reports: whether it holds, and the
 // bytes each connection between machines has carried each way.
 type RelayState struct {
-	Held  bool `json:"held"`
-	AtCut bool `json:"at_cut"`
-	Conns []struct {
-		Key  string `json:"key"`
-		Dir  string `json:"dir"`
-		Sent int64  `json:"sent"`
-		Recv int64  `json:"recv"`
-	} `json:"conns"`
+	Held    bool        `json:"held"`
+	AtCut   bool        `json:"at_cut"`
+	Conns   []RelayConn `json:"conns"`
+	Live    []RelayConn `json:"live"`
+	Resumed int64       `json:"resumed"`
+	Resent  int64       `json:"resent"`
+	Lost    int64       `json:"lost"`
+}
+
+// RelayConn is one relayed connection's counts.
+type RelayConn struct {
+	Key  string `json:"key"`
+	Dir  string `json:"dir"`
+	Sent int64  `json:"sent"`
+	Recv int64  `json:"recv"`
+}
+
+// CarryOn is how a copy's connections between machines fared after the
+// cut: those open at the cut that are still the same connections, those
+// that ended, those that are new, and the bytes sent again from what the
+// relays kept (the bytes that were in flight at the cut).
+type CarryOn struct {
+	AtCut   int   `json:"at_cut"`
+	Kept    int   `json:"kept"`
+	Ended   int   `json:"ended"`
+	New     int   `json:"new"`
+	Resumed int64 `json:"resumed"`
+	Resent  int64 `json:"resent"`
+	Lost    int64 `json:"lost"`
+}
+
+// CarryOnOf compares the connections at the cut with those now.
+func CarryOnOf(states map[string]RelayState) CarryOn {
+	var co CarryOn
+	at, now := map[string]bool{}, map[string]bool{}
+	for _, st := range states {
+		for _, c := range st.Conns {
+			if c.Dir == "out" && !strings.HasPrefix(c.Key, "127.") {
+				at[c.Key] = true
+			}
+		}
+		for _, c := range st.Live {
+			if c.Dir == "out" && !strings.HasPrefix(c.Key, "127.") {
+				now[c.Key] = true
+			}
+		}
+		co.Resumed += st.Resumed
+		co.Resent += st.Resent
+		co.Lost += st.Lost
+	}
+	co.AtCut = len(at)
+	for k := range at {
+		if now[k] {
+			co.Kept++
+		} else {
+			co.Ended++
+		}
+	}
+	for k := range now {
+		if !at[k] {
+			co.New++
+		}
+	}
+	return co
 }
 
 // Relays sends one command (hold, release or count) to the relay of every

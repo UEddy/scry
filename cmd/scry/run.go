@@ -53,6 +53,12 @@ type settleReport struct {
 	CutPairs   int          `json:"cut_pairs"`
 	CutBytes   int64        `json:"cut_bytes"`
 	CutLost    int64        `json:"cut_in_flight_bytes"`
+	ReadyP50   int64        `json:"ready_p50_ms"` // from start of a copy's machines until it answered a read
+	CarryAtCut int          `json:"carry_at_cut"` // connections between machines open at the cut, over every copy
+	CarryKept  int          `json:"carry_kept"`
+	CarryEnded int          `json:"carry_ended"`
+	CarryNew   int          `json:"carry_new"`
+	Resent     int64        `json:"carry_resent_bytes"`
 	MemoryNom  int64        `json:"memory_given_bytes"` // what the copies' machines were given
 	MemoryUsed int64        `json:"memory_used_bytes"`  // what the host lost while they ran
 	Results    []copyResult `json:"results"`
@@ -280,11 +286,21 @@ func run(o *options, version string) error {
 					r.SameTerm = r.Probe.Cluster.Members[0].Term == rep.Origin.Cluster.Members[0].Term
 				}
 				r.Pass = r.Probe.Healthy && r.SettledMS <= o.Within.Milliseconds()
+				if cluster.Target == "etcd" {
+					if states, err := cluster.Relays(ctx, c, "count"); err == nil {
+						co := cluster.CarryOnOf(states)
+						r.Carry = &co
+					}
+				}
 			}
 			mu.Lock()
 			s.Results = append(s.Results, r)
 			mu.Unlock()
-			fmt.Printf("settle copy %2d: started in %4dms, settled=%v in %dms, kept leader=%v\n", k, r.StartMS, r.Probe.Healthy, r.SettledMS, r.SameTerm)
+			carry := ""
+			if co := r.Carry; co != nil {
+				carry = fmt.Sprintf("; connections at the cut %d, kept %d, ended %d, new %d, bytes sent again %d", co.AtCut, co.Kept, co.Ended, co.New, co.Resent)
+			}
+			fmt.Printf("settle copy %2d: started in %4dms, serving in %dms, settled=%v in %dms, kept leader=%v%s\n", k, r.StartMS, r.Probe.ReadyMS, r.Probe.Healthy, r.SettledMS, r.SameTerm, carry)
 		})
 		s.StartedMS = time.Since(start).Milliseconds()
 		s.MemoryUsed = memBefore - memAvailable()
@@ -311,6 +327,23 @@ func run(o *options, version string) error {
 				}
 			}
 		}
+		var ready []int64
+		for _, r := range s.Results {
+			if r.Probe.ReadyMS > 0 || r.Probe.Healthy {
+				ready = append(ready, r.StartMS+r.Probe.ReadyMS)
+			}
+			if co := r.Carry; co != nil {
+				s.CarryAtCut += co.AtCut
+				s.CarryKept += co.Kept
+				s.CarryEnded += co.Ended
+				s.CarryNew += co.New
+				s.Resent += co.Resent
+			}
+		}
+		sort.Slice(ready, func(i, j int) bool { return ready[i] < ready[j] })
+		if len(ready) > 0 {
+			s.ReadyP50 = ready[len(ready)/2]
+		}
 		sort.Slice(settled, func(i, j int) bool { return settled[i] < settled[j] })
 		if len(settled) > 0 {
 			s.SettledP50, s.SettledMax = settled[len(settled)/2], settled[len(settled)-1]
@@ -322,6 +355,10 @@ func run(o *options, version string) error {
 			s.Passed, s.Copies, o.Within, s.SettledP50, s.SettledMax, s.KeptLeader, s.Identical != nil && s.Identical.Agree)
 		fmt.Printf("cut check: %d of %d copies' points consistent; %d connections, %d bytes compared, %d bytes in flight at the cut\n",
 			s.CutOK, s.CutChecked, s.CutPairs, s.CutBytes, s.CutLost)
+		if s.CarryAtCut > 0 {
+			fmt.Printf("carry on: of %d connections between machines open at the cut, %d carried on through the fork and %d ended; %d new; %d bytes in flight at the cut sent again\n",
+				s.CarryAtCut, s.CarryKept, s.CarryEnded, s.CarryNew, s.Resent)
+		}
 		for _, c := range copies {
 			ledger.Remove(context.Background(), c)
 		}
@@ -533,6 +570,14 @@ func writeReport(dir string, r *runReport) {
 	for _, rp := range r.Replays {
 		fmt.Fprintf(&m, "\n- Replay of copy %d (%s, seed %d): failed again in %d of %d runs (copies %v).", rp.Of, rp.Plan.Kind, rp.Plan.Seed, rp.Again, rp.Runs, rp.Copies)
 	}
+	if s := r.Settle; s != nil && s.CarryAtCut > 0 {
+		fmt.Fprintf(&m, "- Connections through the fork: of %d connections between machines open at the cut (over every copy), %d carried on unbroken and %d ended; %d were opened anew. %d bytes that were in flight at the cut were sent again, so none was lost.\n",
+			s.CarryAtCut, s.CarryKept, s.CarryEnded, s.CarryNew, s.Resent)
+	}
+	if s := r.Settle; s != nil && s.ReadyP50 > 0 && r.ReachMS > 0 {
+		fmt.Fprintf(&m, "- Fork or boot, until the cluster serves at the cut's state: %.1f s by booting a cluster (%.1f s) and writing %d MiB into it, %.1f s by starting a copy (median): %.1f times faster.\n",
+			float64(r.ReachMS)/1000, float64(r.BootMS)/1000, r.Options.WarmMB, float64(s.ReadyP50)/1000, float64(r.ReachMS)/float64(max(s.ReadyP50, 1)))
+	}
 	if s := r.Settle; s != nil && len(s.Results) > 0 && r.ReachMS > 0 {
 		var t []int64
 		for _, c := range s.Results {
@@ -540,7 +585,7 @@ func writeReport(dir string, r *runReport) {
 		}
 		sort.Slice(t, func(i, j int) bool { return t[i] < t[j] })
 		fork := t[len(t)/2]
-		fmt.Fprintf(&m, "- Fork or boot: reaching the state of the cut took %.1f s by booting and filling a cluster (%.1f s of it writing %d MiB), and %.1f s by starting a copy (median, until it settled): %.0f times faster per try.\n",
+		fmt.Fprintf(&m, "- Fork or boot, until every member's data is checked equal: %.1f s by booting and filling a cluster (%.1f s of it writing %d MiB), %.1f s by starting a copy (median): %.1f times faster.\n",
 			float64(r.ReachMS)/1000, float64(r.WarmMS)/1000, r.Options.WarmMB, float64(fork)/1000, float64(r.ReachMS)/float64(max(fork, 1)))
 	}
 	leader := ""

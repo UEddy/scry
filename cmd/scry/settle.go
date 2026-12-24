@@ -13,6 +13,7 @@ import (
 type probeAnswer struct {
 	Healthy bool          `json:"healthy"`
 	TookMS  int64         `json:"took_ms"`
+	ReadyMS int64         `json:"ready_ms"` // until it answered a linearizable read
 	Cluster probe.Cluster `json:"cluster"`
 	Error   string        `json:"error,omitempty"`
 }
@@ -26,6 +27,7 @@ type copyResult struct {
 	Pass      bool             `json:"pass"`
 	SameTerm  bool             `json:"same_term"` // the leader from before the cut kept leading: no election was needed
 	Cut       cluster.CutCheck `json:"cut_check"`
+	Carry     *cluster.CarryOn `json:"carry_on,omitempty"`
 }
 
 type gateReport struct {

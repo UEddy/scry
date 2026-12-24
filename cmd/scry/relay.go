@@ -19,13 +19,12 @@ import (
 
 // relayCmd runs on every machine of the cluster. The store reaches its
 // peers by name, and on each machine those names point at local addresses
-// where this relay listens; the relay passes the bytes on to the real
-// machine. When the machine becomes a copy, its own address changes; the
-// relay sees that within a few milliseconds and closes every connection it
-// carries, so the store dials again at once and reaches the copy's machines
-// instead of waiting for its timeouts on connections to the original's
-// addresses, which do not exist on the copy's network. The relay only
-// forwards bytes: it does not read, change or reorder them.
+// where this relay listens; the relay carries the bytes to the relay of the
+// real machine. It counts every byte at both ends, which is what checks the
+// cut, and it can hold all traffic still while the cut is taken. When the
+// machine becomes a copy, its own address changes; the relay sees that at
+// once, and every connection carries on, unbroken, to the copy's machines
+// (see link.go). The relay does not read, change or reorder the bytes.
 func relayCmd(args []string) error {
 	fs := flag.NewFlagSet("relay", flag.ExitOnError)
 	routes := fs.String("routes", "", "LOCAL=NAME pairs, comma separated, such as 127.0.2.1=real-n1")
@@ -36,7 +35,7 @@ func relayCmd(args []string) error {
 	fs.Parse(args)
 	log.SetFlags(log.Ltime | log.Lmicroseconds)
 
-	r := &relay{conns: map[net.Conn]struct{}{}, stats: map[*connStat]struct{}{}}
+	r := &relay{stats: map[*connStat]struct{}{}, links: map[string]*link{}}
 	go r.control()
 	if *inbound != "" {
 		for _, pair := range strings.Split(*inbound, ",") {
@@ -88,9 +87,9 @@ func relayCmd(args []string) error {
 	for range wake {
 		now := addrs(*iface)
 		if now != last && now != "" {
-			n := r.closeAll()
+			n := r.carryOn()
 			// A copy wakes up holding, as its point was taken. Its counts are
-			// kept (closeAll saved them), so let traffic go at once: the
+			// kept (carryOn saved them), so let traffic go at once: the
 			// copy's machines should find each other without waiting for us.
 			r.hmu.Lock()
 			if r.held {
@@ -98,7 +97,7 @@ func relayCmd(args []string) error {
 				r.gate.Unlock()
 			}
 			r.hmu.Unlock()
-			log.Printf("%s changed from %s to %s: closed %d connections", *iface, last, now, n)
+			log.Printf("%s changed from %s to %s: carrying %d connections on", *iface, last, now, n)
 			os.WriteFile("/relay.generation", []byte(now+"\n"), 0o644)
 			last = now
 		}
@@ -108,8 +107,13 @@ func relayCmd(args []string) error {
 
 type relay struct {
 	mu    sync.Mutex
-	conns map[net.Conn]struct{}
 	stats map[*connStat]struct{}
+	links map[string]*link // by key, for wires that come to carry a stream on
+
+	// How the links fared when wires were lost: carried on, bytes sent
+	// again from what was kept, and links that could not carry on.
+	resumed, resent, lost atomic.Int64
+	wiresOnLoopback       bool // tests: wires on loopback count as between machines
 
 	// gate is write-locked while the relay holds: no byte is passed on, so
 	// the counts below are exactly what each machine has sent and received
@@ -129,7 +133,7 @@ type relay struct {
 type connStat struct {
 	key, dir   string // dir: out (this side dialed) or in (it was dialed)
 	sent, recv atomic.Int64
-	a, b       net.Conn
+	l          *link
 }
 
 // Network faults the relay can put on its machine.
@@ -149,8 +153,9 @@ func (r *relay) cut(mode int) int {
 			continue
 		}
 		if mode == faultIsolate || (mode == faultDeafen && s.dir == "in") {
-			s.a.Close()
-			s.b.Close()
+			if s.l != nil {
+				go s.l.finish()
+			}
 			n++
 		}
 	}
@@ -184,6 +189,12 @@ type relayState struct {
 	Held  bool       `json:"held"`
 	AtCut bool       `json:"at_cut"`
 	Conns []statView `json:"conns"`
+	// Since the relay started: links carried on over a new wire, bytes sent
+	// again from what was kept, and links that could not carry on.
+	Live    []statView `json:"live"` // the connections now, also after the cut
+	Resumed int64      `json:"resumed"`
+	Resent  int64      `json:"resent"`
+	Lost    int64      `json:"lost"`
 }
 
 func (r *relay) views() []statView {
@@ -255,13 +266,14 @@ func (r *relay) control() {
 				r.hmu.Unlock()
 			}
 			r.hmu.Lock()
-			st := relayState{Held: r.held}
+			st := relayState{Held: r.held, Resumed: r.resumed.Load(), Resent: r.resent.Load(), Lost: r.lost.Load()}
 			if r.atCut != nil {
 				st.AtCut, st.Conns = true, r.atCut
 			}
 			r.hmu.Unlock()
+			st.Live = r.views()
 			if !st.AtCut {
-				st.Conns = r.views()
+				st.Conns = st.Live
 			}
 			json.NewEncoder(c).Encode(st)
 		}()
@@ -290,134 +302,136 @@ func relayctlCmd(args []string) error {
 	return nil
 }
 
-func (r *relay) track(c net.Conn) {
+func (r *relay) addLink(l *link) {
 	r.mu.Lock()
-	r.conns[c] = struct{}{}
+	r.stats[l.st] = struct{}{}
+	r.links[l.st.key] = l
 	r.mu.Unlock()
 }
 
-func (r *relay) forget(c net.Conn) {
+// dropLink forgets a link that ended. While holding, it keeps its counts,
+// so the counts stay those of the instant the relay began to hold.
+func (r *relay) dropLink(l *link) {
+	r.hmu.Lock()
+	defer r.hmu.Unlock()
 	r.mu.Lock()
-	delete(r.conns, c)
-	r.mu.Unlock()
-	c.Close()
+	defer r.mu.Unlock()
+	if r.links[l.st.key] == l {
+		delete(r.links, l.st.key)
+	}
+	if r.held {
+		r.dead = append(r.dead, l.st)
+	} else {
+		delete(r.stats, l.st)
+	}
 }
 
-func (r *relay) closeAll() int {
-	// Keep the counts of the moment the machine became a copy: they are the
-	// point's counts (exactly, when the relay was holding in the point).
+// carryOn is called when the machine has become a copy: the counts of that
+// moment are kept, and every wire, now to an address the copy does not
+// have, is dropped for a new one. The programs' connections stay.
+func (r *relay) carryOn() int {
 	r.hmu.Lock()
 	if r.atCut == nil {
 		r.atCut = r.views()
 	}
 	r.hmu.Unlock()
 	r.mu.Lock()
-	defer r.mu.Unlock()
-	n := len(r.conns)
-	for c := range r.conns {
-		c.Close()
-		delete(r.conns, c)
+	ls := make([]*link, 0, len(r.links))
+	for _, l := range r.links {
+		if r.wiresOnLoopback || !loopbackKey(l.st.key) {
+			ls = append(ls, l)
+		}
 	}
-	return n
+	r.mu.Unlock()
+	for _, l := range ls {
+		l.dropWire()
+	}
+	return len(ls)
 }
 
+// serve is the dialing side: this machine's program connects to a local
+// address that stands for another machine.
 func (r *relay) serve(ln net.Listener, target string) {
 	for {
-		in, err := ln.Accept()
+		app, err := ln.Accept()
 		if err != nil {
 			time.Sleep(10 * time.Millisecond)
 			continue
 		}
 		go func() {
 			if r.fault.Load() == faultIsolate {
-				in.Close()
+				app.Close()
 				return
 			}
-			out, err := net.DialTimeout("tcp", target, 2*time.Second)
+			wire, err := net.DialTimeout("tcp", target, 2*time.Second)
 			if err != nil {
-				in.Close()
+				app.Close()
 				return
 			}
-			r.join(in, out, &connStat{key: out.LocalAddr().String() + ">" + out.RemoteAddr().String(), dir: "out"}, false)
+			key := wire.LocalAddr().String() + ">" + wire.RemoteAddr().String()
+			rd, rep, err := greet(wire, hello{Key: key})
+			if err != nil || rep.Known {
+				wire.Close()
+				app.Close()
+				return
+			}
+			l := newLink(r, &connStat{key: key, dir: "out"}, app, true, target)
+			l.start(wire, rd)
 		}()
 	}
 }
 
-// serveIn is the listening side: bytes from other machines to a member.
+// serveIn is the listening side: another machine's relay dials in, for a
+// new stream or to carry an old one on.
 func (r *relay) serveIn(ln net.Listener, target string) {
 	for {
-		in, err := ln.Accept()
+		wire, err := ln.Accept()
 		if err != nil {
 			time.Sleep(10 * time.Millisecond)
 			continue
 		}
 		go func() {
-			if r.refuses("in", in.RemoteAddr()) {
-				in.Close()
+			if r.refuses("in", wire.RemoteAddr()) {
+				wire.Close()
 				return
 			}
-			out, err := net.DialTimeout("tcp", target, 2*time.Second)
+			rd, h, err := answer(wire)
 			if err != nil {
-				in.Close()
+				wire.Close()
 				return
 			}
-			r.join(in, out, &connStat{key: in.RemoteAddr().String() + ">" + in.LocalAddr().String(), dir: "in"}, true)
+			r.mu.Lock()
+			old := r.links[h.Key]
+			r.mu.Unlock()
+			if old != nil && h.Again {
+				recv, ok := old.detach()
+				if !ok || reply(wire, helloReply{Known: true, Recv: recv}) != nil {
+					wire.Close()
+					return
+				}
+				old.attach(wire, rd, h.Recv)
+				return
+			}
+			if h.Again {
+				// A stream this end does not know (it began again): say so,
+				// and the other end closes its program's connection.
+				reply(wire, helloReply{Known: false})
+				wire.Close()
+				return
+			}
+			app, err := net.DialTimeout("tcp", target, 2*time.Second)
+			if err != nil {
+				wire.Close()
+				return
+			}
+			if reply(wire, helloReply{Known: false}) != nil {
+				wire.Close()
+				app.Close()
+				return
+			}
+			l := newLink(r, &connStat{key: h.Key, dir: "in"}, app, false, "")
+			l.start(wire, rd)
 		}()
-	}
-}
-
-// join passes bytes both ways between app (the side of this machine's
-// program) and wire, counting each byte as it is written. inbound says
-// which of the two came from another machine.
-func (r *relay) join(a, b net.Conn, st *connStat, inbound bool) {
-	app, wire := a, b
-	if inbound {
-		app, wire = b, a
-	}
-	r.track(a)
-	r.track(b)
-	st.a, st.b = a, b
-	r.mu.Lock()
-	r.stats[st] = struct{}{}
-	r.mu.Unlock()
-	done := make(chan struct{}, 2)
-	go func() { r.pipe(wire, app, &st.sent); done <- struct{}{} }()
-	go func() { r.pipe(app, wire, &st.recv); done <- struct{}{} }()
-	<-done
-	r.forget(a)
-	r.forget(b)
-	// While holding, a connection that ends keeps its counts, so the
-	// counts stay those of the instant the relay began to hold.
-	r.hmu.Lock()
-	if r.held {
-		r.dead = append(r.dead, st)
-	} else {
-		r.mu.Lock()
-		delete(r.stats, st)
-		r.mu.Unlock()
-	}
-	r.hmu.Unlock()
-}
-
-func (r *relay) pipe(dst, src net.Conn, n *atomic.Int64) {
-	buf := make([]byte, 32<<10)
-	for {
-		k, err := src.Read(buf)
-		if k > 0 {
-			if d := r.delay.Load(); d > 0 {
-				time.Sleep(time.Duration(d))
-			}
-			r.gate.RLock()
-			w, werr := dst.Write(buf[:k])
-			n.Add(int64(w))
-			r.gate.RUnlock()
-			if werr != nil {
-				return
-			}
-		}
-		if err != nil {
-			return
-		}
 	}
 }
 
