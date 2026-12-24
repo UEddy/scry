@@ -30,4 +30,20 @@ OK   race-capture: round 0, capture with hibernate at +0ms (capture err=plat poi
 OK   race-capture: round 1, capture with hibernate at +150ms (capture err=nil, hibernate err=nil, phase hibernated): the machine -> bad=0
 OK   race-capture: round 1, capture with hibernate at +150ms (capture err=nil, hibernate err=nil, phase hibernated): its fork -> bad=0
 OK   race-capture: round 2, capture with hibernate at +300ms (capture err=nil, hibernate err=nil, phase hibernated): the machine -> bad=0
-OK   race-capture: round 2, c
+OK   race-capture: round 2, capture with hibernate at +300ms (capture err=nil, hibernate err=nil, phase hibernated): its fork -> bad=0
+OK   race-capture: round 0, capture with pause at +0ms (capture err=nil, pause err=nil, phase paused): the machine -> bad=0
+OK   race-capture: round 0, capture with pause at +0ms (capture err=nil, pause err=nil, phase paused): its fork -> bad=0
+OK   race-capture: round 1, capture with pause at +150ms (capture err=nil, pause err=nil, phase paused): the machine -> bad=0
+OK   race-capture: round 1, capture with pause at +150ms (capture err=nil, pause err=nil, phase paused): its fork -> bad=0
+OK   race-capture: round 2, capture with pause at +300ms (capture err=nil, pause err=nil, phase paused): the machine -> bad=0
+OK   race-capture: round 2, capture with pause at +300ms (capture err=nil, pause err=nil, phase paused): its fork -> bad=0
+FIND race-capture: round 0, capture with stop at +0ms (capture err=nil, stop err=nil, phase stopped): the machine -> bad=1
+OK   race-capture: round 0, capture with stop at +0ms (capture err=nil, stop err=nil, phase stopped): its fork -> bad=0
+FIND race-capture: round 1, capture with stop at +150ms (capture err=nil, stop err=nil, phase stopped): the machine -> bad=1
+OK   race-capture: round 1, capture with stop at +150ms (capture err=nil, stop err=nil, phase stopped): its fork -> bad=0
+FIND race-capture: round 2, capture with stop at +300ms (capture err=nil, stop err=nil, phase stopped): the machine -> bad=1
+OK   race-capture: round 2, capture with stop at +300ms (capture err=nil, stop err=nil, phase stopped): its fork -> bad=0
+No machines.
+
+
+[exit 0 after 197s]
