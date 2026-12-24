@@ -1,1 +1,71 @@
 --- rqlite 10.10.2, linearizable reads, seed 1
+host: 4 CPUs; settle 0 copies (4 at once), sweep 11 copies
+workers: worker-0
+--- c /relay.log:
+15:31:46.903387 relay up; eth0 has 10.64.0.5
+
+--- n1 /store.log:
+ster at [n1:2381 n2:2382 n3:2383], after 1 attempt(s)
+[cluster-bootstrap] 2026/12/24 15:32:44 failed to notify all targets: [n1:2381 n2:2382 n3:2383] (failed to notify node at n1:2381: read protobuf length: EOF, will retry)
+[cluster-join] 2026/12/24 15:32:45 failed to join via node at n1:2381: read protobuf length: EOF (did you forget to set -join-as?)
+[cluster-join] 2026/12/24 15:32:45 failed to join via node at n2:2382: no leader (did you forget to set -join-as?)
+[cluster-join] 2026/12/24 15:32:45 failed to join via node at n3:2383: no leader (did you forget to set -join-as?)
+[cluster-join] 2026/12/24 15:32:45 failed to join cluster at [n1:2381 n2:2382 n3:2383], after 1 attempt(s)
+[cluster-bootstrap] 2026/12/24 15:32:45 failed to notify all targets: [n1:2381 n2:2382 n3:2383] (failed to notify node at n1:2381: read protobuf length: EOF, will retry)
+[cluster-join] 2026/12/24 15:32:46 failed to join via node at n1:2381: read protobuf length: EOF (did you forget to set -join-as?)
+[cluster-join] 2026/12/24 15:32:46 failed to join via node at n2:2382: no leader (did you forget to set -join-as?)
+[cluster-join] 2026/12/24 15:32:46 failed to join via node at n3:2383: no leader (did you forget to set -join-as?)
+[cluster-join] 2026/12/24 15:32:46 failed to join cluster at [n1:2381 n2:2382 n3:2383], after 1 attempt(s)
+[cluster-bootstrap] 2026/12/24 15:32:46 failed to notify all targets: [n1:2381 n2:2382 n3:2383] (failed to notify node at n1:2381: read protobuf length: EOF, will retry)
+
+--- n1 /relay.log:
+15:31:47.782930 relay up; eth0 has 10.64.0.3
+
+--- n2 /store.log:
+ster at [n1:2381 n2:2382 n3:2383], after 1 attempt(s)
+[cluster-bootstrap] 2026/12/24 15:32:43 failed to notify all targets: [n1:2381 n2:2382 n3:2383] (failed to notify node at n2:2382: read protobuf length: EOF, will retry)
+[cluster-join] 2026/12/24 15:32:45 failed to join via node at n1:2381: no leader (did you forget to set -join-as?)
+[cluster-join] 2026/12/24 15:32:45 failed to join via node at n2:2382: read protobuf length: EOF (did you forget to set -join-as?)
+[cluster-join] 2026/12/24 15:32:45 failed to join via node at n3:2383: no leader (did you forget to set -join-as?)
+[cluster-join] 2026/12/24 15:32:45 failed to join cluster at [n1:2381 n2:2382 n3:2383], after 1 attempt(s)
+[cluster-bootstrap] 2026/12/24 15:32:45 failed to notify all targets: [n1:2381 n2:2382 n3:2383] (failed to notify node at n2:2382: read protobuf length: EOF, will retry)
+[cluster-join] 2026/12/24 15:32:47 failed to join via node at n1:2381: no leader (did you forget to set -join-as?)
+[cluster-join] 2026/12/24 15:32:47 failed to join via node at n2:2382: read protobuf length: EOF (did you forget to set -join-as?)
+[cluster-join] 2026/12/24 15:32:47 failed to join via node at n3:2383: no leader (did you forget to set -join-as?)
+[cluster-join] 2026/12/24 15:32:47 failed to join cluster at [n1:2381 n2:2382 n3:2383], after 1 attempt(s)
+[cluster-bootstrap] 2026/12/24 15:32:47 failed to notify all targets: [n1:2381 n2:2382 n3:2383] (failed to notify node at n2:2382: read protobuf length: EOF, will retry)
+
+--- n2 /relay.log:
+15:31:47.748819 relay up; eth0 has 10.64.0.4
+
+--- n3 /store.log:
+ster at [n1:2381 n2:2382 n3:2383], after 1 attempt(s)
+[cluster-bootstrap] 2026/12/24 15:32:43 failed to notify all targets: [n1:2381 n2:2382 n3:2383] (failed to notify node at n3:2383: read protobuf length: EOF, will retry)
+[cluster-join] 2026/12/24 15:32:44 failed to join via node at n1:2381: no leader (did you forget to set -join-as?)
+[cluster-join] 2026/12/24 15:32:44 failed to join via node at n2:2382: no leader (did you forget to set -join-as?)
+[cluster-join] 2026/12/24 15:32:44 failed to join via node at n3:2383: read protobuf length: EOF (did you forget to set -join-as?)
+[cluster-join] 2026/12/24 15:32:44 failed to join cluster at [n1:2381 n2:2382 n3:2383], after 1 attempt(s)
+[cluster-bootstrap] 2026/12/24 15:32:44 failed to notify all targets: [n1:2381 n2:2382 n3:2383] (failed to notify node at n3:2383: read protobuf length: EOF, will retry)
+[cluster-join] 2026/12/24 15:32:46 failed to join via node at n1:2381: no leader (did you forget to set -join-as?)
+[cluster-join] 2026/12/24 15:32:46 failed to join via node at n2:2382: no leader (did you forget to set -join-as?)
+[cluster-join] 2026/12/24 15:32:46 failed to join via node at n3:2383: read protobuf length: EOF (did you forget to set -join-as?)
+[cluster-join] 2026/12/24 15:32:46 failed to join cluster at [n1:2381 n2:2382 n3:2383], after 1 attempt(s)
+[cluster-bootstrap] 2026/12/24 15:32:46 failed to notify all targets: [n1:2381 n2:2382 n3:2383] (failed to notify node at n3:2383: read protobuf length: EOF, will retry)
+
+--- n3 /relay.log:
+15:31:47.681600 relay up; eth0 has 10.64.0.2
+
+probe: {Healthy:false TookMS:60091 ReadyMS:0 Cluster:{Members:[] Leader:0 HashAt:0 HashAgree:false} Error:http://n3:2393: 503 Service Unavailable: leader not found}
+every machine, point, disk and network this run made is removed
+
+# Scry run 2026-12-24T15:31:41Z
+
+
+
+Error: the original cluster did not become healthy
+
+
+Cleanup: every machine, point, disk and network this run made is removed
+scry: the original cluster did not become healthy
+
+[exit 0 after 69s]
