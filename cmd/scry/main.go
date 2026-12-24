@@ -7,14 +7,14 @@ import (
 	"os"
 )
 
-const usage = `scry: copy a whole running cluster, break each copy, check for lost data
+const usage = `scry: fork a running cluster at one exact moment, break every copy a different way, and find which fault broke it and when
 
 Usage:
   scry run     [flags]                            the whole thing: cut, settle check, fault sweep, replay, report, cleanup
   scry clean   [--prefix scry]                    remove everything an interrupted run left behind
   scry client  register|lockset|readset [flags]   run a workload (inside a client machine)
   scry probe   [flags]                            wait for a healthy cluster (inside a client machine)
-  scry relay   [flags]                            pass peer traffic on, dropping it when the machine becomes a copy
+  scry relay   [flags]                            carry traffic between machines, counting every byte; connections carry on when the machine becomes a copy
   scry relayctl hold|release|count               hold the machine's relay still, let it go, or show its byte counts
   scry check   [flags] HISTORY...                 check recorded histories
   scry local   [flags]                            run the workload and pauses against local processes
