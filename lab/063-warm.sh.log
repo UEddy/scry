@@ -1,0 +1,6 @@
+settle: 8 of 8 copies settled within 5s (median 2930ms, slowest 3654ms); 8 kept their leader; identical start: true
+cut check: 8 of 8 copies' points consistent; 176 connections, 2336862608 bytes compared, 0 bytes in flight at the cut
+- Fork or boot: reaching the state of the cut took 27.1 s by booting and filling a cluster (18.2 s of it writing 100 MiB), and 5.3 s by starting a copy (median, until it settled): 5 times faster per try.
+Cleanup: every machine, point, disk and network this run made is removed
+
+[exit 0 after 74s]
