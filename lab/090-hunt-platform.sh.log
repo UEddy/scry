@@ -1,0 +1,33 @@
+== clock
+OK   clock: pause 20s: wall clock off by -0.333s before, -0.402s after; host time gone 20.1s, guest uptime gone 0.0s
+OK   clock: hibernate 20s: wall clock off by -0.442s before, -0.782s after; host time gone 20.4s, guest uptime gone 0.0s
+OK   clock: shrink and grow: wall clock off by -0.850s before, -0.881s after; host time gone 0.0s, guest uptime gone 0.0s
+OK   clock: fork made 30s after its capture: wall clock off by -0.893s before, -0.132s after; host time gone 30.3s, guest uptime gone 0.0s
+     clock: the fork 3s later: off by -0.203s
+== fork-size
+  fill: filled
+OK   fork-size: 128M from a 256M point (platform says 268435456 bytes; guest says MemTotal:         214668 kB bad=0) -> MemTotal:         214668 kB bad=0
+OK   fork-size: 512M from a 256M point (platform says 268435456 bytes; guest says MemTotal:         214668 kB bad=0) -> MemTotal:         214668 kB bad=0
+OK   fork-size: 64M from a 256M point (platform says 268435456 bytes; guest says MemTotal:         214668 kB bad=0) -> MemTotal:         214668 kB bad=0
+== hibernated-capture
+  round 0: capture of a hibernated machine: err=nil
+OK   hibernated-capture: round 0 fork -> bad=0
+OK   hibernated-capture: round 0 original after wake -> bad=0
+  round 1: capture of a hibernated machine: err=nil
+OK   hibernated-capture: round 1 fork -> bad=0
+OK   hibernated-capture: round 1 original after wake -> bad=0
+  round 2: capture of a hibernated machine: err=nil
+OK   hibernated-capture: round 2 fork -> bad=0
+OK   hibernated-capture: round 2 original after wake -> bad=0
+== race-capture
+OK   race-capture: round 0, capture with resize to 192M at +0ms (capture err=nil, resize to 192M err=plat machine resize mch_2212b1761f077f19e014 --memory 192M: exit status 2: error: a running machine's memory changes in steps of 128 MiB from what it started wi, phase running): the machine -> bad=0
+OK   race-capture: round 0, capture with resize to 192M at +0ms (capture err=nil, resize to 192M err=plat machine resize mch_2212b1761f077f19e014 --memory 192M: exit status 2: error: a running machine's memory changes in steps of 128 MiB from what it started wi, phase running): its fork -> bad=0
+OK   race-capture: round 1, capture with resize to 192M at +150ms (capture err=nil, resize to 192M err=plat machine resize mch_33c78451bb064ff5c5ef --memory 192M: exit status 2: error: a running machine's memory changes in steps of 128 MiB from what it started wi, phase running): the machine -> bad=0
+OK   race-capture: round 1, capture with resize to 192M at +150ms (capture err=nil, resize to 192M err=plat machine resize mch_33c78451bb064ff5c5ef --memory 192M: exit status 2: error: a running machine's memory changes in steps of 128 MiB from what it started wi, phase running): its fork -> bad=0
+OK   race-capture: round 2, capture with resize to 192M at +300ms (capture err=nil, resize to 192M err=plat machine resize mch_33a433159f8309e481e3 --memory 192M: exit status 2: error: a running machine's memory changes in steps of 128 MiB from what it started wi, phase running): the machine -> bad=0
+OK   race-capture: round 2, capture with resize to 192M at +300ms (capture err=nil, resize to 192M err=plat machine resize mch_33a433159f8309e481e3 --memory 192M: exit status 2: error: a running machine's memory changes in steps of 128 MiB from what it started wi, phase running): its fork -> bad=0
+OK   race-capture: round 0, capture with hibernate at +0ms (capture err=plat point wait pnt_d532a8a74a7a665140f1: exit status 4: │ Waiting for the point pnt_d532a8a74a7a665140f1… error: the point could not be kept, and never bec, hibernate err=nil, phase hibernated): the machine -> bad=0
+OK   race-capture: round 1, capture with hibernate at +150ms (capture err=nil, hibernate err=nil, phase hibernated): the machine -> bad=0
+OK   race-capture: round 1, capture with hibernate at +150ms (capture err=nil, hibernate err=nil, phase hibernated): its fork -> bad=0
+OK   race-capture: round 2, capture with hibernate at +300ms (capture err=nil, hibernate err=nil, phase hibernated): the machine -> bad=0
+OK   race-capture: round 2, c
