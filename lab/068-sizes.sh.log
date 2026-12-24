@@ -32,3 +32,14 @@ Cleanup: every machine, point, disk and network this run made is removed
 - Fork or boot, until the cluster serves at the cut's state: 55.8 s by booting a cluster (7.2 s) and writing 200 MiB into it, 0.9 s by starting a copy (median): 59.7 times faster.
 - Fork or boot, until every member's data is checked equal: 55.8 s by booting and filling a cluster (44.5 s of it writing 200 MiB), 4.0 s by starting a copy (median): 13.8 times faster.
 --- 400 MiB, one copy at a time
+warm: 400 MiB written in 76683ms
+settle copy  1: started in 2943ms, serving in 10696ms, settled=false in 32442ms, kept leader=false; connections at the cut 22, kept 22, ended 0, new 0, bytes sent again 0
+settle copy  2: started in 2669ms, serving in 9395ms, settled=false in 31755ms, kept leader=false; connections at the cut 22, kept 22, ended 0, new 0, bytes sent again 0
+settle copy  3: started in 4230ms, serving in 9986ms, settled=false in 32815ms, kept leader=false; connections at the cut 22, kept 20, ended 2, new 2, bytes sent again 0
+settle: 0 of 3 copies settled within 5s (median 0ms, slowest 0ms); 0 kept their leader; identical start: true
+carry on: of 66 connections between machines open at the cut, 64 carried on through the fork and 2 ended; 2 new; 0 bytes in flight at the cut sent again
+Cleanup: every machine, point, disk and network this run made is removed
+- Fork or boot, until the cluster serves at the cut's state: 88.5 s by booting a cluster (9.2 s) and writing 400 MiB into it, 13.6 s by starting a copy (median): 6.5 times faster.
+- Fork or boot, until every member's data is checked equal: 88.5 s by booting and filling a cluster (76.7 s of it writing 400 MiB), 35.4 s by starting a copy (median): 2.5 times faster.
+
+[exit 0 after 433s]
