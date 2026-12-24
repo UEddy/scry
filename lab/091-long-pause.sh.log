@@ -1,1 +1,15 @@
 --- openbao 2.7.4, pauses and hibernation held 25 s
+sweep copy  4 pause     3 faults; lock: 2287 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2440 ops, one order: yes
+sweep copy  2 pause     3 faults; lock: 2098 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2282 ops, one order: yes
+sweep copy  1 pause     3 faults; lock: 4077 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4370 ops, one order: yes
+sweep copy  3 hibernate 3 faults; lock: 2306 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2527 ops, one order: yes
+sweep copy  7 pause     3 faults; lock: 2486 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2634 ops, one order: yes
+sweep copy  5 pause     3 faults; lock: 1363 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1837 ops, one order: yes
+sweep copy  8 pause     3 faults; lock: 4352 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4368 ops, one order: yes
+sweep copy  6 hibernate 3 faults; lock: 2407 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2691 ops, one order: yes
+sweep copy  9 hibernate 3 faults; lock: 2928 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3214 ops, one order: yes
+sweep copy 10 pause     3 faults; lock: 2667 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3145 ops, one order: yes
+sweep copy 11 pause     3 faults; lock: 3117 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3359 ops, one order: yes
+sweep copy 12 hibernate 3 faults; lock: 1036 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1560 ops, one order: timeout
+Cleanup: every machine, point, disk and network this run made is removed
+--- rqlite 10.10.2, weak reads (documented as possibly stale), pauses held 25 s
