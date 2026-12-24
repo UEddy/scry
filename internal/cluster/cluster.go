@@ -305,13 +305,17 @@ func TakeCut(ctx context.Context, c *Cluster, name string, l *Ledger) (*Cut, err
 	cut.HoldMS = time.Since(h0).Milliseconds()
 	cut.Origin = Check(held)
 	defer func() {
-		Relays(context.Background(), c, "release")
-		cut.StillMS = time.Since(h0).Milliseconds()
+		if cut.StillMS == 0 {
+			Relays(context.Background(), c, "release")
+			cut.StillMS = time.Since(h0).Milliseconds()
+		}
 	}()
 	start := time.Now()
-	par(len(names), len(names), func(i int) {
-		_, errs[i] = plat.Do(ctx, "pause", c.Machines[names[i]].ID)
-	})
+	if PauseCut {
+		par(len(names), len(names), func(i int) {
+			_, errs[i] = plat.Do(ctx, "pause", c.Machines[names[i]].ID)
+		})
+	}
 	paused := time.Now()
 	if err := first(errs); err != nil {
 		return nil, err
@@ -329,12 +333,19 @@ func TakeCut(ctx context.Context, c *Cluster, name string, l *Ledger) (*Cut, err
 	})
 	captured := time.Now()
 	if err := first(errs); err != nil {
-		par(len(names), len(names), func(i int) { plat.Do(ctx, "resume", c.Machines[names[i]].ID) })
+		if PauseCut {
+			par(len(names), len(names), func(i int) { plat.Do(ctx, "resume", c.Machines[names[i]].ID) })
+		}
 		return cut, err
 	}
-	// Resume only once every point is ready: a machine resumed while its
-	// capture is still pending could be captured at a later instant than
-	// the others.
+	if !PauseCut {
+		// A point's instant is the capture call: once every call has
+		// returned, the four points are fixed, and nothing crossed between
+		// machines meanwhile, as the relays held. Traffic can go while
+		// virtax writes the points out.
+		Relays(context.Background(), c, "release")
+		cut.StillMS = time.Since(h0).Milliseconds()
+	}
 	par(len(names), len(names), func(i int) {
 		p, err := plat.PointWait(ctx, cut.Points[names[i]].ID)
 		errs[i] = err
@@ -344,20 +355,31 @@ func TakeCut(ctx context.Context, c *Cluster, name string, l *Ledger) (*Cut, err
 	})
 	ready := time.Now()
 	werr := first(errs)
-	par(len(names), len(names), func(i int) {
-		_, errs[i] = plat.Do(ctx, "resume", c.Machines[names[i]].ID)
-	})
+	if PauseCut {
+		// Resume only once every point is ready.
+		par(len(names), len(names), func(i int) {
+			_, errs[i] = plat.Do(ctx, "resume", c.Machines[names[i]].ID)
+		})
+	}
 	resumed := time.Now()
 	cut.PauseMS = paused.Sub(start).Milliseconds()
 	cut.CaptureMS = captured.Sub(paused).Milliseconds()
 	cut.ReadyMS = ready.Sub(start).Milliseconds()
 	cut.ResumeMS = resumed.Sub(ready).Milliseconds()
 	cut.HeldMS = resumed.Sub(start).Milliseconds()
+	if !PauseCut {
+		cut.HeldMS = 0 // the machines were never paused
+	}
 	if werr != nil {
 		return cut, werr
 	}
 	return cut, first(errs)
 }
+
+// PauseCut takes the checked cut with the machines paused from before the
+// first capture until every point is ready, as Scry first did. Without it
+// only the relays hold, and only until every capture call has returned.
+var PauseCut bool
 
 // Copy starts a whole copy of the cluster from the cut, on a new network.
 func Copy(ctx context.Context, cut *Cut, prefix string, k int, l *Ledger) (*Cluster, time.Duration, error) {
