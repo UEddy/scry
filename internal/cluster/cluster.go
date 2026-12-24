@@ -260,6 +260,7 @@ type Cut struct {
 	ReadyMS   int64 // from the first pause until every point was ready
 	StillMS   int64 // how long the relays held traffic between machines
 	HoldMS    int64 // asking every relay to hold
+	Signal    bool  // traffic went once every machine had resumed from its capture, before the points were ready
 	Origin    CutCheck
 }
 
@@ -338,6 +339,35 @@ func TakeCut(ctx context.Context, c *Cluster, name string, l *Ledger) (*Cut, err
 		}
 		return cut, err
 	}
+	if !EarlyRelease && !PauseCut && !WaitReady {
+		// virtax stops a machine to take its capture and resumes it after;
+		// its guest module counts each resume. Once every machine has
+		// resumed since the hold, every point's instant is fixed, inside
+		// the hold: traffic can go while virtax stores the points.
+		deadline := time.Now().Add(10 * time.Second)
+		for {
+			now, err := Relays(ctx, c, "count")
+			done := err == nil
+			for n, st := range now {
+				if st.Resumes < 0 || held[n].Resumes < 0 {
+					done = false
+					deadline = time.Now() // no count to go by: wait for ready
+				} else if st.Resumes <= held[n].Resumes {
+					done = false
+				}
+			}
+			if done {
+				cut.Signal = true
+				Relays(context.Background(), c, "release")
+				cut.StillMS = time.Since(h0).Milliseconds()
+				break
+			}
+			if time.Now().After(deadline) || ctx.Err() != nil {
+				break
+			}
+			time.Sleep(10 * time.Millisecond)
+		}
+	}
 	if EarlyRelease && !PauseCut {
 		// Let traffic go once every capture call has returned. Under load
 		// the cut check finds such cuts inconsistent: a capture call can
@@ -386,6 +416,10 @@ func TakeCut(ctx context.Context, c *Cluster, name string, l *Ledger) (*Cut, err
 // first capture until every point is ready, as Scry first did. Without it
 // only the relays hold, until every point is ready.
 var PauseCut bool
+
+// WaitReady holds the relays until every point is ready, not just until
+// every machine has resumed from its capture.
+var WaitReady bool
 
 // EarlyRelease lets traffic go as soon as every capture call has returned,
 // before the points are ready: faster, and caught inconsistent under load.

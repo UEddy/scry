@@ -111,6 +111,7 @@ func runFlags(fs *flag.FlagSet) (*options, *string, *string) {
 	fs.BoolVar(&o.Keep, "keep", false, "leave every machine, point, disk and network in place")
 	fs.StringVar(&cluster.Target, "target", "etcd", "what the cluster runs: etcd, or nats (JetStream, checked for confirmed messages that are lost)")
 	fs.BoolVar(&cluster.PauseCut, "pause-cut", false, "pause the machines through the whole cut, until every point is ready, as Scry first did")
+	fs.BoolVar(&cluster.WaitReady, "wait-ready", false, "hold traffic until every point is ready, not only until every machine has resumed from its capture")
 	fs.BoolVar(&cluster.EarlyRelease, "early-release", false, "let traffic go when the capture calls return, before the points are ready, to see the cut check catch it")
 	fs.BoolVar(&cluster.Unsafe, "unsafe-cut", false, "take the cut the plain way (pause, capture, resume at once), to see the cut check catch it")
 	fs.IntVar(&o.Blame, "blame", 1, "broken copies whose faults are narrowed down to the guilty one")
@@ -254,8 +255,8 @@ func run(o *options, version string) error {
 	if err != nil {
 		return fail(err)
 	}
-	fmt.Printf("cut: traffic held %dms (asking the relays %dms); machines paused %dms; points ready after %dms; origin counts: %d connections, %d bytes, consistent=%v\n",
-		cut.StillMS, cut.HoldMS, cut.HeldMS, cut.ReadyMS, cut.Origin.Pairs, cut.Origin.Bytes, cut.Origin.OK)
+	fmt.Printf("cut: traffic held %dms (asking the relays %dms; let go on every machine's resume: %v); machines paused %dms; points ready after %dms; origin counts: %d connections, %d bytes, consistent=%v\n",
+		cut.StillMS, cut.HoldMS, cut.Signal, cut.HeldMS, cut.ReadyMS, cut.Origin.Pairs, cut.Origin.Bytes, cut.Origin.OK)
 	next := 0
 	var mu sync.Mutex
 	number := func() int { mu.Lock(); defer mu.Unlock(); next++; return next }

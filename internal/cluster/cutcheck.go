@@ -19,6 +19,7 @@ type RelayState struct {
 	Resumed int64       `json:"resumed"`
 	Resent  int64       `json:"resent"`
 	Lost    int64       `json:"lost"`
+	Resumes int64       `json:"vm_resumes"` // the machine's resumes, as virtax's guest module logs them; -1 when unknown
 }
 
 // RelayConn is one relayed connection's counts.

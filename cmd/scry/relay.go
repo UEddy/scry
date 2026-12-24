@@ -3,15 +3,18 @@ package main
 import (
 	"bufio"
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"log"
 	"net"
 	"os"
+	"regexp"
 	"sort"
 	"strings"
 	"sync"
 	"sync/atomic"
+	"syscall"
 	"time"
 
 	"golang.org/x/sys/unix"
@@ -38,6 +41,7 @@ func relayCmd(args []string) error {
 
 	r := &relay{stats: map[*connStat]struct{}{}, links: map[string]*link{}, wiresOnLoopback: *loopWires}
 	go r.control()
+	go r.watchResumes()
 	if *inbound != "" {
 		for _, pair := range strings.Split(*inbound, ",") {
 			port, local, ok := strings.Cut(pair, "=")
@@ -122,7 +126,12 @@ type relay struct {
 	// How the links fared when wires were lost: carried on, bytes sent
 	// again from what was kept, and links that could not carry on.
 	resumed, resent, lost atomic.Int64
-	wiresOnLoopback       bool // tests: wires on loopback count as between machines
+	// The machine's count of resumes, as virtax's guest module tells it in
+	// the kernel log: it goes up once the machine runs again after virtax
+	// stopped it, as for a capture. After a capture, that says the capture's
+	// instant is fixed.
+	vmResumes       atomic.Int64
+	wiresOnLoopback bool // tests: wires on loopback count as between machines
 
 	// gate is write-locked while the relay holds: no byte is passed on, so
 	// the counts below are exactly what each machine has sent and received
@@ -201,6 +210,7 @@ type relayState struct {
 	// Since the relay started: links carried on over a new wire, bytes sent
 	// again from what was kept, and links that could not carry on.
 	Live    []statView `json:"live"` // the connections now, also after the cut
+	Resumes int64      `json:"vm_resumes"`
 	Resumed int64      `json:"resumed"`
 	Resent  int64      `json:"resent"`
 	Lost    int64      `json:"lost"`
@@ -279,7 +289,7 @@ func (r *relay) control() {
 				r.hmu.Unlock()
 			}
 			r.hmu.Lock()
-			st := relayState{Held: r.held, Resumed: r.resumed.Load(), Resent: r.resent.Load(), Lost: r.lost.Load()}
+			st := relayState{Held: r.held, Resumed: r.resumed.Load(), Resent: r.resent.Load(), Lost: r.lost.Load(), Resumes: r.vmResumes.Load()}
 			if r.atCut != nil {
 				st.AtCut, st.Conns = true, r.atCut
 			}
@@ -468,6 +478,41 @@ func (r *relay) serveIn(ln net.Listener, target string) {
 			l := newLink(r, &connStat{key: h.Key, dir: "in"}, app, false, "")
 			l.start(wire, rd)
 		}()
+	}
+}
+
+var resumedLine = regexp.MustCompile(`resumed (\d+): clock`)
+
+// watchResumes reads the kernel log for the guest module's word that the
+// machine was resumed, and keeps the highest count seen.
+func (r *relay) watchResumes() {
+	f, err := os.Open("/dev/kmsg")
+	if err != nil {
+		log.Printf("kernel log: %v; resumes are not counted", err)
+		r.vmResumes.Store(-1)
+		return
+	}
+	defer f.Close()
+	buf := make([]byte, 8192)
+	for {
+		n, err := f.Read(buf) // one record per read
+		if err != nil {
+			if errors.Is(err, syscall.EPIPE) {
+				continue // records were overwritten before we read them
+			}
+			log.Printf("kernel log: %v", err)
+			return
+		}
+		if m := resumedLine.FindSubmatch(buf[:n]); m != nil {
+			var v int64
+			fmt.Sscan(string(m[1]), &v)
+			for {
+				old := r.vmResumes.Load()
+				if v <= old || r.vmResumes.CompareAndSwap(old, v) {
+					break
+				}
+			}
+		}
 	}
 }
 
