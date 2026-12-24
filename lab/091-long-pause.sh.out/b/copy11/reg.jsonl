@@ -1,0 +1,6 @@
+{"p":1,"f":"add","v":"0-1-0","o":"unknown","err":"503 Vault is sealed","call":5826298,"ret":9668554}
+{"p":0,"f":"add","v":"0-0-0","o":"ok","call":5994211,"ret":13388088}
+{"p":0,"f":"add","v":"0-0-1","o":"ok","call":2014438457,"ret":2023030498}
+{"p":1,"f":"add","v":"0-1-1","o":"unknown","err":"503 Vault is sealed","call":2111249702,"ret":2112185179}
+{"p":0,"f":"add","v":"0-0-2","o":"unknown","err":"Post \"http://n1:2391/v1/kv/data/ins/0-0-2\": read tcp 127.0.0.1:57958-\u003e127.0.2.1:2391: read: connection reset by peer","call":4066309659,"ret":4915010753}
+{"p":1,"f":"add","v":"0-1-2","o":"unknown","err":"Post \"http://n2:2392/v1/kv/data/ins/0-1-2\": read tcp 127.0.0.1:36986-\u003e127.0.2.2:2392: read: connection reset by peer","call":4260650340,"ret":4922402123}
