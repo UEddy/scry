@@ -16,3 +16,15 @@ cut check: 12 of 12 copies' points consistent; 336 connections, 630710808 bytes 
 carry on: of 336 connections between machines open at the cut, 241 carried on through the fork and 95 ended; 44 new; 21169 bytes in flight at the cut sent again
 Cleanup: every machine, point, disk and network this run made is removed
 --- under faults: copies keep their connections and still break as before
+carry on: of 96 connections between machines open at the cut, 90 carried on through the fork and 6 ended; 0 new; 0 bytes in flight at the cut sent again
+sweep copy  9 none      0 faults; lock: 296 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 102 ops, one order: yes
+sweep copy 10 pause     4 faults; lock: 197 confirmed adds, 1 lost (0.5%), 29 overlapping holds; register: 61 ops, one order: yes
+sweep copy  5 crash     4 faults; lock: 212 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 63 ops, one order: yes
+sweep copy  6 isolate   4 faults; lock: 132 confirmed adds, 1 lost (0.8%), 45 overlapping holds; register: 62 ops, one order: yes
+sweep copy 12 kill      4 faults; lock: 182 confirmed adds, 2 lost (1.1%), 20 overlapping holds; register: 70 ops, one order: yes
+sweep copy  7 crash     4 faults; lock: 160 confirmed adds, 0 lost (0.0%), 60 overlapping holds; register: 68 ops, one order: yes
+sweep copy 11 pause     4 faults; lock: 211 confirmed adds, 2 lost (0.9%), 2 overlapping holds; register: 87 ops, one order: yes
+sweep copy  8 none      0 faults; lock: 279 confirmed adds, 1 lost (0.4%), 14 overlapping holds; register: 101 ops, one order: yes
+Cleanup: every machine, point, disk and network this run made is removed
+
+[exit 0 after 205s]
