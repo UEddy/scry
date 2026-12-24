@@ -171,9 +171,20 @@ func removePoint() {
 		_, rerr := plat.Run(ctx, "point", "remove", p.ID)
 		wg.Wait()
 		fmt.Printf("  round %d: remove point after %dms: err=%v\n", round, round*150, rerr)
+		out, _ := plat.Run(ctx, "machine", "list")
+		for _, line := range strings.Split(string(out), "\n") {
+			if strings.Contains(line, "lh-f-") && !strings.Contains(line, "running") {
+				id := strings.Fields(line)[0]
+				g, _ := plat.Run(ctx, "machine", "get", id, "--json")
+				fmt.Printf("FIND remove-point round %d: left behind %s\n  get: %.900s\n", round, line, strings.Join(strings.Fields(string(g)), " "))
+				_, serr := plat.Do(ctx, "start", id)
+				fmt.Printf("  start it: err=%v phase=%s\n", serr, phase(id))
+				kill(id)
+			}
+		}
 		for i, r := range res {
 			if strings.HasPrefix(r, "fork refused") {
-				fmt.Printf("OK   remove-point round %d fork %d: %s\n", round, i, r)
+				fmt.Printf("OK   remove-point round %d fork %d: %s\n", round, i, strings.ReplaceAll(r, "\n", " | "))
 			} else {
 				verdict("remove-point", fmt.Sprintf("round %d fork %d", round, i), r)
 			}
