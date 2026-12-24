@@ -17,3 +17,18 @@ sweep copy 15 pause     3 faults; lock: 2215 confirmed adds, 0 lost (0.0%), 0 ov
 sweep copy 16 pause     3 faults; lock: 3454 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3555 ops, one order: yes
 Cleanup: every machine, point, disk and network this run made is removed
 --- openbao 2.7.4, hibernation held 25 s, 12 copies
+sweep copy  1 hibernate 3 faults; lock: 2239 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2537 ops, one order: yes
+sweep copy  4 hibernate 3 faults; lock: 1180 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1819 ops, one order: yes
+sweep copy  2 hibernate 3 faults; lock: 5176 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5619 ops, one order: yes
+sweep copy  3 hibernate 3 faults; lock: 4845 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5348 ops, one order: yes
+sweep copy  5 hibernate 3 faults; lock: 3497 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4340 ops, one order: yes
+sweep copy  6 hibernate 3 faults; lock: 2632 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3048 ops, one order: yes
+sweep copy  7 hibernate 3 faults; lock: 4949 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5548 ops, one order: yes
+sweep copy  8 hibernate 3 faults; lock: 4738 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5223 ops, one order: yes
+sweep copy  9 hibernate 3 faults; lock: 3411 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3434 ops, one order: yes
+sweep copy 12 hibernate 3 faults; lock: 2846 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3134 ops, one order: yes
+sweep copy 10 hibernate 3 faults; lock: 2640 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3005 ops, one order: yes
+sweep copy 11 hibernate 3 faults; lock: 7481 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 7640 ops, one order: yes
+Cleanup: every machine, point, disk and network this run made is removed
+
+[exit 0 after 916s]

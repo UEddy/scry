@@ -1,0 +1,1042 @@
+{
+  "started": "2026-12-24T18:50:10Z",
+  "options": {
+    "Store": "out/h/store/openbao-v2.7.4/server",
+    "Self": "/home/runner/work/_temp/lab-work/out/scry",
+    "Extra": "",
+    "Memory": "512M",
+    "Bulk": 0,
+    "Blame": 0,
+    "BlameRuns": 4,
+    "WarmMB": 0,
+    "Tail": 15000000000,
+    "LoadThink": 2000000000,
+    "Settle": 0,
+    "SettleParallel": 4,
+    "Within": 5000000000,
+    "Window": 30000000000,
+    "Sweep": 12,
+    "SweepParallel": 4,
+    "Replay": 0,
+    "Faults": [
+      "hibernate"
+    ],
+    "KV": true,
+    "ReadLevel": "",
+    "Duration": 80000000000,
+    "Every": 8000000000,
+    "For": 25000000000,
+    "Hold": 200000000,
+    "Op": 15000000000,
+    "TTL": 5,
+    "Seed": 32,
+    "Out": "out/h",
+    "Keep": false
+  },
+  "workers": [
+    "worker-0"
+  ],
+  "origin": {
+    "healthy": true,
+    "took_ms": 7539,
+    "ready_ms": 0,
+    "cluster": {
+      "members": null,
+      "leader": 0,
+      "hash_at": 0,
+      "hash_agree": false
+    },
+    "error": "\u003cnil\u003e"
+  },
+  "pre_cut_revision": 0,
+  "cut": {
+    "Points": {
+      "c": {
+        "id": "pnt_c5a538d4722c8f7b9f4c",
+        "of": "mch_1282d714134a55ce58be",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_ed432aaa45dd7d41a7b5"
+          }
+        ]
+      },
+      "n1": {
+        "id": "pnt_8d490d1bf17deb68dcb8",
+        "of": "mch_de1e181f5a2d5104e5bc",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_836a7845a37c424a7895"
+          }
+        ]
+      },
+      "n2": {
+        "id": "pnt_1e9adbd769c563130409",
+        "of": "mch_2880b4e6d7f47a80b3a2",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_777eda744b40f4f25abe"
+          }
+        ]
+      },
+      "n3": {
+        "id": "pnt_95069d7bf11f500897f2",
+        "of": "mch_9f64c38f2a8c57926787",
+        "state": "",
+        "disks": [
+          {
+            "name": "boot",
+            "disk": "dsk_bfdf079248fd74aaa28f"
+          }
+        ]
+      }
+    },
+    "Old": [
+      "10.64.0.5",
+      "10.64.0.3",
+      "10.64.0.2",
+      "10.64.0.4"
+    ],
+    "PauseMS": 0,
+    "CaptureMS": 9,
+    "ResumeMS": 0,
+    "HeldMS": 0,
+    "ReadyMS": 4898,
+    "StillMS": 893,
+    "HoldMS": 37,
+    "Signal": true,
+    "Origin": {
+      "machines": 4,
+      "held": 4,
+      "pairs": 8,
+      "one_ended": 0,
+      "bytes": 80244,
+      "in_flight": 0,
+      "violations": null,
+      "ok": true
+    }
+  },
+  "sweep": [
+    {
+      "copy": 1,
+      "plan": {
+        "kind": "hibernate",
+        "every": 8000000000,
+        "for": 25000000000,
+        "seed": 35
+      },
+      "events": [
+        {
+          "kind": "hibernate",
+          "member": "n1",
+          "at_ms": 8005,
+          "for_ms": 25667
+        },
+        {
+          "kind": "hibernate",
+          "member": "n3",
+          "at_ms": 41679,
+          "for_ms": 25791
+        },
+        {
+          "kind": "hibernate",
+          "member": "n1",
+          "at_ms": 75476,
+          "for_ms": 25829
+        }
+      ],
+      "settled": {
+        "healthy": true,
+        "took_ms": 194,
+        "ready_ms": 0,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "healed": {
+        "healthy": true,
+        "took_ms": 28,
+        "ready_ms": 0,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "verdicts": [
+        {
+          "history": "out/h/copy01/lockset.jsonl",
+          "lockset": {
+            "confirmed": 2239,
+            "unknown": 245,
+            "lost": 0,
+            "lost_share": 0,
+            "unexpected": 0,
+            "overlaps": 0,
+            "final_read": true
+          }
+        },
+        {
+          "history": "out/h/copy01/kv.jsonl",
+          "register": {
+            "ops": 2537,
+            "unknown": 101,
+            "ordered": "yes"
+          }
+        }
+      ],
+      "broken": false
+    },
+    {
+      "copy": 2,
+      "plan": {
+        "kind": "hibernate",
+        "every": 8000000000,
+        "for": 25000000000,
+        "seed": 32
+      },
+      "events": [
+        {
+          "kind": "hibernate",
+          "member": "n3",
+          "at_ms": 8000,
+          "for_ms": 25708
+        },
+        {
+          "kind": "hibernate",
+          "member": "n2",
+          "at_ms": 41709,
+          "for_ms": 26451
+        },
+        {
+          "kind": "hibernate",
+          "member": "n2",
+          "at_ms": 76160,
+          "for_ms": 26120
+        }
+      ],
+      "settled": {
+        "healthy": true,
+        "took_ms": 588,
+        "ready_ms": 0,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "healed": {
+        "healthy": true,
+        "took_ms": 33,
+        "ready_ms": 0,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "verdicts": [
+        {
+          "history": "out/h/copy02/lockset.jsonl",
+          "lockset": {
+            "confirmed": 5176,
+            "unknown": 169,
+            "lost": 0,
+            "lost_share": 0,
+            "unexpected": 0,
+            "overlaps": 0,
+            "final_read": true
+          }
+        },
+        {
+          "history": "out/h/copy02/kv.jsonl",
+          "register": {
+            "ops": 5619,
+            "unknown": 101,
+            "ordered": "yes"
+          }
+        }
+      ],
+      "broken": false
+    },
+    {
+      "copy": 3,
+      "plan": {
+        "kind": "hibernate",
+        "every": 8000000000,
+        "for": 25000000000,
+        "seed": 33
+      },
+      "events": [
+        {
+          "kind": "hibernate",
+          "member": "n2",
+          "at_ms": 8000,
+          "for_ms": 25902
+        },
+        {
+          "kind": "hibernate",
+          "member": "n3",
+          "at_ms": 41903,
+          "for_ms": 26686
+        },
+        {
+          "kind": "hibernate",
+          "member": "n1",
+          "at_ms": 76590,
+          "for_ms": 26505
+        }
+      ],
+      "settled": {
+        "healthy": true,
+        "took_ms": 204,
+        "ready_ms": 0,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "healed": {
+        "healthy": true,
+        "took_ms": 235,
+        "ready_ms": 0,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "verdicts": [
+        {
+          "history": "out/h/copy03/lockset.jsonl",
+          "lockset": {
+            "confirmed": 4845,
+            "unknown": 168,
+            "lost": 0,
+            "lost_share": 0,
+            "unexpected": 0,
+            "overlaps": 0,
+            "final_read": true
+          }
+        },
+        {
+          "history": "out/h/copy03/kv.jsonl",
+          "register": {
+            "ops": 5348,
+            "unknown": 97,
+            "ordered": "yes"
+          }
+        }
+      ],
+      "broken": false
+    },
+    {
+      "copy": 4,
+      "plan": {
+        "kind": "hibernate",
+        "every": 8000000000,
+        "for": 25000000000,
+        "seed": 34
+      },
+      "events": [
+        {
+          "kind": "hibernate",
+          "member": "n1",
+          "at_ms": 8000,
+          "for_ms": 25935
+        },
+        {
+          "kind": "hibernate",
+          "member": "n1",
+          "at_ms": 41936,
+          "for_ms": 26600
+        },
+        {
+          "kind": "hibernate",
+          "member": "n1",
+          "at_ms": 76536,
+          "for_ms": 26190
+        }
+      ],
+      "settled": {
+        "healthy": true,
+        "took_ms": 163,
+        "ready_ms": 0,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "healed": {
+        "healthy": true,
+        "took_ms": 59,
+        "ready_ms": 0,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "verdicts": [
+        {
+          "history": "out/h/copy04/lockset.jsonl",
+          "lockset": {
+            "confirmed": 1180,
+            "unknown": 438,
+            "lost": 0,
+            "lost_share": 0,
+            "unexpected": 0,
+            "overlaps": 0,
+            "final_read": true
+          }
+        },
+        {
+          "history": "out/h/copy04/kv.jsonl",
+          "register": {
+            "ops": 1819,
+            "unknown": 143,
+            "ordered": "yes"
+          }
+        }
+      ],
+      "broken": false
+    },
+    {
+      "copy": 5,
+      "plan": {
+        "kind": "hibernate",
+        "every": 8000000000,
+        "for": 25000000000,
+        "seed": 36
+      },
+      "events": [
+        {
+          "kind": "hibernate",
+          "member": "n3",
+          "at_ms": 8000,
+          "for_ms": 26524
+        },
+        {
+          "kind": "hibernate",
+          "member": "n1",
+          "at_ms": 42526,
+          "for_ms": 26602
+        },
+        {
+          "kind": "hibernate",
+          "member": "n2",
+          "at_ms": 77129,
+          "for_ms": 26134
+        }
+      ],
+      "settled": {
+        "healthy": true,
+        "took_ms": 51,
+        "ready_ms": 0,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "healed": {
+        "healthy": true,
+        "took_ms": 27,
+        "ready_ms": 0,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "verdicts": [
+        {
+          "history": "out/h/copy05/lockset.jsonl",
+          "lockset": {
+            "confirmed": 3497,
+            "unknown": 369,
+            "lost": 0,
+            "lost_share": 0,
+            "unexpected": 0,
+            "overlaps": 0,
+            "final_read": true
+          }
+        },
+        {
+          "history": "out/h/copy05/kv.jsonl",
+          "register": {
+            "ops": 4340,
+            "unknown": 149,
+            "ordered": "yes"
+          }
+        }
+      ],
+      "broken": false
+    },
+    {
+      "copy": 6,
+      "plan": {
+        "kind": "hibernate",
+        "every": 8000000000,
+        "for": 25000000000,
+        "seed": 37
+      },
+      "events": [
+        {
+          "kind": "hibernate",
+          "member": "n1",
+          "at_ms": 8004,
+          "for_ms": 26270
+        },
+        {
+          "kind": "hibernate",
+          "member": "n3",
+          "at_ms": 42277,
+          "for_ms": 26915
+        },
+        {
+          "kind": "hibernate",
+          "member": "n2",
+          "at_ms": 77194,
+          "for_ms": 26552
+        }
+      ],
+      "settled": {
+        "healthy": true,
+        "took_ms": 791,
+        "ready_ms": 0,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "healed": {
+        "healthy": true,
+        "took_ms": 29,
+        "ready_ms": 0,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "verdicts": [
+        {
+          "history": "out/h/copy06/lockset.jsonl",
+          "lockset": {
+            "confirmed": 2632,
+            "unknown": 264,
+            "lost": 0,
+            "lost_share": 0,
+            "unexpected": 0,
+            "overlaps": 0,
+            "final_read": true
+          }
+        },
+        {
+          "history": "out/h/copy06/kv.jsonl",
+          "register": {
+            "ops": 3048,
+            "unknown": 116,
+            "ordered": "yes"
+          }
+        }
+      ],
+      "broken": false
+    },
+    {
+      "copy": 7,
+      "plan": {
+        "kind": "hibernate",
+        "every": 8000000000,
+        "for": 25000000000,
+        "seed": 38
+      },
+      "events": [
+        {
+          "kind": "hibernate",
+          "member": "n3",
+          "at_ms": 8000,
+          "for_ms": 25946
+        },
+        {
+          "kind": "hibernate",
+          "member": "n3",
+          "at_ms": 41948,
+          "for_ms": 26915
+        },
+        {
+          "kind": "hibernate",
+          "member": "n3",
+          "at_ms": 76865,
+          "for_ms": 26317
+        }
+      ],
+      "settled": {
+        "healthy": true,
+        "took_ms": 253,
+        "ready_ms": 0,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "healed": {
+        "healthy": true,
+        "took_ms": 38,
+        "ready_ms": 0,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "verdicts": [
+        {
+          "history": "out/h/copy07/lockset.jsonl",
+          "lockset": {
+            "confirmed": 4949,
+            "unknown": 173,
+            "lost": 0,
+            "lost_share": 0,
+            "unexpected": 0,
+            "overlaps": 0,
+            "final_read": true
+          }
+        },
+        {
+          "history": "out/h/copy07/kv.jsonl",
+          "register": {
+            "ops": 5548,
+            "unknown": 116,
+            "ordered": "yes"
+          }
+        }
+      ],
+      "broken": false
+    },
+    {
+      "copy": 8,
+      "plan": {
+        "kind": "hibernate",
+        "every": 8000000000,
+        "for": 25000000000,
+        "seed": 39
+      },
+      "events": [
+        {
+          "kind": "hibernate",
+          "member": "n3",
+          "at_ms": 8000,
+          "for_ms": 25662
+        },
+        {
+          "kind": "hibernate",
+          "member": "n3",
+          "at_ms": 41663,
+          "for_ms": 26561
+        },
+        {
+          "kind": "hibernate",
+          "member": "n1",
+          "at_ms": 76225,
+          "for_ms": 26591
+        }
+      ],
+      "settled": {
+        "healthy": true,
+        "took_ms": 173,
+        "ready_ms": 0,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "healed": {
+        "healthy": true,
+        "took_ms": 286,
+        "ready_ms": 0,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "verdicts": [
+        {
+          "history": "out/h/copy08/lockset.jsonl",
+          "lockset": {
+            "confirmed": 4738,
+            "unknown": 170,
+            "lost": 0,
+            "lost_share": 0,
+            "unexpected": 0,
+            "overlaps": 0,
+            "final_read": true
+          }
+        },
+        {
+          "history": "out/h/copy08/kv.jsonl",
+          "register": {
+            "ops": 5223,
+            "unknown": 95,
+            "ordered": "yes"
+          }
+        }
+      ],
+      "broken": false
+    },
+    {
+      "copy": 9,
+      "plan": {
+        "kind": "hibernate",
+        "every": 8000000000,
+        "for": 25000000000,
+        "seed": 40
+      },
+      "events": [
+        {
+          "kind": "hibernate",
+          "member": "n1",
+          "at_ms": 8000,
+          "for_ms": 26004
+        },
+        {
+          "kind": "hibernate",
+          "member": "n2",
+          "at_ms": 42011,
+          "for_ms": 26538
+        },
+        {
+          "kind": "hibernate",
+          "member": "n1",
+          "at_ms": 76556,
+          "for_ms": 26111
+        }
+      ],
+      "settled": {
+        "healthy": true,
+        "took_ms": 77,
+        "ready_ms": 0,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "healed": {
+        "healthy": true,
+        "took_ms": 32,
+        "ready_ms": 0,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "verdicts": [
+        {
+          "history": "out/h/copy09/lockset.jsonl",
+          "lockset": {
+            "confirmed": 3411,
+            "unknown": 293,
+            "lost": 0,
+            "lost_share": 0,
+            "unexpected": 0,
+            "overlaps": 0,
+            "final_read": true
+          }
+        },
+        {
+          "history": "out/h/copy09/kv.jsonl",
+          "register": {
+            "ops": 3434,
+            "unknown": 123,
+            "ordered": "yes"
+          }
+        }
+      ],
+      "broken": false
+    },
+    {
+      "copy": 10,
+      "plan": {
+        "kind": "hibernate",
+        "every": 8000000000,
+        "for": 25000000000,
+        "seed": 41
+      },
+      "events": [
+        {
+          "kind": "hibernate",
+          "member": "n1",
+          "at_ms": 8007,
+          "for_ms": 25746
+        },
+        {
+          "kind": "hibernate",
+          "member": "n2",
+          "at_ms": 41760,
+          "for_ms": 26903
+        },
+        {
+          "kind": "hibernate",
+          "member": "n3",
+          "at_ms": 76668,
+          "for_ms": 26821
+        }
+      ],
+      "settled": {
+        "healthy": true,
+        "took_ms": 543,
+        "ready_ms": 0,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "healed": {
+        "healthy": true,
+        "took_ms": 19,
+        "ready_ms": 0,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "verdicts": [
+        {
+          "history": "out/h/copy10/lockset.jsonl",
+          "lockset": {
+            "confirmed": 2640,
+            "unknown": 270,
+            "lost": 0,
+            "lost_share": 0,
+            "unexpected": 0,
+            "overlaps": 0,
+            "final_read": true
+          }
+        },
+        {
+          "history": "out/h/copy10/kv.jsonl",
+          "register": {
+            "ops": 3005,
+            "unknown": 105,
+            "ordered": "yes"
+          }
+        }
+      ],
+      "broken": false
+    },
+    {
+      "copy": 11,
+      "plan": {
+        "kind": "hibernate",
+        "every": 8000000000,
+        "for": 25000000000,
+        "seed": 42
+      },
+      "events": [
+        {
+          "kind": "hibernate",
+          "member": "n3",
+          "at_ms": 8000,
+          "for_ms": 25712
+        },
+        {
+          "kind": "hibernate",
+          "member": "n3",
+          "at_ms": 41712,
+          "for_ms": 27053
+        },
+        {
+          "kind": "hibernate",
+          "member": "n3",
+          "at_ms": 76765,
+          "for_ms": 26445
+        }
+      ],
+      "settled": {
+        "healthy": true,
+        "took_ms": 93,
+        "ready_ms": 0,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "healed": {
+        "healthy": true,
+        "took_ms": 8,
+        "ready_ms": 0,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "verdicts": [
+        {
+          "history": "out/h/copy11/lockset.jsonl",
+          "lockset": {
+            "confirmed": 7481,
+            "unknown": 181,
+            "lost": 0,
+            "lost_share": 0,
+            "unexpected": 0,
+            "overlaps": 0,
+            "final_read": true
+          }
+        },
+        {
+          "history": "out/h/copy11/kv.jsonl",
+          "register": {
+            "ops": 7640,
+            "unknown": 108,
+            "ordered": "yes"
+          }
+        }
+      ],
+      "broken": false
+    },
+    {
+      "copy": 12,
+      "plan": {
+        "kind": "hibernate",
+        "every": 8000000000,
+        "for": 25000000000,
+        "seed": 43
+      },
+      "events": [
+        {
+          "kind": "hibernate",
+          "member": "n1",
+          "at_ms": 8000,
+          "for_ms": 25728
+        },
+        {
+          "kind": "hibernate",
+          "member": "n2",
+          "at_ms": 41729,
+          "for_ms": 26891
+        },
+        {
+          "kind": "hibernate",
+          "member": "n3",
+          "at_ms": 76620,
+          "for_ms": 26545
+        }
+      ],
+      "settled": {
+        "healthy": true,
+        "took_ms": 262,
+        "ready_ms": 0,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "healed": {
+        "healthy": true,
+        "took_ms": 9,
+        "ready_ms": 0,
+        "cluster": {
+          "members": null,
+          "leader": 0,
+          "hash_at": 0,
+          "hash_agree": false
+        },
+        "error": "\u003cnil\u003e"
+      },
+      "verdicts": [
+        {
+          "history": "out/h/copy12/lockset.jsonl",
+          "lockset": {
+            "confirmed": 2846,
+            "unknown": 263,
+            "lost": 0,
+            "lost_share": 0,
+            "unexpected": 0,
+            "overlaps": 0,
+            "final_read": true
+          }
+        },
+        {
+          "history": "out/h/copy12/kv.jsonl",
+          "register": {
+            "ops": 3134,
+            "unknown": 103,
+            "ordered": "yes"
+          }
+        }
+      ],
+      "broken": false
+    }
+  ],
+  "boot_ms": 15325,
+  "warm_ms": 0,
+  "reach_ms": 15325,
+  "cleanup": "every machine, point, disk and network this run made is removed"
+}
