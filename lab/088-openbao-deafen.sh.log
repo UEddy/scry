@@ -22,3 +22,19 @@ go: downloading golang.org/x/crypto v0.31.0
 go: downloading google.golang.org/protobuf v1.33.0
 go: downloading golang.org/x/text v0.21.0
 --- openbao 2.7.4, one-way partitions, seed 1 (the seed whose copy 7 fit no order)
+cut: traffic held 1212ms (asking the relays 48ms; let go on every machine's resume: true); machines paused 0ms; points ready after 3225ms; origin counts: 8 connections, 80303 bytes, consistent=true
+sweep copy  1 deafen    4 faults; lock: 2710 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2924 ops, one order: yes
+sweep copy  2 none      0 faults; lock: 2918 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3239 ops, one order: yes
+sweep copy  4 deafen    4 faults; lock: 1766 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1898 ops, one order: yes
+sweep copy  3 deafen    4 faults; lock: 1861 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2059 ops, one order: yes
+sweep copy  5 isolate   4 faults; lock: 2376 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2560 ops, one order: yes
+sweep copy  8 deafen    4 faults; lock: 2464 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2664 ops, one order: yes
+sweep copy  6 kill      4 faults; lock: 1429 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1983 ops, one order: yes
+sweep copy  7 none      0 faults; lock: 2996 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3299 ops, one order: yes
+sweep copy  9 deafen    4 faults; lock: 2850 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3080 ops, one order: yes
+sweep copy 11 isolate   4 faults; lock: 2414 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2681 ops, one order: yes
+sweep copy 10 deafen    4 faults; lock: 3028 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3276 ops, one order: yes
+sweep copy 12 kill      4 faults; lock: 1102 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1765 ops, one order: yes
+Cleanup: every machine, point, disk and network this run made is removed
+
+[exit 0 after 372s]
