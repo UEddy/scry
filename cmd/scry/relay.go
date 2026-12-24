@@ -6,6 +6,7 @@ import (
 	"errors"
 	"flag"
 	"fmt"
+	"io"
 	"log"
 	"net"
 	"os"
@@ -433,6 +434,20 @@ func (r *relay) serveIn(ln net.Listener, target string) {
 			continue
 		}
 		go func() {
+			if a, ok := wire.RemoteAddr().(*net.TCPAddr); ok && a.IP.IsLoopback() && !r.wiresOnLoopback {
+				// A member dialing its own name (some stores do, to count
+				// themselves in): it never leaves the machine, so it is not
+				// counted, held or faulted; it is passed straight through.
+				local, err := net.Dial("tcp", target)
+				if err != nil {
+					wire.Close()
+					return
+				}
+				go func() { io.Copy(local, wire); local.Close() }()
+				io.Copy(wire, local)
+				wire.Close()
+				return
+			}
 			if r.refuses("in", wire.RemoteAddr()) {
 				wire.Close()
 				return

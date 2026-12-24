@@ -51,9 +51,9 @@ type identity struct {
 	Revision int64    `json:"revision"`
 	Hash     uint32   `json:"hash"`
 	Members  int      `json:"members_checked"`
-	Agree    bool     `json:"agree"`              // every member answered, with one hash
-	Differ   int      `json:"differ"`             // members that answered with another hash
-	Silent   int      `json:"silent"`             // members or clusters whose answer did not come
+	Agree    bool     `json:"agree"`  // every member answered, with one hash
+	Differ   int      `json:"differ"` // members that answered with another hash
+	Silent   int      `json:"silent"` // members or clusters whose answer did not come
 	Odd      []string `json:"odd,omitempty"`
 }
 
