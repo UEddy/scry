@@ -1,0 +1,209 @@
+2026-12-24T18:18:35.665Z [WARN]  unknown or unsupported field disable_mlock found in configuration at /bao.hcl:19:1
+2026-12-24T18:18:35.665Z [INFO]  proxy environment: http_proxy="" https_proxy="" no_proxy=""
+2026-12-24T18:18:35.671Z [INFO]  core: Initializing version history cache for core
+
+==> OpenBao server configuration:
+
+             Api Address: http://n1:2391
+               Auto Seal: static (builtin: true, current_key_id: "k1")
+                     Cgo: disabled
+         Cluster Address: https://n1:2381
+   Environment Variables: HOME, HOSTNAME, PATH, PWD, SHLVL, TERM, container
+              Go Version: go1.27.5
+              Listener 1: tcp (addr: "127.0.0.1:12391", cluster address: "127.0.0.1:12381", max_request_duration: "1m30s", max_request_json_memory: "34078720", max_request_json_strings: "1000", max_request_size: "33554432", tls: "disabled")
+               Log Level: 
+           Recovery Mode: false
+                 Storage: raft (HA available)
+                 Version: OpenBao v2.7.4, committed 2026-12-17T15:05:40Z
+             Version Sha: d4c90227aed1b223f313500d5aaccef7c39fdc3f
+
+2026-12-24T18:18:35.672Z [INFO]  core: raft retry join initiated
+2026-12-24T18:18:35.672Z [INFO]  core: security barrier not initialized
+==> OpenBao server started!
+2026-12-24T18:18:35.673Z [INFO]  core: stored unseal keys supported, attempting fetch
+2026-12-24T18:18:35.673Z [WARN]  failed to unseal core: error="stored unseal keys are supported, but none were found: is the server initialized?"
+2026-12-24T18:18:35.673Z [INFO]  core: security barrier not initialized
+2026-12-24T18:18:35.674Z [INFO]  core: attempting to join possible raft leader node: leader_addr=http://n1:2391
+2026-12-24T18:18:35.675Z [INFO]  core: attempting to join possible raft leader node: leader_addr=http://n2:2392
+2026-12-24T18:18:35.676Z [INFO]  core: attempting to join possible raft leader node: leader_addr=http://n3:2393
+2026-12-24T18:18:35.689Z [ERROR] core: failed to get raft challenge: leader_addr=http://n1:2391
+  error=
+  | error during raft bootstrap init call: Error making API request.
+  | 
+  | URL: PUT http://n1:2391/v1/sys/storage/raft/bootstrap/challenge
+  | Code: 503. Errors:
+  | 
+  | * Vault is sealed
+  
+2026-12-24T18:18:35.693Z [INFO]  core: security barrier not initialized
+2026-12-24T18:18:35.694Z [ERROR] core: failed to get raft challenge: leader_addr=http://n2:2392 error="error during raft bootstrap init call: Put \"http://n2:2392/v1/sys/storage/raft/bootstrap/challenge\": read tcp 127.0.0.1:47900->127.0.2.2:2392: read: connection reset by peer"
+2026-12-24T18:18:35.696Z [INFO]  core: security barrier not initialized
+2026-12-24T18:18:35.697Z [ERROR] core: failed to get raft challenge: leader_addr=http://n3:2393 error="error during raft bootstrap init call: Put \"http://n3:2393/v1/sys/storage/raft/bootstrap/challenge\": read tcp 127.0.0.1:49814->127.0.2.3:2393: read: connection reset by peer"
+2026-12-24T18:18:35.697Z [ERROR] core: failed to retry join raft cluster: retry=2s err="failed to get raft challenge"
+2026-12-24T18:18:35.750Z [INFO]  storage.raft: creating Raft: config="&raft.Config{ProtocolVersion:3, HeartbeatTimeout:5000000000, ElectionTimeout:5000000000, CommitTimeout:50000000, MaxAppendEntries:64, BatchApplyCh:true, ShutdownOnRemove:true, TrailingLogs:0xffffffffffffffff, SnapshotInterval:4611686018427387903, SnapshotThreshold:0xffffffffffffffff, LeaderLeaseTimeout:2500000000, LocalID:\"n1\", NotifyCh:(chan<- bool)(0x241320f03a80), LogOutput:io.Writer(nil), LogLevel:\"DEBUG\", Logger:(*hclog.interceptLogger)(0x241320ff3b00), NoSnapshotRestoreOnStart:true, PreVoteDisabled:false, NoLegacyTelemetry:false, skipStartup:false}"
+2026-12-24T18:18:35.750Z [INFO]  storage.raft: initial configuration: index=1 servers="[{Suffrage:Voter ID:n1 Address:n1:2381}]"
+2026-12-24T18:18:35.751Z [INFO]  storage.raft: entering follower state: follower="Node at n1 [Follower]" leader-address= leader-id=
+2026-12-24T18:18:37.698Z [INFO]  core: security barrier not initialized
+2026-12-24T18:18:41.749Z [WARN]  storage.raft: heartbeat timeout reached, starting election: last-leader-addr= last-leader-id=
+2026-12-24T18:18:41.749Z [INFO]  storage.raft: entering candidate state: node="Node at n1 [Candidate]" term=2
+2026-12-24T18:18:41.749Z [INFO]  storage.raft: pre-vote successful, starting election: term=2 tally=1 refused=0 votesNeeded=1
+2026-12-24T18:18:41.750Z [INFO]  storage.raft: election won: term=2 tally=1
+2026-12-24T18:18:41.750Z [INFO]  storage.raft: entering leader state: leader="Node at n1 [Leader]"
+2026-12-24T18:18:41.752Z [INFO]  core: security barrier not initialized
+2026-12-24T18:18:41.752Z [INFO]  core: acquired HA initialization lock
+2026-12-24T18:18:41.755Z [INFO]  core: security barrier initialized: shares=1 threshold=1
+2026-12-24T18:18:41.771Z [INFO]  core: post-unseal setup starting
+2026-12-24T18:18:41.772Z [INFO]  core: loaded wrapping token key
+2026-12-24T18:18:41.772Z [INFO]  core: successfully setup plugin catalog: plugin-directory=""
+2026-12-24T18:18:41.773Z [INFO]  core: reading transactional mount table
+2026-12-24T18:18:41.773Z [INFO]  core: no mounts in transactional mount table; adding default mount table
+2026-12-24T18:18:41.775Z [INFO]  core: successfully mounted: type=cubbyhole version="v2.7.4+builtin.bao" path=cubbyhole/ namespace="ID: root. Path: "
+2026-12-24T18:18:41.775Z [INFO]  core: successfully mounted: type=system version="v2.7.4+builtin.bao" path=sys/ namespace="ID: root. Path: "
+2026-12-24T18:18:41.776Z [INFO]  core: successfully mounted: type=identity version="v2.7.4+builtin.bao" path=identity/ namespace="ID: root. Path: "
+2026-12-24T18:18:41.780Z [INFO]  core: reading transactional auth mount table
+2026-12-24T18:18:41.780Z [INFO]  core: no auth mounts in transactional auth mount table; adding default auth mount table
+2026-12-24T18:18:41.781Z [INFO]  core: successfully mounted: type=token version="v2.7.4+builtin.bao" path=token/ namespace="ID: root. Path: "
+2026-12-24T18:18:41.783Z [INFO]  rollback: Starting the rollback manager with 256 workers
+2026-12-24T18:18:41.788Z [INFO]  core: restoring leases
+2026-12-24T18:18:41.791Z [INFO]  rollback: starting rollback manager
+2026-12-24T18:18:41.791Z [INFO]  core: attempting to join possible raft leader node: leader_addr=http://n1:2391
+2026-12-24T18:18:41.791Z [INFO]  core: attempting to join possible raft leader node: leader_addr=http://n2:2392
+2026-12-24T18:18:41.793Z [INFO]  core: attempting to join possible raft leader node: leader_addr=http://n3:2393
+2026-12-24T18:18:41.794Z [INFO]  expiration: lease restore complete
+2026-12-24T18:18:41.800Z [INFO]  core: entities restored
+2026-12-24T18:18:41.800Z [INFO]  core: groups restored
+2026-12-24T18:18:41.802Z [INFO]  core: Recorded vault version: vault version=2.7.4 upgrade time="2026-12-24 18:18:41.800895355 +0000 UTC" commit date=2026-12-17T15:05:40Z
+2026-12-24T18:18:41.802Z [WARN]  core: post-unseal upgrade seal keys failed: error="no recovery key found"
+2026-12-24T18:18:41.808Z [INFO]  core: usage gauge collection is disabled
+2026-12-24T18:18:41.810Z [INFO]  core: post-unseal setup complete
+2026-12-24T18:18:41.818Z [INFO]  core: root token generated
+2026-12-24T18:18:41.823Z [INFO]  core: pre-seal teardown starting
+2026-12-24T18:18:41.823Z [INFO]  core: stopping raft active node
+2026-12-24T18:18:41.823Z [ERROR] core: failed to get raft challenge: leader_addr=http://n2:2392
+  error=
+  | error during raft bootstrap init call: Error making API request.
+  | 
+  | URL: PUT http://n2:2392/v1/sys/storage/raft/bootstrap/challenge
+  | Code: 503. Errors:
+  | 
+  | * Vault is sealed
+  
+2026-12-24T18:18:41.823Z [INFO]  rollback: stopping rollback manager
+2026-12-24T18:18:41.823Z [ERROR] core: failed to get raft challenge: leader_addr=http://n3:2393
+  error=
+  | error during raft bootstrap init call: Error making API request.
+  | 
+  | URL: PUT http://n3:2393/v1/sys/storage/raft/bootstrap/challenge
+  | Code: 503. Errors:
+  | 
+  | * Vault is sealed
+  
+2026-12-24T18:18:41.824Z [INFO]  core: pre-seal teardown complete
+2026-12-24T18:18:41.824Z [ERROR] core: failed to unlock initialization lock: error="cannot find peer"
+2026-12-24T18:18:41.824Z [INFO]  core: stored unseal keys supported, attempting fetch
+2026-12-24T18:18:41.825Z [INFO]  core.cluster-listener.tcp: starting listener: listener_address=127.0.0.1:12381
+2026-12-24T18:18:41.825Z [INFO]  core.cluster-listener: serving cluster requests: cluster_listen_address=127.0.0.1:12381
+2026-12-24T18:18:41.825Z [INFO]  storage.raft: creating Raft: config="&raft.Config{ProtocolVersion:3, HeartbeatTimeout:15000000000, ElectionTimeout:15000000000, CommitTimeout:50000000, MaxAppendEntries:64, BatchApplyCh:true, ShutdownOnRemove:true, TrailingLogs:0xffffffffffffffff, SnapshotInterval:4611686018427387903, SnapshotThreshold:0xffffffffffffffff, LeaderLeaseTimeout:2500000000, LocalID:\"n1\", NotifyCh:(chan<- bool)(0x241320d55000), LogOutput:io.Writer(nil), LogLevel:\"DEBUG\", Logger:(*hclog.interceptLogger)(0x241320ff3b00), NoSnapshotRestoreOnStart:true, PreVoteDisabled:false, NoLegacyTelemetry:false, skipStartup:false}"
+2026-12-24T18:18:41.826Z [INFO]  storage.raft: initial configuration: index=1 servers="[{Suffrage:Voter ID:n1 Address:n1:2381}]"
+2026-12-24T18:18:41.826Z [INFO]  core: vault is unsealed
+2026-12-24T18:18:41.826Z [INFO]  core: unsealed with stored key
+2026-12-24T18:18:41.826Z [WARN]  core: attempted unseal with stored keys, but vault is already unsealed
+2026-12-24T18:18:41.826Z [WARN]  core: attempted unseal with stored keys, but vault is already unsealed
+2026-12-24T18:18:41.826Z [INFO]  storage.raft: entering follower state: follower="Node at n1:2381 [Follower]" leader-address= leader-id=
+2026-12-24T18:18:41.826Z [WARN]  storage.raft: heartbeat timeout reached, starting election: last-leader-addr= last-leader-id=
+2026-12-24T18:18:41.826Z [INFO]  storage.raft: entering candidate state: node="Node at n1:2381 [Candidate]" term=3
+2026-12-24T18:18:41.826Z [INFO]  storage.raft: pre-vote successful, starting election: term=3 tally=1 refused=0 votesNeeded=1
+2026-12-24T18:18:41.827Z [INFO]  storage.raft: election won: term=3 tally=1
+2026-12-24T18:18:41.827Z [INFO]  storage.raft: entering leader state: leader="Node at n1:2381 [Leader]"
+2026-12-24T18:18:41.828Z [INFO]  core: attempting leadership lock acquisition
+2026-12-24T18:18:41.828Z [INFO]  core: acquired lock, enabling active operation
+2026-12-24T18:18:41.832Z [INFO]  core: pre-seal teardown starting
+2026-12-24T18:18:41.832Z [INFO]  core: stopping raft active node
+2026-12-24T18:18:41.832Z [INFO]  core: pre-seal teardown complete
+2026-12-24T18:18:41.832Z [INFO]  core: post-unseal setup starting
+2026-12-24T18:18:41.832Z [INFO]  core: loaded wrapping token key
+2026-12-24T18:18:41.832Z [INFO]  core: successfully setup plugin catalog: plugin-directory=""
+2026-12-24T18:18:41.833Z [INFO]  core: reading transactional mount table
+2026-12-24T18:18:41.834Z [INFO]  core: successfully mounted: type=system version="v2.7.4+builtin.bao" path=sys/ namespace="ID: root. Path: "
+2026-12-24T18:18:41.835Z [INFO]  core: successfully mounted: type=identity version="v2.7.4+builtin.bao" path=identity/ namespace="ID: root. Path: "
+2026-12-24T18:18:41.835Z [INFO]  core: successfully mounted: type=cubbyhole version="v2.7.4+builtin.bao" path=cubbyhole/ namespace="ID: root. Path: "
+2026-12-24T18:18:41.836Z [INFO]  core: reading transactional auth mount table
+2026-12-24T18:18:41.836Z [INFO]  core: successfully mounted: type=token version="v2.7.4+builtin.bao" path=token/ namespace="ID: root. Path: "
+2026-12-24T18:18:41.837Z [INFO]  rollback: Starting the rollback manager with 256 workers
+2026-12-24T18:18:41.837Z [INFO]  core: restoring leases
+2026-12-24T18:18:41.839Z [INFO]  expiration: lease restore complete
+2026-12-24T18:18:41.839Z [ERROR] core: failed to get raft challenge: leader_addr=http://n1:2391
+  error=
+  | error during raft bootstrap init call: Error making API request.
+  | 
+  | URL: PUT http://n1:2391/v1/sys/storage/raft/bootstrap/challenge
+  | Code: 503. Errors:
+  | 
+  | * Vault is sealed
+  
+2026-12-24T18:18:41.839Z [ERROR] core: failed to retry join raft cluster: retry=2s err="failed to get raft challenge"
+2026-12-24T18:18:41.839Z [INFO]  rollback: starting rollback manager
+2026-12-24T18:18:41.839Z [INFO]  core: entities restored
+2026-12-24T18:18:41.839Z [INFO]  core: groups restored
+2026-12-24T18:18:41.840Z [INFO]  core: starting raft active node
+2026-12-24T18:18:41.840Z [INFO]  storage.raft: starting autopilot: config="&{false 0 10s 24h0m0s 1000 0 10s}" reconcile_interval=0s
+2026-12-24T18:18:41.840Z [WARN]  core: post-unseal upgrade seal keys failed: error="no recovery key found"
+2026-12-24T18:18:41.840Z [INFO]  core: post-unseal setup complete
+2026-12-24T18:18:41.840Z [INFO]  core: usage gauge collection is disabled
+2026-12-24T18:18:41.935Z [INFO]  core: successful mount: namespace="" path=kv/ type=kv version=""
+2026-12-24T18:18:41.938Z [INFO]  secrets.kv.kv_425ffb38: collecting keys to upgrade
+2026-12-24T18:18:41.938Z [INFO]  secrets.kv.kv_425ffb38: done collecting keys: num_keys=1
+2026-12-24T18:18:41.938Z [INFO]  secrets.kv.kv_425ffb38: upgrading keys finished
+2026-12-24T18:18:41.961Z [ERROR] secrets.system.system_74d1f38d: error occurred during enable mount: path=kv/ error="path is already in use at kv/"
+2026-12-24T18:18:43.840Z [INFO]  core: returning from raft join as the node is initialized
+2026-12-24T18:18:43.842Z [INFO]  storage.raft: updating configuration: command=AddNonvoter server-id=n3 server-addr=n3:2383 servers="[{Suffrage:Voter ID:n1 Address:n1:2381} {Suffrage:Nonvoter ID:n3 Address:n3:2383}]"
+2026-12-24T18:18:43.843Z [INFO]  storage.raft: added peer, starting replication: peer=n3
+2026-12-24T18:18:43.844Z [INFO]  system: follower node answered the raft bootstrap challenge: follower_server_id=n3
+2026-12-24T18:18:43.849Z [ERROR] storage.raft: failed to appendEntries to: peer="{Nonvoter n3 n3:2383}" error=EOF
+2026-12-24T18:18:43.849Z [INFO]  storage.raft: updating configuration: command=AddNonvoter server-id=n2 server-addr=n2:2382 servers="[{Suffrage:Voter ID:n1 Address:n1:2381} {Suffrage:Nonvoter ID:n3 Address:n3:2383} {Suffrage:Nonvoter ID:n2 Address:n2:2382}]"
+2026-12-24T18:18:43.850Z [INFO]  storage.raft: added peer, starting replication: peer=n2
+2026-12-24T18:18:43.850Z [INFO]  system: follower node answered the raft bootstrap challenge: follower_server_id=n2
+2026-12-24T18:18:43.853Z [ERROR] storage.raft: failed to appendEntries to: peer="{Nonvoter n2 n2:2382}" error="remote error: tls: internal error"
+2026-12-24T18:18:43.881Z [WARN]  storage.raft: appendEntries rejected, sending older logs: peer="{Nonvoter n3 n3:2383}" next=2
+2026-12-24T18:18:43.884Z [INFO]  storage.raft: pipelining replication: peer="{Nonvoter n3 n3:2383}"
+2026-12-24T18:18:43.984Z [WARN]  storage.raft: appendEntries rejected, sending older logs: peer="{Nonvoter n2 n2:2382}" next=2
+2026-12-24T18:18:43.988Z [INFO]  storage.raft: pipelining replication: peer="{Nonvoter n2 n2:2382}"
+2026-12-24T18:18:44.978Z [ERROR] secrets.system.system_74d1f38d: error occurred during enable mount: path=kv/ error="path is already in use at kv/"
+2026-12-24T18:18:56.135Z [ERROR] secrets.system.system_74d1f38d: error occurred during enable mount: path=kv/ error="path is already in use at kv/"
+2026-12-24T18:18:56.696Z [ERROR] secrets.system.system_74d1f38d: error occurred during enable mount: path=kv/ error="path is already in use at kv/"
+2026-12-24T18:18:56.808Z [ERROR] secrets.system.system_74d1f38d: error occurred during enable mount: path=kv/ error="path is already in use at kv/"
+2026-12-24T18:19:36.480Z [INFO]  storage.raft.autopilot: Promoting server: id=n3 address=n3:2383 name=n3
+2026-12-24T18:19:36.677Z [INFO]  storage.raft: updating configuration: command=AddVoter server-id=n3 server-addr=n3:2383 servers="[{Suffrage:Voter ID:n1 Address:n1:2381} {Suffrage:Voter ID:n3 Address:n3:2383} {Suffrage:Nonvoter ID:n2 Address:n2:2382}]"
+2026-12-24T18:19:36.710Z [INFO]  storage.raft.autopilot: Promoting server: id=n2 address=n2:2382 name=n2
+2026-12-24T18:19:36.710Z [INFO]  storage.raft: updating configuration: command=AddVoter server-id=n2 server-addr=n2:2382 servers="[{Suffrage:Voter ID:n1 Address:n1:2381} {Suffrage:Voter ID:n3 Address:n3:2383} {Suffrage:Voter ID:n2 Address:n2:2382}]"
+2026-12-24T18:20:07.463Z [ERROR] storage.raft: peer has newer term, stopping replication: peer="{Nonvoter n3 n3:2383}"
+2026-12-24T18:20:07.579Z [ERROR] storage.raft: peer has newer term, stopping replication: peer="{Nonvoter n2 n2:2382}"
+2026-12-24T18:20:07.640Z [INFO]  storage.raft: entering follower state: follower="Node at n1:2381 [Follower]" leader-address= leader-id=
+2026-12-24T18:20:07.645Z [WARN]  core: leadership lost, stopping active operation
+2026-12-24T18:20:07.760Z [INFO]  core: pre-seal teardown starting
+2026-12-24T18:20:08.262Z [INFO]  core: stopping raft active node
+2026-12-24T18:20:08.295Z [INFO]  rollback: stopping rollback manager
+2026-12-24T18:20:08.325Z [INFO]  core: pre-seal teardown complete
+2026-12-24T18:20:08.325Z [ERROR] core: clearing leader advertisement failed: error="node is not the leader"
+2026-12-24T18:20:08.325Z [ERROR] core: unlocking HA lock failed: error="node is not the leader"
+2026-12-24T18:20:08.325Z [INFO]  core: done with active loop iteration
+2026-12-24T18:20:08.325Z [INFO]  core: attempting leadership lock acquisition
+2026-12-24T18:20:12.224Z [WARN]  storage.raft: clearing log suffix: from=564 to=569
+2026-12-24T18:20:16.524Z [ERROR] core: error during forwarded RPC request: error="rpc error: code = Canceled desc = context canceled"
+2026-12-24T18:20:16.526Z [ERROR] core: forward request error: error="error during forwarding RPC request"
+2026-12-24T18:20:16.527Z [ERROR] core: error during forwarded RPC request: error="rpc error: code = Canceled desc = context canceled"
+2026-12-24T18:20:16.527Z [ERROR] core: forward request error: error="error during forwarding RPC request"
+2026-12-24T18:20:16.547Z [ERROR] core: error during forwarded RPC request: error="rpc error: code = Canceled desc = context canceled"
+2026-12-24T18:20:16.547Z [ERROR] core: forward request error: error="error during forwarding RPC request"
+2026-12-24T18:20:24.415Z [ERROR] storage.raft: failed to heartbeat to: peer=n2:2382 backoff time=10ms error="msgpack decode error [pos 2385]: read tcp 127.0.0.1:39342->127.0.2.2:2382: i/o timeout"
+2026-12-24T18:20:25.156Z [ERROR] storage.raft: failed to heartbeat to: peer=n2:2382 backoff time=10ms error="read tcp 127.0.0.1:57084->127.0.2.2:2382: read: connection reset by peer"
+2026-12-24T18:20:25.730Z [ERROR] storage.raft: failed to heartbeat to: peer=n2:2382 backoff time=10ms error="read tcp 127.0.0.1:48512->127.0.2.2:2382: read: connection reset by peer"
+2026-12-24T18:20:26.515Z [ERROR] storage.raft: failed to heartbeat to: peer=n2:2382 backoff time=20ms error="read tcp 127.0.0.1:48514->127.0.2.2:2382: read: connection reset by peer"
+2026-12-24T18:20:27.111Z [ERROR] storage.raft: failed to heartbeat to: peer=n2:2382 backoff time=40ms error="read tcp 127.0.0.1:48524->127.0.2.2:2382: read: connection reset by peer"
+2026-12-24T18:20:27.973Z [ERROR] storage.raft: failed to heartbeat to: peer=n2:2382 backoff time=80ms error="read tcp 127.0.0.1:48538->127.0.2.2:2382: read: connection reset by peer"
+2026-12-24T18:20:29.065Z [ERROR] storage.raft: failed to heartbeat to: peer=n2:2382 backoff time=160ms error="read tcp 127.0.0.1:48542->127.0.2.2:2382: read: connection reset by peer"
+2026-12-24T18:20:30.144Z [ERROR] storage.raft: failed to heartbeat to: peer=n2:2382 backoff time=320ms error="read tcp 127.0.0.1:48548->127.0.2.2:2382: read: connection reset by peer"
+2026-12-24T18:20:31.062Z [ERROR] storage.raft: failed to heartbeat to: peer=n2:2382 backoff time=640ms error="read tcp 127.0.0.1:48560->127.0.2.2:2382: read: connection reset by peer"
+2026-12-24T18:20:32.629Z [ERROR] storage.raft: failed to heartbeat to: peer=n2:2382 backoff time=1.28s error="read tcp 127.0.0.1:48562->127.0.2.2:2382: read: connection reset by peer"
+2026-12-24T18:20:34.449Z [ERROR] storage.raft: failed to heartbeat to: peer=n2:2382 backoff time=2.5s error="read tcp 127.0.0.1:48570->127.0.2.2:2382: read: connection reset by peer"
+2026-12-24T18:20:37.646Z [ERROR] storage.raft: failed to heartbeat to: peer=n2:2382 backoff time=2.5s error="read tcp 127.0.0.1:41652->127.0.2.2:2382: read: connection reset by peer"

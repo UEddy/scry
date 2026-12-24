@@ -36,3 +36,18 @@ sweep copy 12 hibernate 3 faults; lock: 3445 confirmed adds, 0 lost (0.0%), 0 ov
 sweep copy 11 hibernate 3 faults; lock: 3987 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4672 ops, one order: yes
 Cleanup: every machine, point, disk and network this run made is removed
 --- openbao 2.7.4, pauses held 25 s, 12 copies
+sweep copy  2 pause     3 faults; lock: 1154 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1197 ops, one order: yes
+sweep copy  3 pause     3 faults; lock: 4664 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5181 ops, one order: yes
+sweep copy  4 pause     3 faults; lock: 3457 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4314 ops, one order: no
+sweep copy  1 pause     3 faults; lock: 4819 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5300 ops, one order: yes
+sweep copy  5 pause     3 faults; lock: 4792 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5235 ops, one order: yes
+sweep copy  6 pause     3 faults; lock: 5357 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5980 ops, one order: yes
+sweep copy  7 pause     3 faults; lock: 3839 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4719 ops, one order: yes
+sweep copy  8 pause     3 faults; lock: 1087 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1093 ops, one order: yes
+sweep copy 10 pause     3 faults; lock: 3758 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4605 ops, one order: yes
+sweep copy  9 pause     3 faults; lock: 3226 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3430 ops, one order: yes
+sweep copy 11 pause     3 faults; lock: 4865 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5428 ops, one order: yes
+sweep copy 12 pause     3 faults; lock: 4400 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4790 ops, one order: yes
+Cleanup: every machine, point, disk and network this run made is removed
+
+[exit 0 after 817s]

@@ -1,0 +1,137 @@
+2026-12-24T18:25:18.108Z [WARN]  unknown or unsupported field disable_mlock found in configuration at /bao.hcl:19:1
+2026-12-24T18:25:18.108Z [INFO]  proxy environment: http_proxy="" https_proxy="" no_proxy=""
+2026-12-24T18:25:18.113Z [INFO]  core: Initializing version history cache for core
+
+==> OpenBao server configuration:
+
+             Api Address: http://n2:2392
+               Auto Seal: static (builtin: true, current_key_id: "k1")
+                     Cgo: disabled
+         Cluster Address: https://n2:2382
+   Environment Variables: HOME, HOSTNAME, PATH, PWD, SHLVL, TERM, container
+              Go Version: go1.27.5
+              Listener 1: tcp (addr: "127.0.0.1:12392", cluster address: "127.0.0.1:12382", max_request_duration: "1m30s", max_request_json_memory: "34078720", max_request_json_strings: "1000", max_request_size: "33554432", tls: "disabled")
+               Log Level: 
+           Recovery Mode: false
+                 Storage: raft (HA available)
+                 Version: OpenBao v2.7.4, committed 2026-12-17T15:05:40Z
+             Version Sha: d4c90227aed1b223f313500d5aaccef7c39fdc3f
+
+2026-12-24T18:25:18.115Z [INFO]  core: raft retry join initiated
+2026-12-24T18:25:18.115Z [INFO]  core: security barrier not initialized
+==> OpenBao server started!
+2026-12-24T18:25:18.116Z [INFO]  core: stored unseal keys supported, attempting fetch
+2026-12-24T18:25:18.116Z [WARN]  failed to unseal core: error="stored unseal keys are supported, but none were found: is the server initialized?"
+2026-12-24T18:25:18.116Z [INFO]  core: security barrier not initialized
+2026-12-24T18:25:18.116Z [INFO]  core: attempting to join possible raft leader node: leader_addr=http://n1:2391
+2026-12-24T18:25:18.117Z [INFO]  core: attempting to join possible raft leader node: leader_addr=http://n2:2392
+2026-12-24T18:25:18.117Z [INFO]  core: attempting to join possible raft leader node: leader_addr=http://n3:2393
+2026-12-24T18:25:18.121Z [ERROR] core: failed to get raft challenge: leader_addr=http://n2:2392
+  error=
+  | error during raft bootstrap init call: Error making API request.
+  | 
+  | URL: PUT http://n2:2392/v1/sys/storage/raft/bootstrap/challenge
+  | Code: 503. Errors:
+  | 
+  | * Vault is sealed
+  
+2026-12-24T18:25:18.122Z [ERROR] core: failed to get raft challenge: leader_addr=http://n1:2391
+  error=
+  | error during raft bootstrap init call: Error making API request.
+  | 
+  | URL: PUT http://n1:2391/v1/sys/storage/raft/bootstrap/challenge
+  | Code: 503. Errors:
+  | 
+  | * Vault is sealed
+  
+2026-12-24T18:25:18.124Z [ERROR] core: failed to get raft challenge: leader_addr=http://n3:2393 error="error during raft bootstrap init call: Put \"http://n3:2393/v1/sys/storage/raft/bootstrap/challenge\": read tcp 127.0.0.1:38790->127.0.2.3:2393: read: connection reset by peer"
+2026-12-24T18:25:18.124Z [ERROR] core: failed to retry join raft cluster: retry=2s err="failed to get raft challenge"
+2026-12-24T18:25:20.124Z [INFO]  core: security barrier not initialized
+2026-12-24T18:25:20.125Z [INFO]  core: attempting to join possible raft leader node: leader_addr=http://n1:2391
+2026-12-24T18:25:20.125Z [INFO]  core: attempting to join possible raft leader node: leader_addr=http://n2:2392
+2026-12-24T18:25:20.126Z [INFO]  core: attempting to join possible raft leader node: leader_addr=http://n3:2393
+2026-12-24T18:25:20.129Z [ERROR] core: failed to get raft challenge: leader_addr=http://n2:2392
+  error=
+  | error during raft bootstrap init call: Error making API request.
+  | 
+  | URL: PUT http://n2:2392/v1/sys/storage/raft/bootstrap/challenge
+  | Code: 503. Errors:
+  | 
+  | * Vault is sealed
+  
+2026-12-24T18:25:20.129Z [ERROR] core: failed to get raft challenge: leader_addr=http://n3:2393
+  error=
+  | error during raft bootstrap init call: Error making API request.
+  | 
+  | URL: PUT http://n3:2393/v1/sys/storage/raft/bootstrap/challenge
+  | Code: 503. Errors:
+  | 
+  | * Vault is sealed
+  
+2026-12-24T18:25:23.116Z [INFO]  core: stored unseal keys supported, attempting fetch
+2026-12-24T18:25:23.116Z [WARN]  failed to unseal core: error="stored unseal keys are supported, but none were found: is the server initialized?"
+2026-12-24T18:25:27.615Z [ERROR] core: failed to get raft challenge: leader_addr=http://n1:2391
+  error=
+  | error during raft bootstrap init call: Error making API request.
+  | 
+  | URL: PUT http://n1:2391/v1/sys/storage/raft/bootstrap/challenge
+  | Code: 503. Errors:
+  | 
+  | * Vault is sealed
+  
+2026-12-24T18:25:27.615Z [ERROR] core: failed to retry join raft cluster: retry=2s err="failed to get raft challenge"
+2026-12-24T18:25:28.117Z [INFO]  core: stored unseal keys supported, attempting fetch
+2026-12-24T18:25:28.117Z [WARN]  failed to unseal core: error="stored unseal keys are supported, but none were found: is the server initialized?"
+2026-12-24T18:25:29.615Z [INFO]  core: security barrier not initialized
+2026-12-24T18:25:29.616Z [INFO]  core: attempting to join possible raft leader node: leader_addr=http://n1:2391
+2026-12-24T18:25:29.616Z [INFO]  core: attempting to join possible raft leader node: leader_addr=http://n2:2392
+2026-12-24T18:25:29.617Z [INFO]  core: attempting to join possible raft leader node: leader_addr=http://n3:2393
+2026-12-24T18:25:29.633Z [ERROR] core: failed to get raft challenge: leader_addr=http://n2:2392
+  error=
+  | error during raft bootstrap init call: Error making API request.
+  | 
+  | URL: PUT http://n2:2392/v1/sys/storage/raft/bootstrap/challenge
+  | Code: 503. Errors:
+  | 
+  | * Vault is sealed
+  
+2026-12-24T18:25:29.636Z [ERROR] core: failed to get raft challenge: leader_addr=http://n3:2393
+  error=
+  | error during raft bootstrap init call: Error making API request.
+  | 
+  | URL: PUT http://n3:2393/v1/sys/storage/raft/bootstrap/challenge
+  | Code: 503. Errors:
+  | 
+  | * Vault is sealed
+  
+2026-12-24T18:25:29.645Z [INFO]  core.cluster-listener.tcp: starting listener: listener_address=127.0.0.1:12382
+2026-12-24T18:25:29.647Z [INFO]  core.cluster-listener: serving cluster requests: cluster_listen_address=127.0.0.1:12382
+2026-12-24T18:25:29.653Z [INFO]  storage.raft: creating Raft: config="&raft.Config{ProtocolVersion:3, HeartbeatTimeout:15000000000, ElectionTimeout:15000000000, CommitTimeout:50000000, MaxAppendEntries:64, BatchApplyCh:true, ShutdownOnRemove:true, TrailingLogs:0xffffffffffffffff, SnapshotInterval:4611686018427387903, SnapshotThreshold:0xffffffffffffffff, LeaderLeaseTimeout:2500000000, LocalID:\"n2\", NotifyCh:(chan<- bool)(0x2251956da580), LogOutput:io.Writer(nil), LogLevel:\"DEBUG\", Logger:(*hclog.interceptLogger)(0x22519597bb30), NoSnapshotRestoreOnStart:true, PreVoteDisabled:false, NoLegacyTelemetry:false, skipStartup:false}"
+2026-12-24T18:25:29.655Z [INFO]  storage.raft: initial configuration: index=1 servers="[{Suffrage:Voter ID:n1 Address:n1:2381} {Suffrage:Nonvoter ID:n3 Address:n3:2383} {Suffrage:Nonvoter ID:n2 Address:n2:2382}]"
+2026-12-24T18:25:29.655Z [INFO]  core: successfully joined the raft cluster: leader_addr=http://n1:2391
+2026-12-24T18:25:29.659Z [INFO]  storage.raft: entering follower state: follower="Node at n2:2382 [Follower]" leader-address= leader-id=
+2026-12-24T18:25:29.729Z [WARN]  storage.raft: failed to get previous log: previous-index=37 last-index=1 error="log not found"
+2026-12-24T18:25:38.982Z [INFO]  core: stored unseal keys supported, attempting fetch
+2026-12-24T18:25:39.071Z [WARN]  core: cluster listener is already started
+2026-12-24T18:25:39.072Z [INFO]  core: vault is unsealed
+2026-12-24T18:25:39.072Z [INFO]  core: unsealed with stored key
+2026-12-24T18:25:39.083Z [INFO]  core: attempting leadership lock acquisition
+2026-12-24T18:26:12.894Z [WARN]  storage.raft: not part of stable configuration, aborting election
+2026-12-24T18:26:13.019Z [ERROR] storage.raft.raft-net: failed to flush response: error="write tcp 127.0.0.1:12382->127.0.0.1:36856: write: broken pipe"
+2026-12-24T18:26:13.021Z [ERROR] core: error during forwarded RPC request: error="rpc error: code = Canceled desc = context canceled while waiting for connections to become ready"
+2026-12-24T18:26:13.025Z [ERROR] core: forward request error: error="error during forwarding RPC request"
+2026-12-24T18:26:13.058Z [ERROR] core: error during forwarded RPC request: error="rpc error: code = Canceled desc = context canceled while waiting for connections to become ready"
+2026-12-24T18:26:13.058Z [ERROR] core: forward request error: error="error during forwarding RPC request"
+2026-12-24T18:26:29.763Z [WARN]  storage.raft: heartbeat timeout reached, starting election: last-leader-addr=n1:2381 last-leader-id=n1
+2026-12-24T18:26:29.763Z [INFO]  storage.raft: entering candidate state: node="Node at n2:2382 [Candidate]" term=4
+2026-12-24T18:26:30.045Z [INFO]  storage.raft: entering follower state: follower="Node at n2:2382 [Follower]" leader-address= leader-id=
+2026-12-24T18:26:30.472Z [ERROR] core: error during forwarded RPC request: error="rpc error: code = Canceled desc = grpc: the client connection is closing"
+2026-12-24T18:26:30.472Z [ERROR] core: forward request error: error="error during forwarding RPC request"
+2026-12-24T18:26:30.472Z [ERROR] core: error during forwarded RPC request: error="rpc error: code = Canceled desc = grpc: the client connection is closing"
+2026-12-24T18:26:30.472Z [ERROR] core: forward request error: error="error during forwarding RPC request"
+2026-12-24T18:26:31.795Z [ERROR] storage.raft: failed to make requestVote RPC: target="{Voter n1 n1:2381}" error="read tcp 127.0.0.1:55298->127.0.2.1:2381: read: connection reset by peer" term=4
+2026-12-24T18:27:19.031Z [ERROR] core: error during forwarded RPC request: error="rpc error: code = Canceled desc = context canceled"
+2026-12-24T18:27:19.031Z [ERROR] core: forward request error: error="error during forwarding RPC request"
+2026-12-24T18:27:19.056Z [ERROR] core: error during forwarded RPC request: error="rpc error: code = Canceled desc = context canceled while waiting for connections to become ready"
+2026-12-24T18:27:19.056Z [ERROR] core: forward request error: error="error during forwarding RPC request"
+2026-12-24T18:27:19.266Z [ERROR] storage.raft.raft-net: failed to flush response: error="write tcp 127.0.0.1:12382->127.0.0.1:53410: write: broken pipe"
