@@ -1,0 +1,33 @@
+go: downloading golang.org/x/sys v0.28.0
+go: downloading github.com/anishathalye/porcupine v1.3.1
+go: downloading go.etcd.io/etcd/client/v3 v3.5.17
+go: downloading go.uber.org/zap v1.28.0
+go: downloading github.com/nats-io/nats.go v1.37.0
+go: downloading go.etcd.io/etcd/api/v3 v3.5.17
+go: downloading go.etcd.io/etcd/client/pkg/v3 v3.5.17
+go: downloading google.golang.org/grpc v1.59.0
+go: downloading go.uber.org/multierr v1.10.0
+go: downloading github.com/klauspost/compress v1.17.2
+go: downloading github.com/nats-io/nkeys v0.4.7
+go: downloading github.com/nats-io/nuid v1.0.1
+go: downloading github.com/gogo/protobuf v1.3.2
+go: downloading github.com/golang/protobuf v1.5.4
+go: downloading github.com/coreos/go-semver v0.3.0
+go: downloading google.golang.org/genproto/googleapis/api v0.0.0-20230822172742-b8732ec3820d
+go: downloading github.com/coreos/go-systemd/v22 v22.3.2
+go: downloading google.golang.org/genproto v0.0.0-20230822172742-b8732ec3820d
+go: downloading golang.org/x/net v0.33.0
+go: downloading google.golang.org/genproto/googleapis/rpc v0.0.0-20230822172742-b8732ec3820d
+go: downloading golang.org/x/crypto v0.31.0
+go: downloading google.golang.org/protobuf v1.33.0
+go: downloading golang.org/x/text v0.21.0
+== instant
+  fill: filled
+  round 0 paused=false: capture call 4ms, ready 1164ms; count before 307409, after capture 0, after ready 620406, in fork 0: instant at or before the capture call returned
+  round 1 paused=true: capture call 3ms, ready 95ms; count before 0, after capture -1, after ready -1, in fork 700380: instant paused: fork 700380, before 0
+  round 2 paused=false: capture call 3ms, ready 125ms; count before 772680, after capture 0, after ready 791024, in fork 0: instant at or before the capture call returned
+  round 3 paused=true: capture call 3ms, ready 97ms; count before 0, after capture -1, after ready -1, in fork 0: instant paused: fork 0, before 0
+  round 4 paused=false: capture call 4ms, ready 112ms; count before 944490, after capture 0, after ready 0, in fork 0: instant at or before the capture call returned
+  round 5 paused=true: capture call 3ms, ready 95ms; count before 0, after capture -1, after ready -1, in fork 0: instant paused: fork 0, before 0
+
+[exit 0 after 34s]
