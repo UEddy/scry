@@ -1,0 +1,10 @@
+== instant
+  fill: filled
+  round 0 paused=false: capture call 4ms, ready 1092ms; count before 1651, after capture 1684, after ready 3114, in fork 1667: instant at or before the capture call returned
+  round 1 paused=true: capture call 3ms, ready 86ms; count before 0, after capture -1, after ready -1, in fork 3491: instant paused: fork 3491, before 0
+  round 2 paused=false: capture call 3ms, ready 113ms; count before 3777, after capture 0, after ready 3893, in fork 3789: instant after the capture call returned, by the time it was ready
+  round 3 paused=true: capture call 3ms, ready 91ms; count before 0, after capture -1, after ready -1, in fork 4241: instant paused: fork 4241, before 0
+  round 4 paused=false: capture call 4ms, ready 112ms; count before 4549, after capture 4560, after ready 4590, in fork 4559: instant at or before the capture call returned
+  round 5 paused=true: capture call 3ms, ready 103ms; count before 0, after capture -1, after ready -1, in fork 4957: instant paused: fork 4957, before 0
+
+[exit 0 after 9s]
