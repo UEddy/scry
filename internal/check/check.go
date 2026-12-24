@@ -108,8 +108,21 @@ type RegisterResult struct {
 // Register checks that a register history fits one order. When it does not,
 // and visual is set, a picture of the problem is written there.
 func Register(ops []history.Op, limit time.Duration, visual string) (RegisterResult, error) {
-	var pops []porcupine.Operation
+	var pops, pruned []porcupine.Operation
 	res := RegisterResult{}
+	// Values someone saw: read, or expected by a cas. A write with no
+	// answer whose value nobody saw can be left out of a first, quicker
+	// check: leaving it out only takes away orders (it could anyway come
+	// last), so if what is left fits one order, the whole history does.
+	seen := map[string]bool{}
+	for _, op := range ops {
+		if op.Found && op.Outcome == history.OK {
+			seen[op.Key+"\x00"+op.Read] = true
+		}
+		if op.Kind == "cas" {
+			seen[op.Key+"\x00"+op.Expect] = true
+		}
+	}
 	for _, op := range ops {
 		switch op.Kind {
 		case "get", "put", "cas":
@@ -128,15 +141,27 @@ func Register(ops []history.Op, limit time.Duration, visual string) (RegisterRes
 			ret = math.MaxInt64 // it may take effect at any time from its call on
 			res.Unknown++
 		}
-		pops = append(pops, porcupine.Operation{
+		po := porcupine.Operation{
 			ClientId: op.Process,
 			Input:    regInput{op.Kind, op.Key, op.Value, op.Expect},
 			Call:     op.Call,
 			Output:   regOutput{op.Outcome, op.Found, op.Read},
 			Return:   ret,
-		})
+		}
+		pops = append(pops, po)
+		if op.Outcome != history.Unknown || op.Kind == "get" || seen[op.Key+"\x00"+op.Value] {
+			pruned = append(pruned, po)
+		}
 	}
 	res.Ops = len(pops)
+	if len(pruned) < len(pops) {
+		start := time.Now()
+		if r, _ := porcupine.CheckOperationsVerbose(registerModel, pruned, limit/2); r == porcupine.Ok {
+			res.Ordered = "yes"
+			return res, nil
+		}
+		limit -= time.Since(start)
+	}
 	result, info := porcupine.CheckOperationsVerbose(registerModel, pops, limit)
 	switch result {
 	case porcupine.Ok:

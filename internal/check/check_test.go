@@ -1,6 +1,7 @@
 package check
 
 import (
+	"fmt"
 	"math"
 	"testing"
 	"time"
@@ -87,5 +88,23 @@ func TestRegisterIgnoresACasThatNeverArrived(t *testing.T) {
 	r, err := Register(h, time.Minute, "")
 	if err != nil || r.Ordered != "yes" {
 		t.Fatalf("ordered = %q (%v), want yes", r.Ordered, err)
+	}
+}
+
+func TestRegisterSetsAsideUnseenUnknownWrites(t *testing.T) {
+	var h []history.Op
+	h = append(h, op(0, "put", "k", "a", "", "", false, history.OK, 1, 2))
+	for i := 0; i < 200; i++ {
+		h = append(h, op(1+i%5, "put", "k", fmt.Sprint("u", i), "", "", false, history.Unknown, int64(3+i), int64(4+i)))
+	}
+	h = append(h, op(9, "get", "k", "", "", "a", true, history.OK, 500, 501))
+	r, err := Register(h, 10*time.Second, "")
+	if err != nil || r.Ordered != "yes" {
+		t.Fatalf("ordered = %q (%v), want yes", r.Ordered, err)
+	}
+	// A get that sees a value nobody wrote is still caught.
+	h = append(h, op(9, "get", "k", "", "", "zz", true, history.OK, 600, 601))
+	if r, _ := Register(h, 10*time.Second, ""); r.Ordered == "yes" {
+		t.Fatalf("a read of a value nobody wrote passed")
 	}
 }
