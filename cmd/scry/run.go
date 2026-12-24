@@ -220,6 +220,17 @@ func run(o *options, version string) error {
 	rep.Origin = askProbe(ctx, origin, 60*time.Second)
 	rep.BootMS = time.Since(t0).Milliseconds()
 	if !rep.Origin.Healthy {
+		for _, n := range append([]string{"c"}, cluster.Members...) {
+			for _, f := range []string{"/store.log", "/relay.log"} {
+				if b, err := plat.ReadFile(ctx, origin.Machines[n].ID, f); err == nil && len(b) > 0 {
+					if len(b) > 1500 {
+						b = b[len(b)-1500:]
+					}
+					fmt.Fprintf(os.Stderr, "--- %s %s:\n%s\n", n, f, b)
+				}
+			}
+		}
+		fmt.Fprintf(os.Stderr, "probe: %+v\n", rep.Origin)
 		return fail(fmt.Errorf("the original cluster did not become healthy"))
 	}
 	// nats: a store checked with unique adds read back at the end (JetStream,
