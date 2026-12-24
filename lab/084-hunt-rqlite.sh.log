@@ -22,3 +22,72 @@ go: downloading golang.org/x/crypto v0.31.0
 go: downloading google.golang.org/protobuf v1.33.0
 go: downloading golang.org/x/text v0.21.0
 --- rqlite 10.10.2, linearizable reads, seed 1
+host: 4 CPUs; settle 0 copies (4 at once), sweep 11 copies
+workers: worker-0
+cut: traffic held 656ms (asking the relays 32ms; let go on every machine's resume: true); machines paused 0ms; points ready after 3925ms; origin counts: 12 connections, 38543 bytes, consistent=true
+sweep copy  5 shrink    4 faults; lock: 3079 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2846 ops, one order: yes
+sweep copy  1 isolate   4 faults; lock: 2769 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2479 ops, one order: yes
+sweep copy  3 none      0 faults; lock: 3346 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3089 ops, one order: yes
+sweep copy  4 hibernate 4 faults; lock: 2482 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2257 ops, one order: yes
+sweep copy  2 pause     4 faults; lock: 3048 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2979 ops, one order: yes
+sweep copy  6 crash     4 faults; lock: 2212 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2205 ops, one order: yes
+sweep copy  7 deafen    4 faults; lock: 3137 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3199 ops, one order: yes
+sweep copy  8 slow      4 faults; lock: 2883 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2735 ops, one order: yes
+sweep copy  9 clock     4 faults; lock: 3731 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3511 ops, one order: yes
+sweep copy 11 kill      4 faults; lock: 2991 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3061 ops, one order: yes
+sweep copy 10 diskfull  1 faults; lock: 1831 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1688 ops, one order: yes
+every machine, point, disk and network this run made is removed
+
+# Scry run 2026-12-24T15:40:39Z
+
+- Cut: traffic between machines was held for 656 ms; the machines were paused for 0 ms; the points were ready 3925 ms after the first pause.
+
+| copy | fault | faults done | lock adds confirmed | lost | register ops | one order | broken |
+|---|---|---|---|---|---|---|---|
+| 1 | isolate | 4 | 2769 | 0 | 2479 | yes | false |
+| 2 | pause | 4 | 3048 | 0 | 2979 | yes | false |
+| 3 | none | 0 | 3346 | 0 | 3089 | yes | false |
+| 4 | hibernate | 4 | 2482 | 0 | 2257 | yes | false |
+| 5 | shrink | 4 | 3079 | 0 | 2846 | yes | false |
+| 6 | crash | 4 | 2212 | 0 | 2205 | yes | false |
+| 7 | deafen | 4 | 3137 | 0 | 3199 | yes | false |
+| 8 | slow | 4 | 2883 | 0 | 2735 | yes | false |
+| 9 | clock | 4 | 3731 | 0 | 3511 | yes | false |
+| 10 | diskfull | 1 | 1831 | 0 | 1688 | yes | false |
+| 11 | kill | 4 | 2991 | 0 | 3061 | yes | false |
+
+
+Cleanup: every machine, point, disk and network this run made is removed
+out/r1/copy01 2485 ops; 1912 ok
+out/r1/copy02 2981 ops; 2317 ok
+out/r1/copy03 3089 ops; 2337 ok
+out/r1/copy04 2257 ops; 1766 ok
+out/r1/copy05 2846 ops; 2159 ok
+out/r1/copy06 2206 ops; 1690 ok
+out/r1/copy07 3201 ops; 2478 ok
+out/r1/copy08 2735 ops; 2121 ok
+out/r1/copy09 3511 ops; 2707 ok
+out/r1/copy10 1688 ops; 1291 ok
+out/r1/copy11 3213 ops; 2175 ok
+# Scry run 2026-12-24T15:40:39Z
+
+- Cut: traffic between machines was held for 656 ms; the machines were paused for 0 ms; the points were ready 3925 ms after the first pause.
+
+| copy | fault | faults done | lock adds confirmed | lost | register ops | one order | broken |
+|---|---|---|---|---|---|---|---|
+| 1 | isolate | 4 | 2769 | 0 | 2479 | yes | false |
+| 2 | pause | 4 | 3048 | 0 | 2979 | yes | false |
+| 3 | none | 0 | 3346 | 0 | 3089 | yes | false |
+| 4 | hibernate | 4 | 2482 | 0 | 2257 | yes | false |
+| 5 | shrink | 4 | 3079 | 0 | 2846 | yes | false |
+| 6 | crash | 4 | 2212 | 0 | 2205 | yes | false |
+| 7 | deafen | 4 | 3137 | 0 | 3199 | yes | false |
+| 8 | slow | 4 | 2883 | 0 | 2735 | yes | false |
+| 9 | clock | 4 | 3731 | 0 | 3511 | yes | false |
+| 10 | diskfull | 1 | 1831 | 0 | 1688 | yes | false |
+| 11 | kill | 4 | 2991 | 0 | 3061 | yes | false |
+
+
+Cleanup: every machine, point, disk and network this run made is removed
+
+[exit 0 after 291s]
