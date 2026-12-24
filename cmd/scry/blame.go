@@ -23,6 +23,9 @@ type blameResult struct {
 	Window  *window      `json:"window"`  // when the one guilty fault has to start
 	Shorter *window      `json:"shorter"` // how short it may be and still break
 	Copies  int          `json:"copies"`  // copies run to find this
+	Control *blameTest   `json:"control"` // the same cut with no fault: how often it breaks anyway
+
+	breaks func(int) bool
 }
 
 type blameTest struct {
@@ -70,15 +73,27 @@ func (t blameTest) String() string {
 // and returns how many broke.
 func blame(of copyRun, runs int, try func(script []fault.Step, runs int) int) blameResult {
 	b := blameResult{Of: of.Copy, Faults: fault.Steps(of.Events, of.Plan.For)}
+	// Copies of one point drift apart, and some break with no fault at
+	// all. So a set of faults counts as breaking it only when it breaks
+	// clearly more copies than no fault does (Fisher's exact test, one
+	// sided, p < 0.1), with the no-fault rate taken from twice the copies.
+	base := try(nil, 2*runs)
+	control := blameTest{What: "no fault", Runs: 2 * runs, Broken: base}
+	b.Tests = append(b.Tests, control)
+	b.Copies += 2 * runs
+	b.Control = &control
+	fmt.Printf("blame of copy %d: %s\n", of.Copy, control)
+	breaks := func(k int) bool { return k > 0 && fisherGreater(k, runs, base, 2*runs) < 0.1 }
 	test := func(s []fault.Step, what string) bool {
 		k := try(s, runs)
 		t := blameTest{What: what, Runs: runs, Broken: k}
 		b.Tests = append(b.Tests, t)
 		b.Copies += runs
 		fmt.Printf("blame of copy %d: %s\n", of.Copy, t)
-		return k > 0
+		return breaks(k)
 	}
-	if !test(nil, "no fault") && test(b.Faults, "all its faults: "+describe(b.Faults)) {
+	b.breaks = breaks
+	if test(b.Faults, "all its faults: "+describe(b.Faults)) {
 		b.Guilty = ddmin(b.Faults, func(s []fault.Step) bool { return test(s, describe(s)) })
 	} else {
 		return b
@@ -116,7 +131,7 @@ func blame(of copyRun, runs int, try func(script []fault.Step, runs int) int) bl
 	}
 	w.Tried = append(w.Tried, blameTest{What: describe([]fault.Step{g}), Runs: runs, Broken: runs})
 	sort.Slice(w.Tried, func(i, j int) bool { return w.Tried[i].What < w.Tried[j].What })
-	w.From, w.To, w.Found = spanOf(g, w.Tried, func(s fault.Step) int64 { return s.AtMS })
+	w.From, w.To, w.Found = spanOf(g, w.Tried, breaks)
 	b.Window = w
 	// How short may it be?
 	sh := &window{}
@@ -131,18 +146,39 @@ func blame(of copyRun, runs int, try func(script []fault.Step, runs int) int) bl
 	}
 	b.Shorter = sh
 	for _, t := range sh.Tried {
-		if t.Broken > 0 {
+		if breaks(t.Broken) {
 			sh.Found = true
 		}
 	}
 	return b
 }
 
+// fisherGreater is the one-sided p-value of Fisher's exact test that a
+// broke k of n against b of m by chance, when breaking is no likelier.
+func fisherGreater(a, n, b, m int) float64 {
+	total, broke := n+m, a+b
+	lchoose := func(x, y int) float64 {
+		if y < 0 || y > x {
+			return math.Inf(-1)
+		}
+		l1, _ := math.Lgamma(float64(x + 1))
+		l2, _ := math.Lgamma(float64(y + 1))
+		l3, _ := math.Lgamma(float64(x - y + 1))
+		return l1 - l2 - l3
+	}
+	den := lchoose(total, broke)
+	p := 0.0
+	for x := a; x <= n && x <= broke; x++ {
+		p += math.Exp(lchoose(n, x) + lchoose(m, broke-x) - den)
+	}
+	return p
+}
+
 // spanOf finds the earliest and latest start among the tries that broke.
-func spanOf(g fault.Step, tried []blameTest, at func(fault.Step) int64) (int64, int64, bool) {
+func spanOf(g fault.Step, tried []blameTest, breaks func(int) bool) (int64, int64, bool) {
 	from, to, found := int64(math.MaxInt64), int64(-1), false
 	for _, t := range tried {
-		if t.Broken == 0 {
+		if !breaks(t.Broken) {
 			continue
 		}
 		var ms float64

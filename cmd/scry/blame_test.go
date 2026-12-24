@@ -29,3 +29,15 @@ func TestDdmin(t *testing.T) {
 		t.Fatalf("wilson 12/12: %v %v", lo, hi)
 	}
 }
+
+func TestFisher(t *testing.T) {
+	if p := fisherGreater(5, 10, 1, 20); p > 0.02 {
+		t.Fatalf("5/10 against 1/20: p=%v", p)
+	}
+	if p := fisherGreater(1, 10, 2, 20); p < 0.3 {
+		t.Fatalf("1/10 against 2/20: p=%v", p)
+	}
+	if p := fisherGreater(0, 10, 0, 20); p != 1 {
+		t.Fatalf("0/10 against 0/20: p=%v", p)
+	}
+}

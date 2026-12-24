@@ -615,10 +615,17 @@ func writeReport(dir string, r *runReport) {
 		if leader != "" {
 			fmt.Fprintf(&m, "The leader at the cut, which copies keep, was %s.\n\n", leader)
 		}
+		if b.Control != nil {
+			fmt.Fprintf(&m, "A set of faults counts as breaking it only when it breaks clearly more copies than no fault does (one-sided Fisher test against the no-fault copies, p < 0.1).\n\n")
+		}
 		for _, t := range b.Tests {
 			fmt.Fprintf(&m, "    %s\n", t)
 		}
-		fmt.Fprintf(&m, "\nGuilty: %s (%d copies run to find it).\n", describe(b.Guilty), b.Copies)
+		if len(b.Guilty) > 0 {
+			fmt.Fprintf(&m, "\nGuilty: %s (%d copies run to find it).\n", describe(b.Guilty), b.Copies)
+		} else {
+			fmt.Fprintf(&m, "\nNo set of its faults breaks it clearly more often than no fault (%d copies run).\n", b.Copies)
+		}
 		if len(b.Members) > 0 {
 			fmt.Fprintf(&m, "\nOn the other members:\n\n")
 			for _, t := range b.Members {
