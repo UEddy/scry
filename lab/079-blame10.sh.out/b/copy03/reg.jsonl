@@ -1,0 +1,48 @@
+{"p":0,"f":"cas","k":"r1","v":"0.0","o":"fail","call":794360,"ret":7847832}
+{"p":1,"f":"put","k":"r2","v":"1.0","o":"ok","call":758850,"ret":12055134}
+{"p":0,"f":"cas","k":"r3","v":"0.1","o":"fail","call":2008702414,"ret":2013816403}
+{"p":1,"f":"get","k":"r0","o":"ok","call":2012511935,"ret":2015169567}
+{"p":0,"f":"cas","k":"r1","v":"0.2","o":"unknown","err":"etcdserver: request timed out, possibly due to previous leader failure","call":4338092413,"ret":17771385650}
+{"p":1,"f":"put","k":"r0","v":"1.2","o":"unknown","err":"etcdserver: request timed out, possibly due to connection lost","call":4088692339,"ret":18093254964}
+{"p":1,"f":"put","k":"r2","v":"1.3","o":"ok","call":20094612188,"ret":20114348626}
+{"p":1,"f":"put","k":"r3","v":"1.4","o":"ok","call":22115535342,"ret":22120074985}
+{"p":0,"f":"get","k":"r1","o":"ok","call":19772718990,"ret":23549215412}
+{"p":1,"f":"cas","k":"r2","v":"1.5","o":"fail","call":24120485618,"ret":24125846721}
+{"p":0,"f":"get","k":"r0","o":"ok","call":25550002804,"ret":25552622624}
+{"p":1,"f":"get","k":"r1","o":"ok","call":26126341508,"ret":26128790095}
+{"p":0,"f":"get","k":"r2","r":"1.3","found":true,"o":"ok","call":27553469811,"ret":27555368284}
+{"p":1,"f":"cas","k":"r0","v":"1.7","o":"fail","call":28129697509,"ret":28133297713}
+{"p":0,"f":"cas","k":"r2","v":"0.6","e":"1.3","o":"ok","call":29555624627,"ret":29558826171}
+{"p":1,"f":"put","k":"r3","v":"1.8","o":"ok","call":30133747968,"ret":30137644349}
+{"p":0,"f":"put","k":"r0","v":"0.7","o":"ok","call":31558921730,"ret":31569885534}
+{"p":1,"f":"cas","k":"r1","v":"1.9","o":"fail","call":32138681795,"ret":32142419918}
+{"p":0,"f":"put","k":"r3","v":"0.8","o":"ok","call":33573560841,"ret":33588001503}
+{"p":1,"f":"cas","k":"r2","v":"1.10","o":"fail","call":34143202477,"ret":34147665530}
+{"p":0,"f":"put","k":"r1","v":"0.9","o":"ok","call":35589729840,"ret":35593988641}
+{"p":1,"f":"put","k":"r1","v":"1.11","o":"ok","call":36148254212,"ret":36154168051}
+{"p":0,"f":"put","k":"r3","v":"0.10","o":"ok","call":37594296826,"ret":37604446843}
+{"p":1,"f":"cas","k":"r2","v":"1.12","o":"fail","call":38154858357,"ret":38159040226}
+{"p":0,"f":"cas","k":"r0","v":"0.11","o":"fail","call":39605222491,"ret":39618902913}
+{"p":1,"f":"put","k":"r3","v":"1.13","o":"ok","call":40159143981,"ret":40162641227}
+{"p":0,"f":"cas","k":"r3","v":"0.12","o":"fail","call":41620090158,"ret":41628235491}
+{"p":1,"f":"put","k":"r0","v":"1.14","o":"ok","call":42162896661,"ret":42165411434}
+{"p":0,"f":"cas","k":"r3","v":"0.13","o":"fail","call":43628791379,"ret":43633498545}
+{"p":1,"f":"get","k":"r3","r":"1.13","found":true,"o":"ok","call":44166374117,"ret":44171868662}
+{"p":0,"f":"put","k":"r2","v":"0.14","o":"ok","call":45634100437,"ret":45636585842}
+{"p":1,"f":"get","k":"r0","r":"1.14","found":true,"o":"ok","call":46172302148,"ret":46174325101}
+{"p":0,"f":"cas","k":"r1","v":"0.15","o":"fail","call":47636651308,"ret":47661720677}
+{"p":1,"f":"put","k":"r3","v":"1.17","o":"ok","call":48174989350,"ret":48181491045}
+{"p":0,"f":"get","k":"r3","o":"fail","err":"context deadline exceeded","call":49663828223,"ret":64665329263}
+{"p":1,"f":"get","k":"r1","o":"fail","err":"context deadline exceeded","call":50181881143,"ret":65182047686}
+{"p":1,"f":"put","k":"r1","v":"1.19","o":"unknown","err":"rpc error: code = Unavailable desc = keepalive ping failed to receive ACK within timeout","call":67182721832,"ret":73191589612}
+{"p":0,"f":"put","k":"r1","v":"0.17","o":"unknown","err":"rpc error: code = Unknown desc = context deadline exceeded","call":66665715073,"ret":77667745665}
+{"p":1,"f":"cas","k":"r1","v":"1.20","o":"unknown","err":"context deadline exceeded","call":75192605783,"ret":90193177053}
+{"p":0,"f":"get","k":"r1","o":"fail","err":"context deadline exceeded","call":79668739364,"ret":94668916528}
+{"p":1,"f":"put","k":"r0","v":"1.21","o":"unknown","err":"context deadline exceeded","call":92193779582,"ret":107194845416}
+{"p":0,"f":"put","k":"r1","v":"0.19","o":"unknown","err":"context deadline exceeded","call":96668993584,"ret":111669924531}
+{"p":1,"f":"get","k":"r1","o":"fail","err":"context deadline exceeded","call":109195972296,"ret":124196056465}
+{"p":0,"f":"get","k":"r1","r":"1.11","found":true,"o":"ok","call":113670102604,"ret":127774744402}
+{"p":0,"f":"get","k":"r2","r":"0.14","found":true,"o":"ok","call":129775328924,"ret":129777750162}
+{"p":0,"f":"cas","k":"r1","v":"0.22","e":"1.11","o":"ok","call":131777985569,"ret":131782299013}
+{"p":0,"f":"put","k":"r2","v":"0.23","o":"ok","call":133782887786,"ret":133786401867}
+{"p":0,"f":"get","k":"r3","r":"1.17","found":true,"o":"ok","call":135787528538,"ret":135790230115}

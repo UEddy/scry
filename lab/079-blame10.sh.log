@@ -1,0 +1,7 @@
+sweep copy 24 none      0 faults; lock: 171 confirmed adds, 171 lost (100.0%), 23 overlapping holds, no final read; register: 47 ops, one order: yes; error: final read: plat machine exec mch_3c63c1fcea0c90f00696 -- /scry client readset --timeout 5s --out /final.jsonl: exit status 1: scry: final read failed: context deadline exceeded
+blame of copy 2: 5 of 20 broken (11 to 47%)  no fault
+blame of copy 2: 5 of 10 broken (24 to 76%)  all its faults: pause n2 at 10.0s for 8.0s, pause n2 at 28.0s for 8.0s, pause n2 at 46.1s for 8.0s, pause n3 at 64.1s for 8.0s
+blame of copy 2: guilty: no fault
+Cleanup: every machine, point, disk and network this run made is removed
+
+[exit 0 after 738s]
