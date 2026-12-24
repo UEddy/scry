@@ -1,0 +1,42 @@
+  round 3 (250ms): point remove err=<nil>; create: err=<nil> out={
+  "id": "mch_c026314f0fd74dca5c89",
+  "inside": {
+    "args": [
+      "sh",
+      "-c",
+      "mount -t tmpfs -o size=90% tmpfs /dev/shm; while :; do sleep 3600; done"
+    ],
+    "command": [],
+    "env": {
+      "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
+OK   point-gone round 3: no machine left behind
+  round 4 (300ms): point remove err=<nil>; create: err=<nil> out={
+  "id": "mch_9e514bb3aa1c7c6263c1",
+  "inside": {
+    "args": [
+      "sh",
+      "-c",
+      "mount -t tmpfs -o size=90% tmpfs /dev/shm; while :; do sleep 3600; done"
+    ],
+    "command": [],
+    "env": {
+      "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
+OK   point-gone round 4: no machine left behind
+ID                        NAME     KIND  PHASE    CPUS  MEMORY   WORKER
+mch_24c0108ee7f1e5eac288  lh-f-36  oci   stopped  1     256 MiB
+mch_55d611875ebab2dc1295  lh-f-37  oci   stopped  1     256 MiB
+mch_83537308e64486a2337b  lh-f-34  oci   stopped  1     256 MiB
+mch_e83445b57832f5fe04d9  lh-f-42  oci   stopped  1     256 MiB
+mch_9bb5f5f0e1031ee419a6  lh-f-41  oci   stopped  1     256 MiB
+mch_441bde6ba3a29208d072  lh-f-39  oci   stopped  1     256 MiB
+mch_367625143bf98630510f  lh-f-40  oci   stopped  1     256 MiB
+mch_20d8178bdb2f918a32f9  lh-g-82  oci   stopped  1     256 MiB
+mch_aa0b6b1c7eb2ad3847ef  lh-g-84  oci   running  1     256 MiB  worker-0
+mch_081ce1b27a733cd9f4ed  lh-g-86  oci   running  1     256 MiB  worker-0
+mch_c026314f0fd74dca5c89  lh-g-88  oci   running  1     256 MiB  worker-0
+mch_9e514bb3aa1c7c6263c1  lh-g-90  oci   running  1     256 MiB  worker-0
+
+
+[exit 0 after 342s]
