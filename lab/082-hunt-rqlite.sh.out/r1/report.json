@@ -1,0 +1,67 @@
+{
+  "started": "2026-12-24T15:26:34Z",
+  "options": {
+    "Store": "out/r1/store/rqlite-v10.10.2/server",
+    "Self": "/home/runner/work/_temp/lab-work/out/scry",
+    "Extra": "",
+    "Memory": "256M",
+    "Bulk": 0,
+    "Blame": 0,
+    "BlameRuns": 4,
+    "WarmMB": 0,
+    "Tail": 15000000000,
+    "LoadThink": 2000000000,
+    "Settle": 0,
+    "SettleParallel": 4,
+    "Within": 5000000000,
+    "Window": 30000000000,
+    "Sweep": 11,
+    "SweepParallel": 6,
+    "Replay": 0,
+    "Faults": [
+      "none",
+      "pause",
+      "crash",
+      "hibernate",
+      "shrink",
+      "isolate",
+      "deafen",
+      "slow",
+      "clock",
+      "diskfull",
+      "kill"
+    ],
+    "KV": true,
+    "Duration": 80000000000,
+    "Every": 10000000000,
+    "For": 8000000000,
+    "Hold": 200000000,
+    "Op": 15000000000,
+    "TTL": 5,
+    "Seed": 1,
+    "Out": "out/r1",
+    "Keep": false
+  },
+  "workers": [
+    "worker-0"
+  ],
+  "origin": {
+    "healthy": false,
+    "took_ms": 60078,
+    "ready_ms": 0,
+    "cluster": {
+      "members": null,
+      "leader": 0,
+      "hash_at": 0,
+      "hash_agree": false
+    },
+    "error": "http://n3:2393: 503 Service Unavailable: leader not found"
+  },
+  "pre_cut_revision": 0,
+  "cut": null,
+  "boot_ms": 66456,
+  "warm_ms": 0,
+  "reach_ms": 0,
+  "cleanup": "every machine, point, disk and network this run made is removed",
+  "error": "the original cluster did not become healthy"
+}
