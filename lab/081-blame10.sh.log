@@ -1,0 +1,10 @@
+blame of copy 2: 0 of 20 broken (0 to 16%)  no fault
+blame of copy 2: 8 of 10 broken (49 to 94%)  all its faults: pause n2 at 10.0s for 8.0s, pause n2 at 28.0s for 8.0s, pause n2 at 46.1s for 8.0s, pause n3 at 64.2s for 8.0s
+blame of copy 2: 2 of 10 broken (6 to 51%)  pause n2 at 10.0s for 8.0s, pause n2 at 28.0s for 8.0s
+blame of copy 2: 4 of 10 broken (17 to 69%)  pause n2 at 46.1s for 8.0s, pause n3 at 64.2s for 8.0s
+blame of copy 2: 2 of 10 broken (6 to 51%)  pause n2 at 46.1s for 8.0s
+blame of copy 2: 0 of 10 broken (0 to 28%)  pause n3 at 64.2s for 8.0s
+blame of copy 2: guilty: pause n2 at 46.1s for 8.0s, pause n3 at 64.2s for 8.0s
+Cleanup: every machine, point, disk and network this run made is removed
+
+[exit 0 after 1465s]
