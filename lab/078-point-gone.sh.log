@@ -1,0 +1,190 @@
+== point-gone
+  fill: filled
+  round 0 (0ms): point remove err=<nil>; create: err=plat machine create dsk_f66018c02b5adc4fb264 --name lh-g-3 --wait --point pnt_032c6cc52f0a7c93bc17 --net eth0=net_03e91c6818011effdbf0 --json: exit status 3: {"failure":"missing","point":"pnt_032c6cc52f0a7c93bc17","reason":"no such point"} out=
+OK   point-gone round 0: no machine left behind
+  round 1 (50ms): point remove err=<nil>; create: err=<nil> out={   "id": "mch_baa53c8ab22e21906ad0",   "inside": {     "args": [       "sh",       "-c",       "mount -t tmpfs -o size=90% tmpfs /dev/shm; while :; do sleep 3600; done"     ],     "command": [],     "env": {       "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"     },     "envFrom": [],     "files": [],     "services": []   },   "labels": {},   "made": "2026-12-24T14:28:17.449800481Z",   "name": "lh-g-5",   "needs": {     "architecture": "x86-64"   },   "on": "worker-0",   "phase": "running",   "shape": {     "cpus": 1,     "devices": [       {         "di
+  left behind: mch_baa53c8ab22e21906ad0 phase=running
+  get: {
+  "id": "mch_baa53c8ab22e21906ad0",
+  "inside": {
+    "args": [
+      "sh",
+      "-c",
+      "mount -t tmpfs -o size=90% tmpfs /dev/shm; while :; do sleep 3600; done"
+    ],
+    "command": [],
+    "env": {
+      "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    "envFrom": [],
+    "files": [],
+    "services": []
+  },
+  "labels": {},
+  "made": "2026-12-24T14:28:17.
+  start it: err=plat machine start mch_baa53c8ab22e21906ad0 --wait: exit status 4: error: the machine cannot do this in the phase it is in
+  phase: running phase=running
+OK   point-gone: round 1 machine made from the removed point -> bad=0
+  remove it: err=plat machine remove mch_baa53c8ab22e21906ad0: exit status 4: error: the machine cannot do this in the phase it is in
+  phase: running
+  round 2 (100ms): point remove err=<nil>; create: err=<nil> out={   "id": "mch_3694dc0663722ef3d1b8",   "inside": {     "args": [       "sh",       "-c",       "mount -t tmpfs -o size=90% tmpfs /dev/shm; while :; do sleep 3600; done"     ],     "command": [],     "env": {       "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"     },     "envFrom": [],     "files": [],     "services": []   },   "labels": {},   "made": "2026-12-24T14:28:18.370115993Z",   "name": "lh-g-7",   "needs": {     "architecture": "x86-64"   },   "on": "worker-0",   "phase": "running",   "shape": {     "cpus": 1,     "devices": [       {         "di
+  left behind: mch_3694dc0663722ef3d1b8 phase=running
+  get: {
+  "id": "mch_3694dc0663722ef3d1b8",
+  "inside": {
+    "args": [
+      "sh",
+      "-c",
+      "mount -t tmpfs -o size=90% tmpfs /dev/shm; while :; do sleep 3600; done"
+    ],
+    "command": [],
+    "env": {
+      "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    "envFrom": [],
+    "files": [],
+    "services": []
+  },
+  "labels": {},
+  "made": "2026-12-24T14:28:18.
+  start it: err=plat machine start mch_3694dc0663722ef3d1b8 --wait: exit status 4: error: the machine cannot do this in the phase it is in
+  phase: running phase=running
+OK   point-gone: round 2 machine made from the removed point -> bad=0
+  remove it: err=plat machine remove mch_3694dc0663722ef3d1b8: exit status 4: error: the machine cannot do this in the phase it is in
+  phase: running
+  round 3 (150ms): point remove err=<nil>; create: err=<nil> out={   "id": "mch_920d94eeaeb885f2f848",   "inside": {     "args": [       "sh",       "-c",       "mount -t tmpfs -o size=90% tmpfs /dev/shm; while :; do sleep 3600; done"     ],     "command": [],     "env": {       "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"     },     "envFrom": [],     "files": [],     "services": []   },   "labels": {},   "made": "2026-12-24T14:28:19.281002315Z",   "name": "lh-g-9",   "needs": {     "architecture": "x86-64"   },   "on": "worker-0",   "phase": "running",   "shape": {     "cpus": 1,     "devices": [       {         "di
+  left behind: mch_920d94eeaeb885f2f848 phase=running
+  get: {
+  "id": "mch_920d94eeaeb885f2f848",
+  "inside": {
+    "args": [
+      "sh",
+      "-c",
+      "mount -t tmpfs -o size=90% tmpfs /dev/shm; while :; do sleep 3600; done"
+    ],
+    "command": [],
+    "env": {
+      "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    "envFrom": [],
+    "files": [],
+    "services": []
+  },
+  "labels": {},
+  "made": "2026-12-24T14:28:19.
+  start it: err=plat machine start mch_920d94eeaeb885f2f848 --wait: exit status 4: error: the machine cannot do this in the phase it is in
+  phase: running phase=running
+OK   point-gone: round 3 machine made from the removed point -> bad=0
+  remove it: err=plat machine remove mch_920d94eeaeb885f2f848: exit status 4: error: the machine cannot do this in the phase it is in
+  phase: running
+  round 4 (200ms): point remove err=<nil>; create: err=<nil> out={   "id": "mch_c28bcacdc6b9e12fc390",   "inside": {     "args": [       "sh",       "-c",       "mount -t tmpfs -o size=90% tmpfs /dev/shm; while :; do sleep 3600; done"     ],     "command": [],     "env": {       "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"     },     "envFrom": [],     "files": [],     "services": []   },   "labels": {},   "made": "2026-12-24T14:28:20.241461439Z",   "name": "lh-g-11",   "needs": {     "architecture": "x86-64"   },   "on": "worker-0",   "phase": "running",   "shape": {     "cpus": 1,     "devices": [       {         "d
+  left behind: mch_c28bcacdc6b9e12fc390 phase=running
+  get: {
+  "id": "mch_c28bcacdc6b9e12fc390",
+  "inside": {
+    "args": [
+      "sh",
+      "-c",
+      "mount -t tmpfs -o size=90% tmpfs /dev/shm; while :; do sleep 3600; done"
+    ],
+    "command": [],
+    "env": {
+      "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    "envFrom": [],
+    "files": [],
+    "services": []
+  },
+  "labels": {},
+  "made": "2026-12-24T14:28:20.
+  start it: err=plat machine start mch_c28bcacdc6b9e12fc390 --wait: exit status 4: error: the machine cannot do this in the phase it is in
+  phase: running phase=running
+OK   point-gone: round 4 machine made from the removed point -> bad=0
+  remove it: err=plat machine remove mch_c28bcacdc6b9e12fc390: exit status 4: error: the machine cannot do this in the phase it is in
+  phase: running
+  round 5 (250ms): point remove err=<nil>; create: err=<nil> out={   "id": "mch_d21ebbc14c8d7ec70734",   "inside": {     "args": [       "sh",       "-c",       "mount -t tmpfs -o size=90% tmpfs /dev/shm; while :; do sleep 3600; done"     ],     "command": [],     "env": {       "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"     },     "envFrom": [],     "files": [],     "services": []   },   "labels": {},   "made": "2026-12-24T14:28:21.234003831Z",   "name": "lh-g-13",   "needs": {     "architecture": "x86-64"   },   "on": "worker-0",   "phase": "running",   "shape": {     "cpus": 1,     "devices": [       {         "d
+  left behind: mch_d21ebbc14c8d7ec70734 phase=running
+  get: {
+  "id": "mch_d21ebbc14c8d7ec70734",
+  "inside": {
+    "args": [
+      "sh",
+      "-c",
+      "mount -t tmpfs -o size=90% tmpfs /dev/shm; while :; do sleep 3600; done"
+    ],
+    "command": [],
+    "env": {
+      "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    "envFrom": [],
+    "files": [],
+    "services": []
+  },
+  "labels": {},
+  "made": "2026-12-24T14:28:21.
+  start it: err=plat machine start mch_d21ebbc14c8d7ec70734 --wait: exit status 4: error: the machine cannot do this in the phase it is in
+  phase: running phase=running
+OK   point-gone: round 5 machine made from the removed point -> bad=0
+  remove it: err=plat machine remove mch_d21ebbc14c8d7ec70734: exit status 4: error: the machine cannot do this in the phase it is in
+  phase: running
+  round 6 (300ms): point remove err=<nil>; create: err=<nil> out={   "id": "mch_fa0502176b93c9ec9a23",   "inside": {     "args": [       "sh",       "-c",       "mount -t tmpfs -o size=90% tmpfs /dev/shm; while :; do sleep 3600; done"     ],     "command": [],     "env": {       "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"     },     "envFrom": [],     "files": [],     "services": []   },   "labels": {},   "made": "2026-12-24T14:28:22.282589788Z",   "name": "lh-g-15",   "needs": {     "architecture": "x86-64"   },   "on": "worker-0",   "phase": "running",   "shape": {     "cpus": 1,     "devices": [       {         "d
+  left behind: mch_fa0502176b93c9ec9a23 phase=running
+  get: {
+  "id": "mch_fa0502176b93c9ec9a23",
+  "inside": {
+    "args": [
+      "sh",
+      "-c",
+      "mount -t tmpfs -o size=90% tmpfs /dev/shm; while :; do sleep 3600; done"
+    ],
+    "command": [],
+    "env": {
+      "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    "envFrom": [],
+    "files": [],
+    "services": []
+  },
+  "labels": {},
+  "made": "2026-12-24T14:28:22.
+  start it: err=plat machine start mch_fa0502176b93c9ec9a23 --wait: exit status 4: error: the machine cannot do this in the phase it is in
+  phase: running phase=running
+OK   point-gone: round 6 machine made from the removed point -> bad=0
+  remove it: err=plat machine remove mch_fa0502176b93c9ec9a23: exit status 4: error: the machine cannot do this in the phase it is in
+  phase: running
+  round 7 (400ms): point remove err=<nil>; create: err=<nil> out={   "id": "mch_8960307c128b04aa46dc",   "inside": {     "args": [       "sh",       "-c",       "mount -t tmpfs -o size=90% tmpfs /dev/shm; while :; do sleep 3600; done"     ],     "command": [],     "env": {       "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"     },     "envFrom": [],     "files": [],     "services": []   },   "labels": {},   "made": "2026-12-24T14:28:23.399797630Z",   "name": "lh-g-17",   "needs": {     "architecture": "x86-64"   },   "on": "worker-0",   "phase": "running",   "shape": {     "cpus": 1,     "devices": [       {         "d
+  left behind: mch_8960307c128b04aa46dc phase=running
+  get: {
+  "id": "mch_8960307c128b04aa46dc",
+  "inside": {
+    "args": [
+      "sh",
+      "-c",
+      "mount -t tmpfs -o size=90% tmpfs /dev/shm; while :; do sleep 3600; done"
+    ],
+    "command": [],
+    "env": {
+      "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    "envFrom": [],
+    "files": [],
+    "services": []
+  },
+  "labels": {},
+  "made": "2026-12-24T14:28:23.
+  start it: err=plat machine start mch_8960307c128b04aa46dc --wait: exit status 4: error: the machine cannot do this in the phase it is in
+  phase: running phase=running
+OK   point-gone: round 7 machine made from the removed point -> bad=0
+  remove it: err=plat machine remove mch_8960307c128b04aa46dc: exit status 4: error: the machine cannot do this in the phase it is in
+  phase: running
+ID                        NAME     KIND  PHASE    CPUS  MEMORY   WORKER
+mch_baa53c8ab22e21906ad0  lh-g-5   oci   running  1     256 MiB  worker-0
+mch_3694dc0663722ef3d1b8  lh-g-7   oci   running  1     256 MiB  worker-0
+mch_920d94eeaeb885f2f848  lh-g-9   oci   running  1     256 MiB  worker-0
+mch_c28bcacdc6b9e12fc390  lh-g-11  oci   running  1     256 MiB  worker-0
+mch_d21ebbc14c8d7ec70734  lh-g-13  oci   running  1     256 MiB  worker-0
+mch_fa0502176b93c9ec9a23  lh-g-15  oci   running  1     256 MiB  worker-0
+mch_8960307c128b04aa46dc  lh-g-17  oci   running  1     256 MiB  worker-0
+
+
+[exit 0 after 14s]
