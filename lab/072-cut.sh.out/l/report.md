@@ -1,0 +1,13 @@
+# Scry run 2026-12-24T07:55:58Z
+
+- Cut: traffic between machines was held for 3056 ms; the machines were paused for 0 ms; the points were ready 2825 ms after the first pause.
+- Settle: 8 of 8 copies had one leader and one data hash within 5000 ms (median 475 ms, slowest 799 ms). 8 kept the original's leader. All copies were started in 9671 ms.
+- Identical start: 27 members of the original and every copy hash their data at revision 1002: agree = true.
+- Cut check: in 8 of 8 copies, no machine's point had received a byte that the other end's point had not sent (184 connections, 4790848 bytes compared; 0 bytes were in flight and are lost at the cut).
+- Memory: the copies' machines were given 8.0 GiB; the host's available memory fell by 0.8 GiB while they ran.
+- Connections through the fork: of 184 connections between machines open at the cut (over every copy), 176 carried on unbroken and 8 ended; 0 were opened anew. 63 bytes that were in flight at the cut were sent again, so none was lost.
+- Fork or boot, until the cluster serves at the cut's state: 9.9 s by booting a cluster (4.2 s) and writing 0 MiB into it, 1.9 s by starting a copy (median): 5.3 times faster.
+- Fork or boot, until every member's data is checked equal: 9.9 s by booting and filling a cluster (0.0 s of it writing 0 MiB), 2.1 s by starting a copy (median): 4.6 times faster.
+
+
+Cleanup: every machine, point, disk and network this run made is removed
