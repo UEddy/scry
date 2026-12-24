@@ -1,1 +1,16 @@
 --- openbao 2.7.4, twelve one-way partition copies; copy 7 has the schedule of the copy that fit no order
+cut: traffic held 1213ms (asking the relays 48ms; let go on every machine's resume: true); machines paused 0ms; points ready after 3178ms; origin counts: 8 connections, 80073 bytes, consistent=true
+sweep copy  1 deafen    4 faults; lock: 3280 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3507 ops, one order: yes
+sweep copy  2 deafen    4 faults; lock: 2558 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2777 ops, one order: yes
+sweep copy  4 deafen    4 faults; lock: 1900 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2071 ops, one order: yes
+sweep copy  3 deafen    4 faults; lock: 2175 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2412 ops, one order: yes
+sweep copy  5 deafen    4 faults; lock: 2882 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3033 ops, one order: yes
+sweep copy  7 deafen    4 faults; lock: 1799 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1947 ops, one order: yes
+sweep copy  6 deafen    4 faults; lock: 2505 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2774 ops, one order: yes
+sweep copy  8 deafen    4 faults; lock: 2913 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3143 ops, one order: yes
+sweep copy  9 deafen    4 faults; lock: 2923 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3137 ops, one order: yes
+sweep copy 11 deafen    4 faults; lock: 2291 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2564 ops, one order: yes
+sweep copy 10 deafen    4 faults; lock: 2936 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3214 ops, one order: yes
+sweep copy 12 deafen    4 faults; lock: 1977 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2170 ops, one order: yes
+Cleanup: every machine, point, disk and network this run made is removed
+--- the same, one-way partitions held 20 s instead of 8
