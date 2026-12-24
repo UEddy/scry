@@ -229,7 +229,7 @@ func do(ctx context.Context, kind, name, id string, d time.Duration, start time.
 			}
 		}
 	case Kill:
-		if err = inside(id, "touch /store.hold; kill -9 $(pidof store)"); err == nil {
+		if err = inside(id, "touch /store.hold; kill -9 $(cat /store.pid 2>/dev/null) $(pidof store)"); err == nil {
 			sleep(ctx, d)
 			err = inside(id, "rm -f /store.hold")
 		}

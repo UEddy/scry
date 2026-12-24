@@ -30,7 +30,22 @@ func fetchStore(target, version, dir string) (string, error) {
 		base = "https://github.com/nats-io/nats-server/releases/download/" + version + "/"
 		want = "nats-server"
 	}
+	if target == "rqlite" {
+		// No sums are published with these releases: the archive is checked
+		// against the sum taken when this was written.
+		name = fmt.Sprintf("rqlite-%s-linux-amd64.tar.gz", version)
+		base = "https://github.com/rqlite/rqlite/releases/download/" + version + "/"
+		sum, ok := pinnedSums[name]
+		if !ok {
+			return "", fmt.Errorf("no sum kept for %s", name)
+		}
+		return fetchArchive(base, name, sum, "rqlited", bin)
+	}
 	return fetchRelease(base, name, want, bin)
+}
+
+var pinnedSums = map[string]string{
+	"rqlite-v10.10.2-linux-amd64.tar.gz": "c7b8611d14214054c95f444ab7ea3abf645ade0283b7a4a49824e3ff9a4e8ece",
 }
 
 func fetchRelease(base, name, binName, bin string) (string, error) {
@@ -50,6 +65,10 @@ func fetchRelease(base, name, binName, bin string) (string, error) {
 	if want == "" {
 		return "", fmt.Errorf("no published sum for %s", name)
 	}
+	return fetchArchive(base, name, want, binName, bin)
+}
+
+func fetchArchive(base, name, want, binName, bin string) (string, error) {
 	archive, err := get(base + name)
 	if err != nil {
 		return "", err

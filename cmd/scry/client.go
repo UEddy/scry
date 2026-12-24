@@ -76,6 +76,12 @@ func clientCmd(args []string) error {
 		return workload.StreamPub(ctx, *cfg, rec)
 	case "kvregister":
 		return workload.KVRegister(ctx, *cfg, rec)
+	case "sqlregister":
+		return workload.SQLRegister(ctx, *cfg, rec)
+	case "sqladd":
+		return workload.SQLAdd(ctx, *cfg, rec)
+	case "sqlread":
+		return workload.SQLRead(ctx, cfg.Endpoints, cfg.Timeout, rec)
 	case "streamread":
 		return workload.StreamRead(ctx, cfg.Endpoints, cfg.Timeout, rec)
 	case "readset":
@@ -90,12 +96,17 @@ func probeCmd(args []string) error {
 	within := fs.Duration("within", 5*time.Second, "how long to wait for a healthy cluster")
 	hashAt := fs.Int64("hash-at", 0, "only ask each member for its hash at this revision")
 	isNats := fs.Bool("nats", false, "the cluster is nats: healthy once JetStream answers")
+	isSQL := fs.Bool("sql", false, "the cluster is the replicated SQLite store: healthy once a read at the read level answers")
 	fs.Parse(args)
-	if *isNats {
+	if *isNats || *isSQL {
+		up := workload.StreamUp
+		if *isSQL {
+			up = workload.SQLUp
+		}
 		start := time.Now()
 		var err error
 		for time.Since(start) < *within {
-			if err = workload.StreamUp(strings.Split(*endpoints, ","), time.Second); err == nil {
+			if err = up(strings.Split(*endpoints, ","), time.Second); err == nil {
 				break
 			}
 			time.Sleep(100 * time.Millisecond)

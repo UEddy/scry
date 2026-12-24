@@ -110,7 +110,7 @@ func runFlags(fs *flag.FlagSet) (*options, *string, *string) {
 	fs.Int64Var(&o.Seed, "seed", 1, "seed for the fault plans")
 	fs.StringVar(&o.Out, "out", "scry-out", "directory for histories and the report")
 	fs.BoolVar(&o.Keep, "keep", false, "leave every machine, point, disk and network in place")
-	fs.StringVar(&cluster.Target, "target", "etcd", "what the cluster runs: etcd, or nats (JetStream, checked for confirmed messages that are lost)")
+	fs.StringVar(&cluster.Target, "target", "etcd", "what the cluster runs: etcd, nats (JetStream, checked for confirmed messages that are lost), or rqlite (checked for lost inserts and for one order of reads and writes)")
 	fs.BoolVar(&cluster.PauseCut, "pause-cut", false, "pause the machines through the whole cut, until every point is ready, as Scry first did")
 	fs.BoolVar(&cluster.WaitReady, "wait-ready", false, "hold traffic until every point is ready, not only until every machine has resumed from its capture")
 	fs.BoolVar(&cluster.EarlyRelease, "early-release", false, "let traffic go when the capture calls return, before the points are ready, to see the cut check catch it")
@@ -128,13 +128,16 @@ func runCmd(args []string) error {
 	fs := flag.NewFlagSet("run", flag.ExitOnError)
 	o, version, faults := runFlags(fs)
 	fs.Parse(args)
-	if cluster.Target == "nats" {
+	if cluster.Target != "etcd" {
 		if *version == "v3.4.3" {
-			*version = "v2.10.22"
+			*version = map[string]string{"nats": "v2.10.22", "rqlite": "v10.10.2"}[cluster.Target]
 		}
 		if o.Extra == defaultStoreFlags {
 			o.Extra = ""
 		}
+	}
+	if cluster.Target == "rqlite" {
+		o.KV = true // its register is the main check
 	}
 	o.Faults = strings.Split(*faults, ",")
 	if *faults == "all" {
@@ -212,7 +215,13 @@ func run(o *options, version string) error {
 	if !rep.Origin.Healthy {
 		return fail(fmt.Errorf("the original cluster did not become healthy"))
 	}
-	nats := cluster.Target == "nats"
+	// nats: a store checked with unique adds read back at the end (JetStream,
+	// or the SQLite store), rather than etcd's own workloads.
+	nats := cluster.Target != "etcd"
+	add, readBack, reg := "streampub", "streamread", "kvregister"
+	if cluster.Target == "rqlite" {
+		add, readBack, reg = "sqladd", "sqlread", "sqlregister"
+	}
 	if !nats {
 		if _, err := origin.Client(ctx, 2*time.Minute, "/scry", "client", "seed", "--keys", "1000"); err != nil {
 			return fail(fmt.Errorf("seed: %w", err))
@@ -231,7 +240,7 @@ func run(o *options, version string) error {
 		"--think", o.LoadThink.String(), "--duration", "4h", "--timeout", o.Op.String(), "--out", "/reg.jsonl"}
 	if nats {
 		// The publishes that run through the cut, checked in every copy.
-		load = []string{"/scry", "client", "streampub", "--endpoints", cluster.TargetEndpoints(), "--processes", "2", "--seed", "0",
+		load = []string{"/scry", "client", add, "--endpoints", cluster.TargetEndpoints(), "--processes", "2", "--seed", "0",
 			"--think", o.LoadThink.String(), "--duration", "4h", "--timeout", o.Op.String(), "--out", "/reg.jsonl"}
 	}
 	if err := origin.Background(ctx, "/reg.log", load...); err != nil {
@@ -390,8 +399,8 @@ func run(o *options, version string) error {
 			// its confirmed publishes from before the cut are still checked,
 			// but after the fork its connection is the original's, which the
 			// copy's servers never knew (see the notes on it in the report).
-			c.Client(ctx, 30*time.Second, "sh", "-c", "pkill -TERM -f 'client streampub'; sleep 1")
-			work = []string{"/scry", "client", "streampub", "--endpoints", cluster.TargetEndpoints(), "--processes", "4",
+			c.Client(ctx, 30*time.Second, "sh", "-c", "pkill -TERM -f 'client "+add+"'; sleep 1")
+			work = []string{"/scry", "client", add, "--endpoints", cluster.TargetEndpoints(), "--processes", "4",
 				"--seed", fmt.Sprint(k), "--timeout", o.Op.String(), "--duration", dur.String(), "--out", "/lock.jsonl"}
 		}
 		if err := c.Background(ctx, "/lock.log", work...); err != nil {
@@ -399,7 +408,7 @@ func run(o *options, version string) error {
 			return r
 		}
 		if nats && o.KV {
-			kv := []string{"/scry", "client", "kvregister", "--endpoints", cluster.TargetEndpoints(), "--processes", "3",
+			kv := []string{"/scry", "client", reg, "--endpoints", cluster.TargetEndpoints(), "--processes", "3",
 				"--seed", fmt.Sprint(k), "--timeout", o.Op.String(), "--duration", dur.String(), "--out", "/kv.jsonl"}
 			if err := c.Background(ctx, "/kv.log", kv...); err != nil {
 				r.Error = err.Error()
@@ -416,10 +425,10 @@ func run(o *options, version string) error {
 		fault.Heal(members)
 		time.Sleep(o.Op + 2*time.Second)
 		r.Healed = askProbe(ctx, c, 60*time.Second)
-		c.Client(ctx, 30*time.Second, "sh", "-c", "pkill -TERM -f 'client register'; pkill -TERM -f 'client streampub'; pkill -TERM -f 'client kvregister'; sleep 1")
+		c.Client(ctx, 30*time.Second, "sh", "-c", "pkill -TERM -f 'client register'; pkill -TERM -f 'client streampub'; pkill -TERM -f 'client kvregister'; pkill -TERM -f 'client sql'; sleep 1")
 		final := []string{"/scry", "client", "readset", "--timeout", "5s", "--out", "/final.jsonl"}
 		if nats {
-			final = []string{"/scry", "client", "streamread", "--endpoints", cluster.TargetEndpoints(), "--timeout", "10s", "--out", "/final.jsonl"}
+			final = []string{"/scry", "client", readBack, "--endpoints", cluster.TargetEndpoints(), "--timeout", "10s", "--out", "/final.jsonl"}
 		}
 		if _, err := c.Client(ctx, 3*time.Minute, final...); err != nil {
 			r.Error = "final read: " + err.Error()

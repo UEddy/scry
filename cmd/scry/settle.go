@@ -103,8 +103,11 @@ func checkIdentity(ctx context.Context, clusters []*cluster.Cluster, rev int64) 
 
 func askProbe(ctx context.Context, c *cluster.Cluster, within time.Duration) probeAnswer {
 	args := []string{"/scry", "probe", "--within", within.String()}
-	if cluster.Target == "nats" {
+	switch cluster.Target {
+	case "nats":
 		args = append(args, "--nats", "--endpoints", cluster.TargetEndpoints())
+	case "rqlite":
+		args = append(args, "--sql", "--endpoints", cluster.TargetEndpoints())
 	}
 	out, err := c.Client(ctx, within+20*time.Second, args...)
 	var a probeAnswer

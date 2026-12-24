@@ -121,7 +121,7 @@ type Config struct {
 	Extra  string // more flags for the store's server, such as timing
 }
 
-// Target is what the cluster runs: etcd, or nats (JetStream).
+// Target is what the cluster runs: etcd, nats (JetStream), or rqlite.
 var Target = "etcd"
 
 const waitStart = "while [ ! -x /start ]; do sleep 0.1; done; exec /start"
@@ -161,6 +161,9 @@ func relayLine(self int) string {
 func startScript(name, extra string) string {
 	if Target == "nats" {
 		return natsScript(name, extra)
+	}
+	if Target == "rqlite" {
+		return sqlScript(name, extra)
 	}
 	i := int(name[1] - '0')
 	var peers []string
@@ -233,6 +236,12 @@ func Origin(ctx context.Context, cfg Config, l *Ledger) (*Cluster, error) {
 		if name == "c" {
 			os.WriteFile(script, []byte("#!/bin/sh\n"+hosts+relayLine(0)+"exec sleep 2147483647\n"), 0o755)
 		} else {
+			for _, l := range HostLibs() {
+				if err := plat.WriteFile(ctx, m.ID, l[0], l[1], "755"); err != nil {
+					errs[i] = err
+					return
+				}
+			}
 			if err := plat.WriteFile(ctx, m.ID, "/store", cfg.Store, "755"); err != nil {
 				errs[i] = err
 				return
@@ -601,6 +610,37 @@ while :; do /store -c /nats.conf >> /store.log 2>&1
   sleep 0.1
 done
 `, name, 2390+i, 2380+i, extra)
+}
+
+// sqlScript runs the replicated SQLite store on the same ports as the
+// others: its log traffic on 238x and its HTTP API on 239x, both through
+// the relay. It is built against glibc, so it runs through the loader
+// copied in beside it; the store's pid is kept for the kill fault.
+func sqlScript(name, extra string) string {
+	i := int(name[1] - '0')
+	return fmt.Sprintf(`#!/bin/sh
+`+hosts+relayLine(i)+`while :; do /lib.d/ld-linux-x86-64.so.2 --library-path /lib.d /store -node-id %[1]s \
+  -http-addr 127.0.0.1:1%[2]d -http-adv-addr %[1]s:%[2]d \
+  -raft-addr 127.0.0.1:1%[3]d -raft-adv-addr %[1]s:%[3]d \
+  -bootstrap-expect 3 -join n1:2381,n2:2382,n3:2383 %[4]s /data >> /store.log 2>&1 &
+  echo $! > /store.pid; wait $!
+  [ -e /store.hold ] && while [ -e /store.hold ]; do sleep 0.05; done
+  sleep 0.1
+done
+`, name, 2390+i, 2380+i, extra)
+}
+
+// HostLibs are files copied from this host into every member of a store
+// that needs them (path inside the machine, path here).
+func HostLibs() [][2]string {
+	if Target != "rqlite" {
+		return nil
+	}
+	return [][2]string{
+		{"/lib.d/ld-linux-x86-64.so.2", "/lib64/ld-linux-x86-64.so.2"},
+		{"/lib.d/libc.so.6", "/lib/x86_64-linux-gnu/libc.so.6"},
+		{"/lib.d/libm.so.6", "/lib/x86_64-linux-gnu/libm.so.6"},
+	}
 }
 
 // TargetEndpoints are the client URLs for the target.
