@@ -9,3 +9,14 @@ sweep copy  7 none      0 faults; lock: 22869 confirmed adds, 0 lost (0.0%), 0 o
 sweep copy  3 none      0 faults; lock: 25600 confirmed adds, 0 lost (0.0%), 0 overlapping holds
 Cleanup: every machine, point, disk and network this run made is removed
 --- nats 2.12.1 store-flags=[sync_interval: always]
+sweep copy  3 none      0 faults; lock: 2935 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  2 none      0 faults; lock: 2762 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  1 blackout  2 faults; lock: 1026 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  5 none      0 faults; lock: 3015 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  7 none      0 faults; lock: 3065 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  4 blackout  2 faults; lock: 1245 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  8 blackout  2 faults; lock: 1064 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  6 blackout  2 faults; lock: 1216 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+Cleanup: every machine, point, disk and network this run made is removed
+
+[exit 0 after 247s]
