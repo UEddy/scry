@@ -13,3 +13,11 @@ sweep copy 11 pause     3 faults; lock: 3117 confirmed adds, 0 lost (0.0%), 0 ov
 sweep copy 12 hibernate 3 faults; lock: 1036 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1560 ops, one order: timeout
 Cleanup: every machine, point, disk and network this run made is removed
 --- rqlite 10.10.2, weak reads (documented as possibly stale), pauses held 25 s
+sweep copy  5 pause     3 faults; lock: 1657 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1712 ops, one order: yes
+sweep copy  2 pause     3 faults; lock: 3186 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3144 ops, one order: no
+sweep copy  3 pause     3 faults; lock: 2875 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3522 ops, one order: yes
+sweep copy  1 pause     3 faults; lock: 1869 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1887 ops, one order: yes
+sweep copy  4 pause     3 faults; lock: 5089 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4733 ops, one order: yes
+sweep copy  6 pause     3 faults; lock: 2652 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2758 ops, one order: yes
+Cleanup: every machine, point, disk and network this run made is removed
+--- rqlite 10.10.2, linearizable reads, pauses held 25 s
