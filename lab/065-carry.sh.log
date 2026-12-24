@@ -1,0 +1,18 @@
+cut: traffic held 5767ms (asking the relays 49ms); machines paused 5270ms; points ready after 5239ms; origin counts: 26 connections, 52559234 bytes, consistent=true
+settle copy  4: started in 4287ms, serving in 598ms, settled=true in 2460ms, kept leader=true; connections at the cut 28, kept 24, ended 4, new 0, bytes sent again 0
+settle copy  2: started in 4133ms, serving in 481ms, settled=true in 2586ms, kept leader=true; connections at the cut 28, kept 24, ended 4, new 0, bytes sent again 0
+settle copy  3: started in 4003ms, serving in 632ms, settled=true in 2792ms, kept leader=true; connections at the cut 28, kept 24, ended 4, new 0, bytes sent again 95
+settle copy  1: started in 4108ms, serving in 665ms, settled=true in 2591ms, kept leader=true; connections at the cut 28, kept 24, ended 4, new 0, bytes sent again 20392
+settle copy  7: started in 7020ms, serving in 880ms, settled=true in 2721ms, kept leader=true; connections at the cut 28, kept 16, ended 12, new 8, bytes sent again 95
+settle copy  5: started in 6655ms, serving in 3172ms, settled=true in 6859ms, kept leader=false; connections at the cut 28, kept 14, ended 14, new 11, bytes sent again 100
+settle copy  6: started in 7245ms, serving in 4604ms, settled=true in 10161ms, kept leader=false; connections at the cut 28, kept 14, ended 14, new 8, bytes sent again 95
+settle copy  9: started in 4382ms, serving in 790ms, settled=true in 2823ms, kept leader=true; connections at the cut 28, kept 22, ended 6, new 2, bytes sent again 0
+settle copy  8: started in 6797ms, serving in 14702ms, settled=true in 16635ms, kept leader=false; connections at the cut 28, kept 11, ended 17, new 11, bytes sent again 202
+settle copy 10: started in 3674ms, serving in 1745ms, settled=true in 7035ms, kept leader=true; connections at the cut 28, kept 24, ended 4, new 0, bytes sent again 190
+settle copy 12: started in 4870ms, serving in 600ms, settled=true in 2001ms, kept leader=true; connections at the cut 28, kept 21, ended 7, new 3, bytes sent again 0
+settle copy 11: started in 4009ms, serving in 725ms, settled=true in 3475ms, kept leader=true; connections at the cut 28, kept 23, ended 5, new 1, bytes sent again 0
+settle: 8 of 12 copies settled within 5s (median 2823ms, slowest 16635ms); 9 kept their leader; identical start: true
+cut check: 12 of 12 copies' points consistent; 336 connections, 630710808 bytes compared, 780 bytes in flight at the cut
+carry on: of 336 connections between machines open at the cut, 241 carried on through the fork and 95 ended; 44 new; 21169 bytes in flight at the cut sent again
+Cleanup: every machine, point, disk and network this run made is removed
+--- under faults: copies keep their connections and still break as before
