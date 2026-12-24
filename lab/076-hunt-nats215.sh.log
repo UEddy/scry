@@ -22,3 +22,16 @@ go: downloading golang.org/x/crypto v0.31.0
 go: downloading google.golang.org/protobuf v1.33.0
 go: downloading golang.org/x/text v0.21.0
 --- nats 2.15.4 sync always, seed 1
+sweep copy  1 isolate   4 faults; lock: 3503 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  3 crash     4 faults; lock: 3060 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  4 pause     4 faults; lock: 3941 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  6 shrink    4 faults; lock: 8387 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  5 hibernate 4 faults; lock: 5881 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  2 none      0 faults; lock: 8588 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  8 slow      4 faults; lock: 6434 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  7 deafen    4 faults; lock: 6972 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy  9 clock     4 faults; lock: 7517 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy 11 kill      4 faults; lock: 8067 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+sweep copy 10 diskfull  1 faults; lock: 2460 confirmed adds, 0 lost (0.0%), 0 overlapping holds
+Cleanup: every machine, point, disk and network this run made is removed
+--- nats 2.15.4 sync always, seed 2
