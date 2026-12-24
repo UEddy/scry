@@ -1,10 +1,10 @@
-virtax-install: pool volume 'shared': its size is known once the first worker has opened it, so whether it has a piece of 64 GiB for each worker that shares it is not judged before this run; a run asks a running cluster for it
+virtax-install: the cluster file is cluster.toml, and its state is in ./.virtax-state
 virtax-install dry run succeeded!
-  release: https://storage.googleapis.com/virtax-releases (0.1.16)
+  release: https://storage.googleapis.com/virtax-releases (0.1.19)
   state:   ./.virtax-state
   control: 1 node(s)
   worker:  1 node(s)
   ingress: 1 node(s)
-  firewall: runner@10.0.129.135: not looked at in a dry run; every node is reached at this one target, and a single node's run says its firewall's lines from its own network
+  firewall: runner@10.1.0.164: not looked at in a dry run; every node is reached at this one target, and a single node's run says its firewall's lines from its own network
   forwarding: turned on where it is off on each worker's and ingress node's host (net.ipv4.ip_forward = 1, kept by /etc/sysctl.d/60-virtax-forward.conf); a host that forwards already is left as it is
 virtax-install: a dry run reaches no host: the hosts were not looked at, nor whether each service runs its file's program, and the cluster's rules were not asked, so whether the release can follow them is not known
