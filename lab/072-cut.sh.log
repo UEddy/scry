@@ -1,1 +1,7 @@
 --- checked cut 
+cut: traffic held 3806ms (asking the relays 55ms); machines paused 0ms; points ready after 3598ms; origin counts: 24 connections, 40366228 bytes, consistent=true
+settle: 4 of 20 copies settled within 5s (median 9556ms, slowest 20043ms); 9 kept their leader; identical start: true
+cut check: 20 of 20 copies' points consistent; 480 connections, 807324560 bytes compared, 663100 bytes in flight at the cut
+carry on: of 480 connections between machines open at the cut, 403 carried on through the fork and 77 ended; 69 new; 4086 bytes in flight at the cut sent again
+Cleanup: every machine, point, disk and network this run made is removed
+--- checked cut --early-release
