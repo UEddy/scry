@@ -338,11 +338,10 @@ func TakeCut(ctx context.Context, c *Cluster, name string, l *Ledger) (*Cut, err
 		}
 		return cut, err
 	}
-	if !PauseCut {
-		// A point's instant is the capture call: once every call has
-		// returned, the four points are fixed, and nothing crossed between
-		// machines meanwhile, as the relays held. Traffic can go while
-		// virtax writes the points out.
+	if EarlyRelease && !PauseCut {
+		// Let traffic go once every capture call has returned. Under load
+		// the cut check finds such cuts inconsistent: a capture call can
+		// return before its point's instant is fixed. Kept to show that.
 		Relays(context.Background(), c, "release")
 		cut.StillMS = time.Since(h0).Milliseconds()
 	}
@@ -355,6 +354,13 @@ func TakeCut(ctx context.Context, c *Cluster, name string, l *Ledger) (*Cut, err
 	})
 	ready := time.Now()
 	werr := first(errs)
+	if !PauseCut && cut.StillMS == 0 {
+		// The points are fixed only once ready: until then the relays hold,
+		// and that alone keeps the four points one instant. The machines
+		// run on meanwhile; only traffic between them waits.
+		Relays(context.Background(), c, "release")
+		cut.StillMS = time.Since(h0).Milliseconds()
+	}
 	if PauseCut {
 		// Resume only once every point is ready.
 		par(len(names), len(names), func(i int) {
@@ -378,8 +384,12 @@ func TakeCut(ctx context.Context, c *Cluster, name string, l *Ledger) (*Cut, err
 
 // PauseCut takes the checked cut with the machines paused from before the
 // first capture until every point is ready, as Scry first did. Without it
-// only the relays hold, and only until every capture call has returned.
+// only the relays hold, until every point is ready.
 var PauseCut bool
+
+// EarlyRelease lets traffic go as soon as every capture call has returned,
+// before the points are ready: faster, and caught inconsistent under load.
+var EarlyRelease bool
 
 // Copy starts a whole copy of the cluster from the cut, on a new network.
 func Copy(ctx context.Context, cut *Cut, prefix string, k int, l *Ledger) (*Cluster, time.Duration, error) {

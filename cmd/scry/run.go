@@ -111,6 +111,7 @@ func runFlags(fs *flag.FlagSet) (*options, *string, *string) {
 	fs.BoolVar(&o.Keep, "keep", false, "leave every machine, point, disk and network in place")
 	fs.StringVar(&cluster.Target, "target", "etcd", "what the cluster runs: etcd, or nats (JetStream, checked for confirmed messages that are lost)")
 	fs.BoolVar(&cluster.PauseCut, "pause-cut", false, "pause the machines through the whole cut, until every point is ready, as Scry first did")
+	fs.BoolVar(&cluster.EarlyRelease, "early-release", false, "let traffic go when the capture calls return, before the points are ready, to see the cut check catch it")
 	fs.BoolVar(&cluster.Unsafe, "unsafe-cut", false, "take the cut the plain way (pause, capture, resume at once), to see the cut check catch it")
 	fs.IntVar(&o.Blame, "blame", 1, "broken copies whose faults are narrowed down to the guilty one")
 	fs.IntVar(&o.BlameRuns, "blame-runs", 4, "copies started for each set of faults tried")
