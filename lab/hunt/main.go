@@ -102,6 +102,7 @@ func main() {
 		"sibling-hibernate": siblingHibernate, "remove-point": removePoint, "resize": resize,
 		"hibernate-cycles": hibernateCycles, "busy-capture": busyCapture, "worker-restart": workerRestart,
 		"pool-full": poolFull, "point-gone": pointGone, "instant": instant,
+		"race-capture": raceCapture, "clock": clockProbe, "fork-size": forkSize, "hibernated-capture": hibernatedCapture,
 	}
 	for _, w := range which {
 		fmt.Printf("== %s\n", w)
@@ -513,4 +514,171 @@ func machineNamed(nm string) string {
 	}
 	walk(v)
 	return found
+}
+
+// raceCapture starts a capture and, at the same moment, another operation on
+// the same machine; whatever each answers, the machine and a fork made from
+// the point (if one was made) must hold their data.
+func raceCapture() {
+	ops := []struct {
+		name string
+		do   func(id string) error
+		undo func(id string)
+	}{
+		{"resize to 192M", func(id string) error { _, err := plat.Run(ctx, "machine", "resize", id, "--memory", "192M"); return err },
+			func(id string) { plat.Run(ctx, "machine", "resize", id, "--memory", "256M") }},
+		{"hibernate", func(id string) error { _, err := plat.Do(ctx, "hibernate", id); return err },
+			func(id string) { plat.Do(ctx, "wake", id) }},
+		{"pause", func(id string) error { _, err := plat.Do(ctx, "pause", id); return err },
+			func(id string) { plat.Do(ctx, "resume", id) }},
+		{"stop", func(id string) error { _, err := plat.Run(ctx, "machine", "stop", id, "--wait"); return err },
+			func(id string) { plat.Run(ctx, "machine", "start", id, "--wait") }},
+	}
+	for _, op := range ops {
+		for round := 0; round < 3; round++ {
+			a := must(mk("256M"))
+			fill(a, 12)
+			var wg sync.WaitGroup
+			var p plat.Point
+			var cerr, oerr error
+			wg.Add(2)
+			go func() { defer wg.Done(); p, cerr = plat.Capture(ctx, a, name("p")) }()
+			go func() {
+				defer wg.Done()
+				time.Sleep(time.Duration(round) * 150 * time.Millisecond)
+				oerr = op.do(a)
+			}()
+			wg.Wait()
+			what := fmt.Sprintf("round %d, capture with %s at +%dms (capture err=%v, %s err=%v, phase %s)", round, op.name, round*150, short(cerr), op.name, short(oerr), phase(a))
+			op.undo(a)
+			if ph := phase(a); ph != "running" {
+				fmt.Printf("FIND race-capture %s: machine is %s afterwards\n", what, ph)
+			} else {
+				verdict("race-capture", what+": the machine", ex(a, check))
+			}
+			if cerr == nil {
+				if f, err := fork(p); err == nil {
+					verdict("race-capture", what+": its fork", ex(f, check))
+					kill(f)
+				} else {
+					fmt.Printf("FIND race-capture %s: the point was made but no fork: %v\n", what, short(err))
+				}
+				plat.Run(ctx, "point", "remove", p.ID)
+			}
+			kill(a)
+		}
+	}
+}
+
+func short(err error) string {
+	if err == nil {
+		return "nil"
+	}
+	s := strings.ReplaceAll(err.Error(), "\n", " ")
+	if len(s) > 160 {
+		s = s[:160]
+	}
+	return s
+}
+
+// clockProbe compares the guest's clocks with the host's across a pause, a
+// hibernation, and in a fork made a while after its capture. A guest's wall
+// clock should agree with the host's to within a second after each; its
+// monotonic clock says how much time the guest believes went by.
+func clockProbe() {
+	a := must(mk("256M"))
+	offset := func(id string) (float64, float64) {
+		t0 := float64(time.Now().UnixNano()) / 1e9
+		out := ex(id, "date +%s.%N; cut -d' ' -f1 /proc/uptime")
+		t1 := float64(time.Now().UnixNano()) / 1e9
+		var g, up float64
+		fmt.Sscan(out, &g, &up)
+		return g - (t0+t1)/2, up
+	}
+	report := func(what string, before, after float64, upB, upA float64, gone time.Duration) {
+		tag := "OK  "
+		if after > 1 || after < -1 {
+			tag = "FIND"
+		}
+		fmt.Printf("%s clock: %s: wall clock off by %.3fs before, %.3fs after; host time gone %.1fs, guest uptime gone %.1fs\n",
+			tag, what, before, after, gone.Seconds(), upA-upB)
+	}
+	for _, c := range []struct {
+		what string
+		do   func()
+	}{
+		{"pause 20s", func() { plat.Do(ctx, "pause", a); time.Sleep(20 * time.Second); plat.Do(ctx, "resume", a) }},
+		{"hibernate 20s", func() { plat.Do(ctx, "hibernate", a); time.Sleep(20 * time.Second); plat.Do(ctx, "wake", a) }},
+		{"shrink and grow", func() {
+			plat.Run(ctx, "machine", "resize", a, "--memory", "128M")
+			plat.Run(ctx, "machine", "resize", a, "--memory", "256M")
+		}},
+	} {
+		b, upB := offset(a)
+		t := time.Now()
+		c.do()
+		af, upA := offset(a)
+		report(c.what, b, af, upB, upA, time.Since(t))
+	}
+	b, upB := offset(a)
+	t := time.Now()
+	p := must(plat.Capture(ctx, a, name("p")))
+	time.Sleep(30 * time.Second)
+	f := must(fork(p))
+	af, upA := offset(f)
+	report("fork made 30s after its capture", b, af, upB, upA, time.Since(t))
+	time.Sleep(3 * time.Second)
+	af2, _ := offset(f)
+	fmt.Printf("     clock: the fork 3s later: off by %.3fs\n", af2)
+	kill(f)
+	kill(a)
+}
+
+// forkSize makes machines from a point with other memory sizes than the
+// captured machine had: each should be refused, or run with its data whole.
+func forkSize() {
+	a := must(mk("256M"))
+	fmt.Println("  fill:", fill(a, 12)) // 96 MiB in memory
+	p := must(plat.Capture(ctx, a, name("p")))
+	for _, mem := range []string{"128M", "512M", "64M"} {
+		nm := name("f")
+		d := must(plat.DiskCopy(ctx, p.Boot(), nm+"-d"))
+		m, err := plat.MachineCreate(ctx, plat.Spec{Name: nm, Disk: d, Point: p.ID, Network: net, Memory: mem})
+		if err != nil {
+			fmt.Printf("OK   fork-size: %s from a 256M point: refused: %s\n", mem, short(err))
+			if id := machineNamed(nm); id != "" {
+				fmt.Printf("FIND fork-size: %s refused but left %s (%s)\n", mem, id, phase(id))
+				kill(id)
+			}
+			continue
+		}
+		g, _ := plat.Get(ctx, m.ID)
+		got := ex(m.ID, "grep MemTotal /proc/meminfo; "+check)
+		verdict("fork-size", fmt.Sprintf("%s from a 256M point (platform says %d bytes; guest says %s)", mem, g.Shape.Memory, got), got)
+		kill(m.ID)
+	}
+	kill(a)
+}
+
+// hibernatedCapture captures a machine while it is hibernated, forks it,
+// and wakes the original: both must hold their data.
+func hibernatedCapture() {
+	for round := 0; round < 3; round++ {
+		a := must(mk("256M"))
+		fill(a, 12)
+		plat.Do(ctx, "hibernate", a)
+		p, err := plat.Capture(ctx, a, name("p"))
+		fmt.Printf("  round %d: capture of a hibernated machine: err=%v\n", round, short(err))
+		if err == nil {
+			if f, ferr := fork(p); ferr == nil {
+				verdict("hibernated-capture", fmt.Sprintf("round %d fork", round), ex(f, check))
+				kill(f)
+			} else {
+				fmt.Printf("FIND hibernated-capture round %d: point made, fork refused: %s\n", round, short(ferr))
+			}
+		}
+		plat.Do(ctx, "wake", a)
+		verdict("hibernated-capture", fmt.Sprintf("round %d original after wake", round), ex(a, check))
+		kill(a)
+	}
 }
