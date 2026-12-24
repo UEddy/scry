@@ -96,7 +96,7 @@ func main() {
 	run := map[string]func(){
 		"sibling-hibernate": siblingHibernate, "remove-point": removePoint, "resize": resize,
 		"hibernate-cycles": hibernateCycles, "busy-capture": busyCapture, "worker-restart": workerRestart,
-		"pool-full": poolFull, "point-gone": pointGone,
+		"pool-full": poolFull, "point-gone": pointGone, "instant": instant,
 	}
 	for _, w := range which {
 		fmt.Printf("== %s\n", w)
@@ -409,6 +409,67 @@ func pointGone() {
 		}
 		_, xerr := plat.Run(ctx, "machine", "remove", id)
 		fmt.Printf("  remove it: err=%v\n", xerr)
+	}
+	kill(a)
+}
+
+// instant: when is a point's instant, when the capture call returns or when
+// the point is ready? A running machine counts in memory; the copy's count
+// says which. Also times capture and ready, paused and running.
+func instant() {
+	a := must(mk("256M"))
+	fmt.Println("  fill:", fill(a, 10))
+	ex(a, "(i=0; while :; do i=$((i+1)); echo $i > /dev/shm/count; done) > /dev/null 2>&1 &")
+	time.Sleep(time.Second)
+	read := func(id string) int64 {
+		var v int64
+		fmt.Sscan(ex(id, "cat /dev/shm/count"), &v)
+		return v
+	}
+	for round := 0; round < 6; round++ {
+		paused := round%2 == 1
+		if paused {
+			plat.Do(ctx, "pause", a)
+		}
+		before := read(a)
+		t0 := time.Now()
+		p, err := plat.CaptureStart(ctx, a, name("p"))
+		tc := time.Since(t0)
+		if err != nil {
+			fmt.Println("  capture:", err)
+			continue
+		}
+		afterCapture := int64(-1)
+		if !paused {
+			afterCapture = read(a)
+		}
+		p, err = plat.PointWait(ctx, p.ID)
+		tr := time.Since(t0)
+		afterReady := int64(-1)
+		if !paused {
+			afterReady = read(a)
+		}
+		if paused {
+			plat.Do(ctx, "resume", a)
+		}
+		f, ferr := fork(p)
+		inFork := int64(-1)
+		if ferr == nil {
+			inFork = read(f)
+			kill(f)
+		}
+		where := "?"
+		switch {
+		case paused:
+			where = fmt.Sprintf("paused: fork %d, before %d", inFork, before)
+		case inFork <= afterCapture:
+			where = "at or before the capture call returned"
+		case inFork <= afterReady:
+			where = "after the capture call returned, by the time it was ready"
+		}
+		fmt.Printf("  round %d paused=%v: capture call %dms, ready %dms; count before %d, after capture %d, after ready %d, in fork %d: instant %s\n",
+			round, paused, tc.Milliseconds(), tr.Milliseconds(), before, afterCapture, afterReady, inFork, where)
+		plat.Run(ctx, "point", "remove", p.ID)
 	}
 	kill(a)
 }
