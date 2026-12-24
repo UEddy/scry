@@ -1,0 +1,67 @@
+13
+== remove-point
+  fill: filled
+  round 0: remove point after 0ms: err=<nil>
+OK   remove-point round 0 fork 0: fork refused: plat disk copy dsk_6cb2e4963271e3da5a11 --name lh-f-4-d --json: exit status 3: {"disk":"dsk_6cb2e4963271e3da5a11","failure":"missing","reason":"no such disk"}
+OK   remove-point round 0 fork 1: fork refused: plat disk copy dsk_6cb2e4963271e3da5a11 --name lh-f-3-d --json: exit status 3: {"disk":"dsk_6cb2e4963271e3da5a11","failure":"missing","reason":"no such disk"}
+OK   remove-point round 0 fork 2: fork refused: plat disk copy dsk_6cb2e4963271e3da5a11 --name lh-f-5-d --json: exit status 3: {"disk":"dsk_6cb2e4963271e3da5a11","failure":"missing","reason":"no such disk"}
+OK   remove-point round 0 fork 3: fork refused: plat disk copy dsk_6cb2e4963271e3da5a11 --name lh-f-6-d --json: exit status 3: {"disk":"dsk_6cb2e4963271e3da5a11","failure":"missing","reason":"no such disk"}
+  round 1: remove point after 150ms: err=<nil>
+OK   remove-point round 1 fork 0: fork refused: plat machine create dsk_f083dfa21d713971a393 --name lh-f-9 --wait --point pnt_ed019dba1f27ce840f29 --net eth0=net_a903cad1e1f13eeafeb5 --json: exit status 4: │ Creating machine mch_0ee1c4847ab53bc8ac36
+OK   remove-point: round 1 fork 1 -> bad=0
+OK   remove-point round 1 fork 2: fork refused: plat machine create dsk_f6c4cfea6399dc4a3b49 --name lh-f-11 --wait --point pnt_ed019dba1f27ce840f29 --net eth0=net_a903cad1e1f13eeafeb5 --json: exit status 4: │ Creating machine mch_d6c1f094b8702bfa62c3
+OK   remove-point round 1 fork 3: fork refused: plat machine create dsk_fb10002658b60c70cad0 --name lh-f-8 --wait --point pnt_ed019dba1f27ce840f29 --net eth0=net_a903cad1e1f13eeafeb5 --json: exit status 4: │ Creating machine mch_642c242d2c4271c93d0f
+  round 2: remove point after 300ms: err=<nil>
+OK   remove-point round 2 fork 0: fork refused: plat machine create dsk_3331fcd93a2be81bb411 --name lh-f-13 --wait --point pnt_07d2629eb3abb84f85b5 --net eth0=net_a903cad1e1f13eeafeb5 --json: exit status 4: │ Creating machine mch_91b3a6dccfb1d18cb140
+OK   remove-point: round 2 fork 1 -> bad=0
+OK   remove-point: round 2 fork 2 -> bad=0
+OK   remove-point round 2 fork 3: fork refused: plat machine create dsk_499790b594d600e745b8 --name lh-f-16 --wait --point pnt_07d2629eb3abb84f85b5 --net eth0=net_a903cad1e1f13eeafeb5 --json: exit status 4: │ Creating machine mch_6c4a2ec2e43e1a7edb15
+  round 3: remove point after 450ms: err=<nil>
+OK   remove-point: round 3 fork 0 -> bad=0
+OK   remove-point: round 3 fork 1 -> bad=0
+OK   remove-point round 3 fork 2: fork refused: plat machine create dsk_6a8d84d414150f7086d8 --name lh-f-21 --wait --point pnt_18f354d591dca366e996 --net eth0=net_a903cad1e1f13eeafeb5 --json: exit status 4: │ Creating machine mch_6439fde190b7e7da2859
+OK   remove-point round 3 fork 3: fork refused: plat machine create dsk_8263fa718a2b4551c896 --name lh-f-18 --wait --point pnt_18f354d591dca366e996 --net eth0=net_a903cad1e1f13eeafeb5 --json: exit status 4: │ Creating machine mch_7732df5151123495647a
+== point-gone
+  fill: filled
+  round 0 (100ms): point remove err=<nil>; create: err=plat machine create dsk_a610b16e63234605ed7b --name lh-g-24 --wait --point pnt_07462d68dff2b29dfe8b --net eth0=net_a903cad1e1f13eeafeb5 --json: exit status 4: │ Creating machine mch_67950979597b45b54def
+OK   point-gone round 0: no machine left behind
+  round 1 (150ms): point remove err=<nil>; create: err=<nil> out={
+
+OK   point-gone round 1: no machine left behind
+  round 2 (200ms): point remove err=<nil>; create: err=<nil> out={
+
+OK   point-gone round 2: no machine left behind
+  round 3 (250ms): point remove err=<nil>; create: err=<nil> out={
+
+OK   point-gone round 3: no machine left behind
+  round 4 (300ms): point remove err=<nil>; create: err=<nil> out={
+
+OK   point-gone round 4: no machine left behind
+ID                        NAME     KIND  PHASE    CPUS  MEMORY   WORKER
+mch_24c0108ee7f1e5eac288  lh-f-36  oci   stopped  1     256 MiB
+mch_55d611875ebab2dc1295  lh-f-37  oci   stopped  1     256 MiB
+mch_83537308e64486a2337b  lh-f-34  oci   stopped  1     256 MiB
+mch_e83445b57832f5fe04d9  lh-f-42  oci   stopped  1     256 MiB
+mch_9bb5f5f0e1031ee419a6  lh-f-41  oci   stopped  1     256 MiB
+mch_441bde6ba3a29208d072  lh-f-39  oci   stopped  1     256 MiB
+mch_367625143bf98630510f  lh-f-40  oci   stopped  1     256 MiB
+mch_20d8178bdb2f918a32f9  lh-g-82  oci   stopped  1     256 MiB
+mch_aa0b6b1c7eb2ad3847ef  lh-g-84  oci   running  1     256 MiB  worker-0
+mch_081ce1b27a733cd9f4ed  lh-g-86  oci   running  1     256 MiB  worker-0
+mch_c026314f0fd74dca5c89  lh-g-88  oci   running  1     256 MiB  worker-0
+mch_9e514bb3aa1c7c6263c1  lh-g-90  oci   running  1     256 MiB  worker-0
+mch_0ee1c4847ab53bc8ac36  lh-f-9   oci   stopped  1     256 MiB
+mch_d6c1f094b8702bfa62c3  lh-f-11  oci   stopped  1     256 MiB
+mch_642c242d2c4271c93d0f  lh-f-8   oci   stopped  1     256 MiB
+mch_91b3a6dccfb1d18cb140  lh-f-13  oci   stopped  1     256 MiB
+mch_6c4a2ec2e43e1a7edb15  lh-f-16  oci   stopped  1     256 MiB
+mch_7732df5151123495647a  lh-f-18  oci   stopped  1     256 MiB
+mch_6439fde190b7e7da2859  lh-f-21  oci   stopped  1     256 MiB
+mch_67950979597b45b54def  lh-g-24  oci   stopped  1     256 MiB
+mch_712b6bdeb621bb8b2eea  lh-g-26  oci   running  1     256 MiB  worker-0
+mch_2a3f1ff139dfef294d37  lh-g-28  oci   running  1     256 MiB  worker-0
+mch_f0518aaed9ac90a92480  lh-g-30  oci   running  1     256 MiB  worker-0
+mch_a54d4fdcc26d2c868029  lh-g-32  oci   running  1     256 MiB  worker-0
+
+
+[exit 0 after 17s]
