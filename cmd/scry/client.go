@@ -84,6 +84,12 @@ func clientCmd(args []string) error {
 		return workload.SQLRegister(ctx, *cfg, rec)
 	case "sqladd":
 		return workload.SQLAdd(ctx, *cfg, rec)
+	case "baoregister":
+		return workload.BaoRegister(ctx, *cfg, rec)
+	case "baoadd":
+		return workload.BaoAdd(ctx, *cfg, rec)
+	case "baoread":
+		return workload.BaoRead(ctx, cfg.Endpoints, cfg.Timeout, rec)
 	case "sqlread":
 		return workload.SQLRead(ctx, cfg.Endpoints, cfg.Timeout, rec)
 	case "streamread":
@@ -101,11 +107,15 @@ func probeCmd(args []string) error {
 	hashAt := fs.Int64("hash-at", 0, "only ask each member for its hash at this revision")
 	isNats := fs.Bool("nats", false, "the cluster is nats: healthy once JetStream answers")
 	isSQL := fs.Bool("sql", false, "the cluster is the replicated SQLite store: healthy once a read at the read level answers")
+	isBao := fs.Bool("bao", false, "the cluster is the secrets store: set it up if new, healthy once a read answers")
 	fs.Parse(args)
-	if *isNats || *isSQL {
+	if *isNats || *isSQL || *isBao {
 		up := workload.StreamUp
 		if *isSQL {
 			up = workload.SQLUp
+		}
+		if *isBao {
+			up = workload.BaoUp
 		}
 		start := time.Now()
 		var err error

@@ -121,7 +121,7 @@ type Config struct {
 	Extra  string // more flags for the store's server, such as timing
 }
 
-// Target is what the cluster runs: etcd, nats (JetStream), or rqlite.
+// Target is what the cluster runs: etcd, nats (JetStream), rqlite, or openbao.
 var Target = "etcd"
 
 const waitStart = "while [ ! -x /start ]; do sleep 0.1; done; exec /start"
@@ -164,6 +164,9 @@ func startScript(name, extra string) string {
 	}
 	if Target == "rqlite" {
 		return sqlScript(name, extra)
+	}
+	if Target == "openbao" {
+		return baoScript(name, extra)
 	}
 	i := int(name[1] - '0')
 	var peers []string
@@ -623,6 +626,47 @@ func sqlScript(name, extra string) string {
   -http-addr 127.0.0.1:1%[2]d -http-adv-addr %[1]s:%[2]d \
   -raft-addr 127.0.0.1:1%[3]d -raft-adv-addr %[1]s:%[3]d \
   -bootstrap-expect 3 -join n1:2381,n2:2382,n3:2383 %[4]s /data >> /store.log 2>&1 &
+  echo $! > /store.pid; wait $!
+  [ -e /store.hold ] && while [ -e /store.hold ]; do sleep 0.05; done
+  sleep 0.1
+done
+`, name, 2390+i, 2380+i, extra)
+}
+
+// baoScript runs the secrets store with its Raft storage: its API on 239x
+// and its cluster port (Raft and requests passed to the active member) on
+// 238x, both through the relay. It unseals itself with a fixed key (this is
+// a test cluster), and every read is served by the active member, so that
+// it is meant to be current. extra is added to its config file.
+func baoScript(name, extra string) string {
+	i := int(name[1] - '0')
+	return fmt.Sprintf(`#!/bin/sh
+`+hosts+relayLine(i)+`printf %%s 0123456789abcdef0123456789abcdef > /seal.key
+mkdir -p /data
+cat > /bao.hcl <<CONF
+storage "raft" {
+  path = "/data"
+  node_id = "%[1]s"
+  retry_join { leader_api_addr = "http://n1:2391" }
+  retry_join { leader_api_addr = "http://n2:2392" }
+  retry_join { leader_api_addr = "http://n3:2393" }
+}
+listener "tcp" {
+  address = "127.0.0.1:1%[2]d"
+  cluster_address = "127.0.0.1:1%[3]d"
+  tls_disable = true
+}
+seal "static" {
+  current_key_id = "k1"
+  current_key = "file:///seal.key"
+}
+api_addr = "http://%[1]s:%[2]d"
+cluster_addr = "http://%[1]s:%[3]d"
+disable_mlock = true
+disable_standby_reads = true
+%[4]s
+CONF
+while :; do /store server -config /bao.hcl >> /store.log 2>&1 &
   echo $! > /store.pid; wait $!
   [ -e /store.hold ] && while [ -e /store.hold ]; do sleep 0.05; done
   sleep 0.1

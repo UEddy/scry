@@ -108,6 +108,8 @@ func askProbe(ctx context.Context, c *cluster.Cluster, within time.Duration) pro
 		args = append(args, "--nats", "--endpoints", cluster.TargetEndpoints())
 	case "rqlite":
 		args = append(args, "--sql", "--endpoints", cluster.TargetEndpoints())
+	case "openbao":
+		args = append(args, "--bao", "--endpoints", cluster.TargetEndpoints())
 	}
 	out, err := c.Client(ctx, within+20*time.Second, args...)
 	var a probeAnswer

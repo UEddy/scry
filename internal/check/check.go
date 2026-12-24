@@ -116,8 +116,12 @@ func Register(ops []history.Op, limit time.Duration, visual string) (RegisterRes
 		default:
 			continue
 		}
-		if op.Outcome == history.Fail && op.Kind != "cas" {
-			continue // a failed get or put had no effect
+		if op.Outcome == history.Fail && (op.Kind != "cas" || op.Error != "") {
+			// A failed get or put had no effect. A cas that failed with an
+			// error (the request never reached the store) had none either,
+			// and says nothing about the value; only a cas the store
+			// answered with "not equal", which carries no error, does.
+			continue
 		}
 		ret := op.Return
 		if op.Outcome == history.Unknown {

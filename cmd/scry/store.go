@@ -41,6 +41,11 @@ func fetchStore(target, version, dir string) (string, error) {
 		}
 		return fetchArchive(base, name, sum, "rqlited", bin)
 	}
+	if target == "openbao" {
+		name = fmt.Sprintf("openbao_%s_linux_amd64.tar.gz", strings.TrimPrefix(version, "v"))
+		base = "https://github.com/openbao/openbao/releases/download/" + version + "/"
+		return fetchReleaseSums(base, "checksums.txt", name, "bao", bin)
+	}
 	return fetchRelease(base, name, want, bin)
 }
 
@@ -49,7 +54,11 @@ var pinnedSums = map[string]string{
 }
 
 func fetchRelease(base, name, binName, bin string) (string, error) {
-	sums, err := get(base + "SHA256SUMS")
+	return fetchReleaseSums(base, "SHA256SUMS", name, binName, bin)
+}
+
+func fetchReleaseSums(base, sumsName, name, binName, bin string) (string, error) {
+	sums, err := get(base + sumsName)
 	if err != nil {
 		return "", err
 	}

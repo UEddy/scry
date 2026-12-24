@@ -12,7 +12,6 @@ import (
 	"net/url"
 	"os"
 	"sort"
-	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -172,7 +171,7 @@ func SQLRegister(ctx context.Context, cfg Config, rec *history.Recorder) error {
 			rng := rand.New(rand.NewSource(cfg.Seed*1000 + int64(p)))
 			last := map[string]*string{}
 			for seq := 0; ctx.Err() == nil; seq++ {
-				key := "r" + strconv.Itoa(rng.Intn(cfg.Keys))
+				key := fmt.Sprintf("r%d.%d", cfg.Seed, rng.Intn(cfg.Keys)) // fresh keys for each seed
 				value := fmt.Sprintf("%d.%d.%d", cfg.Seed, p, seq)
 				op := history.Op{Process: p, Key: key, Call: rec.Now()}
 				switch r := rng.Intn(10); {

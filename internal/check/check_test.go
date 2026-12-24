@@ -77,3 +77,15 @@ func TestLockSetFlagsElementsNobodyAdded(t *testing.T) {
 		t.Fatalf("got %+v", r)
 	}
 }
+
+func TestRegisterIgnoresACasThatNeverArrived(t *testing.T) {
+	h := []history.Op{
+		op(0, "put", "k", "a", "", "", false, history.OK, 1, 2),
+		{Process: 1, Kind: "cas", Key: "k", Value: "b", Expect: "a", Outcome: history.Fail, Error: "connection refused", Call: 3, Return: 4},
+		op(0, "get", "k", "", "", "a", true, history.OK, 5, 6),
+	}
+	r, err := Register(h, time.Minute, "")
+	if err != nil || r.Ordered != "yes" {
+		t.Fatalf("ordered = %q (%v), want yes", r.Ordered, err)
+	}
+}
