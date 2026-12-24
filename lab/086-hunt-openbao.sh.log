@@ -1,1 +1,15 @@
 --- openbao 2.7.4, every request served by the active member, seed 1
+cut: traffic held 921ms (asking the relays 38ms; let go on every machine's resume: true); machines paused 0ms; points ready after 5012ms; origin counts: 8 connections, 80550 bytes, consistent=true
+sweep copy  3 none      0 faults; lock: 3945 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4464 ops, one order: yes
+sweep copy  1 hibernate 4 faults; lock: 3463 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3859 ops, one order: yes
+sweep copy  2 pause     4 faults; lock: 2843 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3126 ops, one order: yes
+sweep copy  4 crash     4 faults; lock: 2799 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3259 ops, one order: yes
+sweep copy  5 shrink    4 faults; lock: 3894 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4213 ops, one order: yes
+sweep copy  7 deafen    4 faults; lock: 2373 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2650 ops, one order: no
+sweep copy  8 slow      4 faults; lock: 4142 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4476 ops, one order: yes
+sweep copy  9 clock     4 faults; lock: 1960 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2266 ops, one order: yes
+sweep copy  6 isolate   4 faults; lock: 2793 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3254 ops, one order: timeout
+sweep copy 10 diskfull  1 faults; lock: 1759 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2027 ops, one order: yes
+sweep copy 11 kill      4 faults; lock: 1292 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1911 ops, one order: timeout
+Cleanup: every machine, point, disk and network this run made is removed
+--- openbao 2.7.4, every request served by the active member, seed 2
