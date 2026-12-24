@@ -15,6 +15,7 @@ type copyRun struct {
 	Healed   probeAnswer   `json:"healed"`
 	Verdicts []verdict     `json:"verdicts"`
 	Broken   bool          `json:"broken"` // a checker found lost or reordered data
+	Invalid  bool          `json:"invalid,omitempty"` // the copy could not be judged: its final read did not run
 	Error    string        `json:"error,omitempty"`
 }
 

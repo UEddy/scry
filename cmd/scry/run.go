@@ -423,6 +423,12 @@ func run(o *options, version string) error {
 		}
 		if _, err := c.Client(ctx, 3*time.Minute, final...); err != nil {
 			r.Error = "final read: " + err.Error()
+			if !nats {
+				// For etcd the final read is how a confirmed add is found;
+				// without it nothing can be judged. (For JetStream a stream
+				// that cannot be read back is itself the finding.)
+				r.Invalid = true
+			}
 		}
 		dir := filepath.Join(o.Out, fmt.Sprintf("copy%02d", k))
 		os.MkdirAll(dir, 0o755)
@@ -503,21 +509,24 @@ func run(o *options, version string) error {
 			continue
 		}
 		blamed++
-		try := func(script []fault.Step, runs int) int {
-			broke := 0
+		try := func(script []fault.Step, runs int) (int, int) {
+			broke, judged := 0, 0
 			cluster.Par(runs, o.SweepParallel, func(int) {
 				plan := fault.Plan{Kind: f.Plan.Kind, Script: script}
 				if len(script) == 0 {
 					plan = fault.Plan{Kind: fault.None} // a control: the same time, no fault
 				}
 				r := runCopyFor(plan, scriptDuration(script, o.Tail))
-				if r.Broken {
-					mu.Lock()
-					broke++
-					mu.Unlock()
+				mu.Lock()
+				if !r.Invalid {
+					judged++
+					if r.Broken {
+						broke++
+					}
 				}
+				mu.Unlock()
 			})
-			return broke
+			return broke, judged
 		}
 		b := blame(f, o.BlameRuns, try)
 		rep.Blames = append(rep.Blames, b)
