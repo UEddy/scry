@@ -4,6 +4,7 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"os"
 	"os/exec"
@@ -87,7 +88,11 @@ func phase(id string) string {
 	return m.Phase
 }
 
-func timed(f func() error) (time.Duration, error) { t := time.Now(); err := f(); return time.Since(t), err }
+func timed(f func() error) (time.Duration, error) {
+	t := time.Now()
+	err := f()
+	return time.Since(t), err
+}
 
 func main() {
 	which := os.Args[1:]
@@ -374,7 +379,7 @@ func poolFull() {
 func pointGone() {
 	a := must(mk("256M"))
 	fmt.Println("  fill:", fill(a, 12))
-	for round, delay := range []int{100, 150, 200, 250, 300} {
+	for round, delay := range []int{0, 50, 100, 150, 200, 250, 300, 400} {
 		p := must(plat.Capture(ctx, a, name("p")))
 		nm := name("g")
 		d := must(plat.DiskCopy(ctx, p.Boot(), nm+"-d"))
@@ -386,14 +391,8 @@ func pointGone() {
 		time.Sleep(time.Duration(delay) * time.Millisecond)
 		_, rerr := plat.Run(ctx, "point", "remove", p.ID)
 		res := <-done
-		fmt.Printf("  round %d (%dms): point remove err=%v; create: %.300s\n", round, delay, rerr, res)
-		ms, _ := plat.Run(ctx, "machine", "list", "--json")
-		var id string
-		for _, line := range strings.Split(string(ms), "\"id\":\"") {
-			if strings.Contains(line, "\"name\":\""+nm+"\"") {
-				id = strings.SplitN(line, "\"", 2)[0]
-			}
-		}
+		fmt.Printf("  round %d (%dms): point remove err=%v; create: %.600s\n", round, delay, rerr, strings.ReplaceAll(res, "\n", " "))
+		id := machineNamed(nm)
 		if id == "" {
 			fmt.Printf("OK   point-gone round %d: no machine left behind\n", round)
 			continue
@@ -472,4 +471,35 @@ func instant() {
 		plat.Run(ctx, "point", "remove", p.ID)
 	}
 	kill(a)
+}
+
+// machineNamed finds a machine by name in the platform's list.
+func machineNamed(nm string) string {
+	out, err := plat.Run(ctx, "machine", "list", "--json")
+	if err != nil {
+		return ""
+	}
+	var v any
+	json.Unmarshal(out, &v)
+	var found string
+	var walk func(any)
+	walk = func(v any) {
+		switch t := v.(type) {
+		case map[string]any:
+			if t["name"] == nm {
+				if id, ok := t["id"].(string); ok {
+					found = id
+				}
+			}
+			for _, x := range t {
+				walk(x)
+			}
+		case []any:
+			for _, x := range t {
+				walk(x)
+			}
+		}
+	}
+	walk(v)
+	return found
 }
