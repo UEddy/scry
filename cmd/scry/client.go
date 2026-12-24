@@ -74,6 +74,8 @@ func clientCmd(args []string) error {
 		return workload.Seed(ctx, cfg.Endpoints, cfg.Keys, cfg.Timeout)
 	case "streampub":
 		return workload.StreamPub(ctx, *cfg, rec)
+	case "kvregister":
+		return workload.KVRegister(ctx, *cfg, rec)
 	case "streamread":
 		return workload.StreamRead(ctx, cfg.Endpoints, cfg.Timeout, rec)
 	case "readset":

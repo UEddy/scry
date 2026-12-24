@@ -32,6 +32,7 @@ type options struct {
 	Sweep, SweepParallel, Replay   int
 	Faults                         []string
 	allFaults                      bool
+	KV                             bool
 	Duration, Every, For, Hold, Op time.Duration
 	TTL                            int
 	Seed                           int64
@@ -118,6 +119,7 @@ func runFlags(fs *flag.FlagSet) (*options, *string, *string) {
 	fs.IntVar(&o.BlameRuns, "blame-runs", 4, "copies started for each set of faults tried")
 	fs.DurationVar(&o.Tail, "tail", 15*time.Second, "how long a narrowed-down copy runs on after its last fault")
 	fs.IntVar(&o.WarmMB, "warm-mb", 0, "MiB of data written into the original before the cut, so its state takes time to reach")
+	fs.BoolVar(&o.KV, "kv", false, "for nats: also run a register on JetStream's key-value store in each copy, checked for one order")
 	fs.IntVar(&o.Bulk, "bulk", 0, "background processes writing large values through the cut (0: none)")
 	return o, version, faults
 }
@@ -396,6 +398,14 @@ func run(o *options, version string) error {
 			r.Error = err.Error()
 			return r
 		}
+		if nats && o.KV {
+			kv := []string{"/scry", "client", "kvregister", "--endpoints", cluster.TargetEndpoints(), "--processes", "3",
+				"--seed", fmt.Sprint(k), "--timeout", o.Op.String(), "--duration", dur.String(), "--out", "/kv.jsonl"}
+			if err := c.Background(ctx, "/kv.log", kv...); err != nil {
+				r.Error = err.Error()
+				return r
+			}
+		}
 		members := map[string]string{}
 		for _, n := range cluster.Members {
 			members[n] = c.Machines[n].ID
@@ -406,7 +416,7 @@ func run(o *options, version string) error {
 		fault.Heal(members)
 		time.Sleep(o.Op + 2*time.Second)
 		r.Healed = askProbe(ctx, c, 60*time.Second)
-		c.Client(ctx, 30*time.Second, "sh", "-c", "pkill -TERM -f 'client register'; pkill -TERM -f 'client streampub'; sleep 1")
+		c.Client(ctx, 30*time.Second, "sh", "-c", "pkill -TERM -f 'client register'; pkill -TERM -f 'client streampub'; pkill -TERM -f 'client kvregister'; sleep 1")
 		final := []string{"/scry", "client", "readset", "--timeout", "5s", "--out", "/final.jsonl"}
 		if nats {
 			final = []string{"/scry", "client", "streamread", "--endpoints", cluster.TargetEndpoints(), "--timeout", "10s", "--out", "/final.jsonl"}
@@ -417,7 +427,7 @@ func run(o *options, version string) error {
 		dir := filepath.Join(o.Out, fmt.Sprintf("copy%02d", k))
 		os.MkdirAll(dir, 0o755)
 		var lock bytes.Buffer
-		for _, f := range []string{"/lock.jsonl", "/final.jsonl", "/reg.jsonl"} {
+		for _, f := range []string{"/lock.jsonl", "/final.jsonl", "/reg.jsonl", "/kv.jsonl"} {
 			b, err := plat.ReadFile(ctx, c.Machines["c"].ID, f)
 			if err != nil {
 				continue
@@ -425,7 +435,7 @@ func run(o *options, version string) error {
 			os.WriteFile(filepath.Join(dir, strings.TrimPrefix(f, "/")), b, 0o644)
 			// For nats, the publishes made before the cut are part of the
 			// same set: every one confirmed must still be in every copy.
-			if f != "/reg.jsonl" || nats {
+			if (f != "/reg.jsonl" || nats) && f != "/kv.jsonl" {
 				lock.Write(b)
 			}
 		}
@@ -433,6 +443,9 @@ func run(o *options, version string) error {
 		checks := []string{"lockset.jsonl", "reg.jsonl"}
 		if nats {
 			checks = checks[:1]
+			if o.KV {
+				checks = append(checks, "kv.jsonl")
+			}
 		}
 		for _, h := range checks {
 			v, err := checkHistory(filepath.Join(dir, h), 2*time.Minute)
