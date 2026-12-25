@@ -10,6 +10,12 @@
 #
 #   curl -fsSL https://raw.githubusercontent.com/UEddy/scry/main/ci/server-run.sh | PEER=10.x.y.z bash
 #
+# The login user needs passwordless sudo; on the second server the same user
+# is used over ssh unless PEER_SSH says otherwise. To look at a host first
+# without changing anything:
+#
+#   curl -fsSL https://raw.githubusercontent.com/UEddy/scry/main/ci/host-check.sh | bash -s -- [OTHER_ADDRESS]
+#
 # Extra arguments go to `scry run`.
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive

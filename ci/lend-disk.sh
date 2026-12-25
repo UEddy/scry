@@ -10,10 +10,15 @@ set -euo pipefail
 addr=$1 size=$2 nguid=$3 subsys=$4; shift 4
 img=/var/lib/scry-lent.img
 cfg=/sys/kernel/config/nvmet
-modprobe -a nvmet nvmet-tcp nvme-tcp loop 2>/dev/null || {
-  apt-get install -y -qq "linux-modules-extra-$(uname -r)" >/dev/null 2>&1 || true
-  modprobe -a nvmet nvmet-tcp nvme-tcp loop
-}
+# Built into some kernels, loadable in others.
+builtin() { [ -d "/sys/module/$1" ] || grep -qE "/$1\.ko" "/lib/modules/$(uname -r)/modules.builtin" 2>/dev/null; }
+for m in nvmet nvmet_tcp nvme_tcp loop; do
+  builtin "$m" && continue
+  modprobe "$m" 2>/dev/null || {
+    apt-get install -y -qq "linux-modules-extra-$(uname -r)" >/dev/null 2>&1 || true
+    modprobe "$m" || { echo "this kernel has no $m: the shared pool cannot be lent from here"; exit 1; }
+  }
+done
 mountpoint -q /sys/kernel/config || mount -t configfs none /sys/kernel/config
 [ -e "$img" ] || truncate -s "$size" "$img"
 # Through a loop device with direct I/O: reads served from the page cache of a

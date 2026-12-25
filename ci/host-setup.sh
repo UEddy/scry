@@ -10,10 +10,11 @@
 #      PEER: a second server's private address. This host then runs the
 #        control node and one worker, the second server another worker and
 #        lends its disk as the shared pool. This host must reach it over ssh
-#        as PEER_SSH (default root@PEER) with passwordless sudo.
+#        as PEER_SSH (default: this user at PEER) with passwordless sudo.
 #      SHARED=1: on one host, use a lent shared pool instead of a file pool
 #        (tests the same storage path as two servers).
-#      SHARED_SIZE: size of the lent pool (default 140G).
+#      SHARED_SIZE: size of the lent pool (default: 140G, or less to leave
+#        20 GiB free on the lending host's disk).
 # Installs the platform's command line as `plat` and writes $SCRY_HOME/env.
 set -euo pipefail
 
@@ -74,11 +75,11 @@ ssh -o BatchMode=yes -o ConnectTimeout=10 "$USER@$HOST_IP" 'sudo -n true'
 
 PEER="${PEER:-}"
 SHARED="${SHARED:-}"
-SHARED_SIZE="${SHARED_SIZE:-140G}"
+SHARED_SIZE="${SHARED_SIZE:-}"
 PUB_IP="$HOST_IP"
 if [ -n "$PEER" ]; then
   say "second server $PEER"
-  PEER_SSH="${PEER_SSH:-root@$PEER}"
+  PEER_SSH="${PEER_SSH:-$USER@$PEER}"
   OWN_IP=$(ip route get "$PEER" | sed -n 's/.* src \([^ ]*\).*/\1/p')
   ssh-keyscan -H "$PEER" "$OWN_IP" >> ~/.ssh/known_hosts 2>/dev/null
   ssh -o BatchMode=yes -o ConnectTimeout=10 "$PEER_SSH" 'sudo -n true' || {
@@ -93,13 +94,22 @@ if [ -n "$PEER" ]; then
 else
   OWN_IP="$HOST_IP"
 fi
-# Machines get addresses from 10.64.0.0/10 unless a host is inside it (a
-# private network often is); then from another block.
-MACHINES=""
-for ip in $OWN_IP $PEER; do
-  python3 -c "import ipaddress,sys; sys.exit(ipaddress.ip_address('$ip') in ipaddress.ip_network('10.64.0.0/10'))" \
-    || MACHINES="172.24.0.0/13"
-done
+# Machines get addresses from 10.64.0.0/10, or from the first other block
+# that touches no address or route on either host (a private network often
+# sits inside 10.64.0.0/10).
+nets() { ip -4 -o addr | awk '{print $4}'; ip -4 route | awk '$1!="default"{print $1}'; }
+ALL_NETS="$(nets; if [ -n "$PEER" ]; then ssh "$PEER_SSH" "$(declare -f nets); nets"; fi)"
+MACHINES=$(python3 - "$ALL_NETS" <<'PY'
+import ipaddress, sys
+nets = [ipaddress.ip_network(n, strict=False) for n in sys.argv[1].split() if n]
+for c in ["10.64.0.0/10", "172.24.0.0/13", "192.168.128.0/17"]:
+    if not any(n.overlaps(ipaddress.ip_network(c)) for n in nets):
+        print("" if c == "10.64.0.0/10" else c)
+        break
+else:
+    sys.exit("no free block for machine addresses")
+PY
+)
 if [ -n "$SHARED" ]; then
   say "shared pool"
   LENDER_SSH="$USER@$OWN_IP"; LEND_AT="$OWN_IP"
@@ -108,6 +118,11 @@ if [ -n "$SHARED" ]; then
   [ -f "$SCRY_HOME/pool-nguid" ] || python3 -c "import uuid; print(uuid.uuid4())" > "$SCRY_HOME/pool-nguid"
   NGUID=$(cat "$SCRY_HOME/pool-nguid")
   HOSTS="nqn.2026-12.scry:worker-0"; [ -n "$PEER" ] && HOSTS="$HOSTS nqn.2026-12.scry:worker-1"
+  if [ -z "$SHARED_SIZE" ]; then
+    lender_free=$(ssh "$LENDER_SSH" "df -BG --output=avail / | tail -1 | tr -dc 0-9")
+    SHARED_SIZE="$(( lender_free - 20 < 140 ? lender_free - 20 : 140 ))G"
+    echo "lending $SHARED_SIZE ($lender_free GiB free there)"
+  fi
   scp -q "$(dirname "$0")/lend-disk.sh" "$LENDER_SSH:/tmp/lend-disk.sh"
   ssh "$LENDER_SSH" "sudo bash /tmp/lend-disk.sh $LEND_AT $SHARED_SIZE $NGUID $SUBSYS $HOSTS"
   for h in "$USER@$OWN_IP" ${PEER:+$PEER_SSH}; do
