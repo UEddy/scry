@@ -22,3 +22,7 @@ go: downloading golang.org/x/crypto v0.31.0
 go: downloading google.golang.org/protobuf v1.33.0
 go: downloading golang.org/x/text v0.21.0
 --- secrets store: an instant cut of one member's connections every 8 s; name the cause of the first copy that breaks, then which messages it takes (24 copies a link, links whole)
+sweep copy  3 cut       9 faults; lock: 1541 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5849 ops, one order: no; 1 writes refused but read later, the first a cas by process 7 at 8.171-9.048s whose value 3.7.23 process 0 read at 8.819s
+sweep copy  1 cut       9 faults; lock: 1586 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5903 ops, one order: no
+sweep copy  2 cut       9 faults; lock: 1474 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5434 ops, one order: yes
+sweep copy  4 cut       9 faults; lock: 1596 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 6136 ops, one order: no
