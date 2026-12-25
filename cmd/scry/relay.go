@@ -57,7 +57,7 @@ func relayCmd(args []string) error {
 			if err != nil {
 				return err
 			}
-			go r.serveIn(ln, "127.0.0.1:"+local)
+			go r.serveIn(ln, "127.0.0.1:"+local, channelOf(port[strings.LastIndex(port, ":")+1:]))
 		}
 	}
 	for _, pair := range strings.Split(*routes, ",") {
@@ -137,13 +137,18 @@ type relay struct {
 	// gate is write-locked while the relay holds: no byte is passed on, so
 	// the counts below are exactly what each machine has sent and received
 	// through the relay, and stay so in a point taken while it holds.
-	gate  sync.RWMutex
-	hmu   sync.Mutex
-	held  bool
-	dead  []*connStat
-	fault atomic.Int32
-	delay atomic.Int64 // added before every write, in nanoseconds
-	atCut []statView   // the counts kept when a copy's relay dropped its connections while holding
+	gate sync.RWMutex
+	hmu  sync.Mutex
+	held bool
+
+	// holdTo, when set, holds what this machine sends to one peer: data on
+	// every link to that peer, or only on one channel of it (the members'
+	// own traffic on 238x, or client requests and answers on 239x).
+	holdTo atomic.Pointer[holdSpec]
+	dead   []*connStat
+	fault  atomic.Int32
+	delay  atomic.Int64 // added before every write, in nanoseconds
+	atCut  []statView   // the counts kept when a copy's relay dropped its connections while holding
 }
 
 // connStat counts one relayed connection. Key is the TCP connection between
@@ -182,6 +187,62 @@ func (r *relay) cut(mode int) int {
 }
 
 func loopbackKey(k string) bool { return strings.HasPrefix(k, "127.") }
+
+// holdSpec is what "hold-to=PEER[/CHANNEL]" names.
+type holdSpec struct {
+	peer    string          // n1, n2, n3 or c
+	channel string          // "", "peer" or "client"
+	ips     map[string]bool // the peer's addresses now
+}
+
+func parseHold(v string) *holdSpec {
+	if v == "" {
+		return nil
+	}
+	peer, ch, _ := strings.Cut(v, "/")
+	h := &holdSpec{peer: peer, channel: ch, ips: map[string]bool{}}
+	if addrs, err := net.LookupHost("real-" + peer); err == nil {
+		for _, a := range addrs {
+			h.ips[a] = true
+		}
+	}
+	return h
+}
+
+// channelOf says which channel a port carries: the stores take their own
+// traffic on 238x and clients on 239x.
+func channelOf(port string) string {
+	switch {
+	case strings.HasPrefix(port, "238"), strings.HasPrefix(port, "1238"):
+		return "peer"
+	case strings.HasPrefix(port, "239"), strings.HasPrefix(port, "1239"):
+		return "client"
+	}
+	return ""
+}
+
+// holding says whether data on this link toward its peer is held now.
+func (r *relay) holding(l *link) bool {
+	h := r.holdTo.Load()
+	if h == nil {
+		return false
+	}
+	if h.channel != "" && h.channel != l.channel {
+		return false
+	}
+	if l.dialer {
+		host, _, _ := net.SplitHostPort(l.target)
+		return host == "real-"+h.peer || host == h.peer
+	}
+	l.mu.Lock()
+	w := l.wire
+	l.mu.Unlock()
+	if w == nil {
+		return false
+	}
+	host, _, _ := net.SplitHostPort(w.RemoteAddr().String())
+	return h.ips[host]
+}
 
 // refuses says whether a new connection is to be dropped under the fault.
 func (r *relay) refuses(dir string, remote net.Addr) bool {
@@ -262,9 +323,12 @@ func (r *relay) control() {
 				// What becoming a copy does, without the address change:
 				// for testing that every connection carries on.
 				log.Printf("carry: carrying %d connections on", r.carryOn())
+			case strings.HasPrefix(cmd, "hold-to="):
+				r.holdTo.Store(parseHold(strings.TrimPrefix(cmd, "hold-to=")))
 			case cmd == "clear":
 				r.fault.Store(faultNone)
 				r.delay.Store(0)
+				r.holdTo.Store(nil)
 			}
 			switch cmd {
 			case "hold":
@@ -314,7 +378,7 @@ var relaySock = func() string {
 // relayctlCmd sends one command to the machine's relay and prints its state.
 func relayctlCmd(args []string) error {
 	if len(args) != 1 {
-		return fmt.Errorf("usage: relayctl hold|release|count|isolate|deafen|delay=D|clear")
+		return fmt.Errorf("usage: relayctl hold|release|count|isolate|deafen|delay=D|hold-to=PEER[/peer|client]|clear")
 	}
 	c, err := net.DialTimeout("unix", relaySock, 2*time.Second)
 	if err != nil {
@@ -419,6 +483,8 @@ func (r *relay) serve(ln net.Listener, target string) {
 				return
 			}
 			l := newLink(r, &connStat{key: key, dir: "out"}, app, true, target)
+			_, tport, _ := net.SplitHostPort(target)
+			l.channel = channelOf(tport)
 			l.start(wire, rd)
 		}()
 	}
@@ -426,7 +492,7 @@ func (r *relay) serve(ln net.Listener, target string) {
 
 // serveIn is the listening side: another machine's relay dials in, for a
 // new stream or to carry an old one on.
-func (r *relay) serveIn(ln net.Listener, target string) {
+func (r *relay) serveIn(ln net.Listener, target, channel string) {
 	for {
 		wire, err := ln.Accept()
 		if err != nil {
@@ -491,6 +557,7 @@ func (r *relay) serveIn(ln net.Listener, target string) {
 				return
 			}
 			l := newLink(r, &connStat{key: h.Key, dir: "in"}, app, false, "")
+			l.channel = channel
 			l.start(wire, rd)
 		}()
 	}

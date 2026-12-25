@@ -54,11 +54,12 @@ type helloReply struct {
 }
 
 type link struct {
-	r      *relay
-	st     *connStat
-	app    net.Conn
-	dialer bool   // this end dials the wire
-	target string // where the dialer dials
+	r       *relay
+	st      *connStat
+	app     net.Conn
+	dialer  bool   // this end dials the wire
+	target  string // where the dialer dials
+	channel string // peer or client, by port
 
 	recvMu   sync.Mutex // held while bytes from the wire go to the program
 	mu       sync.Mutex
@@ -194,6 +195,9 @@ func (l *link) writeWire(wire net.Conn, gen int) {
 
 		if d := l.r.delay.Load(); d > 0 && kind == frameData {
 			time.Sleep(time.Duration(d))
+		}
+		for kind == frameData && l.r.holding(l) {
+			time.Sleep(2 * time.Millisecond) // held back, not lost: it goes once let go
 		}
 		hdr[0] = kind
 		binary.BigEndian.PutUint64(hdr[1:], uint64(val))

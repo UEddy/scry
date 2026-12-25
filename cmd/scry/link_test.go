@@ -40,7 +40,7 @@ func TestLinkCarriesOn(t *testing.T) {
 	}()
 	far := newTestRelay()
 	in, _ := net.Listen("tcp", "127.0.0.1:0")
-	go far.serveIn(in, sink.Addr().String())
+	go far.serveIn(in, sink.Addr().String(), "peer")
 	near := newTestRelay()
 	local, _ := net.Listen("tcp", "127.0.0.1:0")
 	go near.serve(local, in.Addr().String())
@@ -106,7 +106,7 @@ func TestLinkUnknownCloses(t *testing.T) {
 	}()
 	far := newTestRelay()
 	in, _ := net.Listen("tcp", "127.0.0.1:0")
-	go far.serveIn(in, sink.Addr().String())
+	go far.serveIn(in, sink.Addr().String(), "peer")
 	near := newTestRelay()
 	local, _ := net.Listen("tcp", "127.0.0.1:0")
 	go near.serve(local, in.Addr().String())
@@ -121,5 +121,49 @@ func TestLinkUnknownCloses(t *testing.T) {
 	app.SetReadDeadline(time.Now().Add(5 * time.Second))
 	if _, err := app.Read(make([]byte, 1)); err == nil {
 		t.Fatal("expected the connection to close")
+	}
+}
+
+// What one machine sends to one peer can be held back and let go: nothing
+// arrives while it is held, and all of it arrives after.
+func TestHoldToPeer(t *testing.T) {
+	sink, _ := net.Listen("tcp", "127.0.0.1:0")
+	got := make(chan int, 16)
+	go func() {
+		c, _ := sink.Accept()
+		buf := make([]byte, 4096)
+		for {
+			k, err := c.Read(buf)
+			if k > 0 {
+				got <- k
+			}
+			if err != nil {
+				return
+			}
+		}
+	}()
+	far := newTestRelay()
+	in, _ := net.Listen("tcp", "127.0.0.1:0")
+	go far.serveIn(in, sink.Addr().String(), "peer")
+	near := newTestRelay()
+	local, _ := net.Listen("tcp", "127.0.0.1:0")
+	go near.serve(local, in.Addr().String())
+	near.holdTo.Store(parseHold("127.0.0.1"))
+	app, _ := net.Dial("tcp", local.Addr().String())
+	app.Write([]byte("held back"))
+	select {
+	case k := <-got:
+		t.Fatalf("%d bytes arrived while held", k)
+	case <-time.After(300 * time.Millisecond):
+	}
+	near.holdTo.Store(nil)
+	total := 0
+	for total < len("held back") {
+		select {
+		case k := <-got:
+			total += k
+		case <-time.After(3 * time.Second):
+			t.Fatalf("only %d bytes arrived after letting go", total)
+		}
 	}
 }

@@ -33,6 +33,11 @@ const (
 	Move      = "move"      // move a member, running, to another server (needs two)
 )
 
+// HoldPrefix starts a step that holds back what its member sends to one
+// peer: "hold>n2" for all of it, "hold>n2/peer" or "hold>n2/client" for one
+// channel. It is used by the why step, not by the sweep.
+const HoldPrefix = "hold>"
+
 // Kinds lists every fault kind, in order.
 var Kinds = []string{None, Pause, Crash, Hibernate, Shrink, Isolate, Deafen, Slow, Clock, DiskFull, Kill, Blackout, Move}
 
@@ -193,6 +198,19 @@ func do(ctx context.Context, kind, name, id string, d time.Duration, start time.
 	ev := Event{Kind: kind, Member: name, AtMS: time.Since(start).Milliseconds()}
 	bg := context.Background() // undoing a fault must not be cut short
 	var err error
+	if to, ok := strings.CutPrefix(kind, HoldPrefix); ok {
+		// Hold back what this member sends to one peer (optionally on one
+		// channel), then let it all go: nothing is lost, only late.
+		if err = relay(id, "hold-to="+to); err == nil {
+			sleep(ctx, d)
+			err = relay(id, "hold-to=")
+		}
+		ev.ForMS = d.Milliseconds()
+		if err != nil {
+			ev.Error = err.Error()
+		}
+		return ev
+	}
 	switch kind {
 	case Pause:
 		if _, err = plat.Do(bg, "pause", id); err == nil {

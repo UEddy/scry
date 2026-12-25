@@ -24,6 +24,7 @@ type blameResult struct {
 	Shorter *window      `json:"shorter"` // how short it may be and still break
 	Copies  int          `json:"copies"`  // copies run to find this
 	Control *blameTest   `json:"control"` // the same cut with no fault: how often it breaks anyway
+	Why     *whyResult   `json:"why,omitempty"`
 }
 
 type blameTest struct {
@@ -42,6 +43,10 @@ type window struct {
 func describe(s []fault.Step) string {
 	var p []string
 	for _, x := range s {
+		if to, ok := strings.CutPrefix(x.Kind, fault.HoldPrefix); ok {
+			p = append(p, fmt.Sprintf("hold back %s to %s at %.1fs for %.1fs", x.Member, to, float64(x.AtMS)/1000, float64(x.ForMS)/1000))
+			continue
+		}
 		p = append(p, fmt.Sprintf("%s %s at %.1fs for %.1fs", x.Kind, x.Member, float64(x.AtMS)/1000, float64(x.ForMS)/1000))
 	}
 	if len(p) == 0 {
@@ -260,3 +265,101 @@ func scriptDuration(s []fault.Step, tail time.Duration) time.Duration {
 }
 
 var _ = cluster.All
+
+// whyResult says which messages a failure takes: the guilty faults are done
+// again many times, each time with what one machine sends to one other held
+// back around the moment of the fault (and then let go, so nothing is lost),
+// and the links whose holding makes the failure clearly rarer or commoner
+// are named. Between members each link is tried whole, then for each
+// channel apart: the stores' own traffic, and client requests and answers.
+type whyResult struct {
+	Guilty []fault.Step `json:"guilty"`
+	Base   blameTest    `json:"base"`   // the guilty faults, nothing held back
+	Window int64        `json:"window"` // ms held back before and after the fault's start
+	Links  []whyLink    `json:"links"`
+	Takes  []string     `json:"takes"` // links without which it breaks clearly less often
+	Copies int          `json:"copies"`
+}
+
+type whyLink struct {
+	From    string    `json:"from"`
+	To      string    `json:"to"`
+	Channel string    `json:"channel,omitempty"`
+	Test    blameTest `json:"test"`
+	Less    bool      `json:"less"` // held back, it breaks clearly less often
+	More    bool      `json:"more"` // held back, it breaks clearly more often
+}
+
+func (w whyLink) name() string {
+	n := w.From + " to " + w.To
+	if w.Channel != "" {
+		n += " (" + map[string]string{"peer": "their own traffic", "client": "client traffic"}[w.Channel] + ")"
+	}
+	return n
+}
+
+func bar(k, n int) string {
+	if n == 0 {
+		return strings.Repeat(".", 20)
+	}
+	f := (k*20 + n/2) / n
+	return strings.Repeat("#", f) + strings.Repeat(".", 20-f)
+}
+
+func why(of int, guilty []fault.Step, runs int, around time.Duration, try func(script []fault.Step, runs int) (int, int)) *whyResult {
+	if len(guilty) == 0 {
+		return nil
+	}
+	w := &whyResult{Guilty: guilty, Window: around.Milliseconds()}
+	anchor := guilty[0].AtMS
+	for _, g := range guilty {
+		anchor = min(anchor, g.AtMS)
+	}
+	bk, bn := try(guilty, runs)
+	w.Copies += runs
+	w.Base = blameTest{What: "nothing held back: " + describe(guilty), Runs: bn, Broken: bk}
+	fmt.Printf("why of copy %d: %s %s\n", of, bar(bk, bn), w.Base)
+	machines := []string{"c", "n1", "n2", "n3"}
+	for _, from := range machines {
+		for _, to := range machines {
+			if from == to {
+				continue
+			}
+			chans := []string{""}
+			if from != "c" && to != "c" {
+				chans = []string{"", "peer", "client"}
+			}
+			for _, ch := range chans {
+				kind := fault.HoldPrefix + to
+				if ch != "" {
+					kind += "/" + ch
+				}
+				hold := fault.Step{Kind: kind, Member: from, AtMS: max(0, anchor-around.Milliseconds()), ForMS: 2 * around.Milliseconds()}
+				script := append(append([]fault.Step(nil), guilty...), hold)
+				sort.Slice(script, func(i, j int) bool { return script[i].AtMS < script[j].AtMS })
+				k, n := try(script, runs)
+				w.Copies += runs
+				l := whyLink{From: from, To: to, Channel: ch}
+				l.Test = blameTest{What: "held back: " + l.name(), Runs: n, Broken: k}
+				l.Less = fisherGreater(bk, bn, k, n) < 0.1
+				l.More = fisherGreater(k, n, bk, bn) < 0.1
+				mark := ""
+				switch {
+				case l.Less:
+					mark = "   <- without it, less often"
+					w.Takes = append(w.Takes, l.name())
+				case l.More:
+					mark = "   <- held back, more often"
+				}
+				w.Links = append(w.Links, l)
+				fmt.Printf("why of copy %d: %s %s%s\n", of, bar(k, n), l.Test, mark)
+			}
+		}
+	}
+	if len(w.Takes) > 0 {
+		fmt.Printf("why of copy %d: it takes what went from %s, within %v of the fault\n", of, strings.Join(w.Takes, "; "), around)
+	} else {
+		fmt.Printf("why of copy %d: holding back no one link made it clearly rarer\n", of)
+	}
+	return w
+}

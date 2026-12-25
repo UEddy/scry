@@ -103,7 +103,7 @@ type RegisterResult struct {
 	Unknown int         `json:"unknown"`
 	Ordered string      `json:"ordered"` // yes, no, or timeout
 	Visual  string      `json:"visual,omitempty"`
-	Stale   []StaleRead `json:"stale,omitempty"` // reads that plainly saw an old value
+	Stale   []StaleRead `json:"stale,omitempty"`  // reads that plainly saw an old value
 	Ghosts  []Ghost     `json:"ghosts,omitempty"` // writes refused, but read later
 }
 

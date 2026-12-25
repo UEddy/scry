@@ -34,6 +34,8 @@ type options struct {
 	allFaults                      bool
 	KV                             bool
 	ReadLevel                      string
+	Why                            bool
+	WhyWindow                      time.Duration
 	RegProcs                       int
 	Duration, Every, For, Hold, Op time.Duration
 	TTL                            int
@@ -119,6 +121,8 @@ func runFlags(fs *flag.FlagSet) (*options, *string, *string) {
 	fs.BoolVar(&cluster.Unsafe, "unsafe-cut", false, "take the cut the plain way (pause, capture, resume at once), to see the cut check catch it")
 	fs.IntVar(&o.Blame, "blame", 1, "broken copies whose faults are narrowed down to the guilty one")
 	fs.IntVar(&o.BlameRuns, "blame-runs", 4, "copies started for each set of faults tried")
+	fs.BoolVar(&o.Why, "why", false, "after naming the guilty faults, find which messages the failure takes: hold back each link around the fault, again and again")
+	fs.DurationVar(&o.WhyWindow, "why-window", time.Second, "how long before and after the fault's start each link is held back")
 	fs.DurationVar(&o.Tail, "tail", 15*time.Second, "how long a narrowed-down copy runs on after its last fault")
 	fs.IntVar(&o.WarmMB, "warm-mb", 0, "MiB of data written into the original before the cut, so its state takes time to reach")
 	fs.StringVar(&o.ReadLevel, "read-level", "", "for rqlite: the read level its register asks for (default linearizable; weak and none are documented as possibly stale)")
@@ -447,6 +451,7 @@ func run(o *options, version string) error {
 		for _, n := range cluster.Members {
 			members[n] = c.Machines[n].ID
 		}
+		members["c"] = c.Machines["c"].ID // for steps that hold back what the client sends
 		fctx, cancel := context.WithTimeout(ctx, dur)
 		r.Events = fault.Run(fctx, plan, members, cluster.Members)
 		cancel()
@@ -581,8 +586,11 @@ func run(o *options, version string) error {
 			return broke, judged
 		}
 		b := blame(f, o.BlameRuns, try)
-		rep.Blames = append(rep.Blames, b)
 		fmt.Printf("blame of copy %d: guilty: %s\n", f.Copy, describe(b.Guilty))
+		if o.Why && len(b.Guilty) > 0 {
+			b.Why = why(f.Copy, b.Guilty, o.BlameRuns, o.WhyWindow, try)
+		}
+		rep.Blames = append(rep.Blames, b)
 	}
 	return nil
 }
@@ -686,6 +694,25 @@ func writeReport(dir string, r *runReport) {
 			fmt.Fprintf(&m, "\nGuilty: %s (%d copies run to find it).\n", describe(b.Guilty), b.Copies)
 		} else {
 			fmt.Fprintf(&m, "\nNo set of its faults breaks it clearly more often than no fault (%d copies run).\n", b.Copies)
+		}
+		if w := b.Why; w != nil {
+			fmt.Fprintf(&m, "\nWhich messages it takes: the guilty faults again, %d copies a try, each time with what one machine sends to one other held back from %.1f s before the fault to %.1f s after it starts, then let go:\n\n",
+				w.Base.Runs, float64(w.Window)/1000, float64(w.Window)/1000)
+			fmt.Fprintf(&m, "    %s %s\n", bar(w.Base.Broken, w.Base.Runs), w.Base)
+			for _, l := range w.Links {
+				mark := ""
+				if l.Less {
+					mark = "   <- without it, less often"
+				} else if l.More {
+					mark = "   <- held back, more often"
+				}
+				fmt.Fprintf(&m, "    %s %s%s\n", bar(l.Test.Broken, l.Test.Runs), l.Test, mark)
+			}
+			if len(w.Takes) > 0 {
+				fmt.Fprintf(&m, "\nIt takes what went from %s (%d copies run).\n", strings.Join(w.Takes, "; "), w.Copies)
+			} else {
+				fmt.Fprintf(&m, "\nHolding back no one link made it clearly rarer (%d copies run).\n", w.Copies)
+			}
 		}
 		if len(b.Members) > 0 {
 			fmt.Fprintf(&m, "\nOn the other members:\n\n")
