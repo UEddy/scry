@@ -325,10 +325,6 @@ func why(of int, guilty []fault.Step, runs int, around time.Duration, channels b
 		return nil
 	}
 	w := &whyResult{Guilty: guilty, Window: around.Milliseconds()}
-	anchor := guilty[0].AtMS
-	for _, g := range guilty {
-		anchor = min(anchor, g.AtMS)
-	}
 	bk, bn := try(guilty, runs)
 	w.Copies += runs
 	w.Base = blameTest{What: "nothing held back: " + describe(guilty), Runs: bn, Broken: bk}
@@ -348,9 +344,7 @@ func why(of int, guilty []fault.Step, runs int, around time.Duration, channels b
 				if ch != "" {
 					kind += "/" + ch
 				}
-				hold := fault.Step{Kind: kind, Member: from, AtMS: max(0, anchor-around.Milliseconds()), ForMS: 2 * around.Milliseconds()}
-				script := append(append([]fault.Step(nil), guilty...), hold)
-				sort.Slice(script, func(i, j int) bool { return script[i].AtMS < script[j].AtMS })
+				script := withHolds(guilty, kind, from, around)
 				k, n := try(script, runs)
 				w.Copies += runs
 				l := whyLink{From: from, To: to, Channel: ch}
@@ -389,9 +383,7 @@ func why(of int, guilty []fault.Step, runs int, around time.Duration, channels b
 		if l.Channel != "" {
 			kind += "/" + l.Channel
 		}
-		hold := fault.Step{Kind: kind, Member: l.From, AtMS: max(0, anchor-around.Milliseconds()), ForMS: 2 * around.Milliseconds()}
-		script := append(append([]fault.Step(nil), guilty...), hold)
-		sort.Slice(script, func(i, j int) bool { return script[i].AtMS < script[j].AtMS })
+		script := withHolds(guilty, kind, l.From, around)
 		k2, n2 := try(script, runs)
 		w.Copies += runs
 		l.BaseAgain = &blameTest{What: "again, nothing held back", Runs: bn2, Broken: bk2}
@@ -410,4 +402,32 @@ func why(of int, guilty []fault.Step, runs int, around time.Duration, channels b
 		fmt.Printf("why of copy %d: holding back no one link made it clearly rarer\n", of)
 	}
 	return w
+}
+
+// withHolds adds to the guilty faults one hold of a link around each of
+// them: what from sends as kind says is held back from around before the
+// fault's start to around after it, then let go. Holds that would overlap
+// are joined.
+func withHolds(guilty []fault.Step, kind, from string, around time.Duration) []fault.Step {
+	starts := make([]int64, 0, len(guilty))
+	for _, g := range guilty {
+		starts = append(starts, g.AtMS)
+	}
+	sort.Slice(starts, func(i, j int) bool { return starts[i] < starts[j] })
+	script := append([]fault.Step(nil), guilty...)
+	a := around.Milliseconds()
+	var last *fault.Step
+	var holds []fault.Step
+	for _, at := range starts {
+		from0, to0 := max(0, at-a), at+a
+		if last != nil && from0 <= last.AtMS+last.ForMS {
+			last.ForMS = to0 - last.AtMS
+			continue
+		}
+		holds = append(holds, fault.Step{Kind: kind, Member: from, AtMS: from0, ForMS: to0 - from0})
+		last = &holds[len(holds)-1]
+	}
+	script = append(script, holds...)
+	sort.Slice(script, func(i, j int) bool { return script[i].AtMS < script[j].AtMS })
+	return script
 }
