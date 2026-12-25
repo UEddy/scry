@@ -442,4 +442,37 @@ sweep copy 381 pause     2 faults; lock: 126 confirmed adds, 0 lost (0.0%), 0 ov
 sweep copy 384 pause     2 faults; lock: 127 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 49 ops, one order: yes
 sweep copy 380 pause     2 faults; lock: 127 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 48 ops, one order: yes
 sweep copy 383 pause     2 faults; lock: 127 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 53 ops, one order: yes
-sweep copy 379 pause     2 faults; lock: 88 confirmed adds, 1 lost (1.1%), 1 overlapping holds
+sweep copy 379 pause     2 faults; lock: 88 confirmed adds, 1 lost (1.1%), 1 overlapping holds; register: 39 ops, one order: yes
+sweep copy 385 pause     2 faults; lock: 129 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 48 ops, one order: yes
+sweep copy 388 pause     2 faults; lock: 131 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 48 ops, one order: yes
+sweep copy 386 pause     2 faults; lock: 130 confirmed adds, 0 lost (0.0%), 48 overlapping holds; register: 48 ops, one order: yes
+sweep copy 387 pause     2 faults; lock: 87 confirmed adds, 0 lost (0.0%), 67 overlapping holds; register: 40 ops, one order: yes
+why of copy 1: ##.................. 1 of 10 broken (2 to 40%)  held back: n3 to n1 (client traffic)
+sweep copy 389 pause     2 faults; lock: 127 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 47 ops, one order: yes
+sweep copy 391 pause     2 faults; lock: 109 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 42 ops, one order: yes
+sweep copy 393 pause     2 faults; lock: 127 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 48 ops, one order: yes
+sweep copy 390 pause     2 faults; lock: 139 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 42 ops, one order: yes
+sweep copy 394 pause     2 faults; lock: 83 confirmed adds, 1 lost (1.2%), 1 overlapping holds; register: 39 ops, one order: yes
+sweep copy 392 pause     2 faults; lock: 105 confirmed adds, 1 lost (1.0%), 18 overlapping holds; register: 45 ops, one order: yes
+sweep copy 395 pause     2 faults; lock: 128 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 49 ops, one order: yes
+sweep copy 396 pause     2 faults; lock: 129 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 51 ops, one order: yes
+sweep copy 397 pause     2 faults; lock: 128 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 47 ops, one order: yes
+sweep copy 398 pause     2 faults; lock: 128 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 47 ops, one order: yes
+why of copy 1: ####................ 2 of 10 broken (6 to 51%)  held back: n3 to n2
+sweep copy 402 pause     2 faults; lock: 129 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 47 ops, one order: yes
+sweep copy 399 pause     2 faults; lock: 129 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 47 ops, one order: yes
+sweep copy 403 pause     2 faults; lock: 86 confirmed adds, 3 lost (3.5%), 21 overlapping holds; register: 39 ops, one order: yes
+sweep copy 401 pause     2 faults; lock: 83 confirmed adds, 1 lost (1.2%), 16 overlapping holds; register: 39 ops, one order: yes
+sweep copy 400 pause     2 faults; lock: 82 confirmed adds, 1 lost (1.2%), 1 overlapping holds; register: 39 ops, one order: yes
+sweep copy 404 pause     2 faults; lock: 103 confirmed adds, 1 lost (1.0%), 19 overlapping holds; register: 47 ops, one order: yes
+sweep copy 405 pause     2 faults; lock: 126 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 47 ops, one order: yes
+sweep copy 406 pause     2 faults; lock: 126 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 47 ops, one order: yes
+sweep copy 407 pause     2 faults; lock: 130 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 47 ops, one order: yes
+sweep copy 408 pause     2 faults; lock: 131 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 47 ops, one order: yes
+why of copy 1: ########............ 4 of 10 broken (17 to 69%)  held back: n3 to n2 (their own traffic)
+sweep copy 409 pause     2 faults; lock: 127 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 48 ops, one order: yes
+sweep copy 412 pause     2 faults; lock: 127 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 48 ops, one order: yes
+sweep copy 414 pause     2 faults; lock: 128 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 48 ops, one order: yes
+sweep copy 410 pause     2 faults; lock: 127 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 53 ops, one order: yes
+sweep copy 413 pause     2 faults; lock: 97 confirmed adds, 0 lost (0.0%), 47 overlapping holds; register: 43 ops, one order: yes
+swe
