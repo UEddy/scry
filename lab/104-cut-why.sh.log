@@ -489,3 +489,7 @@ sweep copy 441 cut       9 faults; lock: 6972 confirmed adds, 0 lost (0.0%), 0 o
 sweep copy 442 cut       9 faults; lock: 7365 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 18366 ops, one order: no
 blame of copy 5: 2 of 10 broken (6 to 51%)  all its faults: cut n3 at 8.0s, cut n3 at 16.6s, cut n1 at 24.9s, cut n3 at 33.3s, cut n3 at 41.5s, cut n1 at 49.7s, cut n1 at 58.2s, cut n1 at 66.6s, cut n2 at 75.0s
 blame of copy 5: guilty: no fault
+sweep copy 444 none      0 faults; lock: 1612 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4066 ops, one order: yes
+sweep copy 445 none      0 faults; lock: 1620 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3991 ops, one order: yes
+sweep copy 443 none      0 faults; lock: 1715 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4276 ops, one order: yes
+sweep copy 446 none      0 faults; lock: 1584 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4036 ops, one order: yes
