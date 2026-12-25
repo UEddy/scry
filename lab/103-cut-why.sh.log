@@ -66,3 +66,5 @@ sweep copy 40 cut       9 faults; lock: 7044 confirmed adds, 0 lost (0.0%), 0 ov
 blame of copy 2: 1 of 10 broken (2 to 40%)  all its faults: cut n2 at 8.0s, cut n1 at 16.5s, cut n1 at 25.0s, cut n3 at 33.5s, cut n1 at 42.2s, cut n3 at 50.7s, cut n3 at 58.9s, cut n1 at 67.1s, cut n2 at 75.4s
 blame of copy 2: guilty: no fault
 Cleanup: every machine, point, disk and network this run made is removed
+
+[exit 0 after 1155s]
