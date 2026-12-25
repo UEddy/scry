@@ -433,3 +433,4 @@ why of copy 4: ###................. 3 of 24 broken (4 to 31%)  held back: n3 to 
 sweep copy 391 cut       4 faults; lock: 1967 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5003 ops, one order: yes
 sweep copy 390 cut       4 faults; lock: 1913 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4859 ops, one order: no; 2 writes sent once took effect twice, the first by process 7 at 24.701-25.462s of 390.7.186, replaced with 390.4.197 by process 3 by 25.463s, yet in place again for a read by process 3 at 25.463s
 sweep copy 392 cut       4 faults; lock: 2013 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5112 ops, one order: yes
+sweep copy 389 cut       4 faults; lock: 2031 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5226 ops, one order: yes
