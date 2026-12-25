@@ -355,3 +355,7 @@ sweep copy 314 cut       4 faults; lock: 2036 confirmed adds, 0 lost (0.0%), 0 o
 sweep copy 315 cut       4 faults; lock: 1881 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4814 ops, one order: yes
 sweep copy 316 cut       4 faults; lock: 1941 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4956 ops, one order: yes
 why of copy 4: ##.................. 2 of 24 broken (2 to 26%)  held back: n2 to n1
+sweep copy 317 cut       4 faults; lock: 1932 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4913 ops, one order: yes
+sweep copy 319 cut       4 faults; lock: 1871 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4932 ops, one order: yes
+sweep copy 318 cut       4 faults; lock: 1802 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4468 ops, one order: yes
+sweep copy 320 cut       4 faults; lock: 1858 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4748 ops, one order: no; 1 writes sent once took effect twice, the first by process 5 at 24.919-25.565s of 320.5.203, replaced with 320.4.200 by process 3 by 25.478s, yet in place again for a read by process 0 at 25.586s
