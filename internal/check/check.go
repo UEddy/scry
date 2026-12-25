@@ -105,6 +105,96 @@ type RegisterResult struct {
 	Visual  string      `json:"visual,omitempty"`
 	Stale   []StaleRead `json:"stale,omitempty"`  // reads that plainly saw an old value
 	Ghosts  []Ghost     `json:"ghosts,omitempty"` // writes refused, but read later
+	Twice   []Twice     `json:"twice,omitempty"`  // writes that took effect, were replaced, and took effect again
+}
+
+// Twice is a write sent once that took effect twice: its value was seen in
+// place, a confirmed write of another value replaced it, and later its value
+// was seen in place again, though nobody wrote it again. Its write was still
+// waiting for an answer when the replacing write finished, so it was carried
+// out a second time. When the second sighting is a confirmed cas, the store
+// itself checked the value was current, so no stale read explains it.
+type Twice struct {
+	Key      string `json:"key"`
+	Process  int    `json:"process"` // who wrote the value, once
+	Value    string `json:"value"`
+	Call     int64  `json:"call"`
+	Return   int64  `json:"return"`
+	By       int    `json:"by"` // the process whose write replaced it
+	Replaced string `json:"replaced"`
+	ByEnd    int64  `json:"by_end"`
+	SeenBy   int    `json:"seen_by"`  // who saw it again
+	SeenAt   int64  `json:"seen_at"`  // and when
+	SeenHow  string `json:"seen_how"` // "read" or "cas"
+}
+
+// Twices finds writes that took effect twice. Values are unique, so a value
+// that was replaced can be in place again only if its one write was carried
+// out again (or, when only a read saw it again, if that read was stale).
+func Twices(ops []history.Op) []Twice {
+	type sight struct {
+		op  history.Op
+		how string
+	}
+	writes := map[string][]history.Op{}
+	sights := map[string][]sight{}
+	var confirmed []history.Op
+	for _, op := range ops {
+		k := op.Key + "\x00"
+		switch {
+		case op.Kind == "put" || (op.Kind == "cas" && op.Outcome != history.Fail):
+			writes[k+op.Value] = append(writes[k+op.Value], op)
+		}
+		if op.Kind == "get" && op.Outcome == history.OK && op.Found {
+			sights[k+op.Read] = append(sights[k+op.Read], sight{op, "read"})
+		}
+		if op.Kind == "cas" && op.Outcome == history.OK {
+			sights[k+op.Expect] = append(sights[k+op.Expect], sight{op, "cas"})
+		}
+		if (op.Kind == "put" || op.Kind == "cas") && op.Outcome == history.OK {
+			confirmed = append(confirmed, op)
+		}
+	}
+	var out []Twice
+	for kv, ws := range writes {
+		if len(ws) != 1 {
+			continue
+		}
+		w, ss := ws[0], sights[kv]
+		if len(ss) < 1 {
+			continue
+		}
+		var best *Twice
+		for _, x := range confirmed {
+			if x.Key != w.Key || x.Value == w.Value || x.Return >= w.Return {
+				continue // not another value, or the write was answered first
+			}
+			// v seen in place before x began (x itself counts, if a cas from v)
+			before := x.Kind == "cas" && x.Expect == w.Value
+			for _, s1 := range ss {
+				if s1.op.Return < x.Call {
+					before = true
+					break
+				}
+			}
+			if !before {
+				continue
+			}
+			for _, s2 := range ss {
+				if s2.op.Call > x.Return {
+					t := Twice{w.Key, w.Process, w.Value, w.Call, w.Return, x.Process, x.Value, x.Return, s2.op.Process, s2.op.Call, s2.how}
+					if best == nil || (t.SeenHow == "cas" && best.SeenHow != "cas") || (t.SeenHow == best.SeenHow && t.SeenAt < best.SeenAt) {
+						best = &t
+					}
+				}
+			}
+		}
+		if best != nil {
+			out = append(out, *best)
+		}
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i].Call < out[j].Call })
+	return out
 }
 
 // Ghost is a write the store answered with a refusal (a cas "not equal"),
@@ -241,9 +331,9 @@ func Register(ops []history.Op, limit time.Duration, visual string) (RegisterRes
 		}
 	}
 	res.Ops = len(pops)
-	st, gh := StaleReads(ops), Ghosts(ops)
-	if len(st) > 0 || len(gh) > 0 {
-		res.Ordered, res.Stale, res.Ghosts = "no", st, gh
+	st, gh, tw := StaleReads(ops), Ghosts(ops), Twices(ops)
+	if len(st) > 0 || len(gh) > 0 || len(tw) > 0 {
+		res.Ordered, res.Stale, res.Ghosts, res.Twice = "no", st, gh, tw
 		return res, nil
 	}
 	if len(pruned) < len(pops) {

@@ -132,3 +132,38 @@ func TestGhostWriteIsNamed(t *testing.T) {
 		t.Fatalf("got %+v", r)
 	}
 }
+
+func TestWriteTakingEffectTwiceIsNamed(t *testing.T) {
+	ops := []history.Op{
+		{Process: 1, Kind: "put", Key: "k", Value: "a", Outcome: history.OK, Call: 10, Return: 90},
+		{Process: 2, Kind: "cas", Key: "k", Expect: "a", Value: "b", Outcome: history.OK, Call: 40, Return: 50},
+		{Process: 3, Kind: "get", Key: "k", Read: "a", Found: true, Outcome: history.OK, Call: 95, Return: 99},
+	}
+	tw := Twices(ops)
+	if len(tw) != 1 || tw[0].Value != "a" || tw[0].By != 2 || tw[0].SeenBy != 3 || tw[0].SeenHow != "read" {
+		t.Fatalf("got %+v", tw)
+	}
+	r, _ := Register(ops, time.Second, "")
+	if r.Ordered != "no" || len(r.Twice) != 1 {
+		t.Fatalf("got %+v", r)
+	}
+	// The same, but the put had its answer before the cas: a plain stale
+	// read, not a write done twice.
+	ops[0].Return = 30
+	if tw := Twices(ops); len(tw) != 0 {
+		t.Fatalf("got %+v", tw)
+	}
+}
+
+func TestWriteTakingEffectTwiceSeenByACas(t *testing.T) {
+	ops := []history.Op{
+		{Process: 1, Kind: "put", Key: "k", Value: "a", Outcome: history.OK, Call: 10, Return: 90},
+		{Process: 2, Kind: "get", Key: "k", Read: "a", Found: true, Outcome: history.OK, Call: 20, Return: 25},
+		{Process: 3, Kind: "put", Key: "k", Value: "b", Outcome: history.OK, Call: 30, Return: 40},
+		{Process: 4, Kind: "cas", Key: "k", Expect: "a", Value: "c", Outcome: history.OK, Call: 95, Return: 99},
+	}
+	tw := Twices(ops)
+	if len(tw) != 1 || tw[0].SeenHow != "cas" || tw[0].Replaced != "b" {
+		t.Fatalf("got %+v", tw)
+	}
+}

@@ -41,6 +41,11 @@ func summary(r copyRun) string {
 				parts = append(parts, fmt.Sprintf("%d writes refused but read later, the first a cas by process %d at %.3f-%.3fs whose value %s process %d read at %.3fs",
 					n, g.Process, float64(g.Call)/1e9, float64(g.Return)/1e9, g.Value, g.ReadBy, float64(g.ReadAt)/1e9))
 			}
+			if n := len(v.Register.Twice); n > 0 {
+				t := v.Register.Twice[0]
+				parts = append(parts, fmt.Sprintf("%d writes sent once took effect twice, the first by process %d at %.3f-%.3fs of %s, replaced with %s by process %d by %.3fs, yet in place again for a %s by process %d at %.3fs",
+					n, t.Process, float64(t.Call)/1e9, float64(t.Return)/1e9, t.Value, t.Replaced, t.By, float64(t.ByEnd)/1e9, t.SeenHow, t.SeenBy, float64(t.SeenAt)/1e9))
+			}
 			if n := len(v.Register.Stale); n > 0 {
 				st := v.Register.Stale[0]
 				parts = append(parts, fmt.Sprintf("%d stale reads, the first by process %d at %.3fs saw %s, written by %.3fs, though %s was confirmed by %.3fs",
