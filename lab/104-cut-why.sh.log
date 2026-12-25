@@ -226,3 +226,7 @@ sweep copy 190 cut       4 faults; lock: 1984 confirmed adds, 0 lost (0.0%), 0 o
 sweep copy 191 cut       4 faults; lock: 1879 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4768 ops, one order: yes
 sweep copy 192 cut       4 faults; lock: 1925 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4787 ops, one order: yes
 sweep copy 193 cut       4 faults; lock: 2558 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5812 ops, one order: yes
+sweep copy 194 cut       4 faults; lock: 1940 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4883 ops, one order: no; 1 writes sent once took effect twice, the first by process 7 at 24.676-25.558s of 194.7.199, replaced with 194.6.324 by process 6 by 25.453s, yet in place again for a read by process 5 at 25.644s
+sweep copy 195 cut       4 faults; lock: 1979 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5077 ops, one order: yes
+sweep copy 196 cut       4 faults; lock: 1898 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4995 ops, one order: yes
+why of copy 4: ###................. 4 of 24 broken (7 to 36%)  held back: c to n3
