@@ -64,7 +64,13 @@ mkdir -p ~/.ssh && chmod 700 ~/.ssh
 grep -qF "$(cat ~/.ssh/id_ed25519.pub)" ~/.ssh/authorized_keys 2>/dev/null || cat ~/.ssh/id_ed25519.pub >> ~/.ssh/authorized_keys
 chmod 600 ~/.ssh/authorized_keys
 sudo ssh-keygen -A >/dev/null
-sudo systemctl enable --now ssh >/dev/null 2>&1 || sudo service ssh start || sudo /usr/sbin/sshd
+sudo systemctl enable --now ssh >/dev/null 2>&1 || sudo service ssh start >/dev/null 2>&1 || true
+# Some hosts report the service started but leave it down: then start the
+# server by hand.
+if ! timeout 3 bash -c '</dev/tcp/127.0.0.1/22' 2>/dev/null; then
+  sudo mkdir -p /run/sshd && sudo /usr/sbin/sshd
+  sleep 1
+fi
 ROUTE=$(ip route get 1.1.1.1)
 DEV=$(sed -n 's/.* dev \([^ ]*\).*/\1/p' <<<"$ROUTE")
 HOST_IP=$(sed -n 's/.* src \([^ ]*\).*/\1/p' <<<"$ROUTE")
