@@ -400,3 +400,8 @@ sweep copy 357 cut       4 faults; lock: 1859 confirmed adds, 0 lost (0.0%), 0 o
 sweep copy 358 cut       4 faults; lock: 1953 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4971 ops, one order: yes
 sweep copy 359 cut       4 faults; lock: 1904 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4933 ops, one order: yes
 sweep copy 360 cut       4 faults; lock: 2078 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5439 ops, one order: yes
+sweep copy 361 cut       4 faults; lock: 2036 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5183 ops, one order: yes
+sweep copy 362 cut       4 faults; lock: 1954 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4940 ops, one order: no; 1 writes refused but read later, the first a cas by process 1 at 25.067-25.487s whose value 362.1.235 process 6 read at 25.526s
+sweep copy 363 cut       4 faults; lock: 1959 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4880 ops, one order: yes
+sweep copy 364 cut       4 faults; lock: 2056 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5183 ops, one order: yes
+why of copy 4: ####................ 5 of 24 broken (9 to 40%)  held back: n3 to c   <- held back, more often
