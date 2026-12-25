@@ -456,3 +456,7 @@ sweep copy 411 cut       4 faults; lock: 2075 confirmed adds, 0 lost (0.0%), 0 o
 sweep copy 412 cut       4 faults; lock: 2047 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5306 ops, one order: no; 1 writes sent once took effect twice, the first by process 5 at 25.011-25.591s of 412.5.209, replaced with 412.2.201 by process 1 by 25.593s, yet in place again for a read by process 6 at 25.629s
 why of copy 4: ####................ 5 of 24 broken (9 to 40%)  held back: n3 to n2   <- held back, more often
 why of copy 4: holding back no one link made it clearly rarer
+sweep copy 416 none      0 faults; lock: 1535 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3800 ops, one order: yes
+sweep copy 414 none      0 faults; lock: 1625 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4013 ops, one order: yes
+sweep copy 413 none      0 faults; lock: 1676 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3968 ops, one order: yes
+sweep copy 415 none      0 faults; lock: 1534 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3795 ops, one order: yes
