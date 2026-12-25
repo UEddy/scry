@@ -446,3 +446,7 @@ sweep copy 401 cut       4 faults; lock: 2008 confirmed adds, 0 lost (0.0%), 0 o
 sweep copy 402 cut       4 faults; lock: 1969 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4938 ops, one order: yes
 sweep copy 403 cut       4 faults; lock: 2148 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5284 ops, one order: yes
 sweep copy 404 cut       4 faults; lock: 2108 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5260 ops, one order: yes
+sweep copy 405 cut       4 faults; lock: 2419 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5630 ops, one order: yes
+sweep copy 407 cut       4 faults; lock: 2173 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5406 ops, one order: yes
+sweep copy 406 cut       4 faults; lock: 2052 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5206 ops, one order: no; 1 writes refused but read later, the first a cas by process 5 at 24.707-25.321s whose value 406.5.214 process 7 read at 25.318s
+sweep copy 408 cut       4 faults; lock: 2014 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5150 ops, one order: yes
