@@ -701,8 +701,10 @@ func writeReport(dir string, r *runReport) {
 			fmt.Fprintf(&m, "    %s %s\n", bar(w.Base.Broken, w.Base.Runs), w.Base)
 			for _, l := range w.Links {
 				mark := ""
-				if l.Less {
-					mark = "   <- without it, less often"
+				if l.Holds {
+					mark = fmt.Sprintf("   <- without it, less often (second look: %d of %d, against %d of %d with nothing held back)", l.Again.Broken, l.Again.Runs, l.BaseAgain.Broken, l.BaseAgain.Runs)
+				} else if l.Less {
+					mark = "   (looked rarer, but not on a second look)"
 				} else if l.More {
 					mark = "   <- held back, more often"
 				}

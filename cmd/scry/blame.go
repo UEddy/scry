@@ -277,7 +277,7 @@ type whyResult struct {
 	Base   blameTest    `json:"base"`   // the guilty faults, nothing held back
 	Window int64        `json:"window"` // ms held back before and after the fault's start
 	Links  []whyLink    `json:"links"`
-	Takes  []string     `json:"takes"` // links without which it breaks clearly less often
+	Takes  []string     `json:"takes"` // links without which it breaks clearly less often, again on a second look
 	Copies int          `json:"copies"`
 }
 
@@ -288,6 +288,13 @@ type whyLink struct {
 	Test    blameTest `json:"test"`
 	Less    bool      `json:"less"` // held back, it breaks clearly less often
 	More    bool      `json:"more"` // held back, it breaks clearly more often
+	// With many links tried, one can look decisive by chance. So a link
+	// that looks so is tried again with twice the copies, beside the faults
+	// alone again, and named only if the pooled counts still say so
+	// (p < 0.05).
+	Again     *blameTest `json:"again,omitempty"`
+	BaseAgain *blameTest `json:"base_again,omitempty"`
+	Holds     bool       `json:"holds"`
 }
 
 func (w whyLink) name() string {
@@ -346,8 +353,7 @@ func why(of int, guilty []fault.Step, runs int, around time.Duration, try func(s
 				mark := ""
 				switch {
 				case l.Less:
-					mark = "   <- without it, less often"
-					w.Takes = append(w.Takes, l.name())
+					mark = "   <- without it, less often? a second look follows"
 				case l.More:
 					mark = "   <- held back, more often"
 				}
@@ -355,6 +361,32 @@ func why(of int, guilty []fault.Step, runs int, around time.Duration, try func(s
 				fmt.Printf("why of copy %d: %s %s%s\n", of, bar(k, n), l.Test, mark)
 			}
 		}
+	}
+	// The second look, for each link that looked decisive.
+	for i := range w.Links {
+		l := &w.Links[i]
+		if !l.Less {
+			continue
+		}
+		kind := fault.HoldPrefix + l.To
+		if l.Channel != "" {
+			kind += "/" + l.Channel
+		}
+		hold := fault.Step{Kind: kind, Member: l.From, AtMS: max(0, anchor-around.Milliseconds()), ForMS: 2 * around.Milliseconds()}
+		script := append(append([]fault.Step(nil), guilty...), hold)
+		sort.Slice(script, func(i, j int) bool { return script[i].AtMS < script[j].AtMS })
+		bk2, bn2 := try(guilty, 2*runs)
+		k2, n2 := try(script, 2*runs)
+		w.Copies += 4 * runs
+		l.BaseAgain = &blameTest{What: "again, nothing held back", Runs: bn2, Broken: bk2}
+		l.Again = &blameTest{What: "again, held back: " + l.name(), Runs: n2, Broken: k2}
+		l.Holds = fisherGreater(bk+bk2, bn+bn2, l.Test.Broken+k2, l.Test.Runs+n2) < 0.05
+		verdict := "did not hold up"
+		if l.Holds {
+			verdict = "held up"
+			w.Takes = append(w.Takes, l.name())
+		}
+		fmt.Printf("why of copy %d: second look: %s; %s; %s\n", of, l.BaseAgain, l.Again, verdict)
 	}
 	if len(w.Takes) > 0 {
 		fmt.Printf("why of copy %d: it takes what went from %s, within %v of the fault\n", of, strings.Join(w.Takes, "; "), around)
