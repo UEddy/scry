@@ -475,4 +475,13 @@ sweep copy 412 pause     2 faults; lock: 127 confirmed adds, 0 lost (0.0%), 0 ov
 sweep copy 414 pause     2 faults; lock: 128 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 48 ops, one order: yes
 sweep copy 410 pause     2 faults; lock: 127 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 53 ops, one order: yes
 sweep copy 413 pause     2 faults; lock: 97 confirmed adds, 0 lost (0.0%), 47 overlapping holds; register: 43 ops, one order: yes
-swe
+sweep copy 411 pause     2 faults; lock: 85 confirmed adds, 1 lost (1.2%), 68 overlapping holds; register: 40 ops, one order: yes
+sweep copy 415 pause     2 faults; lock: 127 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 48 ops, one order: yes
+sweep copy 416 pause     2 faults; lock: 129 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 48 ops, one order: yes
+sweep copy 417 pause     2 faults; lock: 131 confirmed adds, 1 lost (0.8%), 50 overlapping holds; register: 47 ops, one order: yes
+sweep copy 418 pause     2 faults; lock: 131 confirmed adds, 0 lost (0.0%), 50 overlapping holds; register: 48 ops, one order: yes
+why of copy 1: ####................ 2 of 10 broken (6 to 51%)  held back: n3 to n2 (client traffic)
+why of copy 1: it takes what went from c to n2; n2 to n3; n3 to c; n3 to n1, within 1s of the fault
+Cleanup: every machine, point, disk and network this run made is removed
+
+[exit 0 after 4919s]
