@@ -564,7 +564,7 @@ func run(o *options, version string) error {
 
 	// Blame: for the first broken copies, which of their faults did it,
 	// and when it has to land.
-	blamed := 0
+	blamed, whyDone := 0, false
 	for _, f := range rep.Copies {
 		if !f.Broken || blamed >= o.Blame {
 			continue
@@ -591,7 +591,8 @@ func run(o *options, version string) error {
 		}
 		b := blame(f, o.BlameRuns, try)
 		fmt.Printf("blame of copy %d: guilty: %s\n", f.Copy, describe(b.Guilty))
-		if o.Why && len(b.Guilty) > 0 {
+		if o.Why && len(b.Guilty) > 0 && !whyDone {
+			whyDone = true // the why step runs once, on the first copy whose guilty faults were found
 			wr := o.WhyRuns
 			if wr == 0 {
 				wr = o.BlameRuns
