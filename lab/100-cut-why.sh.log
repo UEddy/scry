@@ -26,3 +26,7 @@ sweep copy  1 cut       9 faults; lock: 2320 confirmed adds, 0 lost (0.0%), 0 ov
 sweep copy  4 cut       9 faults; lock: 2313 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5945 ops, one order: yes
 sweep copy  2 cut       9 faults; lock: 2329 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 6151 ops, one order: yes
 sweep copy  3 cut       9 faults; lock: 2350 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 6102 ops, one order: no; 1 writes refused but read later, the first a cas by process 4 at 25.009-25.528s whose value 3.4.166 process 2 read at 25.056s
+sweep copy  5 cut       9 faults; lock: 2391 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 6096 ops, one order: no
+sweep copy  6 cut       9 faults; lock: 2341 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5874 ops, one order: yes
+sweep copy  7 cut       9 faults; lock: 2478 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 6201 ops, one order: yes
+sweep copy  8 cut       9 faults; lock: 2502 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 6327 ops, one order: yes
