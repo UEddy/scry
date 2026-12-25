@@ -120,59 +120,63 @@ type Twice struct {
 	Value    string `json:"value"`
 	Call     int64  `json:"call"`
 	Return   int64  `json:"return"`
-	By       int    `json:"by"` // the process whose write replaced it
-	Replaced string `json:"replaced"`
+	By       int    `json:"by"`       // the process that saw or wrote the value in between
+	Replaced string `json:"replaced"` // the value in place in between
 	ByEnd    int64  `json:"by_end"`
 	SeenBy   int    `json:"seen_by"`  // who saw it again
 	SeenAt   int64  `json:"seen_at"`  // and when
 	SeenHow  string `json:"seen_how"` // "read" or "cas"
 }
 
-// Twices finds writes that took effect twice. Values are unique, so a value
-// that was replaced can be in place again only if its one write was carried
-// out again (or, when only a read saw it again, if that read was stale).
+// Twices finds writes that took effect twice: value A is seen in place,
+// then another value B is in place (seen by a read or a cas, or written by
+// a confirmed write that began after A was seen, or by a cas from A), then
+// A is seen again, while A's one write was still waiting for its answer
+// when B was in place. Values are unique, so A was carried out twice (or,
+// when only a read saw it again, that read was stale).
 func Twices(ops []history.Op) []Twice {
-	type sight struct {
-		op  history.Op
-		how string
+	type span struct {
+		op      history.Op
+		how     string // read, cas (a sighting), or write
+		value   string
+		fromCas bool // a cas whose expected value is the one asked about
 	}
 	writes := map[string][]history.Op{}
-	sights := map[string][]sight{}
-	var confirmed []history.Op
+	sights := map[string][]span{}
+	spans := map[string][]span{} // by key: every time some value was in place
 	for _, op := range ops {
 		k := op.Key + "\x00"
-		switch {
-		case op.Kind == "put" || (op.Kind == "cas" && op.Outcome != history.Fail):
+		if op.Kind == "put" || (op.Kind == "cas" && op.Outcome != history.Fail) {
 			writes[k+op.Value] = append(writes[k+op.Value], op)
 		}
 		if op.Kind == "get" && op.Outcome == history.OK && op.Found {
-			sights[k+op.Read] = append(sights[k+op.Read], sight{op, "read"})
+			sp := span{op, "read", op.Read, false}
+			sights[k+op.Read] = append(sights[k+op.Read], sp)
+			spans[op.Key] = append(spans[op.Key], sp)
 		}
 		if op.Kind == "cas" && op.Outcome == history.OK {
-			sights[k+op.Expect] = append(sights[k+op.Expect], sight{op, "cas"})
+			sp := span{op, "cas", op.Expect, false}
+			sights[k+op.Expect] = append(sights[k+op.Expect], sp)
+			spans[op.Key] = append(spans[op.Key], sp, span{op, "write", op.Value, true})
 		}
-		if (op.Kind == "put" || op.Kind == "cas") && op.Outcome == history.OK {
-			confirmed = append(confirmed, op)
+		if op.Kind == "put" && op.Outcome == history.OK {
+			spans[op.Key] = append(spans[op.Key], span{op, "write", op.Value, false})
 		}
 	}
 	var out []Twice
 	for kv, ws := range writes {
-		if len(ws) != 1 {
+		if len(ws) != 1 || len(sights[kv]) == 0 {
 			continue
 		}
-		w, ss := ws[0], sights[kv]
-		if len(ss) < 1 {
-			continue
-		}
+		w, sa := ws[0], sights[kv]
 		var best *Twice
-		for _, x := range confirmed {
-			if x.Key != w.Key || x.Value == w.Value || x.Return >= w.Return {
-				continue // not another value, or the write was answered first
+		for _, b := range spans[w.Key] {
+			if b.value == w.Value || w.Return <= b.op.Call {
+				continue // the same value, or A's write had its answer before B was in place
 			}
-			// v seen in place before x began (x itself counts, if a cas from v)
-			before := x.Kind == "cas" && x.Expect == w.Value
-			for _, s1 := range ss {
-				if s1.op.Return < x.Call {
+			before := b.fromCas && b.op.Expect == w.Value
+			for _, s1 := range sa {
+				if s1.op.Return < b.op.Call {
 					before = true
 					break
 				}
@@ -180,12 +184,13 @@ func Twices(ops []history.Op) []Twice {
 			if !before {
 				continue
 			}
-			for _, s2 := range ss {
-				if s2.op.Call > x.Return {
-					t := Twice{w.Key, w.Process, w.Value, w.Call, w.Return, x.Process, x.Value, x.Return, s2.op.Process, s2.op.Call, s2.how}
-					if best == nil || (t.SeenHow == "cas" && best.SeenHow != "cas") || (t.SeenHow == best.SeenHow && t.SeenAt < best.SeenAt) {
-						best = &t
-					}
+			for _, s2 := range sa {
+				if s2.op.Call <= b.op.Return {
+					continue
+				}
+				t := Twice{w.Key, w.Process, w.Value, w.Call, w.Return, b.op.Process, b.value, b.op.Return, s2.op.Process, s2.op.Call, s2.how}
+				if best == nil || (t.SeenHow == "cas" && best.SeenHow != "cas") || (t.SeenHow == best.SeenHow && t.SeenAt < best.SeenAt) {
+					best = &t
 				}
 			}
 		}

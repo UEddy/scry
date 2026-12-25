@@ -167,3 +167,25 @@ func TestWriteTakingEffectTwiceSeenByACas(t *testing.T) {
 		t.Fatalf("got %+v", tw)
 	}
 }
+
+func TestWriteTakingEffectTwiceSeenByReadsAlone(t *testing.T) {
+	ops := []history.Op{
+		{Process: 1, Kind: "put", Key: "k", Value: "a", Outcome: history.OK, Call: 10, Return: 90},
+		{Process: 2, Kind: "put", Key: "k", Value: "b", Outcome: history.OK, Call: 5, Return: 30},
+		{Process: 3, Kind: "get", Key: "k", Read: "a", Found: true, Outcome: history.OK, Call: 20, Return: 40},
+		{Process: 4, Kind: "get", Key: "k", Read: "b", Found: true, Outcome: history.OK, Call: 50, Return: 60},
+		{Process: 3, Kind: "get", Key: "k", Read: "a", Found: true, Outcome: history.OK, Call: 95, Return: 99},
+	}
+	if tw := Twices(ops); len(tw) != 1 || tw[0].Value != "a" || tw[0].Replaced != "b" {
+		t.Fatalf("got %+v", tw)
+	}
+	r, _ := Register(ops, time.Second, "")
+	if r.Ordered != "no" {
+		t.Fatalf("got %+v", r)
+	}
+	// If a's write had its answer before b was seen, it is a stale read, not this.
+	ops[0].Return = 45
+	if tw := Twices(ops); len(tw) != 0 {
+		t.Fatalf("got %+v", tw)
+	}
+}
