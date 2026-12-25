@@ -6,5 +6,5 @@ Mem:            15Gi       1.8Gi        11Gi        42Mi       2.2Gi        13Gi
 Swap:          3.0Gi          0B       3.0Gi
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/root       145G   60G   86G  41% /
-svm
-crw-rw---- 1 root kvm 10, 232 Dec 25 14:41 /dev/kvm
+vmx
+crw-rw---- 1 root kvm 10, 232 Dec 25 15:36 /dev/kvm
