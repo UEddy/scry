@@ -1,10 +1,10 @@
-Linux runnervmee2he 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026 x86_64 GNU/Linux
+Linux ip-10-0-131-226 7.0.0-1021-aws #22-Ubuntu SMP PREEMPT Wed Dec  2 13:39:49 UTC 2026 x86_64 GNU/Linux
 PRETTY_NAME="Ubuntu 26.04.1 LTS"
 cpus: 4
                total        used        free      shared  buff/cache   available
-Mem:            15Gi       1.7Gi        12Gi        42Mi       2.2Gi        13Gi
+Mem:            15Gi       1.7Gi        11Gi        43Mi       2.2Gi        13Gi
 Swap:          3.0Gi          0B       3.0Gi
-Filesystem      Size  Used Avail Use% Mounted on
-/dev/root       145G   60G   86G  41% /
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G   56G   89G  39% /
 vmx
-crw-rw---- 1 root kvm 10, 232 Dec 24 19:32 /dev/kvm
+crw-rw---- 1 root kvm 10, 232 Dec 25 09:23 /dev/kvm
