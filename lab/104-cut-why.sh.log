@@ -450,3 +450,9 @@ sweep copy 405 cut       4 faults; lock: 2419 confirmed adds, 0 lost (0.0%), 0 o
 sweep copy 407 cut       4 faults; lock: 2173 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5406 ops, one order: yes
 sweep copy 406 cut       4 faults; lock: 2052 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5206 ops, one order: no; 1 writes refused but read later, the first a cas by process 5 at 24.707-25.321s whose value 406.5.214 process 7 read at 25.318s
 sweep copy 408 cut       4 faults; lock: 2014 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5150 ops, one order: yes
+sweep copy 409 cut       4 faults; lock: 2750 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 6037 ops, one order: yes
+sweep copy 410 cut       4 faults; lock: 1997 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5074 ops, one order: no; 1 writes sent once took effect twice, the first by process 1 at 25.016-26.030s of 410.1.200, replaced with 410.4.198 by process 0 by 25.860s, yet in place again for a read by process 4 at 26.054s
+sweep copy 411 cut       4 faults; lock: 2075 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5317 ops, one order: yes
+sweep copy 412 cut       4 faults; lock: 2047 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5306 ops, one order: no; 1 writes sent once took effect twice, the first by process 5 at 25.011-25.591s of 412.5.209, replaced with 412.2.201 by process 1 by 25.593s, yet in place again for a read by process 6 at 25.629s
+why of copy 4: ####................ 5 of 24 broken (9 to 40%)  held back: n3 to n2   <- held back, more often
+why of copy 4: holding back no one link made it clearly rarer
