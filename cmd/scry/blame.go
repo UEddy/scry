@@ -47,6 +47,10 @@ func describe(s []fault.Step) string {
 			p = append(p, fmt.Sprintf("hold back %s to %s at %.1fs for %.1fs", x.Member, to, float64(x.AtMS)/1000, float64(x.ForMS)/1000))
 			continue
 		}
+		if x.Kind == fault.Cut {
+			p = append(p, fmt.Sprintf("cut %s at %.1fs", x.Member, float64(x.AtMS)/1000))
+			continue
+		}
 		p = append(p, fmt.Sprintf("%s %s at %.1fs for %.1fs", x.Kind, x.Member, float64(x.AtMS)/1000, float64(x.ForMS)/1000))
 	}
 	if len(p) == 0 {
@@ -134,9 +138,12 @@ func blame(of copyRun, runs int, try func(script []fault.Step, runs int) (int, i
 	sort.Slice(w.Tried, func(i, j int) bool { return w.Tried[i].What < w.Tried[j].What })
 	w.From, w.To, w.Found = spanOf(g, w.Tried, breaksOf)
 	b.Window = w
-	// How short may it be?
+	// How short may it be? (A cut has no length.)
 	sh := &window{}
 	for _, f := range []float64{0.5, 0.25, 0.125} {
+		if g.Kind == fault.Cut {
+			break
+		}
 		s := g
 		s.ForMS = int64(float64(g.ForMS) * f)
 		t := run([]fault.Step{s}, describe([]fault.Step{s}))
