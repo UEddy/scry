@@ -62,3 +62,4 @@ blame of copy 3: 0 of 24 broken (0 to 14%)  no fault
 sweep copy 37 cut       9 faults; lock: 3243 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 8131 ops, one order: yes
 sweep copy 40 cut       9 faults; lock: 3191 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 8253 ops, one order: no; 1 writes refused but read later, the first a cas by process 5 at 58.222-58.852s whose value 40.5.476 process 7 read at 59.126s
 sweep copy 38 cut       9 faults; lock: 3076 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 8003 ops, one order: no
+sweep copy 39 cut       9 faults; lock: 3165 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 8243 ops, one order: yes
