@@ -30,3 +30,5 @@ sweep copy  5 cut       9 faults; lock: 2333 confirmed adds, 0 lost (0.0%), 0 ov
 sweep copy  7 cut       9 faults; lock: 2277 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5914 ops, one order: yes
 sweep copy  6 cut       9 faults; lock: 2393 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 6124 ops, one order: yes
 sweep copy  8 cut       9 faults; lock: 4891 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 12165 ops, one order: yes
+sweep copy  9 cut       9 faults; lock: 4160 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 10589 ops, one order: no; 1 writes sent once took effect twice, the first by process 4 at 33.110-33.548s of 9.4.330, replaced with 9.2.345 by process 2 by 33.524s, yet in place again for a read by process 6 at 33.562s
+sweep copy 10 cut       9 faults; lock: 4634 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 11879 ops, one order: no; 1 writes refused but read later, the first a cas by process 1 at 66.076-66.264s whose value 10.1.855 process 7 read at 66.282s
