@@ -213,4 +213,36 @@ sweep copy 179 pause     1 faults; lock: 269 confirmed adds, 0 lost (0.0%), 0 ov
 sweep copy 180 pause     1 faults; lock: 270 confirmed adds, 1 lost (0.4%), 1 overlapping holds; register: 92 ops, one order: yes
 sweep copy 181 pause     1 faults; lock: 271 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 90 ops, one order: yes
 sweep copy 182 pause     1 faults; lock: 271 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 90 ops, one order: yes
-sweep copy 183 pause     1 faults; lock: 278 confirmed adds, 0 lost (0.0%), 0 overlappin
+sweep copy 183 pause     1 faults; lock: 278 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 90 ops, one order: yes
+sweep copy 184 pause     1 faults; lock: 281 confirmed adds, 1 lost (0.4%), 17 overlapping holds; register: 90 ops, one order: yes
+blame of copy 1: moved: 6 of 16 broken (18 to 61%)  pause n3 at 45.2s for 8.0s
+sweep copy 188 pause     1 faults; lock: 279 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 96 ops, one order: yes
+sweep copy 189 pause     1 faults; lock: 277 confirmed adds, 1 lost (0.4%), 17 overlapping holds; register: 96 ops, one order: yes
+sweep copy 187 pause     1 faults; lock: 279 confirmed adds, 0 lost (0.0%), 47 overlapping holds; register: 96 ops, one order: yes
+sweep copy 186 pause     1 faults; lock: 279 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 100 ops, one order: yes
+sweep copy 190 pause     1 faults; lock: 259 confirmed adds, 1 lost (0.4%), 21 overlapping holds; register: 89 ops, one order: yes
+sweep copy 185 pause     1 faults; lock: 262 confirmed adds, 1 lost (0.4%), 24 overlapping holds; register: 90 ops, one order: yes
+sweep copy 192 pause     1 faults; lock: 260 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 93 ops, one order: yes
+sweep copy 193 pause     1 faults; lock: 261 confirmed adds, 1 lost (0.4%), 17 overlapping holds; register: 94 ops, one order: yes
+sweep copy 191 pause     1 faults; lock: 259 confirmed adds, 1 lost (0.4%), 17 overlapping holds; register: 94 ops, one order: yes
+sweep copy 194 pause     1 faults; lock: 261 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 94 ops, one order: yes
+sweep copy 195 pause     1 faults; lock: 275 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 94 ops, one order: yes
+sweep copy 196 pause     1 faults; lock: 277 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 92 ops, one order: yes
+sweep copy 199 pause     1 faults; lock: 291 confirmed adds, 1 lost (0.3%), 17 overlapping holds; register: 93 ops, one order: yes
+sweep copy 198 pause     1 faults; lock: 289 confirmed adds, 1 lost (0.3%), 17 overlapping holds; register: 94 ops, one order: yes
+sweep copy 200 pause     1 faults; lock: 291 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 93 ops, one order: yes
+sweep copy 197 pause     1 faults; lock: 267 confirmed adds, 1 lost (0.4%), 23 overlapping holds; register: 92 ops, one order: yes
+blame of copy 1: moved: 8 of 16 broken (28 to 72%)  pause n3 at 47.2s for 8.0s
+sweep copy 204 pause     1 faults; lock: 201 confirmed adds, 2 lost (1.0%), 24 overlapping holds; register: 74 ops, one order: yes
+sweep copy 202 pause     1 faults; lock: 253 confirmed adds, 18 lost (7.1%), 39 overlapping holds; register: 93 ops, one order: yes
+sweep copy 205 pause     1 faults; lock: 257 confirmed adds, 2 lost (0.8%), 22 overlapping holds; register: 94 ops, one order: yes
+sweep copy 206 pause     1 faults; lock: 256 confirmed adds, 1 lost (0.4%), 21 overlapping holds; register: 93 ops, one order: yes
+sweep copy 203 pause     1 faults; lock: 252 confirmed adds, 1 lost (0.4%), 20 overlapping holds; register: 93 ops, one order: yes
+sweep copy 201 pause     1 faults; lock: 254 confirmed adds, 2 lost (0.8%), 21 overlapping holds; register: 94 ops, one order: yes
+sweep copy 207 pause     1 faults; lock: 264 confirmed adds, 0 lost (0.0%), 45 overlapping holds; register: 98 ops, one order: yes
+sweep copy 208 pause     1 faults; lock: 242 confirmed adds, 1 lost (0.4%), 19 overlapping holds; register: 93 ops, one order: yes
+sweep copy 211 pause     1 faults; lock: 262 confirmed adds, 0 lost (0.0%), 42 overlapping holds; register: 94 ops, one order: yes
+sweep copy 212 pause     1 faults; lock: 245 confirmed adds, 0 lost (0.0%), 11 overlapping holds; register: 78 ops, one order: yes
+sweep copy 209 pause     1 faults; lock: 244 confirmed adds, 1 lost (0.4%), 19 overlapping holds; register: 92 ops, one order: yes
+sweep copy 210 pause     1 faults; lock: 249 confirmed adds, 2 lost (0.8%), 18 overlapping holds; register: 94 ops, one order: yes
+sweep copy 213 pause     1 faults; lock: 282 confirmed adds, 1 lost (0.4%), 1 overlapping holds; regis
