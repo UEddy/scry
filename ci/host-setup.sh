@@ -47,6 +47,15 @@ assert (major, minor) >= (6, 17), f"kernel {rel.strip()} is older than 6.17"
 PY
 sudo -n true
 
+say "kernel headers"
+# The platform builds a module for the running kernel. Where the kernel's
+# build files are missing, take them from the configured apt sources (some
+# hosts publish headers for their own kernels there).
+if [ ! -d "/lib/modules/$(uname -r)/build" ]; then
+  sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq "linux-headers-$(uname -r)" dkms >/dev/null 2>&1 \
+    && echo "installed headers for $(uname -r)" || echo "no headers package for $(uname -r) in the apt sources"
+fi
+
 say "disk"
 free_gib() { df -BG --output=avail / | tail -1 | tr -dc '0-9'; }
 if [ "$(free_gib)" -lt 20 ]; then
