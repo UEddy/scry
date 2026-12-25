@@ -362,11 +362,21 @@ func why(of int, guilty []fault.Step, runs int, around time.Duration, try func(s
 			}
 		}
 	}
-	// The second look, for each link that looked decisive.
+	// The second look, for each link that looked decisive: the faults alone
+	// once more (shared by every link looked at again), and each such link
+	// with twice the copies, pooled with the first pass.
+	var bk2, bn2 int
+	looked := false
 	for i := range w.Links {
 		l := &w.Links[i]
 		if !l.Less {
 			continue
+		}
+		if !looked {
+			bk2, bn2 = try(guilty, 3*runs)
+			w.Copies += 3 * runs
+			looked = true
+			fmt.Printf("why of copy %d: second look: %s again, nothing held back\n", of, bar(bk2, bn2)+" "+blameTest{What: "faults alone", Runs: bn2, Broken: bk2}.String())
 		}
 		kind := fault.HoldPrefix + l.To
 		if l.Channel != "" {
@@ -375,9 +385,8 @@ func why(of int, guilty []fault.Step, runs int, around time.Duration, try func(s
 		hold := fault.Step{Kind: kind, Member: l.From, AtMS: max(0, anchor-around.Milliseconds()), ForMS: 2 * around.Milliseconds()}
 		script := append(append([]fault.Step(nil), guilty...), hold)
 		sort.Slice(script, func(i, j int) bool { return script[i].AtMS < script[j].AtMS })
-		bk2, bn2 := try(guilty, 2*runs)
 		k2, n2 := try(script, 2*runs)
-		w.Copies += 4 * runs
+		w.Copies += 2 * runs
 		l.BaseAgain = &blameTest{What: "again, nothing held back", Runs: bn2, Broken: bk2}
 		l.Again = &blameTest{What: "again, held back: " + l.name(), Runs: n2, Broken: k2}
 		l.Holds = fisherGreater(bk+bk2, bn+bn2, l.Test.Broken+k2, l.Test.Runs+n2) < 0.05
@@ -386,7 +395,7 @@ func why(of int, guilty []fault.Step, runs int, around time.Duration, try func(s
 			verdict = "held up"
 			w.Takes = append(w.Takes, l.name())
 		}
-		fmt.Printf("why of copy %d: second look: %s; %s; %s\n", of, l.BaseAgain, l.Again, verdict)
+		fmt.Printf("why of copy %d: second look: %s %s; %s\n", of, bar(k2, n2), l.Again, verdict)
 	}
 	if len(w.Takes) > 0 {
 		fmt.Printf("why of copy %d: it takes what went from %s, within %v of the fault\n", of, strings.Join(w.Takes, "; "), around)
