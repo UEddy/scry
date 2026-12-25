@@ -25,6 +25,7 @@ const (
 	Shrink    = "shrink"    // give a running member half its memory, then all of it back
 	Isolate   = "isolate"   // cut a member off from the others
 	Deafen    = "deafen"    // a member hears nothing from the others but can still dial out
+	Cut       = "cut"       // every connection a member has is broken at once; new ones may start straight away
 	Slow      = "slow"      // a member's network adds 200 ms to everything it passes on
 	Clock     = "clock"     // a member's clock jumps 30 s back, then is set right
 	DiskFull  = "diskfull"  // a member's disk is filled, then emptied
@@ -39,7 +40,7 @@ const (
 const HoldPrefix = "hold>"
 
 // Kinds lists every fault kind, in order.
-var Kinds = []string{None, Pause, Crash, Hibernate, Shrink, Isolate, Deafen, Slow, Clock, DiskFull, Kill, Blackout, Move}
+var Kinds = []string{None, Pause, Crash, Hibernate, Shrink, Isolate, Deafen, Cut, Slow, Clock, DiskFull, Kill, Blackout, Move}
 
 // Pair splits a kind such as "clock+deafen" into the two faults done
 // together; a single kind is returned alone.
@@ -263,6 +264,14 @@ func do(ctx context.Context, kind, name, id string, d time.Duration, start time.
 			sleep(ctx, d)
 			err = relay(id, "clear")
 		}
+	case Cut:
+		// Isolated for an instant: the relay closes every connection the
+		// member has, then lets new ones through again.
+		if err = relay(id, Isolate); err == nil {
+			sleep(ctx, 50*time.Millisecond)
+			err = relay(id, "clear")
+		}
+		ev.ForMS = 50
 	case Slow:
 		if err = relay(id, "delay=200ms"); err == nil {
 			sleep(ctx, d)
