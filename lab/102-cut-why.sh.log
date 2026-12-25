@@ -29,3 +29,12 @@ sweep copy  4 cut       9 faults; lock: 1596 confirmed adds, 0 lost (0.0%), 0 ov
 sweep copy  5 cut       9 faults; lock: 1454 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5371 ops, one order: yes
 sweep copy  6 cut       9 faults; lock: 1557 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5831 ops, one order: yes
 sweep copy  9 cut       9 faults; lock: 1614 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 6139 ops, one order: no
+sweep copy  8 cut       9 faults; lock: 1511 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5720 ops, one order: no
+sweep copy  7 cut       9 faults; lock: 1624 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 6137 ops, one order: timeout
+sweep copy 10 cut       9 faults; lock: 1553 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5780 ops, one order: no
+blame of copy 1: 0 of 20 broken (0 to 16%)  no fault
+blame of copy 1: 0 of 10 broken (0 to 28%)  all its faults: cut n1 at 8.0s, cut n1 at 16.5s, cut n3 at 24.8s, cut n2 at 33.2s, cut n2 at 41.7s, cut n3 at 50.0s, cut n3 at 58.5s, cut n1 at 66.9s, cut n2 at 75.2s
+blame of copy 1: guilty: no fault
+Cleanup: every machine, point, disk and network this run made is removed
+
+[exit 0 after 411s]
