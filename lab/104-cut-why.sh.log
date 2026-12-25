@@ -163,3 +163,7 @@ sweep copy 129 cut       4 faults; lock: 1945 confirmed adds, 0 lost (0.0%), 0 o
 sweep copy 131 cut       4 faults; lock: 1919 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4781 ops, one order: yes
 sweep copy 132 cut       4 faults; lock: 2020 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5072 ops, one order: yes
 sweep copy 130 cut       4 faults; lock: 1831 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4703 ops, one order: no; 1 writes sent once took effect twice, the first by process 8 at 24.638-25.558s of 130.8.197, replaced with 130.5.206 by process 6 by 25.495s, yet in place again for a read by process 6 at 25.558s
+sweep copy 133 cut       4 faults; lock: 2033 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5230 ops, one order: no; 1 writes refused but read later, the first a cas by process 8 at 25.010-25.483s whose value 133.8.231 process 0 read at 25.469s
+sweep copy 135 cut       4 faults; lock: 1936 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4874 ops, one order: yes
+sweep copy 134 cut       4 faults; lock: 2117 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5384 ops, one order: yes
+sweep copy 136 cut       4 faults; lock: 1981 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5033 ops, one order: no
