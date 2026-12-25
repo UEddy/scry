@@ -477,3 +477,7 @@ sweep copy 430 none      0 faults; lock: 1540 confirmed adds, 0 lost (0.0%), 0 o
 sweep copy 431 none      0 faults; lock: 1550 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3775 ops, one order: yes
 sweep copy 432 none      0 faults; lock: 1514 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3818 ops, one order: yes
 blame of copy 5: 0 of 20 broken (0 to 16%)  no fault
+sweep copy 436 cut       9 faults; lock: 3257 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 8312 ops, one order: yes
+sweep copy 434 cut       9 faults; lock: 3155 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 8090 ops, one order: yes
+sweep copy 433 cut       9 faults; lock: 3054 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 7936 ops, one order: yes
+sweep copy 435 cut       9 faults; lock: 3128 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 7999 ops, one order: yes
