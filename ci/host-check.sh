@@ -51,6 +51,11 @@ if [ -n "$cfg" ]; then
   $cfg | grep -E '^CONFIG_(NVME_TARGET|NVME_TARGET_TCP|NVME_TCP|BLK_DEV_LOOP|TUN|BRIDGE|NET_SCH_NETEM|VETH|VXLAN|CONFIGFS_FS|VHOST_NET|KVM|KVM_INTEL|KVM_AMD)=' | sed 's/^/    /'
 fi
 mountpoint -q /sys/kernel/config && echo "  configfs mounted" || echo "  configfs not mounted"
+grep -qw configfs /proc/filesystems && echo "  configfs: in the kernel" || echo "  configfs: not in the kernel"
+[ -e /dev/nvme-fabrics ] && echo "  /dev/nvme-fabrics: present (NVMe over the network can connect)" || echo "  /dev/nvme-fabrics: absent"
+ls -d /sys/module/nvme* /sys/module/nvmet* 2>/dev/null | sed 's/^/  /'
+[ -d /sys/kernel/config/nvmet ] && echo "  nvmet target: present"
+grep -E 'nvme|loop|tun|bridge|veth' /proc/devices /proc/misc 2>/dev/null | sed 's/^/  /' | head
 
 say "network"
 ip -4 -br addr 2>/dev/null
