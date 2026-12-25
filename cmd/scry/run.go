@@ -36,6 +36,8 @@ type options struct {
 	ReadLevel                      string
 	Why                            bool
 	WhyWindow                      time.Duration
+	WhyRuns                        int
+	WhyChannels                    bool
 	RegProcs                       int
 	Duration, Every, For, Hold, Op time.Duration
 	TTL                            int
@@ -122,6 +124,8 @@ func runFlags(fs *flag.FlagSet) (*options, *string, *string) {
 	fs.IntVar(&o.Blame, "blame", 1, "broken copies whose faults are narrowed down to the guilty one")
 	fs.IntVar(&o.BlameRuns, "blame-runs", 4, "copies started for each set of faults tried")
 	fs.BoolVar(&o.Why, "why", false, "after naming the guilty faults, find which messages the failure takes: hold back each link around the fault, again and again")
+	fs.IntVar(&o.WhyRuns, "why-runs", 0, "copies started for each link held back (default: as many as --blame-runs)")
+	fs.BoolVar(&o.WhyChannels, "why-channels", true, "also hold back the stores' own traffic and client traffic between two members apart")
 	fs.DurationVar(&o.WhyWindow, "why-window", time.Second, "how long before and after the fault's start each link is held back")
 	fs.DurationVar(&o.Tail, "tail", 15*time.Second, "how long a narrowed-down copy runs on after its last fault")
 	fs.IntVar(&o.WarmMB, "warm-mb", 0, "MiB of data written into the original before the cut, so its state takes time to reach")
@@ -588,7 +592,11 @@ func run(o *options, version string) error {
 		b := blame(f, o.BlameRuns, try)
 		fmt.Printf("blame of copy %d: guilty: %s\n", f.Copy, describe(b.Guilty))
 		if o.Why && len(b.Guilty) > 0 {
-			b.Why = why(f.Copy, b.Guilty, o.BlameRuns, o.WhyWindow, try)
+			wr := o.WhyRuns
+			if wr == 0 {
+				wr = o.BlameRuns
+			}
+			b.Why = why(f.Copy, b.Guilty, wr, o.WhyWindow, o.WhyChannels, try)
 		}
 		rep.Blames = append(rep.Blames, b)
 	}

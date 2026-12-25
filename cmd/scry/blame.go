@@ -296,7 +296,7 @@ type whyLink struct {
 	Less    bool      `json:"less"` // held back, it breaks clearly less often
 	More    bool      `json:"more"` // held back, it breaks clearly more often
 	// With many links tried, one can look decisive by chance. So a link
-	// that looks so is tried again with twice the copies, beside the faults
+	// that looks so is tried again as many times again, beside the faults
 	// alone again, and named only if the pooled counts still say so
 	// (p < 0.05).
 	Again     *blameTest `json:"again,omitempty"`
@@ -320,7 +320,7 @@ func bar(k, n int) string {
 	return strings.Repeat("#", f) + strings.Repeat(".", 20-f)
 }
 
-func why(of int, guilty []fault.Step, runs int, around time.Duration, try func(script []fault.Step, runs int) (int, int)) *whyResult {
+func why(of int, guilty []fault.Step, runs int, around time.Duration, channels bool, try func(script []fault.Step, runs int) (int, int)) *whyResult {
 	if len(guilty) == 0 {
 		return nil
 	}
@@ -340,7 +340,7 @@ func why(of int, guilty []fault.Step, runs int, around time.Duration, try func(s
 				continue
 			}
 			chans := []string{""}
-			if from != "c" && to != "c" {
+			if channels && from != "c" && to != "c" {
 				chans = []string{"", "peer", "client"}
 			}
 			for _, ch := range chans {
@@ -371,7 +371,7 @@ func why(of int, guilty []fault.Step, runs int, around time.Duration, try func(s
 	}
 	// The second look, for each link that looked decisive: the faults alone
 	// once more (shared by every link looked at again), and each such link
-	// with twice the copies, pooled with the first pass.
+	// as many copies again, pooled with the first pass.
 	var bk2, bn2 int
 	looked := false
 	for i := range w.Links {
@@ -380,8 +380,8 @@ func why(of int, guilty []fault.Step, runs int, around time.Duration, try func(s
 			continue
 		}
 		if !looked {
-			bk2, bn2 = try(guilty, 3*runs)
-			w.Copies += 3 * runs
+			bk2, bn2 = try(guilty, 2*runs)
+			w.Copies += 2 * runs
 			looked = true
 			fmt.Printf("why of copy %d: second look: %s again, nothing held back\n", of, bar(bk2, bn2)+" "+blameTest{What: "faults alone", Runs: bn2, Broken: bk2}.String())
 		}
@@ -392,8 +392,8 @@ func why(of int, guilty []fault.Step, runs int, around time.Duration, try func(s
 		hold := fault.Step{Kind: kind, Member: l.From, AtMS: max(0, anchor-around.Milliseconds()), ForMS: 2 * around.Milliseconds()}
 		script := append(append([]fault.Step(nil), guilty...), hold)
 		sort.Slice(script, func(i, j int) bool { return script[i].AtMS < script[j].AtMS })
-		k2, n2 := try(script, 2*runs)
-		w.Copies += 2 * runs
+		k2, n2 := try(script, runs)
+		w.Copies += runs
 		l.BaseAgain = &blameTest{What: "again, nothing held back", Runs: bn2, Broken: bk2}
 		l.Again = &blameTest{What: "again, held back: " + l.name(), Runs: n2, Broken: k2}
 		l.Holds = fisherGreater(bk+bk2, bn+bn2, l.Test.Broken+k2, l.Test.Runs+n2) < 0.05
