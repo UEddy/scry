@@ -214,3 +214,11 @@ sweep copy 203 cut       1 faults; lock: 1530 confirmed adds, 0 lost (0.0%), 0 o
 sweep copy 204 cut       1 faults; lock: 1333 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3988 ops, one order: yes
 sweep copy 206 cut       1 faults; lock: 1527 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4329 ops, one order: yes
 sweep copy 205 cut       1 faults; lock: 1561 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4392 ops, one order: yes
+sweep copy 207 cut       1 faults; lock: 3276 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 9367 ops, one order: yes
+sweep copy 208 cut       1 faults; lock: 3393 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 9533 ops, one order: yes
+blame of copy 1: 3 of 20 broken (5 to 36%)  fresh copies: cut n1 at 19.4s
+blame of copy 1: cut n1 at 19.4s did not hold up on fresh copies
+blame of copy 1: guilty: no fault
+Cleanup: every machine, point, disk and network this run made is removed
+
+[exit 0 after 3759s]
