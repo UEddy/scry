@@ -96,3 +96,16 @@ func TestBar(t *testing.T) {
 		t.Fatal(bar(1, 4))
 	}
 }
+
+func TestVia(t *testing.T) {
+	eps := "http://n1:2391,http://n2:2392,http://n3:2393"
+	if got := via(eps, "n2"); got != "http://n2:2392" {
+		t.Fatal(got)
+	}
+	if got := via(eps, "n3,n1"); got != "http://n1:2391,http://n3:2393" {
+		t.Fatal(got)
+	}
+	if via(eps, "") != eps || via("n1:2391,n2:2392", "n2") != "n2:2392" {
+		t.Fatal("all, or without a scheme")
+	}
+}

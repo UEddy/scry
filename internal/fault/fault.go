@@ -85,6 +85,8 @@ type Plan struct {
 	Every time.Duration `json:"every"` // time between faults
 	For   time.Duration `json:"for"`   // how long each fault lasts
 	Seed  int64         `json:"seed"`
+	// Targets, when set, are the members the seeded faults land on.
+	Targets []string `json:"targets,omitempty"`
 	// Script, when set, is done instead of the seeded faults above.
 	Script []Step `json:"script,omitempty"`
 }
@@ -168,7 +170,11 @@ func Run(ctx context.Context, p Plan, members map[string]string, names []string)
 		case <-time.After(p.Every):
 		}
 		if len(kinds) == 1 {
-			name := names[rng.Intn(len(names))]
+			pick := names
+			if len(p.Targets) > 0 {
+				pick = p.Targets
+			}
+			name := pick[rng.Intn(len(pick))]
 			events = append(events, do(ctx, p.Kind, name, members[name], p.For, start, all))
 			continue
 		}

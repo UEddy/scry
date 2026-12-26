@@ -39,6 +39,8 @@ type options struct {
 	WhyRuns                        int
 	WhyChannels                    bool
 	RegProcs                       int
+	RegVia                         string
+	FaultMembers                   string
 	Duration, Every, For, Hold, Op time.Duration
 	TTL                            int
 	Seed                           int64
@@ -131,6 +133,8 @@ func runFlags(fs *flag.FlagSet) (*options, *string, *string) {
 	fs.IntVar(&o.WarmMB, "warm-mb", 0, "MiB of data written into the original before the cut, so its state takes time to reach")
 	fs.StringVar(&o.ReadLevel, "read-level", "", "for rqlite: the read level its register asks for (default linearizable; weak and none are documented as possibly stale)")
 	fs.BoolVar(&o.KV, "kv", false, "for nats: also run a register on JetStream's key-value store in each copy, checked for one order")
+	fs.StringVar(&o.RegVia, "register-via", "", "for nats, rqlite and openbao: members the register's clients talk to, such as n2 (default: all, in turn)")
+	fs.StringVar(&o.FaultMembers, "fault-members", "", "members the seeded faults land on, such as n1 (default: any)")
 	fs.IntVar(&o.RegProcs, "register-processes", 3, "for nats, rqlite and openbao: client processes running the register in each copy")
 	fs.IntVar(&o.Bulk, "bulk", 0, "background processes writing large values through the cut (0: none)")
 	return o, version, faults
@@ -441,7 +445,7 @@ func run(o *options, version string) error {
 			return r
 		}
 		if nats && o.KV {
-			kv := []string{"/scry", "client", reg, "--endpoints", cluster.TargetEndpoints(), "--processes", fmt.Sprint(o.RegProcs),
+			kv := []string{"/scry", "client", reg, "--endpoints", via(cluster.TargetEndpoints(), o.RegVia), "--processes", fmt.Sprint(o.RegProcs),
 				"--seed", fmt.Sprint(k), "--timeout", o.Op.String(), "--duration", dur.String(), "--out", "/kv.jsonl"}
 			if o.ReadLevel != "" {
 				kv = append(kv, "--level", o.ReadLevel)
@@ -457,6 +461,9 @@ func run(o *options, version string) error {
 		}
 		members["c"] = c.Machines["c"].ID // for steps that hold back what the client sends
 		fctx, cancel := context.WithTimeout(ctx, dur)
+		if o.FaultMembers != "" && plan.Script == nil {
+			plan.Targets = strings.Split(o.FaultMembers, ",")
+		}
 		r.Events = fault.Run(fctx, plan, members, cluster.Members)
 		cancel()
 		fault.Heal(members)
@@ -802,4 +809,21 @@ func identityWord(id *identity) string {
 	default:
 		return fmt.Sprintf("no different hash, %d answers missing", id.Silent)
 	}
+}
+
+// via keeps those of a comma-separated list of endpoints that name one of
+// the given members (all of them when members is empty).
+func via(endpoints, members string) string {
+	if members == "" {
+		return endpoints
+	}
+	var keep []string
+	for _, e := range strings.Split(endpoints, ",") {
+		for _, m := range strings.Split(members, ",") {
+			if strings.Contains(e, "//"+m+":") || strings.HasPrefix(e, m+":") {
+				keep = append(keep, e)
+			}
+		}
+	}
+	return strings.Join(keep, ",")
 }
