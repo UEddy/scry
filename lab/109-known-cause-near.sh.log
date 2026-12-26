@@ -204,3 +204,5 @@ sweep copy 193 cut       1 faults; lock: 1451 confirmed adds, 0 lost (0.0%), 0 o
 sweep copy 194 cut       1 faults; lock: 1397 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4141 ops, one order: no; 1 writes sent once took effect twice, the first by process 6 at 19.538-20.611s of 194.6.86, replaced with 194.14.94 by process 12 by 20.622s, yet in place again for a read by process 16 at 20.695s
 sweep copy 195 cut       1 faults; lock: 1410 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4073 ops, one order: no; 1 writes refused but read later, the first a cas by process 8 at 19.370-19.949s whose value 195.8.93 process 6 read at 19.767s
 sweep copy 196 cut       1 faults; lock: 1641 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4454 ops, one order: yes
+sweep copy 197 cut       1 faults; lock: 3342 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 9330 ops, one order: yes
+sweep copy 198 cut       1 faults; lock: 3537 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 10346 ops, one order: yes
