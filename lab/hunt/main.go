@@ -525,7 +525,10 @@ func raceCapture() {
 		do   func(id string) error
 		undo func(id string)
 	}{
-		{"resize to 192M", func(id string) error { _, err := plat.Run(ctx, "machine", "resize", id, "--memory", "192M"); return err },
+		{"resize to 192M", func(id string) error {
+			_, err := plat.Run(ctx, "machine", "resize", id, "--memory", "192M")
+			return err
+		},
 			func(id string) { plat.Run(ctx, "machine", "resize", id, "--memory", "256M") }},
 		{"hibernate", func(id string) error { _, err := plat.Do(ctx, "hibernate", id); return err },
 			func(id string) { plat.Do(ctx, "wake", id) }},
