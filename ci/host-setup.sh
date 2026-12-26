@@ -20,7 +20,7 @@ set -euo pipefail
 
 P="${PLATFORM:-$(base64 -d <<<dmlydGF4)}"
 PU="$(tr a-z A-Z <<<"$P")"
-VERSION="${PLATFORM_VERSION:-0.1.19}"
+VERSION="${PLATFORM_VERSION:-0.1.21}"
 POOL_SIZE="${POOL_SIZE:-80GiB}"
 OVERCOMMIT="${OVERCOMMIT:-6.0}"
 SCRY_HOME="${SCRY_HOME:-$HOME/.scry}"
