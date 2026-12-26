@@ -102,7 +102,7 @@ func main() {
 		"sibling-hibernate": siblingHibernate, "remove-point": removePoint, "resize": resize,
 		"hibernate-cycles": hibernateCycles, "busy-capture": busyCapture, "worker-restart": workerRestart,
 		"pool-full": poolFull, "point-gone": pointGone, "instant": instant,
-		"race-capture": raceCapture, "clock": clockProbe, "clock-steps": clockSteps, "fork-size": forkSize, "hibernated-capture": hibernatedCapture,
+		"race-capture": raceCapture, "clock": clockProbe, "clock-steps": clockSteps, "ends-itself": endsItself, "fork-size": forkSize, "hibernated-capture": hibernatedCapture,
 	}
 	for _, w := range which {
 		fmt.Printf("== %s\n", w)
@@ -757,4 +757,80 @@ func clockSteps() {
 	fmt.Printf("%s clock-steps: the guest's own samples: %s\n", tag, out)
 	fmt.Printf("     clock-steps: kernel: %s\n", ex(a, "dmesg | grep -c 'clock set'; dmesg | grep 'clock' | tail -n 4"))
 	kill(a)
+}
+
+// endsItself looks for machines that end on their own: a machine whose
+// command never ends, in a few ways of using exec that Scry uses (a command
+// started in the background, a command whose caller gives up, a fork of a
+// machine while an exec runs in it), watched for two and a half minutes.
+func endsItself() {
+	const wait = "while [ ! -x /start ]; do sleep 0.1; done; exec /start"
+	mkw := func() string {
+		nm := name("e")
+		d := must(plat.DiskCopy(ctx, base, nm+"-d"))
+		m := must(plat.MachineCreate(ctx, plat.Spec{Name: nm, Disk: d, CPUs: 1, Memory: "256M", Network: net, Args: []string{"sh", "-c", wait}}))
+		os.WriteFile("/tmp/start-e", []byte("#!/bin/sh\nsleep 999999 &\nexec sleep 2147483647\n"), 0o755)
+		must(0, plat.WriteFile(ctx, m.ID, "/start", "/tmp/start-e", "755"))
+		return m.ID
+	}
+	giveUp := func(id string, after time.Duration) string {
+		c, cancel := context.WithTimeout(ctx, after)
+		defer cancel()
+		_, err := plat.Exec(c, id, "sleep", "60")
+		return fmt.Sprint(err)
+	}
+	type watched struct{ what, id string }
+	var ms []watched
+	plain := mkw()
+	ms = append(ms, watched{"plain, no exec", plain})
+	bg := mkw()
+	fmt.Println("  background exec:", ex(bg, "nohup sleep 99999 </dev/null >/x.log 2>&1 & echo started"))
+	ms = append(ms, watched{"a command started in the background", bg})
+	gu := mkw()
+	fmt.Println("  exec whose caller gives up after 3 s:", giveUp(gu, 3*time.Second))
+	ms = append(ms, watched{"an exec whose caller gave up", gu})
+	src := mkw()
+	ex(src, "nohup sleep 99999 </dev/null >/x.log 2>&1 &")
+	p := must(plat.Capture(ctx, src, name("p")))
+	ms = append(ms, watched{"captured, with a background command", src})
+	for i := 0; i < 3; i++ {
+		f := must(fork(p))
+		ms = append(ms, watched{fmt.Sprintf("fork %d of it", i+1), f})
+	}
+	f := ms[len(ms)-1].id
+	fmt.Println("  in a fork, exec whose caller gives up after 3 s:", giveUp(f, 3*time.Second))
+	ms[len(ms)-1].what += ", then an exec whose caller gave up"
+	long := mkw()
+	go plat.Exec(ctx, long, "sleep", "600")
+	time.Sleep(2 * time.Second)
+	p2 := must(plat.Capture(ctx, long, name("p")))
+	ms = append(ms, watched{"captured while an exec runs", long})
+	f2 := must(fork(p2))
+	ms = append(ms, watched{"fork of it", f2})
+	start := time.Now()
+	last := map[string]string{}
+	for time.Since(start) < 150*time.Second {
+		for _, m := range ms {
+			ph := phase(m.id)
+			if ph != last[m.id] {
+				fmt.Printf("  %5.1fs %-58s %s\n", time.Since(start).Seconds(), m.what, ph)
+				last[m.id] = ph
+			}
+		}
+		time.Sleep(3 * time.Second)
+	}
+	for _, m := range ms {
+		tag := "OK  "
+		if last[m.id] != "running" {
+			tag = "FIND"
+		}
+		fmt.Printf("%s ends-itself: %s: %s after %.0fs\n", tag, m.what, last[m.id], time.Since(start).Seconds())
+		if last[m.id] != "running" {
+			g, _ := plat.Run(ctx, "machine", "get", m.id, "--json")
+			fmt.Printf("  get: %.700s\n", strings.Join(strings.Fields(string(g)), " "))
+		}
+	}
+	for _, m := range ms {
+		kill(m.id)
+	}
 }
