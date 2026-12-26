@@ -61,3 +61,7 @@ sweep copy 55 cut       3 faults; lock: 1188 confirmed adds, 0 lost (0.0%), 0 ov
 sweep copy 57 cut       3 faults; lock: 2606 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 7002 ops, one order: no
 sweep copy 58 cut       3 faults; lock: 2429 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 6830 ops, one order: yes
 blame of copy 1: 5 of 10 broken (24 to 76%)  cut n1 at 3.0s, cut n1 at 6.2s, cut n1 at 9.6s
+sweep copy 59 cut       1 faults; lock: 1023 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2605 ops, one order: yes
+sweep copy 60 cut       1 faults; lock: 901 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2550 ops, one order: yes
+sweep copy 61 cut       1 faults; lock: 858 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2496 ops, one order: yes
+sweep copy 62 cut       1 faults; lock: 914 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2323 ops, one order: yes
