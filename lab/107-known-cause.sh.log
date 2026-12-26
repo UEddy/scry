@@ -269,3 +269,9 @@ sweep copy 255 cut       3 faults; lock: 1117 confirmed adds, 0 lost (0.0%), 0 o
 sweep copy 256 cut       3 faults; lock: 1054 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2829 ops, one order: yes
 sweep copy 257 cut       3 faults; lock: 992 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2807 ops, one order: yes
 sweep copy 258 cut       3 faults; lock: 1143 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3297 ops, one order: yes
+sweep copy 259 cut       3 faults; lock: 1291 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3447 ops, one order: yes
+sweep copy 260 cut       3 faults; lock: 1052 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2963 ops, one order: yes
+sweep copy 261 cut       3 faults; lock: 1134 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3152 ops, one order: yes
+sweep copy 262 cut       3 faults; lock: 1172 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3599 ops, one order: yes
+why of copy 1: ###................. 3 of 24 broken (4 to 31%)  nothing held back: cut n1 at 3.0s, cut n1 at 6.2s, cut n1 at 9.6s
+why of copy 1: the faults alone broke it in 3 of 24, too rarely for holding back a link to show anything
