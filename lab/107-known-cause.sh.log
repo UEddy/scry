@@ -275,3 +275,4 @@ sweep copy 261 cut       3 faults; lock: 1134 confirmed adds, 0 lost (0.0%), 0 o
 sweep copy 262 cut       3 faults; lock: 1172 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3599 ops, one order: yes
 why of copy 1: ###................. 3 of 24 broken (4 to 31%)  nothing held back: cut n1 at 3.0s, cut n1 at 6.2s, cut n1 at 9.6s
 why of copy 1: the faults alone broke it in 3 of 24, too rarely for holding back a link to show anything
+sweep copy 265 none      0 faults; lock: 1406 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4086 ops, one order: yes
