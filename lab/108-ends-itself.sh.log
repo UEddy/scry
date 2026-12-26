@@ -1,0 +1,15 @@
+vx 0.1.21, built from defc4b89c7bf02fb8206424f1e828d8444fabe9f.
+--- machines that end on their own
+== ends-itself
+  background exec: started
+  exec whose caller gives up after 3 s: plat machine exec mch_cce06353bded1ed98011 -- sleep 60: signal: killed: 
+  in a fork, exec whose caller gives up after 3 s: plat machine exec mch_f5b71bf66b8d98c3adf0 -- sleep 60: signal: killed: 
+    0.0s plain, no exec                                             running
+    0.0s a command started in the background                        running
+    0.0s an exec whose caller gave up                               running
+    0.0s captured, with a background command                        running
+    0.0s fork 1 of it                                               running
+    0.0s fork 2 of it                                               running
+    0.0s fork 3 of it, then an exec whose caller gave up            running
+    0.0s captured while an exec runs                                running
+    0.0s fork of it                                                 running
