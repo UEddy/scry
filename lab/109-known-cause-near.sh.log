@@ -74,3 +74,7 @@ sweep copy 70 cut       3 faults; lock: 1214 confirmed adds, 0 lost (0.0%), 0 ov
 sweep copy 72 cut       3 faults; lock: 1144 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3165 ops, one order: yes
 sweep copy 69 cut       3 faults; lock: 1227 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3239 ops, one order: yes
 sweep copy 71 cut       3 faults; lock: 1082 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3183 ops, one order: no; 1 writes sent once took effect twice, the first by process 2 at 6.326-7.082s of 71.2.21, replaced with 71.5.18 by process 3 by 7.091s, yet in place again for a read by process 10 at 7.091s
+sweep copy 73 cut       3 faults; lock: 1215 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3361 ops, one order: yes
+sweep copy 74 cut       3 faults; lock: 1211 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3276 ops, one order: yes
+sweep copy 76 cut       3 faults; lock: 1092 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3109 ops, one order: yes
+sweep copy 75 cut       3 faults; lock: 1205 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3265 ops, one order: no
