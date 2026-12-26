@@ -13,3 +13,38 @@ vx 0.1.21, built from defc4b89c7bf02fb8206424f1e828d8444fabe9f.
     0.0s fork 3 of it, then an exec whose caller gave up            running
     0.0s captured while an exec runs                                running
     0.0s fork of it                                                 running
+OK   ends-itself: plain, no exec: running after 151s
+OK   ends-itself: a command started in the background: running after 151s
+OK   ends-itself: an exec whose caller gave up: running after 151s
+OK   ends-itself: captured, with a background command: running after 151s
+OK   ends-itself: fork 1 of it: running after 151s
+OK   ends-itself: fork 2 of it: running after 151s
+OK   ends-itself: fork 3 of it, then an exec whose caller gave up: running after 151s
+OK   ends-itself: captured while an exec runs: running after 151s
+OK   ends-itself: fork of it: running after 151s
+No machines.
+
+--- a small run: 6 copies settle, then the identical-start check
+go: downloading golang.org/x/sys v0.28.0
+go: downloading github.com/anishathalye/porcupine v1.3.1
+go: downloading go.etcd.io/etcd/client/v3 v3.5.17
+go: downloading go.uber.org/zap v1.28.0
+go: downloading github.com/nats-io/nats.go v1.37.0
+go: downloading go.etcd.io/etcd/api/v3 v3.5.17
+go: downloading go.etcd.io/etcd/client/pkg/v3 v3.5.17
+go: downloading google.golang.org/grpc v1.59.0
+go: downloading go.uber.org/multierr v1.10.0
+go: downloading github.com/klauspost/compress v1.17.2
+go: downloading github.com/nats-io/nkeys v0.4.7
+go: downloading github.com/nats-io/nuid v1.0.1
+go: downloading github.com/gogo/protobuf v1.3.2
+go: downloading github.com/golang/protobuf v1.5.4
+go: downloading github.com/coreos/go-semver v0.3.0
+go: downloading google.golang.org/genproto/googleapis/api v0.0.0-20230822172742-b8732ec3820d
+go: downloading github.com/coreos/go-systemd/v22 v22.3.2
+go: downloading google.golang.org/genproto v0.0.0-20230822172742-b8732ec3820d
+go: downloading golang.org/x/net v0.33.0
+go: downloading google.golang.org/genproto/googleapis/rpc v0.0.0-20230822172742-b8732ec3820d
+go: downloading golang.org/x/crypto v0.31.0
+go: downloading google.golang.org/protobuf v1.33.0
+go: downloading golang.org/x/text v0.21.0
