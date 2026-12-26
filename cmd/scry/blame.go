@@ -24,7 +24,11 @@ type blameResult struct {
 	Shorter *window      `json:"shorter"` // how short it may be and still break
 	Copies  int          `json:"copies"`  // copies run to find this
 	Control *blameTest   `json:"control"` // the same cut with no fault: how often it breaks anyway
-	Why     *whyResult   `json:"why,omitempty"`
+	// Confirm is the smallest set found, on fresh copies. When they did not
+	// say it breaks, the set is kept as Unconfirmed and Guilty stays empty.
+	Confirm     *blameTest   `json:"confirm,omitempty"`
+	Unconfirmed []fault.Step `json:"unconfirmed,omitempty"`
+	Why         *whyResult   `json:"why,omitempty"`
 }
 
 type blameTest struct {
@@ -83,7 +87,7 @@ func blame(of copyRun, runs int, try func(script []fault.Step, runs int) (int, i
 	// Copies of one point drift apart, and some break with no fault at
 	// all. So a set of faults counts as breaking it only when it breaks
 	// clearly more copies than no fault does (Fisher's exact test, one
-	// sided, p < 0.1), with the no-fault rate taken from twice the copies.
+	// sided), with the no-fault rate taken from twice the copies.
 	base, baseN := try(nil, 2*runs)
 	control := blameTest{What: "no fault", Runs: baseN, Broken: base}
 	b.Tests = append(b.Tests, control)
@@ -96,17 +100,42 @@ func blame(of copyRun, runs int, try func(script []fault.Step, runs int) (int, i
 		b.Copies += runs
 		return blameTest{What: what, Runs: n, Broken: k}
 	}
+	// Each set tried gets runs copies, and up to twice as many again while
+	// its count is neither clearly above nor clearly at the no-fault rate.
+	// It counts as breaking at p < 0.05.
 	test := func(s []fault.Step, what string) bool {
 		t := run(s, what)
+		for i := 0; i < 2; i++ {
+			if p := fisherGreater(t.Broken, t.Runs, base, baseN); t.Broken > 0 && p >= 0.02 && p <= 0.5 {
+				more := run(s, what)
+				t.Runs += more.Runs
+				t.Broken += more.Broken
+			}
+		}
 		b.Tests = append(b.Tests, t)
 		fmt.Printf("blame of copy %d: %s\n", of.Copy, t)
-		return breaksOf(t.Broken, t.Runs)
+		return t.Broken > 0 && fisherGreater(t.Broken, t.Runs, base, baseN) < 0.05
 	}
-	if test(b.Faults, "all its faults: "+describe(b.Faults)) {
-		b.Guilty = ddmin(b.Faults, func(s []fault.Step) bool { return test(s, describe(s)) })
-	} else {
+	if !test(b.Faults, "all its faults: "+describe(b.Faults)) {
 		return b
 	}
+	found := ddmin(b.Faults, func(s []fault.Step) bool { return test(s, describe(s)) })
+	// With many sets tried, one can break by chance. So the set found is
+	// tried once more on fresh copies, twice as many, and named only if
+	// they alone say so. On a made-up copy this keeps a set without the
+	// cause from being named (blame_sim_test.go).
+	c := run(found, "fresh copies: "+describe(found))
+	c2 := run(found, "fresh copies: "+describe(found))
+	c.Runs += c2.Runs
+	c.Broken += c2.Broken
+	b.Confirm = &c
+	fmt.Printf("blame of copy %d: %s\n", of.Copy, c)
+	if !(c.Broken > 0 && fisherGreater(c.Broken, c.Runs, base, baseN) < 0.05) {
+		b.Unconfirmed = found
+		fmt.Printf("blame of copy %d: %s did not hold up on fresh copies\n", of.Copy, describe(found))
+		return b
+	}
+	b.Guilty = found
 	if len(b.Guilty) != 1 {
 		return b
 	}

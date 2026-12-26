@@ -696,13 +696,18 @@ func writeReport(dir string, r *runReport) {
 			fmt.Fprintf(&m, "The leader at the cut, which copies keep, was %s.\n\n", leader)
 		}
 		if b.Control != nil {
-			fmt.Fprintf(&m, "A set of faults counts as breaking it only when it breaks clearly more copies than no fault does (one-sided Fisher test against the no-fault copies, p < 0.1).\n\n")
+			fmt.Fprintf(&m, "A set of faults counts as breaking it only when it breaks clearly more copies than no fault does (one-sided Fisher test against the no-fault copies, p < 0.05). A set whose count is neither clearly above nor clearly at the no-fault rate gets more copies, up to three times as many. The smallest set found is then tried on fresh copies and named only if they alone say so.\n\n")
 		}
 		for _, t := range b.Tests {
 			fmt.Fprintf(&m, "    %s\n", t)
 		}
+		if c := b.Confirm; c != nil {
+			fmt.Fprintf(&m, "    %s\n", c)
+		}
 		if len(b.Guilty) > 0 {
 			fmt.Fprintf(&m, "\nGuilty: %s (%d copies run to find it).\n", describe(b.Guilty), b.Copies)
+		} else if len(b.Unconfirmed) > 0 {
+			fmt.Fprintf(&m, "\n%s looked guilty but did not hold up on fresh copies, so no fault is named (%d copies run).\n", describe(b.Unconfirmed), b.Copies)
 		} else {
 			fmt.Fprintf(&m, "\nNo set of its faults breaks it clearly more often than no fault (%d copies run).\n", b.Copies)
 		}
