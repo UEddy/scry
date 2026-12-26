@@ -92,3 +92,7 @@ sweep copy 86 cut       3 faults; lock: 1553 confirmed adds, 0 lost (0.0%), 0 ov
 sweep copy 87 cut       3 faults; lock: 3349 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 9379 ops, one order: yes
 sweep copy 88 cut       3 faults; lock: 3397 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 9494 ops, one order: no
 blame of copy 1: 5 of 10 broken (24 to 76%)  cut n1 at 12.9s, cut n1 at 16.2s, cut n1 at 19.4s
+sweep copy 89 cut       1 faults; lock: 1368 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3822 ops, one order: yes
+sweep copy 91 cut       1 faults; lock: 1308 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3715 ops, one order: yes
+sweep copy 92 cut       1 faults; lock: 1170 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3423 ops, one order: no; 1 writes refused but read later, the first a cas by process 16 at 13.125-13.585s whose value 92.16.63 process 17 read at 13.649s
+sweep copy 90 cut       1 faults; lock: 1247 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3650 ops, one order: yes
