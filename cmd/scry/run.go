@@ -592,12 +592,14 @@ func run(o *options, version string) error {
 		b := blame(f, o.BlameRuns, try)
 		fmt.Printf("blame of copy %d: guilty: %s\n", f.Copy, describe(b.Guilty))
 		if o.Why && len(b.Guilty) > 0 && !whyDone {
-			whyDone = true // the why step runs once, on the first copy whose guilty faults were found
 			wr := o.WhyRuns
 			if wr == 0 {
 				wr = o.BlameRuns
 			}
 			b.Why = why(f.Copy, b.Guilty, wr, o.WhyWindow, o.WhyChannels, try)
+			// The why step runs once, on the first copy whose guilty faults
+			// break it often enough for a link to show.
+			whyDone = !b.Why.TooRare
 		}
 		rep.Blames = append(rep.Blames, b)
 	}
@@ -708,10 +710,13 @@ func writeReport(dir string, r *runReport) {
 			fmt.Fprintf(&m, "\nWhich messages it takes: the guilty faults again, %d copies a try, each time with what one machine sends to one other held back from %.1f s before the fault to %.1f s after it starts, then let go:\n\n",
 				w.Base.Runs, float64(w.Window)/1000, float64(w.Window)/1000)
 			fmt.Fprintf(&m, "    %s %s\n", bar(w.Base.Broken, w.Base.Runs), w.Base)
+			if w.TooRare {
+				fmt.Fprintf(&m, "\nThe faults alone broke it in under a quarter of the copies, too rarely for holding back a link to show anything, so no link was tried.\n")
+			}
 			for _, l := range w.Links {
 				mark := ""
 				if l.Holds {
-					mark = fmt.Sprintf("   <- without it, less often (second look: %d of %d, against %d of %d with nothing held back)", l.Again.Broken, l.Again.Runs, l.BaseAgain.Broken, l.BaseAgain.Runs)
+					mark = fmt.Sprintf("   <- without it, less often (on fresh copies: %d of %d, against %d of %d with nothing held back)", l.Again.Broken, l.Again.Runs, l.BaseAgain.Broken, l.BaseAgain.Runs)
 				} else if l.Less {
 					mark = "   (looked rarer, but not on a second look)"
 				} else if l.More {
@@ -719,9 +724,11 @@ func writeReport(dir string, r *runReport) {
 				}
 				fmt.Fprintf(&m, "    %s %s%s\n", bar(l.Test.Broken, l.Test.Runs), l.Test, mark)
 			}
-			if len(w.Takes) > 0 {
+			switch {
+			case w.TooRare:
+			case len(w.Takes) > 0:
 				fmt.Fprintf(&m, "\nIt takes what went from %s (%d copies run).\n", strings.Join(w.Takes, "; "), w.Copies)
-			} else {
+			default:
 				fmt.Fprintf(&m, "\nHolding back no one link made it clearly rarer (%d copies run).\n", w.Copies)
 			}
 		}

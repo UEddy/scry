@@ -286,6 +286,9 @@ type whyResult struct {
 	Links  []whyLink    `json:"links"`
 	Takes  []string     `json:"takes"` // links without which it breaks clearly less often, again on a second look
 	Copies int          `json:"copies"`
+	// TooRare: the faults alone broke it in under a quarter of the copies,
+	// and no link was tried.
+	TooRare bool `json:"too_rare,omitempty"`
 }
 
 type whyLink struct {
@@ -296,9 +299,10 @@ type whyLink struct {
 	Less    bool      `json:"less"` // held back, it breaks clearly less often
 	More    bool      `json:"more"` // held back, it breaks clearly more often
 	// With many links tried, one can look decisive by chance. So a link
-	// that looks so is tried again as many times again, beside the faults
-	// alone again, and named only if the pooled counts still say so
-	// (p < 0.05).
+	// that looks so is tried again on fresh copies, beside the faults alone
+	// again, and named only if the fresh copies alone say so (p below 0.05
+	// shared among every link tried again). On a made-up system where no
+	// link matters this names a link about 1 time in 100 (why_sim_test.go).
 	Again     *blameTest `json:"again,omitempty"`
 	BaseAgain *blameTest `json:"base_again,omitempty"`
 	Holds     bool       `json:"holds"`
@@ -329,6 +333,16 @@ func why(of int, guilty []fault.Step, runs int, around time.Duration, channels b
 	w.Copies += runs
 	w.Base = blameTest{What: "nothing held back: " + describe(guilty), Runs: bn, Broken: bk}
 	fmt.Printf("why of copy %d: %s %s\n", of, bar(bk, bn), w.Base)
+	// A link can only show itself by making the failure rarer, so a failure
+	// that is rare to begin with leaves nothing to see: on a made-up system
+	// that breaks 15%% of the time and never with the right link held, 24
+	// copies a link find it 40 times in 100 (why_sim_test.go). Below a
+	// quarter, say so and spend no copies.
+	if bn == 0 || 4*bk < bn {
+		w.TooRare = true
+		fmt.Printf("why of copy %d: the faults alone broke it in %d of %d, too rarely for holding back a link to show anything\n", of, bk, bn)
+		return w
+	}
 	machines := []string{"c", "n1", "n2", "n3"}
 	for _, from := range machines {
 		for _, to := range machines {
@@ -364,10 +378,16 @@ func why(of int, guilty []fault.Step, runs int, around time.Duration, channels b
 		}
 	}
 	// The second look, for each link that looked decisive: the faults alone
-	// once more (shared by every link looked at again), and each such link
-	// as many copies again, pooled with the first pass.
+	// once more on fresh copies (shared by every link looked at again), and
+	// each such link on twice as many fresh copies again.
 	var bk2, bn2 int
 	looked := false
+	flagged := 0
+	for _, l := range w.Links {
+		if l.Less {
+			flagged++
+		}
+	}
 	for i := range w.Links {
 		l := &w.Links[i]
 		if !l.Less {
@@ -384,11 +404,14 @@ func why(of int, guilty []fault.Step, runs int, around time.Duration, channels b
 			kind += "/" + l.Channel
 		}
 		script := withHolds(guilty, kind, l.From, around)
-		k2, n2 := try(script, runs)
-		w.Copies += runs
+		k2, n2 := try(script, 2*runs)
+		w.Copies += 2 * runs
 		l.BaseAgain = &blameTest{What: "again, nothing held back", Runs: bn2, Broken: bk2}
 		l.Again = &blameTest{What: "again, held back: " + l.name(), Runs: n2, Broken: k2}
-		l.Holds = fisherGreater(bk+bk2, bn+bn2, l.Test.Broken+k2, l.Test.Runs+n2) < 0.05
+		// Decided on the fresh copies alone, with 5% shared among every
+		// link looked at again: the first pass picked these links because
+		// they looked decisive, so its counts would argue for them twice.
+		l.Holds = fisherGreater(bk2, bn2, k2, n2) < 0.05/float64(flagged)
 		verdict := "did not hold up"
 		if l.Holds {
 			verdict = "held up"
