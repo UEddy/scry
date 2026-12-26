@@ -432,3 +432,12 @@ sweep copy 409 cut       2 faults; lock: 1480 confirmed adds, 0 lost (0.0%), 0 o
 sweep copy 410 cut       2 faults; lock: 1128 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2994 ops, one order: yes
 sweep copy 411 cut       2 faults; lock: 1129 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3354 ops, one order: yes
 sweep copy 412 cut       2 faults; lock: 1276 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3532 ops, one order: yes
+sweep copy 413 cut       2 faults; lock: 1646 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4240 ops, one order: no; 1 writes refused but read later, the first a cas by process 6 at 9.825-10.091s whose value 413.6.116 process 9 read at 9.824s
+sweep copy 414 cut       2 faults; lock: 1249 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3331 ops, one order: yes
+sweep copy 415 cut       2 faults; lock: 1159 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3242 ops, one order: yes
+sweep copy 416 cut       2 faults; lock: 1386 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4047 ops, one order: yes
+why of copy 2: ###................. 3 of 24 broken (4 to 31%)  nothing held back: cut n1 at 6.4s, cut n1 at 9.8s
+why of copy 2: the faults alone broke it in 3 of 24, too rarely for holding back a link to show anything
+Cleanup: every machine, point, disk and network this run made is removed
+
+[exit 0 after 6767s]
