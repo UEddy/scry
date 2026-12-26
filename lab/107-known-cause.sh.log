@@ -365,3 +365,6 @@ sweep copy 348 cut       2 faults; lock: 990 confirmed adds, 0 lost (0.0%), 0 ov
 sweep copy 347 cut       2 faults; lock: 953 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2627 ops, one order: yes
 sweep copy 349 cut       2 faults; lock: 1064 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2790 ops, one order: yes
 sweep copy 350 cut       2 faults; lock: 978 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2961 ops, one order: yes
+sweep copy 351 cut       2 faults; lock: 2225 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 6169 ops, one order: no; 1 writes refused but read later, the first a cas by process 1 at 9.754-10.079s whose value 351.1.99 process 6 read at 9.799s
+sweep copy 352 cut       2 faults; lock: 2374 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 6663 ops, one order: yes
+blame of copy 2: 4 of 10 broken (17 to 69%)  cut n1 at 6.4s, cut n1 at 9.8s
