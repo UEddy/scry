@@ -102,7 +102,7 @@ func main() {
 		"sibling-hibernate": siblingHibernate, "remove-point": removePoint, "resize": resize,
 		"hibernate-cycles": hibernateCycles, "busy-capture": busyCapture, "worker-restart": workerRestart,
 		"pool-full": poolFull, "point-gone": pointGone, "instant": instant,
-		"race-capture": raceCapture, "clock": clockProbe, "fork-size": forkSize, "hibernated-capture": hibernatedCapture,
+		"race-capture": raceCapture, "clock": clockProbe, "clock-steps": clockSteps, "fork-size": forkSize, "hibernated-capture": hibernatedCapture,
 	}
 	for _, w := range which {
 		fmt.Printf("== %s\n", w)
@@ -681,4 +681,77 @@ func hibernatedCapture() {
 		verdict("hibernated-capture", fmt.Sprintf("round %d original after wake", round), ex(a, check))
 		kill(a)
 	}
+}
+
+// offsetNTP is the guest's wall clock less the host's, taken as the best of
+// five tries: the try that came back fastest bounds the error by half its
+// round trip.
+func offsetNTP(id string) (off, rtt float64) {
+	rtt = 1e9
+	for i := 0; i < 5; i++ {
+		t0 := float64(time.Now().UnixNano()) / 1e9
+		out := ex(id, "date +%s.%N")
+		t1 := float64(time.Now().UnixNano()) / 1e9
+		var g float64
+		if _, err := fmt.Sscan(out, &g); err != nil {
+			continue
+		}
+		if t1-t0 < rtt {
+			rtt, off = t1-t0, g-(t0+t1)/2
+		}
+	}
+	return off, rtt
+}
+
+// clockSteps watches a guest's wall clock from inside, every millisecond or
+// so, through rounds of pause and resume, hibernate and wake, and capture,
+// and measures the guest's offset from the host after each. A wall clock
+// that steps backwards, or falls further behind with each round, is a find.
+func clockSteps() {
+	nm := name("m")
+	d := must(plat.DiskCopy(ctx, base, nm+"-d"))
+	m := must(plat.MachineCreate(ctx, plat.Spec{Name: nm, Disk: d, CPUs: 1, Memory: "256M", Network: net,
+		Args: []string{"sh", "-c", "mount -t tmpfs tmpfs /dev/shm; while :; do date +%s%N >> /dev/shm/t; done"}}))
+	a := m.ID
+	time.Sleep(3 * time.Second)
+	fmt.Printf("     clock-steps: sample %s\n", ex(a, "tail -n 2 /dev/shm/t"))
+	o0, r0 := offsetNTP(a)
+	fmt.Printf("     clock-steps: start: guest %+.3fs from the host (round trip %.3fs)\n", o0, r0)
+	rounds := []struct {
+		what string
+		do   func()
+	}{
+		{"pause 1s", func() { plat.Do(ctx, "pause", a); time.Sleep(time.Second); plat.Do(ctx, "resume", a) }},
+		{"pause 0s", func() { plat.Do(ctx, "pause", a); plat.Do(ctx, "resume", a) }},
+		{"hibernate 1s", func() { plat.Do(ctx, "hibernate", a); time.Sleep(time.Second); plat.Do(ctx, "wake", a) }},
+		{"capture", func() { plat.Capture(ctx, a, name("p")) }},
+	}
+	for _, r := range rounds {
+		var offs []string
+		first, last := 0.0, 0.0
+		for i := 0; i < 8; i++ {
+			r.do()
+			time.Sleep(1500 * time.Millisecond)
+			o, rt := offsetNTP(a)
+			if i == 0 {
+				first = o
+			}
+			last = o
+			offs = append(offs, fmt.Sprintf("%+.3f(%.2f)", o, rt))
+		}
+		tag := "OK  "
+		if last-first < -0.25 || last < -1 || last > 1 {
+			tag = "FIND"
+		}
+		fmt.Printf("%s clock-steps: %s x8: guest offset after each (round trip): %s\n", tag, r.what, strings.Join(offs, " "))
+	}
+	// Steps backwards and jumps forwards, as the guest saw them.
+	out := ex(a, `awk 'NR>1{d=$1-p; if(d<0){n++; if(-d>m)m=-d; s=s" "d/1e6} if(d>50e6){f++} } {p=$1} END{printf "samples=%d backwards=%d largest=%.1fms jumps_over_50ms=%d steps_ms:%s", NR, n, m/1e6, f, substr(s,1,400)}' /dev/shm/t`)
+	tag := "OK  "
+	if !strings.Contains(out, "backwards=0 ") {
+		tag = "FIND"
+	}
+	fmt.Printf("%s clock-steps: the guest's own samples: %s\n", tag, out)
+	fmt.Printf("     clock-steps: kernel: %s\n", ex(a, "dmesg | grep -c 'clock set'; dmesg | grep 'clock' | tail -n 4"))
+	kill(a)
 }
