@@ -48,3 +48,16 @@ go: downloading google.golang.org/genproto/googleapis/rpc v0.0.0-20230822172742-
 go: downloading golang.org/x/crypto v0.31.0
 go: downloading google.golang.org/protobuf v1.33.0
 go: downloading golang.org/x/text v0.21.0
+cut: traffic held 585ms (asking the relays 40ms; let go on every machine's resume: true); machines paused 0ms; points ready after 2455ms; origin counts: 23 connections, 596187 bytes, consistent=true
+settle copy  3: started in 1616ms, serving in 81ms, settled=true in 317ms, kept leader=true; connections at the cut 23, kept 23, ended 0, new 0, bytes sent again 0
+settle copy  1: started in 1719ms, serving in 65ms, settled=true in 294ms, kept leader=true; connections at the cut 23, kept 23, ended 0, new 0, bytes sent again 0
+settle copy  2: started in 1632ms, serving in 125ms, settled=true in 412ms, kept leader=true; connections at the cut 23, kept 23, ended 0, new 0, bytes sent again 0
+settle copy  5: started in 1888ms, serving in 152ms, settled=true in 397ms, kept leader=true; connections at the cut 23, kept 23, ended 0, new 0, bytes sent again 0
+settle copy  4: started in 2039ms, serving in 54ms, settled=true in 314ms, kept leader=true; connections at the cut 23, kept 23, ended 0, new 0, bytes sent again 0
+settle copy  6: started in 1730ms, serving in 128ms, settled=true in 402ms, kept leader=true; connections at the cut 23, kept 23, ended 0, new 0, bytes sent again 0
+settle: 6 of 6 copies settled within 5s (median 397ms, slowest 412ms); 6 kept their leader; identical start: true
+cut check: 6 of 6 copies' points consistent; 138 connections, 3577122 bytes compared, 0 bytes in flight at the cut
+Cleanup: every machine, point, disk and network this run made is removed
+{"revision": 1002, "hash": 2164962405, "members_checked": 21, "agree": true, "differ": 0, "silent": 0}
+
+[exit 0 after 211s]
