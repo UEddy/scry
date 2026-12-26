@@ -1,2 +1,60 @@
 --- 20 copies settle, kept; then every machine's phase, and why any stopped
 19:22:07
+settle: 12 of 20 copies settled within 5s (median 647ms, slowest 18690ms); 12 kept their leader; identical start: no different hash, 21 answers missing
+cut check: 20 of 20 copies' points consistent; 480 connections, 9629960 bytes compared, 0 bytes in flight at the cut
+Cleanup: 
+19:34:43
+{"revision": 1002, "hash": 2164962405, "members_checked": 6, "agree": false, "differ": 0, "silent": 21, "odd": ["origin: plat machine exec mch_37fd3ba4e77abed0acec -- /scry probe --hash-at 1002: exit status 125: error: the machine cannot do this in the phase it is in\n  phase: stopped", "scry12928-copy01 http://n2:2392: context deadline exceeded", "scry12928-copy04: plat machine exec mch_c082427f0393de469f14 -- /scry probe --hash-at 1002: signal: killed: ", "scry12928-copy02: plat machine exec mch_f509de950c048c52923d -- /scry probe --hash-at 1002: exit status 125: error: the machine cannot do this in the phase it is in\n  phase: stopped", "scry12928-copy03: plat machine exec mch_db591fffe34e40014c0f -- /scry probe --hash-at 1002: exit status 125: error: the machine cannot do this in the phase it is in\n  phase: stopped", "scry12928-copy05: plat machine exec mch_d790226f98fadd2d9985 -- /scry probe --hash-at 1002: exit status 125: error: the machine cannot do this in the phase it is in\n  phase: stopped", "scry12928-copy06: plat machine exec mch_e20fea661e0d340ca829 -- /scry probe --hash-at 1002: exit status 125: error: the machine cannot do this in the phase it is in\n  phase: stopped", "scry12928-copy07: plat machine exec mch_e7f84abf9663d1ee8277 -- /scry probe --hash-at 1002: signal: killed: ", "scry12928-copy08: plat machine exec mch_c2be4f544c27c9434533 -- /scry probe --hash-at 1002: signal: killed: ", "scry12928-copy09 http://n1:2391: context deadline exceeded", "scry12928-copy10: plat machine exec mch_0e17ec06e2a084eb2589 -- /scry probe --hash-at 1002: signal: killed: ", "scry12928-copy11: plat machine exec mch_79f3c3fba87520db8902 -- /scry probe --hash-at 1002: exit status 125: error: the machine cannot do this in the phase it is in\n  phase: stopped", "scry12928-copy12: plat machine exec mch_3fc4cb814174dd167805 -- /scry probe --hash-at 1002: signal: killed: ", "scry12928-copy13: plat machine exec mch_208159884412f4f0b8f9 -- /scry probe --hash-at 1002: signal: killed: ", "scry12928-copy14: plat machine exec mch_dec9f739abcc36b0b42c -- /scry probe --hash-at 1002: exit status 125: error: the machine cannot do this in the phase it is in\n  phase: stopped", "scry12928-copy15: plat machine exec mch_c412170655eb159e147d -- /scry probe --hash-at 1002: exit status 125: error: the machine cannot do this in the phase it is in\n  phase: stopped", "scry12928-copy16: plat machine exec mch_4f180c198b96dacd3482 -- /scry probe --hash-at 1002: exit status 125: erro
+--- phases
+      3 running
+      1 stopped
+ID                        NAME          KIND  PHASE    CPUS  MEMORY   WORKER
+mch_37fd3ba4e77abed0acec  scry12928-c   oci   stopped  1     256 MiB
+--- host memory and kernel
+               total        used        free      shared  buff/cache   available
+Mem:           15700        3754        3522          63        8820       11946
+Swap:           3071           0        3071
+--- worker journal
+Dec 26 19:15:56 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:15:56.145059Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=2410 counted=true
+Dec 26 19:15:57 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:15:57.200230Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=6960 counted=true
+Dec 26 19:16:18 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:16:18.407494Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=15634 counted=true
+Dec 26 19:16:20 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:16:20.047939Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=2503 counted=true
+Dec 26 19:16:20 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:16:20.241485Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=4959 counted=true
+Dec 26 19:16:35 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:16:35.083014Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=6641 counted=true
+Dec 26 19:16:38 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:16:38.404877Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=4746 counted=false
+Dec 26 19:17:22 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:17:22.984934Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=4493 counted=true
+Dec 26 19:17:36 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:17:36.038508Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=1284 counted=false
+Dec 26 19:17:37 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:17:37.259027Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=2149 counted=false
+Dec 26 19:17:48 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:17:48.729161Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=5861 counted=false
+Dec 26 19:18:21 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:18:21.661173Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=1328 counted=false
+Dec 26 19:18:50 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:18:50.547291Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=1471 counted=true
+Dec 26 19:19:27 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:19:27.956694Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=5970 counted=true
+Dec 26 19:19:28 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:19:28.874853Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=4312 counted=false
+Dec 26 19:19:30 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:19:30.355877Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=1414 counted=false
+Dec 26 19:19:58 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:19:58.678101Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=6098 counted=false
+Dec 26 19:20:01 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:20:01.212927Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=5036 counted=false
+Dec 26 19:20:31 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:20:31.711220Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=2963 counted=true
+Dec 26 19:20:48 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:20:48.295801Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=6931 counted=false
+Dec 26 19:20:55 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:20:55.398703Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=1259 counted=false
+Dec 26 19:21:04 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:21:04.459796Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=2004 counted=true
+Dec 26 19:21:12 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:21:12.167295Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=1649 counted=true
+Dec 26 19:22:27 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:22:27.528549Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=7192 counted=true
+Dec 26 19:22:28 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:22:28.946842Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=1196 counted=true
+Dec 26 19:22:31 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:22:31.209059Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=1471 counted=false
+Dec 26 19:22:33 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:22:33.330695Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=3631 counted=false
+Dec 26 19:22:39 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:22:39.660166Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=1848 counted=true
+Dec 26 19:22:42 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:22:42.745761Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=9897 counted=false
+Dec 26 19:22:43 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:22:43.025906Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=1652 counted=true
+Dec 26 19:22:43 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:22:43.596645Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=3741 counted=false
+Dec 26 19:22:48 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:22:48.946984Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=5872 counted=false
+Dec 26 19:22:50 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:22:50.936674Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=1070 counted=true
+Dec 26 19:22:51 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:22:51.009131Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=2723 counted=true
+Dec 26 19:22:51 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:22:51.214384Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=2707 counted=false
+Dec 26 19:22:51 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:22:51.560080Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=10976 counted=false
+Dec 26 19:22:54 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:22:54.503221Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=5975 counted=true
+Dec 26 19:22:54 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:22:54.895248Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=10765 counted=true
+Dec 26 19:34:40 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:34:40.711972Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=3892 counted=true
+Dec 26 19:34:42 ip-10-0-133-235 virtax-worker[6476]: 2026-12-26T19:34:42.688401Z  INFO virtax_worker::real: the pool's room for a storage server took long to answer took_us=2555 counted=true
+cleaned
+
+[exit 0 after 758s]
