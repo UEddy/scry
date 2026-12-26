@@ -363,19 +363,23 @@ func why(of int, guilty []fault.Step, runs int, around time.Duration, channels b
 	w.Base = blameTest{What: "nothing held back: " + describe(guilty), Runs: bn, Broken: bk}
 	fmt.Printf("why of copy %d: %s %s\n", of, bar(bk, bn), w.Base)
 	// A link can only show itself by making the failure rarer, so a failure
-	// that is rare to begin with leaves nothing to see: on a made-up system
-	// that breaks 15%% of the time and never with the right link held, 24
-	// copies a link find it 40 times in 100 (why_sim_test.go). Below a
-	// quarter, say so and spend no copies.
-	if bn == 0 || 4*bk < bn {
+	// that is rare to begin with needs more copies a link: at 3 of 24 even
+	// a link without which it never breaks could not be told from chance
+	// with 24 copies. So take as many copies a link as a perfect link would
+	// need to show (up to four times as many), or, if even that is too
+	// few, say so and spend no more.
+	if m := copiesToShow(bk, bn, runs); m == 0 {
 		w.TooRare = true
 		fmt.Printf("why of copy %d: the faults alone broke it in %d of %d, too rarely for holding back a link to show anything\n", of, bk, bn)
 		return w
+	} else if m > runs {
+		fmt.Printf("why of copy %d: the faults alone broke it in %d of %d, so %d copies a link instead of %d\n", of, bk, bn, m, runs)
+		runs = m
 	}
 	machines := []string{"c", "n1", "n2", "n3"}
 	for _, from := range machines {
 		for _, to := range machines {
-			if from == to {
+			if from == to || !near(guilty, from, to) {
 				continue
 			}
 			chans := []string{""}
@@ -482,4 +486,40 @@ func withHolds(guilty []fault.Step, kind, from string, around time.Duration) []f
 	script = append(script, holds...)
 	sort.Slice(script, func(i, j int) bool { return script[i].AtMS < script[j].AtMS })
 	return script
+}
+
+// whyNear: try only the links that touch a member the guilty faults land
+// on. A fault on n1 can only take what goes to or from n1, so the other
+// links would spend copies and add chances of naming one by luck.
+var whyNear = true
+
+func near(guilty []fault.Step, from, to string) bool {
+	if !whyNear {
+		return true
+	}
+	for _, g := range guilty {
+		if g.Member == from || g.Member == to {
+			return true
+		}
+	}
+	return false
+}
+
+// copiesToShow is how many copies a link needs, at least runs and at most
+// four times that, for a link without which the failure never happens to
+// stand out from a failure that happens bk times in bn; 0 if no number up
+// to four times runs is enough.
+func copiesToShow(bk, bn, runs int) int {
+	if bn == 0 || bk == 0 {
+		return 0
+	}
+	rate := float64(bk) / float64(bn)
+	for m := 1; m <= 4; m++ {
+		n := m * runs
+		k := int(math.Round(rate * float64(n)))
+		if k > 0 && fisherGreater(k, n, 0, n) < 0.05 {
+			return n
+		}
+	}
+	return 0
 }

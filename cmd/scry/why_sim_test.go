@@ -122,9 +122,39 @@ func TestWhyPower(t *testing.T) {
 func TestWhySpendsNothingOnARareFailure(t *testing.T) {
 	defer quiet(t)()
 	calls := 0
-	try := func(s []fault.Step, runs int) (int, int) { calls++; return 2, runs }
+	try := func(s []fault.Step, runs int) (int, int) { calls++; return 1, runs }
 	w := why(1, simGuilty, 24, 250*time.Millisecond, true, try)
 	if !w.TooRare || calls != 1 || len(w.Links) != 0 || w.Copies != 24 {
 		t.Fatalf("too rare %v, %d tries, %d links, %d copies", w.TooRare, calls, len(w.Links), w.Copies)
 	}
+}
+
+func TestWhyNearAgainstAll(t *testing.T) {
+	defer func(v bool) { whyNear = v }(whyNear)
+	old := simGuilty
+	defer func() { simGuilty = old }()
+	simGuilty = []fault.Step{{Kind: fault.Cut, Member: "n1", AtMS: 6400}, {Kind: fault.Cut, Member: "n1", AtMS: 9800}}
+	for _, nearOnly := range []bool{false, true} {
+		whyNear = nearOnly
+		for _, runs := range []int{24, 48} {
+			for _, e := range [][2]float64{{0.2, 0.0}, {0.3, 0.05}} {
+				r, w, c := simWhy(t, 100, runs, &simLink{"n2", "n1", "peer"}, e[0], e[1], false)
+				_, nw, _ := simWhy(t, 200, runs, nil, e[0], e[0], false)
+				t.Logf("near %v runs %d %.0f%%->%.0f%%: right %d/100 wrong %d/100 copies %d; null wrong %d/200", nearOnly, runs, 100*e[0], 100*e[1], r, w, c, nw)
+			}
+		}
+	}
+}
+
+func TestCopiesToShow(t *testing.T) {
+	for _, c := range [][4]int{{12, 24, 24, 24}, {3, 24, 24, 48}, {1, 24, 24, 0}, {0, 24, 24, 0}, {2, 24, 24, 72}} {
+		if got := copiesToShow(c[0], c[1], c[2]); got != c[3] {
+			t.Errorf("%d of %d, %d a link: %d, want %d", c[0], c[1], c[2], got, c[3])
+		}
+	}
+}
+
+func TestWhyRareButStrong(t *testing.T) {
+	r, w, c := simWhy(t, 100, 24, &simLink{"c", "n1", ""}, 0.125, 0.0, false)
+	t.Logf("12.5%% broken, never with the link held, 24 copies asked: named %d of 100, wrong %d, %d copies", r, w, c)
 }
