@@ -81,3 +81,41 @@ OK   remove-point: round 1 fork 0 -> bad=0
 OK   remove-point round 1 fork 1: fork refused: plat machine create dsk_212ad8f009469da765cd --name lh-f-84 --wait --point pnt_79ab1f492ee8c50d3a8b --net eth0=net_f44885defae6aba5f73c --json: exit status 4: │ Creating machine mch_3cb9fecc056d328cc1cf | {"doing":"start","failure":"conflict","machine":"mch_3cb9fecc056d328cc1cf","reason":"the operation was called off","why":"the point it was to carry on from, pnt_79ab1f492ee8c50d3a8b, is gone"}
 OK   remove-point round 1 fork 2: fork refused: plat machine create dsk_2fd8d48f021764c99cbd --name lh-f-85 --wait --point pnt_79ab1f492ee8c50d3a8b --net eth0=net_f44885defae6aba5f73c --json: exit status 4: │ Creating machine mch_4d772559b82757883bc5 | {"doing":"start","failure":"conflict","machine":"mch_4d772559b82757883bc5","reason":"the operation was called off","why":"the point it was to carry on from, pnt_79ab1f492ee8c50d3a8b, is gone"}
 OK   remove-point: round 1 fork 3 -> bad=0
+  round 2: remove point after 300ms: err=<nil>
+OK   remove-point: round 2 fork 0 -> bad=0
+OK   remove-point: round 2 fork 1 -> bad=0
+OK   remove-point: round 2 fork 2 -> bad=0
+OK   remove-point: round 2 fork 3 -> bad=0
+  round 3: remove point after 450ms: err=<nil>
+OK   remove-point: round 3 fork 0 -> bad=0
+OK   remove-point: round 3 fork 1 -> bad=0
+OK   remove-point: round 3 fork 2 -> bad=0
+OK   remove-point: round 3 fork 3 -> bad=0
+== hibernate-cycles
+  fill: filled
+OK   hibernate-cycles: after 10 cycles (slowest 392.171125ms) -> bad=0
+OK   hibernate-cycles: after 20 cycles (slowest 420.67888ms) -> bad=0
+OK   hibernate-cycles: after 30 cycles (slowest 420.67888ms) -> bad=0
+OK   hibernate-cycles: after 40 cycles (slowest 420.67888ms) -> bad=0
+== busy-capture
+  fill: filled
+OK   busy-capture: round 0 fork -> bad=0
+  round 0 took 2.860044486s
+OK   busy-capture: round 1 fork -> bad=0
+  round 1 took 2.379009905s
+OK   busy-capture: round 2 fork -> bad=0
+  round 2 took 2.347967968s
+OK   busy-capture: round 3 fork -> bad=0
+  round 3 took 2.365858989s
+OK   busy-capture: round 4 fork -> bad=0
+  round 4 took 2.325582259s
+OK   busy-capture: round 5 fork -> bad=0
+  round 5 took 2.395029512s
+OK   busy-capture: round 6 fork -> bad=0
+  round 6 took 2.225691947s
+OK   busy-capture: round 7 fork -> bad=0
+  round 7 took 2.412899625s
+OK   busy-capture: round 8 fork -> bad=0
+  round 8 took 2.432436523s
+OK   busy-capture: round 9 fork -> bad=0
+  round 9 took 2.260781303s
