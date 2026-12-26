@@ -296,3 +296,7 @@ sweep copy 280 none      0 faults; lock: 1380 confirmed adds, 0 lost (0.0%), 0 o
 sweep copy 281 none      0 faults; lock: 1478 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4317 ops, one order: yes
 sweep copy 282 none      0 faults; lock: 1631 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5040 ops, one order: yes
 blame of copy 2: 0 of 20 broken (0 to 16%)  no fault
+sweep copy 284 cut       12 faults; lock: 1851 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5140 ops, one order: no; 1 writes refused but read later, the first a cas by process 3 at 38.896-39.398s whose value 284.3.172 process 11 read at 39.426s
+sweep copy 283 cut       12 faults; lock: 1743 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5168 ops, one order: no; 1 writes sent once took effect twice, the first by process 6 at 19.449-20.487s of 283.6.79, replaced with 283.11.81 by process 9 by 20.538s, yet in place again for a read by process 9 at 20.538s
+sweep copy 285 cut       12 faults; lock: 1726 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4917 ops, one order: no; 2 writes refused but read later, the first a cas by process 4 at 9.697-10.122s whose value 285.4.41 process 1 read at 9.654s
+sweep copy 286 cut       12 faults; lock: 1751 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5206 ops, one order: yes
