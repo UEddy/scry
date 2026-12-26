@@ -165,3 +165,7 @@ sweep copy 155 cut       1 faults; lock: 1313 confirmed adds, 0 lost (0.0%), 0 o
 sweep copy 157 cut       1 faults; lock: 2996 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 8432 ops, one order: yes
 sweep copy 158 cut       1 faults; lock: 3128 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 8856 ops, one order: no; 1 writes refused but read later, the first a cas by process 6 at 16.169-16.464s whose value 158.6.186 process 8 read at 16.382s
 blame of copy 1: 4 of 30 broken (5 to 30%)  cut n1 at 16.2s
+sweep copy 160 cut       1 faults; lock: 1403 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3927 ops, one order: yes
+sweep copy 162 cut       1 faults; lock: 1514 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4139 ops, one order: yes
+sweep copy 161 cut       1 faults; lock: 1497 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4514 ops, one order: yes
+sweep copy 159 cut       1 faults; lock: 1429 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4096 ops, one order: yes
