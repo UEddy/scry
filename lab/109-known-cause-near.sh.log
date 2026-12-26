@@ -123,3 +123,7 @@ sweep copy 116 cut       1 faults; lock: 1261 confirmed adds, 0 lost (0.0%), 0 o
 sweep copy 117 cut       1 faults; lock: 2732 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 7420 ops, one order: yes
 sweep copy 118 cut       1 faults; lock: 2902 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 8075 ops, one order: yes
 blame of copy 1: 4 of 30 broken (5 to 30%)  cut n1 at 12.9s
+sweep copy 122 cut       2 faults; lock: 1406 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4017 ops, one order: no; 1 writes sent once took effect twice, the first by process 7 at 19.462-20.324s of 122.7.89, replaced with 122.2.100 by process 0 by 20.233s, yet in place again for a read by process 14 at 20.314s
+sweep copy 120 cut       2 faults; lock: 1452 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3806 ops, one order: yes
+sweep copy 119 cut       2 faults; lock: 1598 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4192 ops, one order: yes
+sweep copy 121 cut       2 faults; lock: 1482 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4275 ops, one order: no
