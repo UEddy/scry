@@ -1,0 +1,163 @@
+[WARNING] Deprecated '--logger=capnslog' flag is set; use '--logger=zap' flag instead
+2026-12-26 11:25:54.720514 I | etcdmain: etcd Version: 3.4.3
+2026-12-26 11:25:54.722051 I | etcdmain: Git SHA: 3cf2f69b5
+2026-12-26 11:25:54.722054 I | etcdmain: Go Version: go1.12.12
+2026-12-26 11:25:54.722056 I | etcdmain: Go OS/Arch: linux/amd64
+2026-12-26 11:25:54.722059 I | etcdmain: setting maximum number of CPUs to 1, total number of available CPUs is 1
+[WARNING] Deprecated '--logger=capnslog' flag is set; use '--logger=zap' flag instead
+2026-12-26 11:25:54.725638 I | embed: name = n1
+2026-12-26 11:25:54.725652 I | embed: data dir = /data
+2026-12-26 11:25:54.725655 I | embed: member dir = /data/member
+2026-12-26 11:25:54.725657 I | embed: heartbeat = 300ms
+2026-12-26 11:25:54.725659 I | embed: election = 3000ms
+2026-12-26 11:25:54.725661 I | embed: snapshot count = 100000
+2026-12-26 11:25:54.725668 I | embed: advertise client URLs = http://n1:2391
+{"level":"info","ts":1798284354.731239,"caller":"netutil/netutil.go:112","msg":"resolved URL Host","url":"http://n1:2381","host":"n1:2381","resolved-addr":"127.0.2.1:2381"}
+{"level":"info","ts":1798284354.7313967,"caller":"netutil/netutil.go:112","msg":"resolved URL Host","url":"http://n1:2381","host":"n1:2381","resolved-addr":"127.0.2.1:2381"}
+2026-12-26 11:25:54.741007 I | etcdserver: starting member c938143a2f34c2dd in cluster e68dfe44bd636e2d
+raft2026/12/26 11:25:54 INFO: c938143a2f34c2dd switched to configuration voters=()
+raft2026/12/26 11:25:54 INFO: c938143a2f34c2dd became follower at term 0
+raft2026/12/26 11:25:54 INFO: newRaft c938143a2f34c2dd [peers: [], term: 0, commit: 0, applied: 0, lastindex: 0, lastterm: 0]
+raft2026/12/26 11:25:54 INFO: c938143a2f34c2dd became follower at term 1
+raft2026/12/26 11:25:54 INFO: c938143a2f34c2dd switched to configuration voters=(11609991866889541024)
+raft2026/12/26 11:25:54 INFO: c938143a2f34c2dd switched to configuration voters=(11609991866889541024 14499361240451957469)
+raft2026/12/26 11:25:54 INFO: c938143a2f34c2dd switched to configuration voters=(11609991866889541024 14499361240451957469 17055257279420551426)
+2026-12-26 11:25:54.746050 W | auth: simple token is not cryptographically signed
+2026-12-26 11:25:54.747631 I | rafthttp: starting peer a11efa172f2015a0...
+2026-12-26 11:25:54.747910 I | rafthttp: started HTTP pipelining with peer a11efa172f2015a0
+2026-12-26 11:25:54.752258 I | rafthttp: started peer a11efa172f2015a0
+2026-12-26 11:25:54.752818 I | rafthttp: added peer a11efa172f2015a0
+2026-12-26 11:25:54.752837 I | rafthttp: starting peer ecb072220cc1d102...
+2026-12-26 11:25:54.753074 I | rafthttp: started HTTP pipelining with peer ecb072220cc1d102
+2026-12-26 11:25:54.755988 I | rafthttp: started peer ecb072220cc1d102
+2026-12-26 11:25:54.756010 I | rafthttp: added peer ecb072220cc1d102
+2026-12-26 11:25:54.756023 I | etcdserver: starting server... [version: 3.4.3, cluster version: to_be_decided]
+2026-12-26 11:25:54.762958 I | rafthttp: started streaming with peer a11efa172f2015a0 (writer)
+2026-12-26 11:25:54.763002 I | rafthttp: started streaming with peer a11efa172f2015a0 (writer)
+2026-12-26 11:25:54.763169 I | rafthttp: started streaming with peer a11efa172f2015a0 (stream MsgApp v2 reader)
+2026-12-26 11:25:54.763986 I | rafthttp: started streaming with peer a11efa172f2015a0 (stream Message reader)
+2026-12-26 11:25:54.764520 I | rafthttp: started streaming with peer ecb072220cc1d102 (writer)
+2026-12-26 11:25:54.767315 I | rafthttp: started streaming with peer ecb072220cc1d102 (writer)
+2026-12-26 11:25:54.767339 I | rafthttp: started streaming with peer ecb072220cc1d102 (stream MsgApp v2 reader)
+2026-12-26 11:25:54.767582 I | rafthttp: started streaming with peer ecb072220cc1d102 (stream Message reader)
+2026-12-26 11:25:54.769876 I | embed: listening for peers on 127.0.0.1:12381
+2026-12-26 11:25:54.770898 I | rafthttp: peer ecb072220cc1d102 became active
+2026-12-26 11:25:54.770915 I | rafthttp: established a TCP streaming connection with peer ecb072220cc1d102 (stream Message writer)
+raft2026/12/26 11:25:54 INFO: c938143a2f34c2dd switched to configuration voters=(11609991866889541024 14499361240451957469 17055257279420551426)
+2026-12-26 11:25:54.771551 I | etcdserver/membership: added member a11efa172f2015a0 [http://n2:2382] to cluster e68dfe44bd636e2d
+raft2026/12/26 11:25:54 INFO: c938143a2f34c2dd switched to configuration voters=(11609991866889541024 14499361240451957469 17055257279420551426)
+2026-12-26 11:25:54.772022 I | etcdserver/membership: added member c938143a2f34c2dd [http://n1:2381] to cluster e68dfe44bd636e2d
+raft2026/12/26 11:25:54 INFO: c938143a2f34c2dd switched to configuration voters=(11609991866889541024 14499361240451957469 17055257279420551426)
+2026-12-26 11:25:54.772079 I | etcdserver/membership: added member ecb072220cc1d102 [http://n3:2383] to cluster e68dfe44bd636e2d
+2026-12-26 11:25:54.781194 I | rafthttp: established a TCP streaming connection with peer ecb072220cc1d102 (stream MsgApp v2 writer)
+2026-12-26 11:25:54.788036 I | rafthttp: established a TCP streaming connection with peer ecb072220cc1d102 (stream MsgApp v2 reader)
+2026-12-26 11:25:54.788669 I | rafthttp: established a TCP streaming connection with peer ecb072220cc1d102 (stream Message reader)
+2026-12-26 11:25:54.812027 I | rafthttp: peer a11efa172f2015a0 became active
+2026-12-26 11:25:54.812045 I | rafthttp: established a TCP streaming connection with peer a11efa172f2015a0 (stream Message reader)
+2026-12-26 11:25:54.812617 I | rafthttp: established a TCP streaming connection with peer a11efa172f2015a0 (stream MsgApp v2 reader)
+2026-12-26 11:25:54.819989 I | etcdserver: c938143a2f34c2dd initialized peer connection; fast-forwarding 8 ticks (election ticks 10) with 2 active peer(s)
+2026-12-26 11:25:54.822504 I | rafthttp: established a TCP streaming connection with peer a11efa172f2015a0 (stream MsgApp v2 writer)
+2026-12-26 11:25:54.822613 I | rafthttp: established a TCP streaming connection with peer a11efa172f2015a0 (stream Message writer)
+raft2026/12/26 11:25:55 INFO: c938143a2f34c2dd is starting a new election at term 1
+raft2026/12/26 11:25:55 INFO: c938143a2f34c2dd became candidate at term 2
+raft2026/12/26 11:25:55 INFO: c938143a2f34c2dd received MsgVoteResp from c938143a2f34c2dd at term 2
+raft2026/12/26 11:25:55 INFO: c938143a2f34c2dd [logterm: 1, index: 3] sent MsgVote request to a11efa172f2015a0 at term 2
+raft2026/12/26 11:25:55 INFO: c938143a2f34c2dd [logterm: 1, index: 3] sent MsgVote request to ecb072220cc1d102 at term 2
+raft2026/12/26 11:25:55 INFO: c938143a2f34c2dd received MsgVoteResp from ecb072220cc1d102 at term 2
+raft2026/12/26 11:25:55 INFO: c938143a2f34c2dd has received 2 MsgVoteResp votes and 0 vote rejections
+raft2026/12/26 11:25:55 INFO: c938143a2f34c2dd became leader at term 2
+raft2026/12/26 11:25:55 INFO: raft.node: c938143a2f34c2dd elected leader c938143a2f34c2dd at term 2
+2026-12-26 11:25:55.348898 I | etcdserver: published {Name:n1 ClientURLs:[http://n1:2391]} to cluster e68dfe44bd636e2d
+2026-12-26 11:25:55.350025 I | embed: ready to serve client requests
+2026-12-26 11:25:55.350784 N | embed: serving insecure client requests on 127.0.0.1:12391, this is strongly discouraged!
+2026-12-26 11:25:55.367019 I | etcdserver: setting up the initial cluster version to 3.4
+2026-12-26 11:25:55.368138 N | etcdserver/membership: set the initial cluster version to 3.4
+2026-12-26 11:25:55.368266 I | etcdserver/api: enabled capabilities for version 3.4
+2026-12-26 11:37:20.197729 W | rafthttp: lost the TCP streaming connection with peer a11efa172f2015a0 (stream MsgApp v2 reader)
+2026-12-26 11:37:20.198042 E | rafthttp: failed to read a11efa172f2015a0 on stream MsgApp v2 (read tcp 127.0.0.1:47442->127.0.2.2:2382: i/o timeout)
+2026-12-26 11:37:20.198063 I | rafthttp: peer a11efa172f2015a0 became inactive (message send to peer failed)
+2026-12-26 11:37:20.541567 W | rafthttp: lost the TCP streaming connection with peer a11efa172f2015a0 (stream Message reader)
+2026-12-26 11:37:24.058411 I | rafthttp: peer a11efa172f2015a0 became active
+2026-12-26 11:37:24.058468 I | rafthttp: established a TCP streaming connection with peer a11efa172f2015a0 (stream Message reader)
+2026-12-26 11:37:24.064069 I | rafthttp: established a TCP streaming connection with peer a11efa172f2015a0 (stream MsgApp v2 reader)
+2026-12-26 11:37:42.225066 W | rafthttp: closed an existing TCP streaming connection with peer ecb072220cc1d102 (stream Message writer)
+2026-12-26 11:37:42.226575 I | rafthttp: established a TCP streaming connection with peer ecb072220cc1d102 (stream Message writer)
+2026-12-26 11:37:42.283351 W | rafthttp: closed an existing TCP streaming connection with peer a11efa172f2015a0 (stream MsgApp v2 writer)
+2026-12-26 11:37:42.283394 I | rafthttp: established a TCP streaming connection with peer a11efa172f2015a0 (stream MsgApp v2 writer)
+2026-12-26 11:37:42.295415 W | rafthttp: closed an existing TCP streaming connection with peer a11efa172f2015a0 (stream Message writer)
+2026-12-26 11:37:42.295434 I | rafthttp: established a TCP streaming connection with peer a11efa172f2015a0 (stream Message writer)
+2026-12-26 11:37:42.302856 W | rafthttp: closed an existing TCP streaming connection with peer ecb072220cc1d102 (stream MsgApp v2 writer)
+2026-12-26 11:37:42.302871 I | rafthttp: established a TCP streaming connection with peer ecb072220cc1d102 (stream MsgApp v2 writer)
+2026-12-26 11:37:46.693431 W | rafthttp: lost the TCP streaming connection with peer a11efa172f2015a0 (stream MsgApp v2 reader)
+2026-12-26 11:37:46.693509 E | rafthttp: failed to read a11efa172f2015a0 on stream MsgApp v2 (read tcp 127.0.0.1:39380->127.0.2.2:2382: i/o timeout)
+2026-12-26 11:37:46.693546 I | rafthttp: peer a11efa172f2015a0 became inactive (message send to peer failed)
+2026-12-26 11:37:46.697889 I | rafthttp: peer a11efa172f2015a0 became active
+2026-12-26 11:37:46.697910 I | rafthttp: established a TCP streaming connection with peer a11efa172f2015a0 (stream MsgApp v2 reader)
+2026-12-26 11:37:46.770848 W | rafthttp: lost the TCP streaming connection with peer ecb072220cc1d102 (stream MsgApp v2 reader)
+2026-12-26 11:37:46.770900 E | rafthttp: failed to read ecb072220cc1d102 on stream MsgApp v2 (read tcp 127.0.0.1:48792->127.0.2.3:2383: i/o timeout)
+2026-12-26 11:37:46.770927 I | rafthttp: peer ecb072220cc1d102 became inactive (message send to peer failed)
+2026-12-26 11:37:46.774881 I | rafthttp: peer ecb072220cc1d102 became active
+2026-12-26 11:37:46.774897 I | rafthttp: established a TCP streaming connection with peer ecb072220cc1d102 (stream MsgApp v2 reader)
+2026-12-26 11:37:46.924655 W | rafthttp: lost the TCP streaming connection with peer ecb072220cc1d102 (stream Message reader)
+2026-12-26 11:37:46.926291 E | rafthttp: failed to read ecb072220cc1d102 on stream Message (read tcp 127.0.0.1:48796->127.0.2.3:2383: i/o timeout)
+2026-12-26 11:37:46.926314 I | rafthttp: peer ecb072220cc1d102 became inactive (message send to peer failed)
+2026-12-26 11:37:46.927876 W | rafthttp: lost the TCP streaming connection with peer a11efa172f2015a0 (stream Message reader)
+2026-12-26 11:37:46.927903 E | rafthttp: failed to read a11efa172f2015a0 on stream Message (read tcp 127.0.0.1:39388->127.0.2.2:2382: i/o timeout)
+2026-12-26 11:37:46.927907 I | rafthttp: peer a11efa172f2015a0 became inactive (message send to peer failed)
+2026-12-26 11:37:46.931439 I | rafthttp: peer a11efa172f2015a0 became active
+2026-12-26 11:37:46.931481 I | rafthttp: established a TCP streaming connection with peer a11efa172f2015a0 (stream Message reader)
+2026-12-26 11:37:46.933099 I | rafthttp: peer ecb072220cc1d102 became active
+2026-12-26 11:37:46.933119 I | rafthttp: established a TCP streaming connection with peer ecb072220cc1d102 (stream Message reader)
+raft2026/12/26 11:37:46 INFO: c938143a2f34c2dd [term: 2] received a MsgHeartbeat message with higher term from ecb072220cc1d102 [term: 3]
+raft2026/12/26 11:37:46 INFO: c938143a2f34c2dd became follower at term 3
+raft2026/12/26 11:37:46 INFO: raft.node: c938143a2f34c2dd changed leader from c938143a2f34c2dd to ecb072220cc1d102 at term 3
+raft2026/12/26 11:37:46 INFO: found conflict at index 1569 [existing term: 2, conflicting term: 3]
+raft2026/12/26 11:37:46 INFO: replace the unstable entries from index 1569
+2026-12-26 11:37:53.308520 W | etcdserver: failed to revoke 5102a2b219a4ab53 ("etcdserver: request timed out, possibly due to connection lost")
+2026-12-26 11:37:53.312017 W | etcdserver: failed to revoke 5102a2b219a4ab4a ("etcdserver: request timed out, possibly due to connection lost")
+2026-12-26 11:37:53.312042 W | etcdserver: failed to revoke 42dda2b219a4ba88 ("etcdserver: request timed out, possibly due to connection lost")
+2026-12-26 11:37:53.312048 W | etcdserver: failed to revoke 15a0a2b219a4e297 ("etcdserver: request timed out, possibly due to connection lost")
+2026-12-26 11:37:53.312056 W | etcdserver: failed to revoke 15a0a2b219a4e299 ("etcdserver: request timed out, possibly due to connection lost")
+raft2026/12/26 11:37:55 INFO: c938143a2f34c2dd is starting a new election at term 3
+raft2026/12/26 11:37:55 INFO: c938143a2f34c2dd became candidate at term 4
+raft2026/12/26 11:37:55 INFO: c938143a2f34c2dd received MsgVoteResp from c938143a2f34c2dd at term 4
+raft2026/12/26 11:37:55 INFO: c938143a2f34c2dd [logterm: 3, index: 1713] sent MsgVote request to a11efa172f2015a0 at term 4
+raft2026/12/26 11:37:55 INFO: c938143a2f34c2dd [logterm: 3, index: 1713] sent MsgVote request to ecb072220cc1d102 at term 4
+raft2026/12/26 11:37:55 INFO: raft.node: c938143a2f34c2dd lost leader ecb072220cc1d102 at term 4
+raft2026/12/26 11:37:55 INFO: c938143a2f34c2dd received MsgVoteResp from a11efa172f2015a0 at term 4
+raft2026/12/26 11:37:55 INFO: c938143a2f34c2dd has received 2 MsgVoteResp votes and 0 vote rejections
+raft2026/12/26 11:37:55 INFO: c938143a2f34c2dd became leader at term 4
+raft2026/12/26 11:37:55 INFO: raft.node: c938143a2f34c2dd elected leader c938143a2f34c2dd at term 4
+2026-12-26 11:37:57.069695 W | rafthttp: lost the TCP streaming connection with peer ecb072220cc1d102 (stream MsgApp v2 reader)
+2026-12-26 11:37:57.069767 E | rafthttp: failed to read ecb072220cc1d102 on stream MsgApp v2 (read tcp 127.0.0.1:48772->127.0.2.3:2383: i/o timeout)
+2026-12-26 11:37:57.069771 I | rafthttp: peer ecb072220cc1d102 became inactive (message send to peer failed)
+2026-12-26 11:37:57.080683 W | rafthttp: lost the TCP streaming connection with peer ecb072220cc1d102 (stream Message reader)
+2026-12-26 11:38:00.497950 I | rafthttp: peer ecb072220cc1d102 became active
+2026-12-26 11:38:00.497978 I | rafthttp: established a TCP streaming connection with peer ecb072220cc1d102 (stream MsgApp v2 reader)
+2026-12-26 11:38:00.515719 I | rafthttp: established a TCP streaming connection with peer ecb072220cc1d102 (stream Message reader)
+2026-12-26 11:38:04.965234 W | rafthttp: closed an existing TCP streaming connection with peer ecb072220cc1d102 (stream MsgApp v2 writer)
+2026-12-26 11:38:04.965255 I | rafthttp: established a TCP streaming connection with peer ecb072220cc1d102 (stream MsgApp v2 writer)
+2026-12-26 11:38:05.324959 W | rafthttp: closed an existing TCP streaming connection with peer ecb072220cc1d102 (stream Message writer)
+2026-12-26 11:38:05.324983 I | rafthttp: established a TCP streaming connection with peer ecb072220cc1d102 (stream Message writer)
+2026-12-26 11:38:15.161600 W | rafthttp: lost the TCP streaming connection with peer a11efa172f2015a0 (stream MsgApp v2 reader)
+2026-12-26 11:38:15.161637 E | rafthttp: failed to read a11efa172f2015a0 on stream MsgApp v2 (read tcp 127.0.0.1:55104->127.0.2.2:2382: i/o timeout)
+2026-12-26 11:38:15.161640 I | rafthttp: peer a11efa172f2015a0 became inactive (message send to peer failed)
+2026-12-26 11:38:15.162416 W | rafthttp: lost the TCP streaming connection with peer a11efa172f2015a0 (stream Message reader)
+2026-12-26 11:38:18.750367 I | rafthttp: peer a11efa172f2015a0 became active
+2026-12-26 11:38:18.750404 I | rafthttp: established a TCP streaming connection with peer a11efa172f2015a0 (stream Message reader)
+2026-12-26 11:38:18.771590 I | rafthttp: established a TCP streaming connection with peer a11efa172f2015a0 (stream MsgApp v2 reader)
+raft2026/12/26 11:38:22 INFO: c938143a2f34c2dd [logterm: 4, index: 2082, vote: c938143a2f34c2dd] ignored MsgVote from a11efa172f2015a0 [logterm: 4, index: 1894] at term 4: lease is not expired (remaining ticks: 9)
+raft2026/12/26 11:38:23 INFO: c938143a2f34c2dd [term: 4] received a MsgAppResp message with higher term from a11efa172f2015a0 [term: 5]
+raft2026/12/26 11:38:23 INFO: c938143a2f34c2dd became follower at term 5
+raft2026/12/26 11:38:23 INFO: raft.node: c938143a2f34c2dd lost leader c938143a2f34c2dd at term 5
+raft2026/12/26 11:38:26 INFO: c938143a2f34c2dd [term: 5] received a MsgVote message with higher term from a11efa172f2015a0 [term: 6]
+raft2026/12/26 11:38:26 INFO: c938143a2f34c2dd became follower at term 6
+raft2026/12/26 11:38:26 INFO: c938143a2f34c2dd [logterm: 4, index: 2096, vote: 0] rejected MsgVote from a11efa172f2015a0 [logterm: 4, index: 1894] at term 6
+raft2026/12/26 11:38:28 INFO: c938143a2f34c2dd [term: 6] ignored a MsgVote message with lower term from ecb072220cc1d102 [term: 5]
+raft2026/12/26 11:38:30 INFO: c938143a2f34c2dd [term: 6] received a MsgVote message with higher term from a11efa172f2015a0 [term: 7]
+raft2026/12/26 11:38:30 INFO: c938143a2f34c2dd became follower at term 7
+raft2026/12/26 11:38:30 INFO: c938143a2f34c2dd [logterm: 4, index: 2096, vote: 0] rejected MsgVote from a11efa172f2015a0 [logterm: 4, index: 1894] at term 7
+raft2026/12/26 11:38:33 INFO: c938143a2f34c2dd [term: 7] received a MsgVote message with higher term from ecb072220cc1d102 [term: 8]
+raft2026/12/26 11:38:33 INFO: c938143a2f34c2dd became follower at term 8
+raft2026/12/26 11:38:33 INFO: c938143a2f34c2dd [logterm: 4, index: 2096, vote: 0] cast MsgVote for ecb072220cc1d102 [logterm: 4, index: 2096] at term 8
+raft2026/12/26 11:38:33 INFO: raft.node: c938143a2f34c2dd elected leader ecb072220cc1d102 at term 8
