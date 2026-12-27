@@ -259,3 +259,9 @@ sweep copy 243 cut       1 faults; lock: 878 confirmed adds, 0 lost (0.0%), 0 ov
 sweep copy 244 cut       1 faults; lock: 895 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2179 ops, one order: yes
 sweep copy 245 cut       1 faults; lock: 845 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2272 ops, one order: yes
 sweep copy 246 cut       1 faults; lock: 871 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2201 ops, one order: no; 1 writes sent once took effect twice, the first by process 17 at 17.152-18.235s of 246.17.40, replaced with 246.3.47 by process 7 by 18.345s, yet in place again for a read by process 2 at 18.394s
+sweep copy 247 cut       1 faults; lock: 2001 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5624 ops, one order: yes
+sweep copy 248 cut       1 faults; lock: 1878 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5309 ops, one order: no; 1 writes refused but read later, the first a cas by process 12 at 17.217-17.545s whose value 248.12.117 process 14 read at 17.812s
+blame of copy 3: 3 of 20 broken (5 to 36%)  fresh copies: cut n1 at 17.2s
+blame of copy 3: cut n1 at 17.2s did not hold up on fresh copies
+blame of copy 3: guilty: no fault
+blame of copy 3: no smaller set held up, so the why step takes all its faults
