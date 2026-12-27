@@ -265,3 +265,7 @@ blame of copy 3: 3 of 20 broken (5 to 36%)  fresh copies: cut n1 at 17.2s
 blame of copy 3: cut n1 at 17.2s did not hold up on fresh copies
 blame of copy 3: guilty: no fault
 blame of copy 3: no smaller set held up, so the why step takes all its faults
+sweep copy 251 cut       11 faults; lock: 1133 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3088 ops, one order: no; 1 writes refused but read later, the first a cas by process 5 at 20.430-21.234s whose value 251.5.40 process 13 read at 20.726s
+sweep copy 252 cut       11 faults; lock: 1318 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3527 ops, one order: no
+sweep copy 249 cut       11 faults; lock: 1199 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3177 ops, one order: no
+sweep copy 250 cut       11 faults; lock: 1371 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3949 ops, one order: no; 1 writes refused but read later, the first a cas by process 9 at 27.283-28.341s whose value 250.9.73 process 1 read at 27.342s
