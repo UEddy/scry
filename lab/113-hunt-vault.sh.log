@@ -78,3 +78,9 @@ sweep copy  5 hibernate 3 faults; lock: 1840 confirmed adds, 0 lost (0.0%), 0 ov
 sweep copy  6 hibernate 3 faults; lock: 1570 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1468 ops, one order: yes
 sweep copy  7 hibernate 3 faults; lock: 29 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 743 ops, one order: yes
 sweep copy  8 hibernate 3 faults; lock: 1122 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1192 ops, one order: yes
+sweep copy  9 hibernate 3 faults; lock: 468 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 557 ops, one order: yes
+sweep copy 12 hibernate 3 faults; lock: 2546 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2184 ops, one order: yes
+sweep copy 10 hibernate 3 faults; lock: 1262 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1329 ops, one order: yes
+sweep copy 11 hibernate 3 faults; lock: 241 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 508 ops, one order: yes
+Cleanup: every machine, point, disk and network this run made is removed
+--- Vault 2.2.3, 18 clients all writing through n2 while n1's connections are cut every 3 s, 8 copies
