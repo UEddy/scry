@@ -60,3 +60,4 @@ sweep copy  7 cut       11 faults; lock: 245 confirmed adds, 0 lost (0.0%), 0 ov
 sweep copy  6 cut       10 faults; lock: 224 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 385 ops, one order: no; 2 writes sent once took effect twice, the first by process 9 at 23.806-28.431s of 6.9.12, replaced with 6.8.10 by process 3 by 27.900s, yet in place again for a read by process 16 at 28.171s
 Cleanup: every machine, point, disk and network this run made is removed
 --- the same 18 clients through n2, no faults, 4 copies (control)
+cut: traffic held 2124ms (asking the relays 32ms; let go on every machine's resume: true); machines paused 0ms; points ready after 4877ms; origin counts: 8 connections, 17916 bytes, consistent=true
