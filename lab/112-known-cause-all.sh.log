@@ -415,3 +415,7 @@ sweep copy 391 cut       22 faults; lock: 1266 confirmed adds, 0 lost (0.0%), 0 
 sweep copy 390 cut       22 faults; lock: 1273 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3400 ops, one order: no
 sweep copy 392 cut       22 faults; lock: 1299 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3523 ops, one order: no
 why of copy 3: ######.............. 7 of 24 broken (15 to 49%)  held back: n2 to n1   <- without it, less often? a second look follows
+sweep copy 396 cut       22 faults; lock: 1245 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3624 ops, one order: yes
+sweep copy 394 cut       22 faults; lock: 1156 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3133 ops, one order: yes
+sweep copy 395 cut       22 faults; lock: 1145 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2994 ops, one order: no
+sweep copy 393 cut       22 faults; lock: 1140 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3240 ops, one order: yes
