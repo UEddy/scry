@@ -360,3 +360,8 @@ sweep copy 337 cut       22 faults; lock: 1141 confirmed adds, 0 lost (0.0%), 0 
 sweep copy 338 cut       22 faults; lock: 1241 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3198 ops, one order: yes
 sweep copy 339 cut       22 faults; lock: 1217 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3236 ops, one order: yes
 sweep copy 340 cut       22 faults; lock: 1150 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3043 ops, one order: no
+sweep copy 341 cut       22 faults; lock: 1176 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3051 ops, one order: no; 1 writes sent once took effect twice, the first by process 6 at 26.983-27.851s of 341.6.61, replaced with 341.15.55 by process 17 by 27.805s, yet in place again for a read by process 6 at 27.851s
+sweep copy 342 cut       22 faults; lock: 1022 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2931 ops, one order: no; 2 writes sent once took effect twice, the first by process 13 at 13.233-14.761s of 342.13.18, replaced with 342.12.18 by process 7 by 14.699s, yet in place again for a read by process 6 at 14.798s
+sweep copy 343 cut       22 faults; lock: 1284 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3077 ops, one order: yes
+sweep copy 344 cut       22 faults; lock: 1359 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3545 ops, one order: no
+why of copy 3: ##############...... 17 of 24 broken (51 to 85%)  held back: n1 to n2
