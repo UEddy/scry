@@ -30,8 +30,8 @@ type blameResult struct {
 	Unconfirmed []fault.Step `json:"unconfirmed,omitempty"`
 	// AllBreak: all the copy's faults together break it clearly more
 	// often than no fault, whether or not a smaller set was found.
-	AllBreak bool `json:"all_break,omitempty"`
-	Why         *whyResult   `json:"why,omitempty"`
+	AllBreak bool       `json:"all_break,omitempty"`
+	Why      *whyResult `json:"why,omitempty"`
 }
 
 type blameTest struct {
