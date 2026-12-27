@@ -84,3 +84,4 @@ sweep copy 10 hibernate 3 faults; lock: 1262 confirmed adds, 0 lost (0.0%), 0 ov
 sweep copy 11 hibernate 3 faults; lock: 241 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 508 ops, one order: yes
 Cleanup: every machine, point, disk and network this run made is removed
 --- Vault 2.2.3, 18 clients all writing through n2 while n1's connections are cut every 3 s, 8 copies
+cut: traffic held 1739ms (asking the relays 35ms; let go on every machine's resume: true); machines paused 0ms; points ready after 5031ms; origin counts: 8 connections, 19175 bytes, consistent=true
