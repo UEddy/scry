@@ -411,3 +411,7 @@ sweep copy 386 cut       22 faults; lock: 1198 confirmed adds, 0 lost (0.0%), 0 
 sweep copy 387 cut       22 faults; lock: 1245 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3323 ops, one order: no
 sweep copy 388 cut       22 faults; lock: 1320 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3600 ops, one order: yes
 sweep copy 389 cut       22 faults; lock: 1828 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4518 ops, one order: no; 1 writes refused but read later, the first a cas by process 4 at 10.293-11.183s whose value 389.4.84 process 10 read at 10.407s
+sweep copy 391 cut       22 faults; lock: 1266 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3404 ops, one order: yes
+sweep copy 390 cut       22 faults; lock: 1273 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3400 ops, one order: no
+sweep copy 392 cut       22 faults; lock: 1299 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3523 ops, one order: no
+why of copy 3: ######.............. 7 of 24 broken (15 to 49%)  held back: n2 to n1   <- without it, less often? a second look follows
