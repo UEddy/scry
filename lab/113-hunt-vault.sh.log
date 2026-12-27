@@ -50,3 +50,7 @@ sweep copy  7 deafen    4 faults; lock: 999 confirmed adds, 0 lost (0.0%), 0 ove
 sweep copy  6 isolate   4 faults; lock: 787 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 769 ops, one order: yes
 sweep copy  8 slow      4 faults; lock: 1515 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1277 ops, one order: yes
 sweep copy  9 clock     4 faults; lock: 1869 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1638 ops, one order: yes
+sweep copy 11 kill      4 faults; lock: 564 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1081 ops, one order: yes
+sweep copy 10 diskfull  1 faults; lock: 1273 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1090 ops, one order: yes
+Cleanup: every machine, point, disk and network this run made is removed
+--- Vault 2.2.3, pauses held 25 s, 12 copies
