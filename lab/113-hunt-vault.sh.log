@@ -45,3 +45,7 @@ sweep copy  2 none      0 faults; lock: 1951 confirmed adds, 0 lost (0.0%), 0 ov
 sweep copy  1 hibernate 4 faults; lock: 1141 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 965 ops, one order: yes
 sweep copy  3 pause     4 faults; lock: 661 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 849 ops, one order: yes
 sweep copy  4 crash     4 faults; lock: 168 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 655 ops, one order: yes
+sweep copy  5 shrink    4 faults; lock: 1242 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1089 ops, one order: yes
+sweep copy  7 deafen    4 faults; lock: 999 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 885 ops, one order: yes
+sweep copy  6 isolate   4 faults; lock: 787 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 769 ops, one order: yes
+sweep copy  8 slow      4 faults; lock: 1515 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1277 ops, one order: yes
