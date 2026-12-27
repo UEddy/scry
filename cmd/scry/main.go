@@ -35,6 +35,8 @@ func main() {
 		err = relayctlCmd(os.Args[2:])
 	case "relay":
 		err = relayCmd(os.Args[2:])
+	case "unseal":
+		err = unsealCmd(os.Args[2:])
 	case "clean":
 		err = cleanCmd(os.Args[2:])
 	case "run":

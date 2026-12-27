@@ -121,7 +121,7 @@ type Config struct {
 	Extra  string // more flags for the store's server, such as timing
 }
 
-// Target is what the cluster runs: etcd, nats (JetStream), rqlite, or openbao.
+// Target is what the cluster runs: etcd, nats (JetStream), rqlite, openbao or vault.
 var Target = "etcd"
 
 const waitStart = "while [ ! -x /start ]; do sleep 0.1; done; exec /start"
@@ -165,7 +165,7 @@ func startScript(name, extra string) string {
 	if Target == "rqlite" {
 		return sqlScript(name, extra)
 	}
-	if Target == "openbao" {
+	if Target == "openbao" || Target == "vault" {
 		return baoScript(name, extra)
 	}
 	i := int(name[1] - '0')
@@ -640,6 +640,16 @@ done
 // it is meant to be current. extra is added to its config file.
 func baoScript(name, extra string) string {
 	i := int(name[1] - '0')
+	// OpenBao unseals itself with a fixed key (a static seal). Vault has no
+	// such seal: the client initialises it with one key share and unseals
+	// every member, and again whenever one starts sealed (BaoUp).
+	seal := "seal \"static\" {\n  current_key_id = \"k1\"\n  current_key = \"file:///seal.key\"\n}\n"
+	standbyReads := "disable_standby_reads = true\n"
+	unseal := ""
+	if Target == "vault" {
+		seal, standbyReads = "", ""
+		unseal = fmt.Sprintf("/scry unseal --addr http://127.0.0.1:1%d --key /unseal.key > /unseal.log 2>&1 &\n", 2390+i)
+	}
 	return fmt.Sprintf(`#!/bin/sh
 `+hosts+relayLine(i)+`printf %%s 0123456789abcdef0123456789abcdef > /seal.key
 mkdir -p /data
@@ -656,22 +666,17 @@ listener "tcp" {
   cluster_address = "127.0.0.1:1%[3]d"
   tls_disable = true
 }
-seal "static" {
-  current_key_id = "k1"
-  current_key = "file:///seal.key"
-}
-api_addr = "http://%[1]s:%[2]d"
+%[5]sapi_addr = "http://%[1]s:%[2]d"
 cluster_addr = "http://%[1]s:%[3]d"
 disable_mlock = true
-disable_standby_reads = true
-%[4]s
+%[6]s%[4]s
 CONF
-while :; do /store server -config /bao.hcl >> /store.log 2>&1 &
+%[7]swhile :; do /store server -config /bao.hcl >> /store.log 2>&1 &
   echo $! > /store.pid; wait $!
   [ -e /store.hold ] && while [ -e /store.hold ]; do sleep 0.05; done
   sleep 0.1
 done
-`, name, 2390+i, 2380+i, extra)
+`, name, 2390+i, 2380+i, extra, seal, standbyReads, unseal)
 }
 
 // HostLibs are files copied from this host into every member of a store

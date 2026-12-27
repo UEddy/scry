@@ -32,6 +32,46 @@ var tokenFile = func() string {
 	return "/bao.token"
 }()
 
+// UnsealFile keeps the one key share of a store sealed with key shares.
+var UnsealFile = func() string {
+	if f := os.Getenv("SCRY_UNSEAL_FILE"); f != "" {
+		return f
+	}
+	return "/bao.unseal"
+}()
+
+// Unseal gives a sealed member its key share, and says whether it is
+// unsealed after.
+func Unseal(ctx context.Context, c *baoClient, key string) bool {
+	st, err := c.call(ctx, "GET", "/v1/sys/seal-status", nil)
+	if err != nil {
+		return false
+	}
+	if sealed, _ := st.Body["sealed"].(bool); !sealed {
+		return true
+	}
+	a, err := c.call(ctx, "PUT", "/v1/sys/unseal", map[string]interface{}{"key": strings.TrimSpace(key)})
+	if err != nil {
+		return false
+	}
+	sealed, _ := a.Body["sealed"].(bool)
+	return !sealed
+}
+
+// UnsealLoop runs on a member: whenever its store is sealed (after it was
+// started again), it gives it the key share in keyFile, once that is there.
+func UnsealLoop(addr, keyFile string) {
+	c := newBao(addr, 2*time.Second)
+	for {
+		if key, err := os.ReadFile(keyFile); err == nil {
+			ctx, cancel := context.WithTimeout(context.Background(), 2*time.Second)
+			Unseal(ctx, c, string(key))
+			cancel()
+		}
+		time.Sleep(100 * time.Millisecond)
+	}
+}
+
 type baoClient struct {
 	hc    *http.Client
 	base  string
@@ -106,7 +146,18 @@ func BaoUp(endpoints []string, timeout time.Duration) error {
 		if init, _ := h.Body["initialized"].(bool); init {
 			return errors.New("the cluster is set up, but its token is not here")
 		}
-		a, err := c.call(ictx, "PUT", "/v1/sys/init", map[string]interface{}{})
+		// A store with a key-share seal (Vault) is set up with one share,
+		// kept beside the token; one with its own seal needs none.
+		st, err := c.call(ictx, "GET", "/v1/sys/seal-status", nil)
+		if err != nil {
+			return err
+		}
+		req := map[string]interface{}{}
+		shamir := st.Body["type"] == "shamir"
+		if shamir {
+			req = map[string]interface{}{"secret_shares": 1, "secret_threshold": 1}
+		}
+		a, err := c.call(ictx, "PUT", "/v1/sys/init", req)
 		if err != nil {
 			return err
 		}
@@ -114,8 +165,22 @@ func BaoUp(endpoints []string, timeout time.Duration) error {
 		if tok == "" {
 			return fmt.Errorf("init: %v", a.err())
 		}
+		if shamir {
+			ks, _ := a.Body["keys_base64"].([]interface{})
+			if len(ks) != 1 {
+				return fmt.Errorf("init: %d key shares", len(ks))
+			}
+			if err := os.WriteFile(UnsealFile, []byte(fmt.Sprint(ks[0])), 0o600); err != nil {
+				return err
+			}
+		}
 		if err := os.WriteFile(tokenFile, []byte(tok), 0o600); err != nil {
 			return err
+		}
+	}
+	if key, err := os.ReadFile(UnsealFile); err == nil {
+		for _, e := range endpoints {
+			Unseal(ctx, newBao(e, timeout), string(key))
 		}
 	}
 	var last error

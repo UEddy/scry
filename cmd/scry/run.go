@@ -118,7 +118,7 @@ func runFlags(fs *flag.FlagSet) (*options, *string, *string) {
 	fs.Int64Var(&o.Seed, "seed", 1, "seed for the fault plans")
 	fs.StringVar(&o.Out, "out", "scry-out", "directory for histories and the report")
 	fs.BoolVar(&o.Keep, "keep", false, "leave every machine, point, disk and network in place")
-	fs.StringVar(&cluster.Target, "target", "etcd", "what the cluster runs: etcd, nats (JetStream, checked for confirmed messages that are lost), rqlite or openbao (both checked for lost writes and for one order of reads and writes)")
+	fs.StringVar(&cluster.Target, "target", "etcd", "what the cluster runs: etcd, nats (JetStream, checked for confirmed messages that are lost), rqlite, openbao or vault (all three checked for lost writes and for one order of reads and writes)")
 	fs.BoolVar(&cluster.PauseCut, "pause-cut", false, "pause the machines through the whole cut, until every point is ready, as Scry first did")
 	fs.BoolVar(&cluster.WaitReady, "wait-ready", false, "hold traffic until every point is ready, not only until every machine has resumed from its capture")
 	fs.BoolVar(&cluster.EarlyRelease, "early-release", false, "let traffic go when the capture calls return, before the points are ready, to see the cut check catch it")
@@ -146,13 +146,13 @@ func runCmd(args []string) error {
 	fs.Parse(args)
 	if cluster.Target != "etcd" {
 		if *version == "v3.4.3" {
-			*version = map[string]string{"nats": "v2.10.22", "rqlite": "v10.10.2", "openbao": "v2.7.4"}[cluster.Target]
+			*version = map[string]string{"nats": "v2.10.22", "rqlite": "v10.10.2", "openbao": "v2.7.4", "vault": "v2.2.3"}[cluster.Target]
 		}
 		if o.Extra == defaultStoreFlags {
 			o.Extra = ""
 		}
 	}
-	if cluster.Target == "rqlite" || cluster.Target == "openbao" {
+	if cluster.Target == "rqlite" || cluster.Target == "openbao" || cluster.Target == "vault" {
 		o.KV = true // its register is the main check
 	}
 	o.Faults = strings.Split(*faults, ",")
@@ -249,6 +249,14 @@ func run(o *options, version string) error {
 		fmt.Fprintf(os.Stderr, "probe: %+v\n", rep.Origin)
 		return fail(fmt.Errorf("the original cluster did not become healthy"))
 	}
+	if cluster.Target == "vault" {
+		// The key share stays with the client; each member gets a copy, so
+		// that it unseals itself when its store starts again (every copy
+		// inherits both).
+		if err := shareUnsealKey(ctx, origin); err != nil {
+			return fail(fmt.Errorf("unseal key: %w", err))
+		}
+	}
 	// nats: a store checked with unique adds read back at the end (JetStream,
 	// or the SQLite store), rather than etcd's own workloads.
 	nats := cluster.Target != "etcd"
@@ -256,7 +264,7 @@ func run(o *options, version string) error {
 	switch cluster.Target {
 	case "rqlite":
 		add, readBack, reg = "sqladd", "sqlread", "sqlregister"
-	case "openbao":
+	case "openbao", "vault":
 		add, readBack, reg = "baoadd", "baoread", "baoregister"
 	}
 	if !nats {
@@ -834,4 +842,24 @@ func via(endpoints, members string) string {
 		}
 	}
 	return strings.Join(keep, ",")
+}
+
+func shareUnsealKey(ctx context.Context, c *cluster.Cluster) error {
+	key, err := plat.ReadFile(ctx, c.Machines["c"].ID, "/bao.unseal")
+	if err != nil {
+		return err
+	}
+	f, err := os.CreateTemp("", "unseal")
+	if err != nil {
+		return err
+	}
+	defer os.Remove(f.Name())
+	f.Write(key)
+	f.Close()
+	for _, n := range cluster.Members {
+		if err := plat.WriteFile(ctx, c.Machines[n].ID, "/unseal.key", f.Name(), "0600"); err != nil {
+			return fmt.Errorf("%s: %w", n, err)
+		}
+	}
+	return nil
 }

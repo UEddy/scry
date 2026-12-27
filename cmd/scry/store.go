@@ -2,7 +2,9 @@ package main
 
 import (
 	"archive/tar"
+	"archive/zip"
 	"bufio"
+	"bytes"
 	"compress/gzip"
 	"crypto/sha256"
 	"encoding/hex"
@@ -40,6 +42,11 @@ func fetchStore(target, version, dir string) (string, error) {
 			return "", fmt.Errorf("no sum kept for %s", name)
 		}
 		return fetchArchive(base, name, sum, "rqlited", bin)
+	}
+	if target == "vault" {
+		v := strings.TrimPrefix(version, "v")
+		base = "https://releases.hashicorp.com/vault/" + v + "/"
+		return fetchZipSums(base, "vault_"+v+"_SHA256SUMS", "vault_"+v+"_linux_amd64.zip", "vault", bin)
 	}
 	if target == "openbao" {
 		name = fmt.Sprintf("openbao_%s_linux_amd64.tar.gz", strings.TrimPrefix(version, "v"))
@@ -141,4 +148,56 @@ func memAvailable() int64 {
 		}
 	}
 	return 0
+}
+
+// fetchZipSums is fetchReleaseSums for a release published as a zip.
+func fetchZipSums(base, sumsName, name, binName, bin string) (string, error) {
+	sums, err := get(base + sumsName)
+	if err != nil {
+		return "", err
+	}
+	want := ""
+	for _, line := range strings.Split(string(sums), "\n") {
+		f := strings.Fields(line)
+		if len(f) == 2 && f[1] == name {
+			want = f[0]
+		}
+	}
+	if want == "" {
+		return "", fmt.Errorf("no published sum for %s", name)
+	}
+	archive, err := get(base + name)
+	if err != nil {
+		return "", err
+	}
+	got := sha256.Sum256(archive)
+	if hex.EncodeToString(got[:]) != want {
+		return "", fmt.Errorf("%s: sha256 %x does not match the published %s", name, got, want)
+	}
+	zr, err := zip.NewReader(bytes.NewReader(archive), int64(len(archive)))
+	if err != nil {
+		return "", err
+	}
+	for _, f := range zr.File {
+		if filepath.Base(f.Name) != binName {
+			continue
+		}
+		rc, err := f.Open()
+		if err != nil {
+			return "", err
+		}
+		defer rc.Close()
+		os.MkdirAll(filepath.Dir(bin), 0o755)
+		out, err := os.OpenFile(bin+".part", os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0o755)
+		if err != nil {
+			return "", err
+		}
+		if _, err := io.Copy(out, rc); err != nil {
+			out.Close()
+			return "", err
+		}
+		out.Close()
+		return bin, os.Rename(bin+".part", bin)
+	}
+	return "", fmt.Errorf("%s has no %s", name, binName)
 }
