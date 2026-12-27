@@ -46,3 +46,7 @@ sweep copy 20 pause     3 faults; lock: 916 confirmed adds, 0 lost (0.0%), 0 ove
 sweep copy 21 pause     3 faults; lock: 1542 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1358 ops, one order: yes
 sweep copy 22 pause     3 faults; lock: 827 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 771 ops, one order: yes
 sweep copy 23 pause     3 faults; lock: 1604 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1369 ops, one order: yes
+sweep copy 24 pause     3 faults; lock: 699 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1037 ops, one order: no; 
+Cleanup: every machine, point, disk and network this run made is removed
+--- Vault 2.2.3, 18 clients all writing through n2 while n1's connections are cut every 3 s, 8 copies
+cut: traffic held 2455ms (asking the relays 35ms; let go on every machine's resume: true); machines paused 0ms; points ready after 5190ms; origin counts: 8 connections, 19127 bytes, consistent=true
