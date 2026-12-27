@@ -478,3 +478,5 @@ sweep copy 451 cut       11 faults; lock: 1386 confirmed adds, 0 lost (0.0%), 0 
 sweep copy 452 cut       11 faults; lock: 1512 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4258 ops, one order: yes
 sweep copy 453 cut       11 faults; lock: 1608 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4527 ops, one order: yes
 sweep copy 454 cut       11 faults; lock: 1434 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3708 ops, one order: yes
+sweep copy 455 cut       11 faults; lock: 1351 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3816 ops, one order: yes
+sweep copy 456 cut       11 faults; lock: 1463 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4274 ops, one order: no; 1 writes sent once took effect twice, the first by process 2 at 20.303-21.649s of 456.2.39, replaced with 456.1.45 by process 12 by 21.577s, yet in place again for a read by process 14 at 21.579s
