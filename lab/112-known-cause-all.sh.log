@@ -1,1 +1,5 @@
 --- secrets store, a known cause: 18 clients all writing through n2 while n1's connections are cut every 3 s; name the guilty cuts, then which messages the failure takes, on all its cuts if no smaller set holds up (24 copies a link)
+sweep copy  3 cut       11 faults; lock: 692 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1781 ops, one order: no; 1 writes refused but read later, the first a cas by process 15 at 30.374-30.892s whose value 3.15.80 process 17 read at 30.390s
+sweep copy  2 cut       11 faults; lock: 641 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1639 ops, one order: yes
+sweep copy  1 cut       11 faults; lock: 803 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1937 ops, one order: yes
+sweep copy  4 cut       11 faults; lock: 636 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1686 ops, one order: yes
