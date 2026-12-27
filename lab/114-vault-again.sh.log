@@ -23,3 +23,7 @@ go: downloading google.golang.org/protobuf v1.33.0
 go: downloading golang.org/x/text v0.21.0
 --- Vault 2.2.3, pauses held 25 s, 24 copies (113 had 2 of 12 fit no order)
 cut: traffic held 2151ms (asking the relays 35ms; let go on every machine's resume: true); machines paused 0ms; points ready after 5089ms; origin counts: 8 connections, 39081 bytes, consistent=true
+sweep copy  2 pause     3 faults; lock: 678 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 835 ops, one order: yes
+sweep copy  4 pause     3 faults; lock: 800 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 780 ops, one order: yes
+sweep copy  1 pause     3 faults; lock: 924 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1063 ops, one order: yes
+sweep copy  3 pause     3 faults; lock: 1436 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1282 ops, one order: yes
