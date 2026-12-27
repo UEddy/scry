@@ -41,3 +41,7 @@ sweep copy 10 diskfull  1 faults; lock: 1442 confirmed adds, 0 lost (0.0%), 0 ov
 Cleanup: every machine, point, disk and network this run made is removed
 --- Vault 2.2.3, every kind of fault, seed 2
 cut: traffic held 2054ms (asking the relays 34ms; let go on every machine's resume: true); machines paused 0ms; points ready after 5010ms; origin counts: 8 connections, 17916 bytes, consistent=true
+sweep copy  2 none      0 faults; lock: 1951 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1690 ops, one order: yes
+sweep copy  1 hibernate 4 faults; lock: 1141 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 965 ops, one order: yes
+sweep copy  3 pause     4 faults; lock: 661 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 849 ops, one order: yes
+sweep copy  4 crash     4 faults; lock: 168 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 655 ops, one order: yes
