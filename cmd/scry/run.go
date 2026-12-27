@@ -598,12 +598,20 @@ func run(o *options, version string) error {
 		}
 		b := blame(f, o.BlameRuns, try)
 		fmt.Printf("blame of copy %d: guilty: %s\n", f.Copy, describe(b.Guilty))
-		if o.Why && len(b.Guilty) > 0 && !whyDone {
+		// The why step works on the guilty faults, or, when no smaller set
+		// held up (a failure that needs several faults at once), on all the
+		// copy's faults, which did break it clearly more often.
+		faults := b.Guilty
+		if len(faults) == 0 && b.AllBreak {
+			faults = b.Faults
+			fmt.Printf("blame of copy %d: no smaller set held up, so the why step takes all its faults\n", f.Copy)
+		}
+		if o.Why && len(faults) > 0 && !whyDone {
 			wr := o.WhyRuns
 			if wr == 0 {
 				wr = o.BlameRuns
 			}
-			b.Why = why(f.Copy, b.Guilty, wr, o.WhyWindow, o.WhyChannels, try)
+			b.Why = why(f.Copy, faults, wr, o.WhyWindow, o.WhyChannels, try)
 			// The why step runs once, on the first copy whose guilty faults
 			// break it often enough for a link to show.
 			whyDone = !b.Why.TooRare
@@ -719,7 +727,7 @@ func writeReport(dir string, r *runReport) {
 			fmt.Fprintf(&m, "\nNo set of its faults breaks it clearly more often than no fault (%d copies run).\n", b.Copies)
 		}
 		if w := b.Why; w != nil {
-			fmt.Fprintf(&m, "\nWhich messages it takes: the guilty faults again, %d copies a try, each time with what one machine sends to one other held back from %.1f s before the fault to %.1f s after it starts, then let go:\n\n",
+			fmt.Fprintf(&m, "\nWhich messages it takes: the faults again, %d copies a try, each time with what one machine sends to one other held back from %.1f s before the fault to %.1f s after it starts, then let go:\n\n",
 				w.Base.Runs, float64(w.Window)/1000, float64(w.Window)/1000)
 			fmt.Fprintf(&m, "    %s %s\n", bar(w.Base.Broken, w.Base.Runs), w.Base)
 			if w.TooRare {

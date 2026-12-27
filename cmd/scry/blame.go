@@ -28,6 +28,9 @@ type blameResult struct {
 	// say it breaks, the set is kept as Unconfirmed and Guilty stays empty.
 	Confirm     *blameTest   `json:"confirm,omitempty"`
 	Unconfirmed []fault.Step `json:"unconfirmed,omitempty"`
+	// AllBreak: all the copy's faults together break it clearly more
+	// often than no fault, whether or not a smaller set was found.
+	AllBreak bool `json:"all_break,omitempty"`
 	Why         *whyResult   `json:"why,omitempty"`
 }
 
@@ -119,6 +122,7 @@ func blame(of copyRun, runs int, try func(script []fault.Step, runs int) (int, i
 	if !test(b.Faults, "all its faults: "+describe(b.Faults)) {
 		return b
 	}
+	b.AllBreak = true
 	found := ddmin(b.Faults, func(s []fault.Step) bool { return test(s, describe(s)) })
 	// With many sets tried, one can break by chance. So the set found is
 	// tried once more on fresh copies, twice as many, and named only if
