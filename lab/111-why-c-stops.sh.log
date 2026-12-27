@@ -22,3 +22,52 @@ go: downloading google.golang.org/genproto/googleapis/rpc v0.0.0-20230822172742-
 go: downloading google.golang.org/protobuf v1.33.0
 go: downloading golang.org/x/text v0.21.0
 --- 20 copies settle, kept; then how each stopped machine ended, and its last log lines
+settle: 8 of 20 copies settled within 5s (median 6339ms, slowest 17644ms); 6 kept their leader; identical start: true
+cut check: 20 of 20 copies' points consistent; 440 connections, 9657700 bytes compared, 0 bytes in flight at the cut
+Cleanup: 
+      4 running
+--- host kernel
+--- worker journal on ended machines
+Dec 27 02:36:15 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:15.309601Z  INFO virtax_worker::vmm: a vmm ended ended=Ok(ExitStatus(unix_wait_status(0)))
+Dec 27 02:36:15 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:15.316576Z  INFO virtax_worker::vmm: a vmm ended ended=Ok(ExitStatus(unix_wait_status(0)))
+Dec 27 02:36:15 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:15.321654Z  INFO virtax_worker::vmm: a vmm ended ended=Ok(ExitStatus(unix_wait_status(0)))
+Dec 27 02:36:15 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:15.327565Z  INFO virtax_worker::vmm: a vmm ended ended=Ok(ExitStatus(unix_wait_status(0)))
+Dec 27 02:36:15 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:15.327734Z  INFO virtax.machine{otel.name="virtax.machine.stop" virtax.machine.id=mch_98c0780fc76c6d46b7d3 virtax.raft.position=1096}: virtax_worker::vmm: a vmm is ended pid=13595 socket=/run/virtax/vmm/vmm.18f4fbbd81e2f09a.sock
+Dec 27 02:36:15 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:15.333812Z  INFO virtax.machine{otel.name="virtax.machine.stop" virtax.machine.id=mch_c393d776fce407954bb2 virtax.raft.position=1094}: virtax_worker::vmm: a vmm is ended pid=13570 socket=/run/virtax/vmm/vmm.18f4fbbd7d7a8e84.sock
+Dec 27 02:36:15 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:15.339701Z  INFO virtax.machine{otel.name="virtax.machine.stop" virtax.machine.id=mch_cc062fad4e516614b9bb virtax.raft.position=1093}: virtax_worker::vmm: a vmm is ended pid=13837 socket=/run/virtax/vmm/vmm.18f4fbbe7500ec4b.sock
+Dec 27 02:36:15 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:15.346101Z  INFO virtax.machine{otel.name="virtax.machine.stop" virtax.machine.id=mch_baf9e1149b0445007fb3 virtax.raft.position=1095}: virtax_worker::vmm: a vmm is ended pid=13882 socket=/run/virtax/vmm/vmm.18f4fbbe81bf83cd.sock
+Dec 27 02:36:15 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:15.566197Z  INFO virtax_worker::vmm: a vmm ended ended=Ok(ExitStatus(unix_wait_status(0)))
+Dec 27 02:36:15 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:15.575155Z  INFO virtax_worker::vmm: a vmm ended ended=Ok(ExitStatus(unix_wait_status(0)))
+Dec 27 02:36:15 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:15.579965Z  INFO virtax_worker::vmm: a vmm ended ended=Ok(ExitStatus(unix_wait_status(0)))
+Dec 27 02:36:15 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:15.580125Z  INFO virtax_worker::vmm: a vmm ended ended=Ok(ExitStatus(unix_wait_status(0)))
+Dec 27 02:36:15 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:15.583739Z  INFO virtax.machine{otel.name="virtax.machine.stop" virtax.machine.id=mch_6c9073675872835f156b virtax.raft.position=1121}: virtax_worker::vmm: a vmm is ended pid=13887 socket=/run/virtax/vmm/vmm.18f4fbbe8390eb13.sock
+Dec 27 02:36:15 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:15.594635Z  INFO virtax.machine{otel.name="virtax.machine.stop" virtax.machine.id=mch_322d2021870c1afaac0a virtax.raft.position=1124}: virtax_worker::vmm: a vmm is ended pid=13877 socket=/run/virtax/vmm/vmm.18f4fbbe7d8eecce.sock
+Dec 27 02:36:15 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:15.598928Z  INFO virtax.machine{otel.name="virtax.machine.stop" virtax.machine.id=mch_c8a771c4572e9c65d556 virtax.raft.position=1123}: virtax_worker::vmm: a vmm is ended pid=14069 socket=/run/virtax/vmm/vmm.18f4fbbf63df7bc3.sock
+Dec 27 02:36:15 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:15.598944Z  INFO virtax.machine{otel.name="virtax.machine.stop" virtax.machine.id=mch_2e7df02676304a6132cf virtax.raft.position=1122}: virtax_worker::vmm: a vmm is ended pid=14119 socket=/run/virtax/vmm/vmm.18f4fbbf6a051519.sock
+Dec 27 02:36:15 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:15.797550Z  INFO virtax_worker::vmm: a vmm ended ended=Ok(ExitStatus(unix_wait_status(0)))
+Dec 27 02:36:15 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:15.797893Z  INFO virtax_worker::vmm: a vmm ended ended=Ok(ExitStatus(unix_wait_status(0)))
+Dec 27 02:36:15 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:15.798597Z  INFO virtax_worker::vmm: a vmm ended ended=Ok(ExitStatus(unix_wait_status(0)))
+Dec 27 02:36:15 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:15.798712Z  INFO virtax_worker::vmm: a vmm ended ended=Ok(ExitStatus(unix_wait_status(0)))
+Dec 27 02:36:15 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:15.816314Z  INFO virtax.machine{otel.name="virtax.machine.stop" virtax.machine.id=mch_298ea89c55c0bc8d7370 virtax.raft.position=1152}: virtax_worker::vmm: a vmm is ended pid=14130 socket=/run/virtax/vmm/vmm.18f4fbbf70739229.sock
+Dec 27 02:36:15 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:15.816385Z  INFO virtax.machine{otel.name="virtax.machine.stop" virtax.machine.id=mch_26385db7cfca7212f53d virtax.raft.position=1151}: virtax_worker::vmm: a vmm is ended pid=14345 socket=/run/virtax/vmm/vmm.18f4fbbfdc9653fb.sock
+Dec 27 02:36:15 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:15.816309Z  INFO virtax.machine{otel.name="virtax.machine.stop" virtax.machine.id=mch_c536ea33597250fcbd55 virtax.raft.position=1150}: virtax_worker::vmm: a vmm is ended pid=14121 socket=/run/virtax/vmm/vmm.18f4fbbf6d815c39.sock
+Dec 27 02:36:15 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:15.817428Z  INFO virtax.machine{otel.name="virtax.machine.stop" virtax.machine.id=mch_32db377cc6be0917443b virtax.raft.position=1153}: virtax_worker::vmm: a vmm is ended pid=14321 socket=/run/virtax/vmm/vmm.18f4fbbfd6c50e78.sock
+Dec 27 02:36:16 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:16.009001Z  INFO virtax_worker::vmm: a vmm ended ended=Ok(ExitStatus(unix_wait_status(0)))
+Dec 27 02:36:16 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:16.013802Z  INFO virtax_worker::vmm: a vmm ended ended=Ok(ExitStatus(unix_wait_status(0)))
+Dec 27 02:36:16 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:16.014248Z  INFO virtax_worker::vmm: a vmm ended ended=Ok(ExitStatus(unix_wait_status(0)))
+Dec 27 02:36:16 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:16.014595Z  INFO virtax_worker::vmm: a vmm ended ended=Ok(ExitStatus(unix_wait_status(0)))
+Dec 27 02:36:16 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:16.028776Z  INFO virtax.machine{otel.name="virtax.machine.stop" virtax.machine.id=mch_780f21a70ccf0a96712e virtax.raft.position=1180}: virtax_worker::vmm: a vmm is ended pid=14346 socket=/run/virtax/vmm/vmm.18f4fbbfe0ea8662.sock
+Dec 27 02:36:16 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:16.032717Z  INFO virtax.machine{otel.name="virtax.machine.stop" virtax.machine.id=mch_33f7668097a1cf1fc1ac virtax.raft.position=1181}: virtax_worker::vmm: a vmm is ended pid=14595 socket=/run/virtax/vmm/vmm.18f4fbc0d3193cef.sock
+Dec 27 02:36:16 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:16.032738Z  INFO virtax.machine{otel.name="virtax.machine.stop" virtax.machine.id=mch_f328894c10947779e9ac virtax.raft.position=1182}: virtax_worker::vmm: a vmm is ended pid=14389 socket=/run/virtax/vmm/vmm.18f4fbbfe6639913.sock
+Dec 27 02:36:16 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:16.032771Z  INFO virtax.machine{otel.name="virtax.machine.stop" virtax.machine.id=mch_e22b7780f5511d2faed8 virtax.raft.position=1179}: virtax_worker::vmm: a vmm is ended pid=14510 socket=/run/virtax/vmm/vmm.18f4fbc0c922c928.sock
+Dec 27 02:36:16 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:16.225268Z  INFO virtax_worker::vmm: a vmm ended ended=Ok(ExitStatus(unix_wait_status(0)))
+Dec 27 02:36:16 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:16.236734Z  INFO virtax_worker::vmm: a vmm ended ended=Ok(ExitStatus(unix_wait_status(0)))
+Dec 27 02:36:16 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:16.243884Z  INFO virtax.machine{otel.name="virtax.machine.stop" virtax.machine.id=mch_af98a607dbb7c2afdacc virtax.raft.position=1210}: virtax_worker::vmm: a vmm is ended pid=14589 socket=/run/virtax/vmm/vmm.18f4fbc0cddc9903.sock
+Dec 27 02:36:16 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:16.250547Z  INFO virtax_worker::vmm: a vmm ended ended=Ok(ExitStatus(unix_wait_status(0)))
+Dec 27 02:36:16 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:16.254130Z  INFO virtax_worker::vmm: a vmm ended ended=Ok(ExitStatus(unix_wait_status(0)))
+Dec 27 02:36:16 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:16.255233Z  INFO virtax.machine{otel.name="virtax.machine.stop" virtax.machine.id=mch_4a7668ae9918d6b6c253 virtax.raft.position=1211}: virtax_worker::vmm: a vmm is ended pid=14793 socket=/run/virtax/vmm/vmm.18f4fbc14a5b8c00.sock
+Dec 27 02:36:16 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:16.266773Z  INFO virtax.machine{otel.name="virtax.machine.stop" virtax.machine.id=mch_fdc55cf0d6577ee3097d virtax.raft.position=1213}: virtax_worker::vmm: a vmm is ended pid=14596 socket=/run/virtax/vmm/vmm.18f4fbc0d5c90bec.sock
+Dec 27 02:36:16 runnervmee2he virtax-worker[6531]: 2026-12-27T02:36:16.274159Z  INFO virtax.machine{otel.name="virtax.machine.stop" virtax.machine.id=mch_4f47d750440c32d07f50 virtax.raft.position=1212}: virtax_worker::vmm: a vmm is ended pid=14730 socket=/run/virtax/vmm/vmm.18f4fbc12fe85152.sock
+cleaned
+
+[exit 0 after 108s]
