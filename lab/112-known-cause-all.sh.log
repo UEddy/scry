@@ -518,3 +518,6 @@ sweep copy 490 cut       22 faults; lock: 1328 confirmed adds, 0 lost (0.0%), 0 
 sweep copy 491 cut       22 faults; lock: 1274 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3480 ops, one order: yes
 sweep copy 492 cut       22 faults; lock: 1229 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3430 ops, one order: no
 sweep copy 493 cut       22 faults; lock: 2173 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4745 ops, one order: no; 1 writes refused but read later, the first a cas by process 13 at 36.854-37.789s whose value 493.13.171 process 6 read at 36.894s
+sweep copy 494 cut       22 faults; lock: 1362 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3626 ops, one order: yes
+sweep copy 495 cut       22 faults; lock: 1244 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3195 ops, one order: no; 1 writes refused but read later, the first a cas by process 9 at 33.637-34.416s whose value 495.9.67 process 5 read at 34.122s
+sweep copy 496 cut       22 faults; lock: 1228 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3277 ops, one order: yes
