@@ -103,6 +103,7 @@ func main() {
 		"hibernate-cycles": hibernateCycles, "busy-capture": busyCapture, "worker-restart": workerRestart,
 		"pool-full": poolFull, "point-gone": pointGone, "instant": instant,
 		"race-capture": raceCapture, "clock": clockProbe, "clock-steps": clockSteps, "ends-itself": endsItself, "fork-size": forkSize, "hibernated-capture": hibernatedCapture,
+		"capture-new-run": captureNewRun, "unsynced": unsynced, "capture-during-io": captureDuringIO, "storage-restart": storageRestart,
 	}
 	for _, w := range which {
 		fmt.Printf("== %s\n", w)
@@ -833,4 +834,158 @@ func endsItself() {
 	for _, m := range ms {
 		kill(m.id)
 	}
+}
+
+// Capture a fork the moment it is made, before its new run has settled, and
+// check what the point holds (0.1.25 changed how such a capture waits).
+func captureNewRun() {
+	a := must(mk("256M"))
+	fill(a, 12)
+	p0 := must(plat.Capture(ctx, a, name("p")))
+	for _, wait := range []int{0, 20, 100, 400} {
+		for round := 0; round < 3; round++ {
+			f, err := fork(p0)
+			if err != nil {
+				fmt.Printf("FIND capture-new-run: fork refused: %s\n", short(err))
+				continue
+			}
+			time.Sleep(time.Duration(wait) * time.Millisecond)
+			p, cerr := plat.Capture(ctx, f, name("p"))
+			what := fmt.Sprintf("capture %d ms after the fork was made, round %d (err=%s)", wait, round, short(cerr))
+			if cerr == nil {
+				if g, gerr := fork(p); gerr == nil {
+					verdict("capture-new-run", what+": its fork", ex(g, check))
+					kill(g)
+				} else {
+					fmt.Printf("FIND capture-new-run %s: point made, fork refused: %s\n", what, short(gerr))
+				}
+				plat.Run(ctx, "point", "remove", p.ID)
+			}
+			if ph := phase(f); ph != "running" {
+				fmt.Printf("FIND capture-new-run %s: the fork is %s afterwards\n", what, ph)
+			} else {
+				verdict("capture-new-run", what+": the fork", ex(f, check))
+			}
+			kill(f)
+		}
+	}
+	kill(a)
+}
+
+// Writes still in the page cache, not yet on disk, when the point is taken:
+// a fork holds that memory, so it must read them back whole.
+func unsynced() {
+	for round := 0; round < 3; round++ {
+		a := must(mk("256M"))
+		out := ex(a, `head -c 33554432 /dev/urandom > /u.bin; md5sum /u.bin > /dev/shm/u.sum; echo written`)
+		p, err := plat.Capture(ctx, a, name("p"))
+		what := fmt.Sprintf("round %d, 32 MiB written without sync (%s), capture err=%s", round, out, short(err))
+		if err == nil {
+			if f, ferr := fork(p); ferr == nil {
+				verdict("unsynced", what+": its fork", ex(f, `md5sum -c /dev/shm/u.sum >/dev/null 2>&1 && echo bad=0 || echo bad=1`))
+				kill(f)
+			} else {
+				fmt.Printf("FIND unsynced %s: fork refused: %s\n", what, short(ferr))
+			}
+			plat.Run(ctx, "point", "remove", p.ID)
+		}
+		verdict("unsynced", what+": the original", ex(a, `md5sum -c /dev/shm/u.sum >/dev/null 2>&1 && echo bad=0 || echo bad=1`))
+		kill(a)
+	}
+}
+
+// A writer appends numbered, synced records the whole time; the point is
+// taken in the middle. Each fork's file must be whole records 1..k in order,
+// and k must be at least what the writer had seen synced before the capture.
+func captureDuringIO() {
+	writer := `i=0; while :; do i=$((i+1)); printf '%08d %s\n' $i 0123456789abcdef0123456789abcdef0123456789abcdef >> /log; sync /log 2>/dev/null || sync; echo $i > /dev/shm/synced; done`
+	checkLog := `n=$(wc -l < /log); bad=$(awk '{ if ($1+0 != NR || length($0) != 57) b++ } END { print b+0 }' /log); echo lines=$n bad=$bad`
+	for round := 0; round < 3; round++ {
+		a := must(mk("256M"))
+		ex(a, "("+writer+") > /dev/null 2>&1 &")
+		time.Sleep(3 * time.Second)
+		before := ex(a, `cat /dev/shm/synced`)
+		p, err := plat.Capture(ctx, a, name("p"))
+		what := fmt.Sprintf("round %d, synced up to %s before the capture, capture err=%s", round, before, short(err))
+		if err == nil {
+			for k := 0; k < 3; k++ {
+				f, ferr := fork(p)
+				if ferr != nil {
+					fmt.Printf("FIND capture-during-io %s: fork refused: %s\n", what, short(ferr))
+					continue
+				}
+				got := ex(f, `pkill -STOP -f synced 2>/dev/null; `+checkLog)
+				fmt.Printf("  %s, fork %d: %s\n", what, k, got)
+				if !strings.Contains(got, "bad=0") {
+					fmt.Printf("FIND capture-during-io %s, fork %d: torn or missing records: %s\n", what, k, got)
+				}
+				var lines, want int
+				fmt.Sscanf(strings.TrimPrefix(got, "lines="), "%d", &lines)
+				fmt.Sscanf(strings.TrimSpace(before), "%d", &want)
+				if want > 0 && lines < want {
+					fmt.Printf("FIND capture-during-io %s, fork %d: %d records, fewer than the %d synced before the capture\n", what, k, lines, want)
+				}
+				kill(f)
+			}
+			plat.Run(ctx, "point", "remove", p.ID)
+		}
+		kill(a)
+	}
+}
+
+// Restart the storage service while a point is being taken and while forks
+// are being made from one: what is left must be whole, or refused.
+func storageRestart() {
+	svc := strings.Replace("PLATFORM-storage", "PLATFORM", os.Getenv("PLATFORM_NAME"), 1)
+	if os.Getenv("PLATFORM_NAME") == "" {
+		fmt.Println("  set PLATFORM_NAME to the platform's name; skipped")
+		return
+	}
+	a := must(mk("256M"))
+	fmt.Println("  fill:", fill(a, 12))
+	for i := 0; i < 3; i++ {
+		p0, err := plat.CaptureStart(ctx, a, name("p"))
+		time.Sleep(time.Duration(i*150) * time.Millisecond)
+		out, rerr := exec.Command("sudo", "systemctl", "restart", svc).CombinedOutput()
+		fmt.Printf("  round %d: capture start err=%s; restart err=%v %s\n", i, short(err), rerr, strings.TrimSpace(string(out)))
+		if err != nil {
+			continue
+		}
+		p, werr := plat.PointWait(ctx, p0.ID)
+		fmt.Printf("  round %d: point wait err=%s\n", i, short(werr))
+		if ph := phase(a); ph != "running" {
+			fmt.Printf("FIND storage-restart round %d: the machine is %s afterwards\n", i, ph)
+		} else {
+			verdict("storage-restart", fmt.Sprintf("round %d the machine", i), ex(a, check))
+		}
+		if werr == nil {
+			var wg sync.WaitGroup
+			ids := make([]string, 3)
+			errs := make([]error, 3)
+			for k := range ids {
+				wg.Add(1)
+				go func(k int) { defer wg.Done(); ids[k], errs[k] = fork(p) }(k)
+			}
+			time.Sleep(200 * time.Millisecond)
+			exec.Command("sudo", "systemctl", "restart", svc).Run()
+			wg.Wait()
+			for k := range ids {
+				what := fmt.Sprintf("round %d fork %d made across a restart (err=%s)", i, k, short(errs[k]))
+				if errs[k] != nil {
+					fmt.Println("  " + what)
+					continue
+				}
+				time.Sleep(time.Second)
+				if ph := phase(ids[k]); ph != "running" {
+					fmt.Printf("FIND storage-restart %s: it is %s\n", what, ph)
+				} else {
+					verdict("storage-restart", what, ex(ids[k], check))
+				}
+				kill(ids[k])
+			}
+			plat.Run(ctx, "point", "remove", p.ID)
+		}
+		time.Sleep(3 * time.Second)
+	}
+	kill(a)
 }
