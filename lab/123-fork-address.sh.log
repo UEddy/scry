@@ -1,0 +1,21 @@
+vx 0.1.25, built from b04059eb6d59dd6b3a74f2d1f6763a46e4064843.
+== fork-address
+  round 0: a at 10.64.0.2 (inside: 10.64.0.2/32), b at 10.64.0.3; b asks a: a-orig
+  round 0: the copy, on the same network, is given 10.64.0.4; inside it has 10.64.0.4/32
+  round 0: b asks the parent's address 6 times: a-orig a-orig a-orig a-orig a-orig a-orig
+OK   fork-address round 0: only the parent answered at its own address (bad=0)
+  round 0: b asks the copy's address: a-orig; the copy asks b: reaches-b
+  round 1: a at 10.64.0.2 (inside: 10.64.0.2/32), b at 10.64.0.3; b asks a: a-orig
+  round 1: the copy, on the same network, is given 10.64.0.4; inside it has 10.64.0.4/32
+  round 1: b asks the parent's address 6 times: a-orig a-orig a-orig a-orig a-orig a-orig
+OK   fork-address round 1: only the parent answered at its own address (bad=0)
+  round 1: b asks the copy's address: a-orig; the copy asks b: reaches-b
+  round 2: a at 10.64.0.2 (inside: 10.64.0.2/32), b at 10.64.0.3; b asks a: a-orig
+  round 2: the copy, on the same network, is given 10.64.0.4; inside it has 10.64.0.4/32
+  round 2: b asks the parent's address 6 times: a-orig a-orig a-orig a-orig a-orig a-orig
+OK   fork-address round 2: only the parent answered at its own address (bad=0)
+  round 2: b asks the copy's address: a-orig; the copy asks b: reaches-b
+No machines.
+
+
+[exit 0 after 30s]
