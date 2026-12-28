@@ -115,7 +115,7 @@ At 400 MiB a copy's members stall while their memory comes back, and they elect 
 
 ## Run it
 
-On a spare Linux server with KVM, kernel 6.17 or newer and passwordless sudo, this installs the platform as a one-host cluster, builds Scry and runs a small version of the recorded run, in about 20 minutes:
+On a spare Linux server with KVM, kernel 6.17 or newer and passwordless sudo, this installs the platform as a one-host cluster, builds Scry and runs a small version of the recorded run, in about 15 minutes:
 
 ```sh
 git clone https://github.com/UEddy/scry && cd scry && ./try.sh
