@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scry: one moment, many futures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #e9edf1;
+    --ink: #17212b;
+    --quiet: #5d6b78;
+    --line: #c3ccd5;
+    --held: #2f6f6a;
+    --broke: #a8323e;
+    --guilty: #d99a00;
+    --step: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--paper); color: var(--ink); }
+  body {
+    margin: 0; font-family: "Schibsted Grotesk", system-ui, sans-serif;
+    font-size: var(--step); line-height: 1.5; font-variant-numeric: tabular-nums;
+  }
+  main { max-width: 68rem; margin: 0 auto; padding: 3.5rem 1.5rem 5rem; }
+  h1 {
+    font-weight: 800; font-size: clamp(2.6rem, 1.6rem + 4.2vw, 5.2rem);
+    line-height: 0.95; letter-spacing: -0.035em; margin: 0 0 1.25rem; max-width: 14ch;
+  }
+  .lede { font-size: 1.25em; max-width: 34em; margin: 0 0 2.75rem; color: var(--ink); }
+  .runs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .runs button {
+    font: inherit; font-weight: 500; border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
+    padding: 0.35rem 0.9rem; border-radius: 999px; cursor: pointer;
+  }
+  .runs button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  figure { margin: 0; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .lane { cursor: pointer; outline: none; }
+  .lane .hit { fill: transparent; }
+  .lane:hover .hit, .lane:focus-visible .hit { fill: rgba(23, 33, 43, 0.05); }
+  .lane:focus-visible .hit { stroke: var(--ink); stroke-width: 1.5; }
+  .lane.on .hit { fill: rgba(23, 33, 43, 0.08); }
+  figcaption { color: var(--quiet); font-size: 0.9em; margin-top: 0.75rem; max-width: 46em; }
+  .key { display: inline-flex; align-items: center; gap: 0.35em; margin-right: 1.1em; white-space: nowrap; }
+  .key i { display: inline-block; width: 1.4em; height: 0.3em; border-radius: 2px; }
+  .facts { margin: 2.5rem 0 0; max-width: 46em; }
+  .facts p { margin: 0 0 0.6rem; }
+  .copy { margin-top: 2.75rem; padding-top: 2rem; border-top: 1.5px solid var(--ink); max-width: 46em; }
+  .copy h2 { font-size: 1.6em; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 0.75rem; line-height: 1.15; }
+  .copy p { margin: 0 0 0.75rem; }
+  .copy table { border-collapse: collapse; margin: 1rem 0 0.5rem; width: 100%; }
+  .copy th, .copy td { text-align: left; padding: 0.45rem 0.75rem 0.45rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .copy th { font-weight: 500; color: var(--quiet); }
+  .copy td.n { text-align: right; white-space: nowrap; }
+  .copy tr.guilty td:first-child { box-shadow: inset 4px 0 0 var(--guilty); padding-left: 0.75rem; }
+  .try { margin-top: 3.5rem; max-width: 46em; }
+  .try h2 { font-size: 1.6em; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 0.75rem; }
+  pre { background: var(--ink); color: var(--paper); padding: 1rem 1.25rem; border-radius: 6px; overflow-x: auto; font-size: 0.9em; }
+  a { color: inherit; text-underline-offset: 0.18em; }
+  .src { color: var(--quiet); font-size: 0.9em; }
+  @media (prefers-reduced-motion: no-preference) {
+    .grow { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: grow 900ms cubic-bezier(.2,.7,.2,1) forwards; animation-delay: var(--d); }
+    .fade { opacity: 0; animation: fade 300ms ease-out forwards; animation-delay: var(--d); }
+    @keyframes grow { to { stroke-dashoffset: 0; } }
+    @keyframes fade { to { opacity: 1; } }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>One moment, many futures.</h1>
+  <p class="lede">Scry stops a running database cluster at one instant, starts many copies of that instant, and breaks each copy a different way. Then it finds which fault broke a copy, and when.</p>
+
+  <div class="runs" role="group" aria-label="Recorded runs" id="runs"></div>
+  <figure>
+    <svg id="tree" role="img" aria-labelledby="tree-title"><title id="tree-title">Copies of one moment</title></svg>
+    <figcaption>
+      <span class="key"><i style="background:var(--held)"></i>kept every confirmed write</span>
+      <span class="key"><i style="background:var(--broke)"></i>lost confirmed writes</span>
+      <span class="key"><i style="background:var(--guilty)"></i>the fault that breaks it</span>
+      <br>Each line is a copy of the same moment. Blocks are faults, labelled with the member they hit, placed where they started and as long as they lasted. Choose a copy to see what happened to it.
+    </figcaption>
+  </figure>
+
+  <div class="facts" id="facts"></div>
+  <section class="copy" id="copy" aria-live="polite"></section>
+
+  <section class="try">
+    <h2>Run it yourself</h2>
+    <p>On a spare Linux server with KVM and kernel 6.17 or newer, one command installs the platform, builds Scry and runs a small version of this, in about 20 minutes:</p>
+<pre>git clone https://github.com/UEddy/scry && cd scry && ./try.sh</pre>
+    <p class="src" id="src"></p>
+  </section>
+</main>
+<script src="runs.js"></script>
+<script>
+const KIND = { none: "no fault", pause: "paused", crash: "crashed", hibernate: "hibernated", kill: "killed", isolate: "cut off", cut: "connections cut", slow: "slowed", clock: "clock moved", deafen: "deafened", shrink: "shrunk", diskfull: "disk full" };
+const NS = "http://www.w3.org/2000/svg";
+const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const s1 = ms => (ms / 1000).toFixed(1).replace(/\.0$/, "") + " s";
+const n = x => x.toLocaleString("en");
+let run = RUNS[0], picked = null;
+
+function guiltyOf(r, copy) {
+  const b = r.blames.find(b => b.of === copy);
+  return b ? b.guilty : [];
+}
+function sameFault(e, g) { return e.member === g.member && Math.abs(e.at - g.at) < 50; }
+
+function draw() {
+  const svg = document.getElementById("tree");
+  [...svg.querySelectorAll(":scope > :not(title)")].forEach(x => x.remove());
+  const W = 1000, top = 34, gap = 46, left = 150, right = 870, fork = 230;
+  const cs = run.copies, H = top + gap * cs.length + 10;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const mid = top + gap * (cs.length - 1) / 2;
+  const x = t => fork + (right - fork) * t / run.duration;
+
+  el("text", { x: 0, y: mid - 14, "font-size": 15, fill: "var(--quiet)" }, svg).textContent = "the original, running";
+  el("line", { x1: 0, y1: mid, x2: left, y2: mid, stroke: "var(--ink)", "stroke-width": 5, "stroke-linecap": "round" }, svg);
+  el("line", { x1: left, y1: top - 26, x2: left, y2: H - 6, stroke: "var(--ink)", "stroke-width": 1.5, "stroke-dasharray": "3 4" }, svg);
+  el("text", { x: left + 6, y: top - 16, "font-size": 15, "font-weight": 500, fill: "var(--ink)" }, svg).textContent = "one moment";
+  for (let t = 0; t <= run.duration; t += 20000) {
+    el("text", { x: x(t), y: H + 14, "font-size": 13, fill: "var(--quiet)", "text-anchor": "middle" }, svg).textContent = t ? s1(t) : "0";
+  }
+
+  cs.forEach((c, i) => {
+    const y = top + gap * i, col = c.broken ? "var(--broke)" : "var(--held)";
+    const g = el("g", { class: "lane" + (picked === c.copy ? " on" : ""), tabindex: 0, role: "button",
+      "aria-label": `Copy ${c.copy}, ${KIND[c.kind] || c.kind}, ${c.broken ? "broke" : "held"}` }, svg);
+    el("rect", { class: "hit", x: left + 4, y: y - gap / 2 + 3, width: W - left - 4, height: gap - 6, rx: 6 }, g);
+    const d = `M${left},${mid} C${left + 45},${mid} ${fork - 45},${y} ${fork},${y} L${right},${y}`;
+    const p = el("path", { d, fill: "none", stroke: col, "stroke-width": c.broken ? 3 : 2.25, class: "grow" }, g);
+    const len = p.getTotalLength ? p.getTotalLength() : 900;
+    p.style.setProperty("--len", len); p.style.setProperty("--d", (i * 45) + "ms");
+    const guilty = guiltyOf(run, c.copy);
+    (c.events || []).forEach(e => {
+      const isG = guilty.some(gg => sameFault(e, gg));
+      const w = Math.max(8, x(e.at + e.for) - x(e.at));
+      const b = el("g", { class: "fade" }, g); b.style.setProperty("--d", (500 + i * 45) + "ms");
+      el("rect", { x: x(e.at), y: y - 9, width: w, height: 18, rx: 3, fill: isG ? "var(--guilty)" : "var(--ink)" }, b);
+      if (w > 26) el("text", { x: x(e.at) + 6, y: y + 4.5, "font-size": 12.5, "font-weight": 500, fill: isG ? "var(--ink)" : "var(--paper)" }, b).textContent = e.member;
+    });
+    const lab = c.lock ? (c.lock.lost ? `lost ${n(c.lock.lost)} of ${n(c.lock.confirmed)}` : `kept all ${n(c.lock.confirmed)}`) : (c.broken ? "broke" : "held");
+    el("text", { x: right + 14, y: y + 5, "font-size": 14.5, "font-weight": c.broken ? 700 : 400, fill: col }, g).textContent = lab;
+    const pick = () => { picked = c.copy; draw(); show(c); };
+    g.addEventListener("click", pick);
+    g.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pick(); g.focus(); } });
+  });
+}
+
+function facts() {
+  const f = [], r = run;
+  const broke = r.copies.filter(c => c.broken), held = r.copies.filter(c => !c.broken);
+  const faultless = r.copies.filter(c => c.kind === "none");
+  f.push(`${r.copies.length} copies of one moment of a three-member ${r.store} cluster, each run for ${s1(r.duration)}. ${broke.length} lost writes that the cluster had confirmed; ${held.length} kept every one, including ${faultless.length === 1 ? "the copy" : `all ${faultless.length} copies`} with no fault.`);
+  if (r.cut && r.cut.connections) f.push(`At the moment of the copy, ${r.cut.connections} connections between the machines were held open mid-flight and checked: no machine had received a byte its peer had not yet sent${r.cut.ok ? "" : " (the check did not pass)"}.`);
+  if (r.settle && r.settle.copies) f.push(`Of ${r.settle.copies} further copies started only to time it, ${r.settle.within} were answering again within ${s1(r.settle.within_ms)}, half of them within ${s1(r.settle.p50)}.`);
+  const rp = Object.values(r.replays); if (rp.length) {
+    const a = rp.reduce((s, x) => s + x.again, 0), t = rp.reduce((s, x) => s + x.runs, 0);
+    f.push(`Each broken copy was started again from the same moment with the same faults: ${a} of ${t} broke again.`);
+  }
+  document.getElementById("facts").innerHTML = f.map(x => `<p>${x}</p>`).join("");
+  document.getElementById("src").innerHTML = `Recorded ${new Date(r.started).toUTCString().slice(5, 16)}. Every number here comes from that run's own <a href="https://github.com/UEddy/scry/blob/main/results/${r.name}/report.json">report.json</a>.`;
+}
+
+function faultText(e) { return `${e.member} at ${s1(e.at)} for ${s1(e.for)}`; }
+
+function show(c) {
+  const box = document.getElementById("copy"), r = run;
+  const kind = KIND[c.kind] || c.kind;
+  let h = `<h2>Copy ${c.copy}: ${c.kind === "none" ? "no fault" : `${kind}, ${c.events.length} times`}</h2>`;
+  if (c.events && c.events.length) h += `<p>${c.events.map(faultText).join("; ")}.</p>`;
+  if (c.lock) h += `<p>${c.lock.lost ? `It lost ${n(c.lock.lost)} of the ${n(c.lock.confirmed)} lock updates the cluster had confirmed.` : `It kept all ${n(c.lock.confirmed)} lock updates the cluster had confirmed.`}${c.register ? ` Its ${n(c.register.ops)} register reads and writes ${c.register.ordered ? "fit one order" : "fit no single order"}.` : ""}</p>`;
+  const rp = r.replays[String(c.copy)];
+  if (rp) h += `<p>Started again ${rp.runs} times from the same moment with the same faults, it broke again ${rp.again} ${rp.again === 1 ? "time" : "times"}.</p>`;
+  const b = r.blames.find(b => b.of === c.copy);
+  if (b) {
+    h += `<p>To find the fault that breaks it, Scry started more copies with only some of its faults:</p><table><thead><tr><th>Faults kept</th><th class="n">Broke</th></tr></thead><tbody>`;
+    b.tests.forEach(t => {
+      const what = t.what.replace(/^all its faults: /, "all of them: ").replace(new RegExp(`${c.kind} `, "g"), "").replace(/ for [0-9.]+s/g, "").replace(/ at /g, " at ");
+      const isG = b.guilty.length && t.what === b.guilty.map(g => `${c.kind} ${g.member} at ${(g.at / 1000).toFixed(1)}s for ${(g.for / 1000).toFixed(1)}s`).join(", ");
+      h += `<tr class="${isG ? "guilty" : ""}"><td>${what}</td><td class="n">${t.broken} of ${t.runs}</td></tr>`;
+    });
+    h += `</tbody></table>`;
+    if (b.guilty.length) h += `<p>The fault that breaks it: ${c.kind === "none" ? "" : kind + " "}${b.guilty.map(faultText).join(" and ")}.</p>`;
+  }
+  box.innerHTML = h;
+}
+
+function tabs() {
+  const box = document.getElementById("runs");
+  box.innerHTML = "";
+  if (RUNS.length < 2) return;
+  RUNS.forEach(r => {
+    const b = document.createElement("button");
+    b.textContent = r.label || r.name; b.setAttribute("aria-pressed", r === run);
+    b.onclick = () => { run = r; picked = null; tabs(); draw(); facts(); first(); };
+    box.appendChild(b);
+  });
+}
+function first() {
+  const c = run.copies.find(c => run.blames.some(b => b.of === c.copy)) || run.copies.find(c => c.broken) || run.copies[0];
+  picked = c.copy; draw(); show(c);
+}
+tabs(); facts(); first();
+</script>
+</body>
+</html>
