@@ -260,3 +260,26 @@ OK   clock: pause 20s: wall clock off by -0.083s before, -0.121s after; host tim
 OK   clock: hibernate 20s: wall clock off by -0.131s before, -0.051s after; host time gone 21.0s, guest uptime gone 0.0s
 OK   clock: shrink and grow: wall clock off by -0.130s before, -0.165s after; host time gone 0.0s, guest uptime gone 0.0s
 OK   clock: fork made 30s after its capture: wall clock off by -0.177s before, -0.435s after; host time gone 30.3s, guest uptime gone 0.0s
+     clock: the fork 3s later: off by -0.496s
+== fork-size
+  fill: filled
+OK   fork-size: 128M from a 256M point (platform says 268435456 bytes; guest says MemTotal:         213452 kB bad=0) -> MemTotal:         213452 kB bad=0
+OK   fork-size: 512M from a 256M point (platform says 268435456 bytes; guest says MemTotal:         213452 kB bad=0) -> MemTotal:         213452 kB bad=0
+OK   fork-size: 64M from a 256M point (platform says 268435456 bytes; guest says MemTotal:         213452 kB bad=0) -> MemTotal:         213452 kB bad=0
+== hibernated-capture
+  round 0: capture of a hibernated machine: err=nil
+OK   hibernated-capture: round 0 fork -> bad=0
+OK   hibernated-capture: round 0 original after wake -> bad=0
+  round 1: capture of a hibernated machine: err=nil
+OK   hibernated-capture: round 1 fork -> bad=0
+OK   hibernated-capture: round 1 original after wake -> bad=0
+  round 2: capture of a hibernated machine: err=nil
+OK   hibernated-capture: round 2 fork -> bad=0
+OK   hibernated-capture: round 2 original after wake -> bad=0
+== race-capture
+OK   race-capture: round 0, capture with resize to 192M at +0ms (capture err=nil, resize to 192M err=plat machine resize mch_f1874a6969e3b6e6d2f5 --memory 192M: exit status 2: error: a running machine's memory changes in steps of 128 MiB from what it started wi, phase running): the machine -> bad=0
+OK   race-capture: round 0, capture with resize to 192M at +0ms (capture err=nil, resize to 192M err=plat machine resize mch_f1874a6969e3b6e6d2f5 --memory 192M: exit status 2: error: a running machine's memory changes in steps of 128 MiB from what it started wi, phase running): its fork -> bad=0
+OK   race-capture: round 1, capture with resize to 192M at +150ms (capture err=nil, resize to 192M err=plat machine resize mch_58242906226c6eb82b3d --memory 192M: exit status 2: error: a running machine's memory changes in steps of 128 MiB from what it started wi, phase running): the machine -> bad=0
+OK   race-capture: round 1, capture with resize to 192M at +150ms (capture err=nil, resize to 192M err=plat machine resize mch_58242906226c6eb82b3d --memory 192M: exit status 2: error: a running machine's memory changes in steps of 128 MiB from what it started wi, phase running): its fork -> bad=0
+OK   race-capture: round 2, capture with resize to 192M at +300ms (capture err=nil, resize to 192M err=plat machine resize mch_0d83e13308b263dff33c --memory 192M: exit status 2: error: a running machine's memory changes in steps of 128 MiB from what it started wi, phase running): the machine -> bad=0
+OK   race-capture: round 2, capture with resize to 192M at +300ms (capture err=nil, resize to 192M err=plat machine resize mch_0d83e13308b263dff33c --memory 192M: exit status 2: error: a running machine's memory changes in steps of 128 MiB from what it started wi, phase running): its fork -> bad=0
