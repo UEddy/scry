@@ -6,3 +6,10 @@ SPEED vx 0.1.21 | boot 1.031s, answers 10ms later | capture call 6ms, ready 75ms
 OK   speed: first fork -> bad=0
 SPEED vx 0.1.21 | boot 1.038s, answers 10ms later | capture call 6ms, ready 76ms | fork made 71ms, answers 107ms later | rounds 5 10
 --- upgrading to 0.1.23
+setup exit 0 after 49s
+::add-mask::vxk_3340db9e7ace7d284b8841c352734e2484f4826e157c346d04104689ffc4c093
+NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0      control  x86-64        10.255.255.251                                 517bf4dd52412aa4  5-12
+ingress-0  ingress  x86-64        10.255.255.250  serving                alive   517bf4dd52412aa4  5-12
+worker-0   worker   x86-64        10.255.255.249  serving     included   alive   517bf4dd52412aa4  5-12
+vx 0.1.23, built from 5e2917f343511869346a308d7e0c051f359caeeb.
