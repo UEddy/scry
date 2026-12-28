@@ -6,6 +6,20 @@ Scry stops a running three-member cluster and its client at one instant, checks 
 
 [See every copy of one recorded run](https://ueddy.github.io/scry/), or [run it yourself](#run-it) with one command.
 
+## What a run hands you
+
+Not "copy 21 failed", but the cause. From [a recorded run](results/115-0.1.25/report.md) against etcd, where copy 21 lost 36 of the 182 lock adds it had confirmed:
+
+```
+0 of 12 broken   no fault
+9 of 12 broken   all four of its faults
+6 of 12 broken   fresh copies: hibernate n2 at 10.0s, hibernate n2 at 28.7s
+
+Guilty: hibernate n2 at 10.0s for 8.0s, hibernate n2 at 28.7s for 8.0s
+```
+
+Neither hibernation alone broke copies often enough to name, and the two together did. Scry can then go one step further and name the messages between members that a failure needs ([below](#which-fault-and-why)). On OpenBao it named the one link of six that [#4778](https://github.com/openbao/openbao/issues/4778) lives on.
+
 ## One moment, checked
 
 A copy is only worth testing if its moment is real: no machine may hold a message its sender had not yet sent. Scry checks this in every copy, byte for byte.

@@ -88,8 +88,8 @@
 </head>
 <body>
 <main>
-  <h1>One moment, many futures.</h1>
-  <p class="lede">Scry stops a running database cluster at one instant, starts many copies of that instant, and breaks each copy a different way. Then it finds which fault broke a copy, and when.</p>
+  <h1>Which fault broke it, and when.</h1>
+  <p class="lede">Scry stops a running database cluster at one instant, starts many copies of that instant, and breaks each copy a different way. For every copy that loses confirmed writes, it names the faults that did it, on which member and at what time, and checks that on fresh copies.</p>
 
   <div class="runs" role="group" aria-label="Recorded runs" id="runs"></div>
   <figure>
@@ -103,8 +103,8 @@
     </figcaption>
   </figure>
 
-  <div class="facts" id="facts"></div>
   <section class="copy" id="copy" aria-live="polite"></section>
+  <div class="facts" id="facts"></div>
 
   <section class="why" id="why"></section>
 
