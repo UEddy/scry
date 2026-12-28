@@ -295,3 +295,22 @@ OK   race-capture: round 1, capture with pause at +150ms (capture err=nil, pause
 OK   race-capture: round 2, capture with pause at +300ms (capture err=nil, pause err=nil, phase paused): the machine -> bad=0
 OK   race-capture: round 2, capture with pause at +300ms (capture err=nil, pause err=nil, phase paused): its fork -> bad=0
 FIND race-capture: round 0, capture with stop at +0ms (capture err=plat point wait pnt_417ea909294e17ad10ab: exit status 4: │ Waiting for the point pnt_417ea909294e17ad10ab… error: the point could not be kept, and never bec, stop err=nil, phase stopped): the machine -> bad=1
+FIND race-capture: round 1, capture with stop at +150ms (capture err=nil, stop err=nil, phase stopped): the machine -> bad=1
+OK   race-capture: round 1, capture with stop at +150ms (capture err=nil, stop err=nil, phase stopped): its fork -> bad=0
+FIND race-capture: round 2, capture with stop at +300ms (capture err=nil, stop err=nil, phase stopped): the machine -> bad=1
+OK   race-capture: round 2, capture with stop at +300ms (capture err=nil, stop err=nil, phase stopped): its fork -> bad=0
+== sibling-hibernate
+  fill: filled filled
+OK   sibling-hibernate: round 0 fork of a -> bad=0
+OK   sibling-hibernate: round 0 b after wake -> bad=0
+OK   sibling-hibernate: round 1 fork of a -> bad=0
+OK   sibling-hibernate: round 1 b after wake -> bad=0
+OK   sibling-hibernate: round 2 fork of a -> bad=0
+OK   sibling-hibernate: round 2 b after wake -> bad=0
+OK   sibling-hibernate: round 3 fork of a -> bad=0
+OK   sibling-hibernate: round 3 b after wake -> bad=0
+OK   sibling-hibernate: round 4 fork of a -> bad=0
+OK   sibling-hibernate: round 4 b after wake -> bad=0
+OK   sibling-hibernate: round 5 fork of a -> bad=0
+OK   sibling-hibernate: round 5 b after wake -> bad=0
+OK   sibling-hibernate: round 6 fork of a -> bad=0
