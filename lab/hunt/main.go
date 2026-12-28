@@ -37,7 +37,9 @@ func ex(id, script string) string {
 	return strings.TrimSpace(strings.ReplaceAll(string(out), "\n", " "))
 }
 
-func name(s string) string { n++; return fmt.Sprintf("lh-%s-%d", s, n) }
+var prefix = "lh"
+
+func name(s string) string { n++; return fmt.Sprintf("%s-%s-%d", prefix, s, n) }
 
 func mk(mem string) (string, error) {
 	nm := name("m")
@@ -96,8 +98,11 @@ func timed(f func() error) (time.Duration, error) {
 
 func main() {
 	which := os.Args[1:]
-	net = must(plat.NetworkCreate(ctx, "lh-net"))
-	base = must(plat.DiskFromImage(ctx, "docker.io/library/busybox:1.37", "lh-base"))
+	run0 := fmt.Sprintf("%d", time.Now().Unix()%100000)
+	n = 0
+	prefix = "lh" + run0
+	net = must(plat.NetworkCreate(ctx, prefix+"-net"))
+	base = must(plat.DiskFromImage(ctx, "docker.io/library/busybox:1.37", prefix+"-base"))
 	run := map[string]func(){
 		"sibling-hibernate": siblingHibernate, "remove-point": removePoint, "resize": resize,
 		"hibernate-cycles": hibernateCycles, "busy-capture": busyCapture, "worker-restart": workerRestart,
