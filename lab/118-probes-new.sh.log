@@ -67,3 +67,26 @@ OK   storage-restart: round 0 the machine -> bad=0
 OK   storage-restart: round 0 fork 0 made across a restart (err=nil) -> bad=0
 OK   storage-restart: round 0 fork 1 made across a restart (err=nil) -> bad=0
 OK   storage-restart: round 0 fork 2 made across a restart (err=nil) -> bad=0
+  round 1: capture start err=nil; restart err=<nil> 
+  round 1: point wait err=nil
+OK   storage-restart: round 1 the machine -> bad=0
+OK   storage-restart: round 1 fork 0 made across a restart (err=nil) -> bad=0
+OK   storage-restart: round 1 fork 1 made across a restart (err=nil) -> bad=0
+OK   storage-restart: round 1 fork 2 made across a restart (err=nil) -> bad=0
+  round 2: capture start err=nil; restart err=<nil> 
+  round 2: point wait err=nil
+OK   storage-restart: round 2 the machine -> bad=0
+OK   storage-restart: round 2 fork 0 made across a restart (err=nil) -> bad=0
+OK   storage-restart: round 2 fork 1 made across a restart (err=nil) -> bad=0
+OK   storage-restart: round 2 fork 2 made across a restart (err=nil) -> bad=0
+ID                        NAME      KIND  PHASE    CPUS  MEMORY   WORKER
+mch_b5ef21968fcd2d237b16  lh-g-134  oci   stopped  1     256 MiB
+mch_bc5607a181ea874c2e5d  lh-g-136  oci   running  1     256 MiB  worker-0
+mch_be7dc03bb6f372b0bd04  lh-g-138  oci   running  1     256 MiB  worker-0
+mch_a0652f3dc04a25224137  lh-g-140  oci   running  1     256 MiB  worker-0
+mch_33bbb11da2e159ff50bc  lh-g-142  oci   running  1     256 MiB  worker-0
+mch_66d023b8217215808fbc  lh-g-144  oci   running  1     256 MiB  worker-0
+mch_9d06d31afba20be5537d  lh-g-146  oci   running  1     256 MiB  worker-0
+
+
+[exit 0 after 1174s]
