@@ -56,6 +56,18 @@
   .copy th { font-weight: 500; color: var(--quiet); }
   .copy td.n { text-align: right; white-space: nowrap; }
   .copy tr.guilty td:first-child { box-shadow: inset 4px 0 0 var(--guilty); padding-left: 0.75rem; }
+  .why { margin-top: 3.5rem; max-width: 46em; }
+  .why h2 { font-size: 1.6em; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 0.75rem; line-height: 1.15; }
+  .why p { margin: 0 0 0.75rem; }
+  .bars { margin: 1.25rem 0 1rem; }
+  .bar { display: grid; grid-template-columns: 7.5rem 1fr 5rem; align-items: center; gap: 0.75rem; margin: 0.35rem 0; }
+  .bar .track { position: relative; height: 1.1rem; background: rgba(23,33,43,0.07); border-radius: 3px; }
+  .bar .fill { position: absolute; top: 0; bottom: 0; left: 0; background: var(--ink); border-radius: 3px; }
+  .bar.named .fill { background: var(--guilty); }
+  .bar.base .fill { background: var(--broke); }
+  .bar .mark { position: absolute; top: -0.25rem; bottom: -0.25rem; width: 2px; background: var(--broke); }
+  .bar .n { text-align: right; }
+  .said { font-weight: 700; font-size: 1.15em; margin: 1rem 0; }
   .try { margin-top: 3.5rem; max-width: 46em; }
   .try h2 { font-size: 1.6em; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 0.75rem; }
   pre { background: var(--ink); color: var(--paper); padding: 1rem 1.25rem; border-radius: 6px; overflow-x: auto; font-size: 0.9em; }
@@ -87,6 +99,8 @@
 
   <div class="facts" id="facts"></div>
   <section class="copy" id="copy" aria-live="polite"></section>
+
+  <section class="why" id="why"></section>
 
   <section class="try">
     <h2>Run it yourself</h2>
@@ -206,7 +220,21 @@ function first() {
   const c = run.copies.find(c => run.blames.some(b => b.of === c.copy)) || run.copies.find(c => c.broken) || run.copies[0];
   picked = c.copy; draw(); show(c);
 }
-tabs(); facts(); first();
+function why() {
+  const w = WHY[0], box = document.getElementById("why");
+  if (!w) return;
+  const pct = k => (100 * k / w.runs).toFixed(1) + "%";
+  const mark = `<span class="mark" style="left:${pct(w.base)}"></span>`;
+  let h = `<h2>Which messages the failure needs</h2><p>${w.what} No one cut breaks a copy alone. So Scry holds back what one member sends another, one link at a time, for 250 ms after each cut, and starts ${w.runs} fresh copies each way.</p><div class="bars">`;
+  h += `<div class="bar base"><span>nothing held</span><span class="track"><span class="fill" style="width:${pct(w.base)}"></span></span><span class="n">${w.base} of ${w.runs}</span></div>`;
+  w.links.forEach(l => {
+    const named = l.from === w.second.from && l.to === w.second.to;
+    h += `<div class="bar${named ? " named" : ""}"><span>${l.from} to ${l.to}</span><span class="track"><span class="fill" style="width:${pct(l.broken)}"></span>${mark}</span><span class="n">${l.broken} of ${w.runs}</span></div>`;
+  });
+  h += `</div><p>Only one hold made copies break less often. On ${w.second.runs} fresh copies it held up: ${w.second.base} broke with nothing held back, ${w.second.held} with ${w.second.from} to ${w.second.to} held back. Scry wrote:</p><p class="said">${w.said}</p><p>That is the path the fault lives on: a write passed from the standby to the active member, reported as <a href="https://github.com/openbao/openbao/issues/4778">OpenBao #4778</a>. <a href="${w.log}">The run's log</a>.</p>`;
+  box.innerHTML = h;
+}
+tabs(); facts(); first(); why();
 </script>
 </body>
 </html>

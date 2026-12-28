@@ -1,0 +1,17 @@
+{
+ "name": "112",
+ "log": "https://github.com/UEddy/scry/blob/lab-out/lab/112-known-cause-all.sh.log",
+ "what": "Eighteen clients write to a three-member secrets store through its standby, n2, while every connection of the active member, n1, is cut every 3 s.",
+ "runs": 24,
+ "base": 17,
+ "links": [
+  {"from": "c", "to": "n1", "broken": 16},
+  {"from": "n1", "to": "c", "broken": 15},
+  {"from": "n1", "to": "n2", "broken": 17},
+  {"from": "n1", "to": "n3", "broken": 19},
+  {"from": "n2", "to": "n1", "broken": 7},
+  {"from": "n3", "to": "n1", "broken": 14}
+ ],
+ "second": {"runs": 48, "base": 35, "held": 21, "from": "n2", "to": "n1"},
+ "said": "it takes what went from n2 to n1, within 250ms of the fault"
+}

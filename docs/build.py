@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Builds docs/runs.js, the recorded runs the page shows, from Scry's own
-report.json files. Every number on the page comes from one of these files.
+report.json files, and from the why-*.json files copied from a run's log.
+Every number on the page comes from one of these files.
 
     python3 docs/build.py results/115-0.1.25/report.json [more report.json ...]
 """
@@ -54,5 +55,10 @@ runs = [run(p) for p in sys.argv[1:]]
 with open(os.path.join(os.path.dirname(__file__), "runs.js"), "w") as f:
     f.write("// Written by docs/build.py from Scry's report.json files.\nconst RUNS = ")
     json.dump(runs, f, indent=1)
+    f.write(";\n")
+    import glob
+    why = [json.load(open(w)) for w in sorted(glob.glob(os.path.join(os.path.dirname(__file__), "why-*.json")))]
+    f.write("const WHY = ")
+    json.dump(why, f, indent=1)
     f.write(";\n")
 print(f"{len(runs)} runs")
