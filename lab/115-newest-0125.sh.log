@@ -283,3 +283,15 @@ OK   race-capture: round 1, capture with resize to 192M at +150ms (capture err=n
 OK   race-capture: round 1, capture with resize to 192M at +150ms (capture err=nil, resize to 192M err=plat machine resize mch_58242906226c6eb82b3d --memory 192M: exit status 2: error: a running machine's memory changes in steps of 128 MiB from what it started wi, phase running): its fork -> bad=0
 OK   race-capture: round 2, capture with resize to 192M at +300ms (capture err=nil, resize to 192M err=plat machine resize mch_0d83e13308b263dff33c --memory 192M: exit status 2: error: a running machine's memory changes in steps of 128 MiB from what it started wi, phase running): the machine -> bad=0
 OK   race-capture: round 2, capture with resize to 192M at +300ms (capture err=nil, resize to 192M err=plat machine resize mch_0d83e13308b263dff33c --memory 192M: exit status 2: error: a running machine's memory changes in steps of 128 MiB from what it started wi, phase running): its fork -> bad=0
+OK   race-capture: round 0, capture with hibernate at +0ms (capture err=plat point wait pnt_920a6b7c197e8a82dade: exit status 4: │ Waiting for the point pnt_920a6b7c197e8a82dade… error: the point could not be kept, and never bec, hibernate err=nil, phase hibernated): the machine -> bad=0
+OK   race-capture: round 1, capture with hibernate at +150ms (capture err=nil, hibernate err=nil, phase hibernated): the machine -> bad=0
+OK   race-capture: round 1, capture with hibernate at +150ms (capture err=nil, hibernate err=nil, phase hibernated): its fork -> bad=0
+OK   race-capture: round 2, capture with hibernate at +300ms (capture err=nil, hibernate err=nil, phase hibernated): the machine -> bad=0
+OK   race-capture: round 2, capture with hibernate at +300ms (capture err=nil, hibernate err=nil, phase hibernated): its fork -> bad=0
+OK   race-capture: round 0, capture with pause at +0ms (capture err=nil, pause err=nil, phase paused): the machine -> bad=0
+OK   race-capture: round 0, capture with pause at +0ms (capture err=nil, pause err=nil, phase paused): its fork -> bad=0
+OK   race-capture: round 1, capture with pause at +150ms (capture err=nil, pause err=nil, phase paused): the machine -> bad=0
+OK   race-capture: round 1, capture with pause at +150ms (capture err=nil, pause err=nil, phase paused): its fork -> bad=0
+OK   race-capture: round 2, capture with pause at +300ms (capture err=nil, pause err=nil, phase paused): the machine -> bad=0
+OK   race-capture: round 2, capture with pause at +300ms (capture err=nil, pause err=nil, phase paused): its fork -> bad=0
+FIND race-capture: round 0, capture with stop at +0ms (capture err=plat point wait pnt_417ea909294e17ad10ab: exit status 4: │ Waiting for the point pnt_417ea909294e17ad10ab… error: the point could not be kept, and never bec, stop err=nil, phase stopped): the machine -> bad=1
