@@ -53,3 +53,11 @@ ok early 4 grandchild: alive=true bad=0 ahead=0 behind=0 other=0 rounds=19625,19
 ok early 4 child: alive=true bad=0 ahead=0 behind=0 other=0 rounds=31914,28677,
    (early took 1m21s)
 == hibernate
+ok hibernate 0 woken: alive=true bad=0 ahead=0 behind=0 other=0 rounds=34088,30874,
+ok hibernate 1 woken: alive=true bad=0 ahead=0 behind=0 other=0 rounds=58561,55146,
+ok hibernate 2 woken: alive=true bad=0 ahead=0 behind=0 other=0 rounds=83337,79854,
+ok hibernate 3 woken: alive=true bad=0 ahead=0 behind=0 other=0 rounds=107365,103224,
+ok hibernate 4 woken: alive=true bad=0 ahead=0 behind=0 other=0 rounds=131970,127832,
+   (hibernate took 43s)
+== siblings
+ok sibling 0: alive=true bad=0 ahead=0 behind=0 other=0 rounds=14698,11550,
