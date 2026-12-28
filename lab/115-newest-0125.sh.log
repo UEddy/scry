@@ -251,3 +251,9 @@ Cleanup: every machine, point, disk and network this run made is removed
      clock-steps: start: guest -0.809s from the host (round trip 0.007s)
 OK   clock-steps: pause 1s x8: guest offset after each (round trip): -0.370(0.01) -0.944(0.01) -0.509(0.01) -0.072(0.01) -0.649(0.01) -0.226(0.01) -0.767(0.01) -0.341(0.01)
 OK   clock-steps: pause 0s x8: guest offset after each (round trip): -0.895(0.01) -0.480(0.01) -0.037(0.01) -0.605(0.01) -0.186(0.01) -0.727(0.01) -0.300(0.01) -0.882(0.01)
+OK   clock-steps: hibernate 1s x8: guest offset after each (round trip): -0.236(0.01) -0.069(0.01) -0.891(0.01) -0.746(0.01) -0.598(0.01) -0.403(0.01) -0.250(0.01) -0.116(0.01)
+OK   clock-steps: capture x8: guest offset after each (round trip): -0.829(0.01) -0.536(0.01) -0.265(0.01) -0.967(0.01) -0.670(0.01) -0.374(0.01) -0.079(0.01) -0.805(0.01)
+OK   clock-steps: the guest's own samples: samples=83666 backwards=0 largest=0.0ms jumps_over_50ms=0 steps_ms:
+     clock-steps: kernel: 32 [   48.064584] virtax_guest: resumed 21: clock set to 2026-12-28 09:58:47 [   49.767260] virtax_guest: resumed 22: clock set to 2026-12-28 09:58:49 [   51.479401] virtax_guest: resumed 23: clock set to 2026-12-28 09:58:51 [   53.166063] virtax_guest: resumed 24: clock set to 2026-12-28 09:58:53
+== clock
+OK   clock: pause 20s: wall clock off by -0.083s before, -0.121s after; host time gone 20.0s, guest uptime gone 0.0s
