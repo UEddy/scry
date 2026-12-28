@@ -314,3 +314,49 @@ OK   sibling-hibernate: round 4 b after wake -> bad=0
 OK   sibling-hibernate: round 5 fork of a -> bad=0
 OK   sibling-hibernate: round 5 b after wake -> bad=0
 OK   sibling-hibernate: round 6 fork of a -> bad=0
+OK   sibling-hibernate: round 6 b after wake -> bad=0
+OK   sibling-hibernate: round 7 fork of a -> bad=0
+OK   sibling-hibernate: round 7 b after wake -> bad=0
+OK   sibling-hibernate: round 8 fork of a -> bad=0
+OK   sibling-hibernate: round 8 b after wake -> bad=0
+OK   sibling-hibernate: round 9 fork of a -> bad=0
+OK   sibling-hibernate: round 9 b after wake -> bad=0
+OK   sibling-hibernate: round 10 fork of a -> bad=0
+OK   sibling-hibernate: round 10 b after wake -> bad=0
+OK   sibling-hibernate: round 11 fork of a -> bad=0
+OK   sibling-hibernate: round 11 b after wake -> bad=0
+== remove-point
+  fill: filled
+  round 0: remove point after 0ms: err=<nil>
+OK   remove-point round 0 fork 0: fork refused: plat disk copy dsk_81c572ef9148590c485d --name lh-f-90-d --json: exit status 3: {"disk":"dsk_81c572ef9148590c485d","failure":"missing","reason":"no such disk"}
+OK   remove-point round 0 fork 1: fork refused: plat disk copy dsk_81c572ef9148590c485d --name lh-f-89-d --json: exit status 3: {"disk":"dsk_81c572ef9148590c485d","failure":"missing","reason":"no such disk"}
+OK   remove-point round 0 fork 2: fork refused: plat disk copy dsk_81c572ef9148590c485d --name lh-f-91-d --json: exit status 3: {"disk":"dsk_81c572ef9148590c485d","failure":"missing","reason":"no such disk"}
+OK   remove-point round 0 fork 3: fork refused: plat disk copy dsk_81c572ef9148590c485d --name lh-f-92-d --json: exit status 3: {"disk":"dsk_81c572ef9148590c485d","failure":"missing","reason":"no such disk"}
+  round 1: remove point after 150ms: err=<nil>
+FIND remove-point round 1: left behind mch_56d16b8f2a6b1143e2b9  lh-f-97  oci   stopped  1     256 MiB
+  get: { "calledOff": { "doing": "start", "why": "the point it was to carry on from, pnt_9deb6864989ffc7fd250, is gone" }, "id": "mch_56d16b8f2a6b1143e2b9", "inside": { "args": [ "sh", "-c", "mount -t tmpfs -o size=90% tmpfs /dev/shm; while :; do sleep 3600; done" ], "command": [], "env": { "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" }, "envFrom": [], "files": [], "services": [] }, "labels": {}, "made": "2026-12-28T10:02:42.444762064Z", "name": "lh-f-97", "needs": { "architecture": "x86-64" }, "phase": "stopped", "shape": { "cpus": 1, "devices": [ { "disk": "dsk_2c13219e9bc33d348b41", "kind": "block", "name": "boot" }, { "address": "10.64.0.4", "egress": true, "kind": "net", "name": "eth0", "names": [], "network": "net_32908a2ebc7ae9647846" } ], "kind": "oci", "memory": 268435456, "most": { "cpus": 1, "memory": 268435456 } }, "tags": [], "wanted": "stopped" }
+  start it: err=<nil> phase=running
+FIND remove-point round 1: left behind mch_b288b73fa565d8de9dd7  lh-f-94  oci   stopped  1     256 MiB
+  get: { "calledOff": { "doing": "start", "why": "the point it was to carry on from, pnt_9deb6864989ffc7fd250, is gone" }, "id": "mch_b288b73fa565d8de9dd7", "inside": { "args": [ "sh", "-c", "mount -t tmpfs -o size=90% tmpfs /dev/shm; while :; do sleep 3600; done" ], "command": [], "env": { "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" }, "envFrom": [], "files": [], "services": [] }, "labels": {}, "made": "2026-12-28T10:02:42.451965418Z", "name": "lh-f-94", "needs": { "architecture": "x86-64" }, "phase": "stopped", "shape": { "cpus": 1, "devices": [ { "disk": "dsk_857d42bc01804fc534bc", "kind": "block", "name": "boot" }, { "address": "10.64.0.6", "egress": true, "kind": "net", "name": "eth0", "names": [], "network": "net_32908a2ebc7ae9647846" } ], "kind": "oci", "memory": 268435456, "most": { "cpus": 1, "memory": 268435456 } }, "tags": [], "wanted": "stopped" }
+  start it: err=<nil> phase=running
+OK   remove-point: round 1 fork 0 -> bad=0
+OK   remove-point round 1 fork 1: fork refused: plat machine create dsk_2c13219e9bc33d348b41 --name lh-f-97 --wait --point pnt_9deb6864989ffc7fd250 --net eth0=net_32908a2ebc7ae9647846 --json: exit status 4: │ Creating machine mch_56d16b8f2a6b1143e2b9 | {"doing":"start","failure":"conflict","machine":"mch_56d16b8f2a6b1143e2b9","reason":"the operation was called off","why":"the point it was to carry on from, pnt_9deb6864989ffc7fd250, is gone"}
+OK   remove-point: round 1 fork 2 -> bad=0
+OK   remove-point round 1 fork 3: fork refused: plat machine create dsk_857d42bc01804fc534bc --name lh-f-94 --wait --point pnt_9deb6864989ffc7fd250 --net eth0=net_32908a2ebc7ae9647846 --json: exit status 4: │ Creating machine mch_b288b73fa565d8de9dd7 | {"doing":"start","failure":"conflict","machine":"mch_b288b73fa565d8de9dd7","reason":"the operation was called off","why":"the point it was to carry on from, pnt_9deb6864989ffc7fd250, is gone"}
+  round 2: remove point after 300ms: err=<nil>
+OK   remove-point: round 2 fork 0 -> bad=0
+OK   remove-point: round 2 fork 1 -> bad=0
+OK   remove-point: round 2 fork 2 -> bad=0
+OK   remove-point: round 2 fork 3 -> bad=0
+  round 3: remove point after 450ms: err=<nil>
+OK   remove-point: round 3 fork 0 -> bad=0
+OK   remove-point: round 3 fork 1 -> bad=0
+OK   remove-point: round 3 fork 2 -> bad=0
+OK   remove-point: round 3 fork 3 -> bad=0
+== hibernate-cycles
+  fill: filled
+OK   hibernate-cycles: after 10 cycles (slowest 1.508082153s) -> bad=0
+OK   hibernate-cycles: after 20 cycles (slowest 1.508082153s) -> bad=0
+OK   hibernate-cycles: after 30 cycles (slowest 1.508082153s) -> bad=0
+OK   hibernate-cycles: after 40 cycles (slowest 1.508082153s) -> bad=0
+== busy-capture
