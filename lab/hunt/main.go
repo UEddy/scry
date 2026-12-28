@@ -108,7 +108,7 @@ func main() {
 		"hibernate-cycles": hibernateCycles, "busy-capture": busyCapture, "worker-restart": workerRestart,
 		"pool-full": poolFull, "point-gone": pointGone, "instant": instant,
 		"race-capture": raceCapture, "clock": clockProbe, "clock-steps": clockSteps, "ends-itself": endsItself, "fork-size": forkSize, "hibernated-capture": hibernatedCapture,
-		"capture-new-run": captureNewRun, "speed": speed, "unsynced": unsynced, "capture-during-io": captureDuringIO, "storage-restart": storageRestart,
+		"capture-new-run": captureNewRun, "speed": speed, "fork-address": forkAddress, "unsynced": unsynced, "capture-during-io": captureDuringIO, "storage-restart": storageRestart,
 	}
 	for _, w := range which {
 		fmt.Printf("== %s\n", w)
@@ -1070,4 +1070,70 @@ func speed() {
 	ver, _ := plat.Run(ctx, "version")
 	fmt.Printf("SPEED %s| boot %v, answers %v later | capture call %v, ready %v | fork made %v, answers %v later | rounds %d %d\n",
 		strings.SplitN(string(ver), ",", 2)[0]+" ", med(boot), med(bootAns), med(capCall), med(capReady), med(forkMade), med(forkAns), len(boot), len(capReady))
+}
+
+// A fork carries on with its parent's memory, network setup included. On the
+// parent's own network, while the parent still runs, who answers at the
+// parent's address: the parent, or its copy? And does the copy's network
+// setup follow the address the platform gives it?
+func forkAddress() {
+	serve := `(while :; do cat /dev/shm/id | nc -l -p 9000; done) > /dev/null 2>&1 &`
+	addrOf := func(id string) string {
+		m, err := plat.Get(ctx, id)
+		if err != nil {
+			return ""
+		}
+		return m.Address("eth0")
+	}
+	ask := func(from, addr string) string {
+		return ex(from, fmt.Sprintf("nc -w 2 %s 9000 < /dev/null 2>&1 | head -1", strings.Split(addr, "/")[0]))
+	}
+	for round := 0; round < 3; round++ {
+		a := must(mk("256M"))
+		b := must(mk("256M"))
+		ex(a, "echo a-orig > /dev/shm/id; "+serve)
+		time.Sleep(time.Second)
+		aAddr, bAddr := addrOf(a), addrOf(b)
+		fmt.Printf("  round %d: a at %s (inside: %s), b at %s; b asks a: %s\n", round, aAddr, ex(a, "ip -4 -o addr show eth0 | awk '{print $4}'"), bAddr, ask(b, aAddr))
+		p, err := plat.Capture(ctx, a, name("p"))
+		if err != nil {
+			fmt.Println("  capture:", short(err))
+			kill(a)
+			kill(b)
+			continue
+		}
+		c, err := fork(p)
+		if err != nil {
+			fmt.Println("  fork:", short(err))
+		} else {
+			ex(c, "echo a-copy > /dev/shm/id")
+			cAddr := addrOf(c)
+			inside := ex(c, "ip -4 -o addr show eth0 | awk '{print $4}'")
+			fmt.Printf("  round %d: the copy, on the same network, is given %s; inside it has %s\n", round, cAddr, inside)
+			if cAddr != "" && !strings.Contains(inside, strings.Split(cAddr, "/")[0]) {
+				fmt.Printf("FIND fork-address round %d: the copy was given %s but its own setup says %s\n", round, cAddr, inside)
+			}
+			hijack := 0
+			var seen []string
+			for i := 0; i < 6; i++ {
+				got := ask(b, aAddr)
+				seen = append(seen, got)
+				if strings.Contains(got, "a-copy") {
+					hijack++
+				}
+				time.Sleep(300 * time.Millisecond)
+			}
+			fmt.Printf("  round %d: b asks the parent's address 6 times: %s\n", round, strings.Join(seen, " "))
+			if hijack > 0 {
+				fmt.Printf("FIND fork-address round %d: the copy answered at its parent's address %d of 6 times, while the parent still ran\n", round, hijack)
+			} else {
+				fmt.Printf("OK   fork-address round %d: only the parent answered at its own address (bad=0)\n", round)
+			}
+			fmt.Printf("  round %d: b asks the copy's address: %s; the copy asks b: %s\n", round, ask(b, cAddr), ex(c, "ping -c1 -W2 "+strings.Split(bAddr, "/")[0]+" >/dev/null 2>&1 && echo reaches-b || echo no-route"))
+			kill(c)
+		}
+		plat.Run(ctx, "point", "remove", p.ID)
+		kill(a)
+		kill(b)
+	}
 }
