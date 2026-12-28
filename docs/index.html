@@ -92,7 +92,7 @@
     <figcaption>
       <span class="key"><i style="background:var(--held)"></i>kept every confirmed write</span>
       <span class="key"><i style="background:var(--broke)"></i>lost confirmed writes</span>
-      <span class="key"><i style="background:var(--guilty)"></i>the fault that breaks it</span>
+      <span class="key"><i style="background:var(--guilty)"></i>what breaks it, as blame found</span>
       <br>Each line is a copy of the same moment. Blocks are faults, labelled with the member they hit, placed where they started and as long as they lasted. Choose a copy to see what happened to it.
     </figcaption>
   </figure>
@@ -195,12 +195,12 @@ function show(c) {
   if (b) {
     h += `<p>To find the fault that breaks it, Scry started more copies with only some of its faults:</p><table><thead><tr><th>Faults kept</th><th class="n">Broke</th></tr></thead><tbody>`;
     b.tests.forEach(t => {
-      const what = t.what.replace(/^all its faults: /, "all of them: ").replace(new RegExp(`${c.kind} `, "g"), "").replace(/ for [0-9.]+s/g, "").replace(/ at /g, " at ");
-      const isG = b.guilty.length && t.what === b.guilty.map(g => `${c.kind} ${g.member} at ${(g.at / 1000).toFixed(1)}s for ${(g.for / 1000).toFixed(1)}s`).join(", ");
+      const what = t.what.replace(/^all its faults: /, "all of them: ").replace(/^fresh copies: /, "again, on fresh copies: ").replace(new RegExp(`${c.kind} `, "g"), "").replace(/ for [0-9.]+s/g, "").replace(/ at /g, " at ");
+      const isG = b.guilty.length && t.what.replace(/^fresh copies: /, "") === b.guilty.map(g => `${c.kind} ${g.member} at ${(g.at / 1000).toFixed(1)}s for ${(g.for / 1000).toFixed(1)}s`).join(", ");
       h += `<tr class="${isG ? "guilty" : ""}"><td>${what}</td><td class="n">${t.broken} of ${t.runs}</td></tr>`;
     });
     h += `</tbody></table>`;
-    if (b.guilty.length) h += `<p>The fault that breaks it: ${c.kind === "none" ? "" : kind + " "}${b.guilty.map(faultText).join(" and ")}.</p>`;
+    if (b.guilty.length) h += `<p>${b.guilty.length > 1 ? "The faults that break it together" : "The fault that breaks it"}: ${kind}, ${b.guilty.map(faultText).join(" and ")}.</p>`;
   }
   box.innerHTML = h;
 }

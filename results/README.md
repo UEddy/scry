@@ -6,6 +6,7 @@ All runs were on one machine with 4 processors and 15 GiB of memory, with three-
 
 | Run | Date (UTC) | What it shows |
 |---|---|---|
+| [115](115-0.1.25/report.md) | 28 Dec | The full run on the platform's 0.1.25: 20 of 20 moments checked clean, every member of every copy started with the same data, 12 of 20 settled within 5 s; 5 of 6 fault copies lost confirmed lock updates; the 2 no-fault copies, and 12 more that blame started, lost none; blame names two hibernations of n2 together |
 | [030](030-first-full-run/report.md) | 21 Dec | The first full run, etcd 3.4.3: 20 of 20 copies settled within 5 s (median 1.3 s), every one kept the original's leader; 5 of 6 fault copies lost confirmed lock updates, both no-fault copies none; replays from the same cut broke again |
 | [031](031-thirty-two-copies/report.md) | 21 Dec | 32 copies of one cut: 31 settled within 5 s, all 32 kept the leader, 99 members agreed on their data at the cut |
 | [073](073-checked-cut-1/report.md) ×3 | 24 Dec | The checked cut, three runs: in 60 of 60 copies no machine had received a byte its peer had not yet sent (1,520 connections, about 3 GB compared) |

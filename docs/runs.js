@@ -1,25 +1,25 @@
 // Written by docs/build.py from Scry's report.json files.
 const RUNS = [
  {
-  "name": "tmp",
-  "started": "2026-12-26T11:25:49Z",
+  "name": "115-0.1.25",
+  "started": "2026-12-28T09:15:47Z",
   "store": "etcd-v3.4.3",
   "duration": 80000,
   "cut": {
    "capture": 8,
-   "held": 41,
-   "connections": 23,
-   "bytes": 481841,
+   "held": 36,
+   "connections": 22,
+   "bytes": 599838,
    "ok": true
   },
   "settle": {
    "copies": 20,
-   "within": 15,
+   "within": 12,
    "within_ms": 5000,
-   "p50": 1915,
-   "kept_leader": 18
+   "p50": 4251,
+   "kept_leader": 13
   },
-  "boot_ms": 6443,
+  "boot_ms": 6299,
   "copies": [
    {
     "copy": 21,
@@ -28,83 +28,83 @@ const RUNS = [
     "events": [
      {
       "member": "n2",
-      "at": 10000,
-      "for": 8274
+      "at": 10008,
+      "for": 8653
      },
      {
       "member": "n2",
-      "at": 28275,
-      "for": 8268
+      "at": 28669,
+      "for": 8616
      },
      {
       "member": "n2",
-      "at": 46543,
-      "for": 8295
+      "at": 47285,
+      "for": 8689
      },
      {
       "member": "n3",
-      "at": 64839,
-      "for": 8257
+      "at": 65975,
+      "for": 8645
      }
     ],
     "lock": {
-     "confirmed": 284,
-     "lost": 45,
-     "overlaps": 86
+     "confirmed": 182,
+     "lost": 36,
+     "overlaps": 39
     },
     "register": {
-     "ops": 81,
+     "ops": 74,
      "ordered": true
     }
    },
    {
     "copy": 22,
-    "kind": "none",
-    "broken": false,
-    "events": [],
+    "kind": "pause",
+    "broken": true,
+    "events": [
+     {
+      "member": "n2",
+      "at": 10000,
+      "for": 8058
+     },
+     {
+      "member": "n1",
+      "at": 28059,
+      "for": 8158
+     },
+     {
+      "member": "n1",
+      "at": 46223,
+      "for": 8054
+     },
+     {
+      "member": "n3",
+      "at": 64281,
+      "for": 8051
+     }
+    ],
     "lock": {
-     "confirmed": 360,
-     "lost": 0,
-     "overlaps": 0
+     "confirmed": 161,
+     "lost": 2,
+     "overlaps": 2
     },
     "register": {
-     "ops": 102,
+     "ops": 75,
      "ordered": true
     }
    },
    {
     "copy": 23,
-    "kind": "pause",
+    "kind": "none",
     "broken": false,
-    "events": [
-     {
-      "member": "n2",
-      "at": 10000,
-      "for": 8036
-     },
-     {
-      "member": "n1",
-      "at": 28041,
-      "for": 8037
-     },
-     {
-      "member": "n1",
-      "at": 46085,
-      "for": 8038
-     },
-     {
-      "member": "n3",
-      "at": 64128,
-      "for": 8033
-     }
-    ],
+    "events": [],
     "lock": {
-     "confirmed": 208,
+     "confirmed": 249,
      "lost": 0,
-     "overlaps": 72
+     "overlaps": 0
     },
     "register": {
-     "ops": 73,
+     "ops": 94,
      "ordered": true
     }
    },
@@ -116,31 +116,31 @@ const RUNS = [
      {
       "member": "n2",
       "at": 10000,
-      "for": 9406
+      "for": 10254
      },
      {
       "member": "n3",
-      "at": 29407,
-      "for": 9396
+      "at": 30255,
+      "for": 9940
      },
      {
       "member": "n1",
-      "at": 48805,
-      "for": 9409
+      "at": 50197,
+      "for": 10093
      },
      {
       "member": "n1",
-      "at": 68216,
-      "for": 9372
+      "at": 70293,
+      "for": 10213
      }
     ],
     "lock": {
-     "confirmed": 257,
+     "confirmed": 185,
      "lost": 1,
-     "overlaps": 1
+     "overlaps": 32
     },
     "register": {
-     "ops": 83,
+     "ops": 78,
      "ordered": true
     }
    },
@@ -150,7 +150,7 @@ const RUNS = [
     "broken": false,
     "events": [],
     "lock": {
-     "confirmed": 364,
+     "confirmed": 268,
      "lost": 0,
      "overlaps": 0
     },
@@ -166,32 +166,32 @@ const RUNS = [
     "events": [
      {
       "member": "n1",
-      "at": 10008,
-      "for": 8036
+      "at": 10007,
+      "for": 8051
      },
      {
       "member": "n3",
-      "at": 28052,
-      "for": 8030
+      "at": 28064,
+      "for": 8101
      },
      {
       "member": "n3",
-      "at": 46088,
-      "for": 8038
+      "at": 46169,
+      "for": 8048
      },
      {
       "member": "n2",
-      "at": 64131,
-      "for": 8027
+      "at": 64219,
+      "for": 8062
      }
     ],
     "lock": {
-     "confirmed": 223,
+     "confirmed": 197,
      "lost": 1,
-     "overlaps": 1
+     "overlaps": 55
     },
     "register": {
-     "ops": 71,
+     "ops": 84,
      "ordered": true
     }
    },
@@ -203,67 +203,67 @@ const RUNS = [
      {
       "member": "n3",
       "at": 10000,
-      "for": 9296
+      "for": 10195
      },
      {
       "member": "n1",
-      "at": 29297,
-      "for": 9295
+      "at": 30195,
+      "for": 10071
      },
      {
       "member": "n1",
-      "at": 48594,
-      "for": 9336
+      "at": 50269,
+      "for": 10100
      },
      {
       "member": "n1",
-      "at": 67932,
-      "for": 9374
+      "at": 70373,
+      "for": 9996
      }
     ],
     "lock": {
-     "confirmed": 242,
-     "lost": 1,
-     "overlaps": 1
+     "confirmed": 179,
+     "lost": 5,
+     "overlaps": 7
     },
     "register": {
-     "ops": 76,
+     "ops": 70,
      "ordered": true
     }
    },
    {
     "copy": 28,
     "kind": "hibernate",
-    "broken": true,
+    "broken": false,
     "events": [
      {
       "member": "n2",
       "at": 10000,
-      "for": 8325
+      "for": 8607
      },
      {
       "member": "n1",
-      "at": 28326,
-      "for": 8222
+      "at": 28608,
+      "for": 8579
      },
      {
       "member": "n3",
-      "at": 46549,
-      "for": 8240
+      "at": 47188,
+      "for": 8599
      },
      {
       "member": "n2",
-      "at": 64790,
-      "for": 8285
+      "at": 65789,
+      "for": 8583
      }
     ],
     "lock": {
-     "confirmed": 205,
-     "lost": 2,
-     "overlaps": 2
+     "confirmed": 154,
+     "lost": 0,
+     "overlaps": 0
     },
     "register": {
-     "ops": 62,
+     "ops": 58,
      "ordered": true
     }
    }
@@ -273,9 +273,13 @@ const RUNS = [
     "runs": 2,
     "again": 1
    },
-   "24": {
+   "22": {
     "runs": 2,
     "again": 1
+   },
+   "24": {
+    "runs": 2,
+    "again": 2
    },
    "26": {
     "runs": 2,
@@ -283,11 +287,7 @@ const RUNS = [
    },
    "27": {
     "runs": 2,
-    "again": 1
-   },
-   "28": {
-    "runs": 2,
-    "again": 2
+    "again": 0
    }
   },
   "blames": [
@@ -296,7 +296,12 @@ const RUNS = [
     "guilty": [
      {
       "member": "n2",
-      "at": 28275,
+      "at": 10008,
+      "for": 8000
+     },
+     {
+      "member": "n2",
+      "at": 28669,
       "for": 8000
      }
     ],
@@ -307,24 +312,29 @@ const RUNS = [
       "broken": 0
      },
      {
-      "what": "all its faults: hibernate n2 at 10.0s for 8.0s, hibernate n2 at 28.3s for 8.0s, hibernate n2 at 46.5s for 8.0s, hibernate n3 at 64.8s for 8.0s",
-      "runs": 6,
-      "broken": 6
+      "what": "all its faults: hibernate n2 at 10.0s for 8.0s, hibernate n2 at 28.7s for 8.0s, hibernate n2 at 47.3s for 8.0s, hibernate n3 at 66.0s for 8.0s",
+      "runs": 12,
+      "broken": 9
      },
      {
-      "what": "hibernate n2 at 10.0s for 8.0s, hibernate n2 at 28.3s for 8.0s",
-      "runs": 6,
+      "what": "hibernate n2 at 10.0s for 8.0s, hibernate n2 at 28.7s for 8.0s",
+      "runs": 12,
       "broken": 5
      },
      {
       "what": "hibernate n2 at 10.0s for 8.0s",
-      "runs": 6,
-      "broken": 1
+      "runs": 18,
+      "broken": 5
      },
      {
-      "what": "hibernate n2 at 28.3s for 8.0s",
+      "what": "hibernate n2 at 28.7s for 8.0s",
       "runs": 6,
-      "broken": 5
+      "broken": 0
+     },
+     {
+      "what": "fresh copies: hibernate n2 at 10.0s for 8.0s, hibernate n2 at 28.7s for 8.0s",
+      "runs": 12,
+      "broken": 6
      }
     ]
    }

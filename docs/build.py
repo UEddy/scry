@@ -36,7 +36,7 @@ def run(path):
     blames = []
     for b in r.get("blames") or []:
         blames.append({"of": b["of"], "guilty": [{"member": g["member"], "at": g["at_ms"], "for": g["for_ms"]} for g in b["guilty"]],
-                       "tests": b["tests"]})
+                       "tests": b["tests"] + ([b["confirm"]] if b.get("confirm") else [])})
     cut = r["cut"]
     return {
         "name": os.path.basename(os.path.dirname(path)),
