@@ -1,0 +1,34 @@
+vx 0.1.25, built from b04059eb6d59dd6b3a74f2d1f6763a46e4064843.
+== capture-new-run
+OK   capture-new-run: capture 0 ms after the fork was made, round 0 (err=nil): its fork -> bad=0
+OK   capture-new-run: capture 0 ms after the fork was made, round 0 (err=nil): the fork -> bad=0
+OK   capture-new-run: capture 0 ms after the fork was made, round 1 (err=nil): its fork -> bad=0
+OK   capture-new-run: capture 0 ms after the fork was made, round 1 (err=nil): the fork -> bad=0
+OK   capture-new-run: capture 0 ms after the fork was made, round 2 (err=nil): its fork -> bad=0
+OK   capture-new-run: capture 0 ms after the fork was made, round 2 (err=nil): the fork -> bad=0
+OK   capture-new-run: capture 20 ms after the fork was made, round 0 (err=nil): its fork -> bad=0
+OK   capture-new-run: capture 20 ms after the fork was made, round 0 (err=nil): the fork -> bad=0
+OK   capture-new-run: capture 20 ms after the fork was made, round 1 (err=nil): its fork -> bad=0
+OK   capture-new-run: capture 20 ms after the fork was made, round 1 (err=nil): the fork -> bad=0
+OK   capture-new-run: capture 20 ms after the fork was made, round 2 (err=nil): its fork -> bad=0
+OK   capture-new-run: capture 20 ms after the fork was made, round 2 (err=nil): the fork -> bad=0
+OK   capture-new-run: capture 100 ms after the fork was made, round 0 (err=nil): its fork -> bad=0
+OK   capture-new-run: capture 100 ms after the fork was made, round 0 (err=nil): the fork -> bad=0
+OK   capture-new-run: capture 100 ms after the fork was made, round 1 (err=nil): its fork -> bad=0
+OK   capture-new-run: capture 100 ms after the fork was made, round 1 (err=nil): the fork -> bad=0
+OK   capture-new-run: capture 100 ms after the fork was made, round 2 (err=nil): its fork -> bad=0
+OK   capture-new-run: capture 100 ms after the fork was made, round 2 (err=nil): the fork -> bad=0
+OK   capture-new-run: capture 400 ms after the fork was made, round 0 (err=nil): its fork -> bad=0
+OK   capture-new-run: capture 400 ms after the fork was made, round 0 (err=nil): the fork -> bad=0
+OK   capture-new-run: capture 400 ms after the fork was made, round 1 (err=nil): its fork -> bad=0
+OK   capture-new-run: capture 400 ms after the fork was made, round 1 (err=nil): the fork -> bad=0
+OK   capture-new-run: capture 400 ms after the fork was made, round 2 (err=nil): its fork -> bad=0
+OK   capture-new-run: capture 400 ms after the fork was made, round 2 (err=nil): the fork -> bad=0
+== unsynced
+OK   unsynced: round 0, 32 MiB written without sync (written), capture err=nil: its fork -> bad=0
+OK   unsynced: round 0, 32 MiB written without sync (written), capture err=nil: the original -> bad=0
+OK   unsynced: round 1, 32 MiB written without sync (written), capture err=nil: its fork -> bad=0
+OK   unsynced: round 1, 32 MiB written without sync (written), capture err=nil: the original -> bad=0
+OK   unsynced: round 2, 32 MiB written without sync (written), capture err=nil: its fork -> bad=0
+OK   unsynced: round 2, 32 MiB written without sync (written), capture err=nil: the original -> bad=0
+== capture-during-io
