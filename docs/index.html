@@ -176,7 +176,7 @@ function facts() {
   const f = [], r = run;
   const broke = r.copies.filter(c => c.broken), held = r.copies.filter(c => !c.broken);
   const faultless = r.copies.filter(c => c.kind === "none");
-  f.push(`${r.copies.length} copies of one moment of a three-member ${store(r.store)} cluster, each run for ${s1(r.duration)}. ${broke.length} lost writes that the cluster had confirmed; ${held.length} kept every one, including ${faultless.length === 1 ? "the copy" : `all ${faultless.length} copies`} with no fault.`);
+  f.push(`${r.copies.length} copies of one moment of a three-member ${store(r.store)} cluster, each run for ${s1(r.duration)}. ${broke.length} lost writes that the cluster had confirmed; ${held.length} kept every one, including ${faultless.length === 1 ? "the copy" : faultless.length === 2 ? "both copies" : `all ${faultless.length} copies`} with no fault.`);
   if (r.cut && r.cut.connections) f.push(`At the moment of the copy, ${r.cut.connections} connections between the machines were held open mid-flight and checked: no machine had received a byte its peer had not yet sent${r.cut.ok ? "" : " (the check did not pass)"}.`);
   if (r.settle && r.settle.copies) f.push(`Of ${r.settle.copies} further copies started only to time it, ${r.settle.within} were answering again within ${s1(r.settle.within_ms)}, half of them within ${s1(r.settle.p50)}.`);
   const rp = Object.values(r.replays); if (rp.length) {
