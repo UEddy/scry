@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scry: one moment, many futures</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
+  @font-face {
+    font-family: "Schibsted Grotesk"; src: url(fonts/schibsted-grotesk.woff2) format("woff2");
+    font-weight: 400 900; font-display: swap;
+  }
   :root {
     --paper: #e9edf1;
     --ink: #17212b;
@@ -37,7 +38,8 @@
   }
   .runs button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
   figure { margin: 0; }
-  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .scroll { overflow-x: auto; margin: 0 -1.5rem; padding: 0 1.5rem 0.5rem; }
+  svg { display: block; width: 100%; min-width: 760px; height: auto; overflow: visible; }
   .lane { cursor: pointer; outline: none; }
   .lane .hit { fill: transparent; }
   .lane:hover .hit, .lane:focus-visible .hit { fill: rgba(23, 33, 43, 0.05); }
@@ -88,7 +90,7 @@
 
   <div class="runs" role="group" aria-label="Recorded runs" id="runs"></div>
   <figure>
-    <svg id="tree" role="img" aria-labelledby="tree-title"><title id="tree-title">Copies of one moment</title></svg>
+    <div class="scroll"><svg id="tree" role="img" aria-labelledby="tree-title"><title id="tree-title">Copies of one moment</title></svg></div>
     <figcaption>
       <span class="key"><i style="background:var(--held)"></i>kept every confirmed write</span>
       <span class="key"><i style="background:var(--broke)"></i>lost confirmed writes</span>
@@ -114,6 +116,7 @@
 const KIND = { none: "no fault", pause: "paused", crash: "crashed", hibernate: "hibernated", kill: "killed", isolate: "cut off", cut: "connections cut", slow: "slowed", clock: "clock moved", deafen: "deafened", shrink: "shrunk", diskfull: "disk full" };
 const NS = "http://www.w3.org/2000/svg";
 const el = (t, a = {}, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const store = s => s.replace(/-v(?=\d)/, " ");
 const s1 = ms => (ms / 1000).toFixed(1).replace(/\.0$/, "") + " s";
 const n = x => x.toLocaleString("en");
 let run = RUNS[0], picked = null;
@@ -170,7 +173,7 @@ function facts() {
   const f = [], r = run;
   const broke = r.copies.filter(c => c.broken), held = r.copies.filter(c => !c.broken);
   const faultless = r.copies.filter(c => c.kind === "none");
-  f.push(`${r.copies.length} copies of one moment of a three-member ${r.store} cluster, each run for ${s1(r.duration)}. ${broke.length} lost writes that the cluster had confirmed; ${held.length} kept every one, including ${faultless.length === 1 ? "the copy" : `all ${faultless.length} copies`} with no fault.`);
+  f.push(`${r.copies.length} copies of one moment of a three-member ${store(r.store)} cluster, each run for ${s1(r.duration)}. ${broke.length} lost writes that the cluster had confirmed; ${held.length} kept every one, including ${faultless.length === 1 ? "the copy" : `all ${faultless.length} copies`} with no fault.`);
   if (r.cut && r.cut.connections) f.push(`At the moment of the copy, ${r.cut.connections} connections between the machines were held open mid-flight and checked: no machine had received a byte its peer had not yet sent${r.cut.ok ? "" : " (the check did not pass)"}.`);
   if (r.settle && r.settle.copies) f.push(`Of ${r.settle.copies} further copies started only to time it, ${r.settle.within} were answering again within ${s1(r.settle.within_ms)}, half of them within ${s1(r.settle.p50)}.`);
   const rp = Object.values(r.replays); if (rp.length) {
