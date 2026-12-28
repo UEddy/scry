@@ -1,1 +1,65 @@
 /usr/bin/go
+
+== go
+go version go1.26.12 linux/amd64
+
+== platform
+already installed
+vx 0.1.25, built from b04059eb6d59dd6b3a74f2d1f6763a46e4064843.
+
+== build
+
+== run
+host: 4 CPUs; settle 6 copies (3 at once), sweep 4 copies
+workers: worker-0
+cut: traffic held 734ms (asking the relays 37ms; let go on every machine's resume: true); machines paused 0ms; points ready after 3995ms; origin counts: 22 connections, 602297 bytes, consistent=true
+settle copy  3: started in 2391ms, serving in 233ms, settled=true in 549ms, kept leader=true; connections at the cut 22, kept 22, ended 0, new 0, bytes sent again 0
+settle copy  2: started in 2234ms, serving in 238ms, settled=true in 746ms, kept leader=true; connections at the cut 22, kept 22, ended 0, new 0, bytes sent again 0
+settle copy  1: started in 2555ms, serving in 257ms, settled=true in 1761ms, kept leader=true; connections at the cut 22, kept 22, ended 0, new 0, bytes sent again 0
+settle copy  5: started in 2451ms, serving in 724ms, settled=true in 1093ms, kept leader=true; connections at the cut 22, kept 22, ended 0, new 0, bytes sent again 0
+settle copy  4: started in 2246ms, serving in 584ms, settled=true in 1454ms, kept leader=true; connections at the cut 22, kept 22, ended 0, new 0, bytes sent again 0
+settle copy  6: started in 1779ms, serving in 187ms, settled=true in 748ms, kept leader=true; connections at the cut 22, kept 22, ended 0, new 0, bytes sent again 0
+settle: 6 of 6 copies settled within 5s (median 1093ms, slowest 1761ms); 6 kept their leader; identical start: true
+cut check: 6 of 6 copies' points consistent; 132 connections, 3613782 bytes compared, 0 bytes in flight at the cut
+carry on: of 132 connections between machines open at the cut, 132 carried on through the fork and 0 ended; 0 new; 0 bytes in flight at the cut sent again
+sweep copy  8 none      0 faults; lock: 323 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 102 ops, one order: yes
+sweep copy  7 pause     4 faults; lock: 224 confirmed adds, 1 lost (0.4%), 61 overlapping holds; register: 80 ops, one order: yes
+sweep copy  9 crash     4 faults; lock: 193 confirmed adds, 1 lost (0.5%), 40 overlapping holds; register: 70 ops, one order: yes
+sweep copy 10 hibernate 4 faults; lock: 210 confirmed adds, 1 lost (0.5%), 1 overlapping holds; register: 66 ops, one order: yes
+sweep copy 11 pause     4 faults; lock: 240 confirmed adds, 2 lost (0.8%), 94 overlapping holds; register: 75 ops, one order: yes
+replay of copy 7 (pause): failed again in 1 of 1
+sweep copy 12 crash     4 faults; lock: 233 confirmed adds, 1 lost (0.4%), 42 overlapping holds; register: 71 ops, one order: yes
+replay of copy 9 (crash): failed again in 1 of 1
+sweep copy 13 hibernate 4 faults; lock: 185 confirmed adds, 0 lost (0.0%), 37 overlapping holds; register: 61 ops, one order: yes
+replay of copy 10 (hibernate): failed again in 0 of 1
+every machine, point, disk and network this run made is removed
+
+# Scry run 2026-12-28T10:04:56Z
+
+- Cut: traffic between machines was held for 734 ms; the machines were paused for 0 ms; the points were ready 3995 ms after the first pause.
+- Settle: 6 of 6 copies had one leader and one data hash within 5000 ms (median 1093 ms, slowest 1761 ms). 6 kept the original's leader. All copies were started in 7764 ms.
+- Identical start: 21 members of the original and every copy hashed their data at revision 1002; 0 with another hash, 0 with no answer.
+- Cut check: in 6 of 6 copies, no machine's point had received a byte that the other end's point had not sent (132 connections, 3613782 bytes compared; 0 bytes were in flight and are lost at the cut).
+- Memory: the copies' machines were given 6.0 GiB; the host's available memory fell by 0.7 GiB while they ran.
+
+| copy | fault | faults done | lock adds confirmed | lost | register ops | one order | broken |
+|---|---|---|---|---|---|---|---|
+| 7 | pause | 4 | 224 | 1 | 80 | yes | true |
+| 8 | none | 0 | 323 | 0 | 102 | yes | false |
+| 9 | crash | 4 | 193 | 1 | 70 | yes | true |
+| 10 | hibernate | 4 | 210 | 1 | 66 | yes | true |
+
+- Replay of copy 7 (pause, seed 2): failed again in 1 of 1 runs (copies [11]).
+- Replay of copy 9 (crash, seed 3): failed again in 1 of 1 runs (copies [12]).
+- Replay of copy 10 (hibernate, seed 4): failed again in 0 of 1 runs (copies [13]).- Connections through the fork: of 132 connections between machines open at the cut (over every copy), 132 carried on unbroken and 0 ended; 0 were opened anew. 0 bytes that were in flight at the cut were sent again, so none was lost.
+- Fork or boot, until the cluster serves at the cut's state: 11.9 s by booting a cluster (4.6 s) and writing 0 MiB into it, 2.8 s by starting a copy (median): 4.2 times faster.
+- Fork or boot, until every member's data is checked equal: 11.9 s by booting and filling a cluster (0.0 s of it writing 0 MiB), 3.5 s by starting a copy (median): 3.4 times faster.
+
+
+Cleanup: every machine, point, disk and network this run made is removed
+
+== done
+report: /home/runner/work/_temp/lab-work/out/try/run/report.md
+every machine, disk and network the run made is removed; the platform stays installed
+
+[exit 0 after 553s]
