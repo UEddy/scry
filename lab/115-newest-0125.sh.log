@@ -24,3 +24,228 @@ go: downloading golang.org/x/text v0.21.0
 --- platform
 vx 0.1.25, built from b04059eb6d59dd6b3a74f2d1f6763a46e4064843.
 --- full run on the newest platform release: 20 copies settle, cut check, 8 fault copies, replays, blame of one
+host: 4 CPUs; settle 20 copies (4 at once), sweep 8 copies
+workers: worker-0
+cut: traffic held 1109ms (asking the relays 36ms; let go on every machine's resume: true); machines paused 0ms; points ready after 4279ms; origin counts: 22 connections, 599838 bytes, consistent=true
+settle copy  4: started in 2942ms, serving in 476ms, settled=true in 738ms, kept leader=true; connections at the cut 22, kept 22, ended 0, new 0, bytes sent again 0
+settle copy  3: started in 3162ms, serving in 326ms, settled=true in 581ms, kept leader=true; connections at the cut 22, kept 22, ended 0, new 0, bytes sent again 100
+settle copy  2: started in 3040ms, serving in 371ms, settled=true in 672ms, kept leader=true; connections at the cut 22, kept 22, ended 0, new 0, bytes sent again 0
+settle copy  1: started in 3178ms, serving in 303ms, settled=true in 1317ms, kept leader=true; connections at the cut 22, kept 22, ended 0, new 0, bytes sent again 0
+settle copy  5: started in 3788ms, serving in 705ms, settled=true in 1002ms, kept leader=true; connections at the cut 22, kept 21, ended 1, new 1, bytes sent again 0
+settle copy  7: started in 4041ms, serving in 633ms, settled=true in 1923ms, kept leader=true; connections at the cut 22, kept 22, ended 0, new 0, bytes sent again 0
+settle copy  8: started in 3254ms, serving in 540ms, settled=true in 1765ms, kept leader=true; connections at the cut 22, kept 22, ended 0, new 0, bytes sent again 0
+settle copy  9: started in 2390ms, serving in 1032ms, settled=true in 2780ms, kept leader=true; connections at the cut 22, kept 22, ended 0, new 0, bytes sent again 0
+settle copy 10: started in 3500ms, serving in 581ms, settled=true in 2459ms, kept leader=true; connections at the cut 22, kept 22, ended 0, new 0, bytes sent again 0
+settle copy 11: started in 3276ms, serving in 1085ms, settled=true in 4776ms, kept leader=true; connections at the cut 22, kept 21, ended 1, new 1, bytes sent again 0
+settle copy 12: started in 2865ms, serving in 378ms, settled=true in 2417ms, kept leader=true; connections at the cut 22, kept 22, ended 0, new 0, bytes sent again 0
+settle copy  6: started in 4241ms, serving in 1263ms, settled=true in 17937ms, kept leader=false; connections at the cut 22, kept 13, ended 9, new 9, bytes sent again 100
+settle copy 13: started in 3227ms, serving in 4861ms, settled=true in 10233ms, kept leader=false; connections at the cut 22, kept 18, ended 4, new 4, bytes sent again 0
+settle copy 14: started in 4748ms, serving in 904ms, settled=true in 6014ms, kept leader=true; connections at the cut 22, kept 16, ended 6, new 6, bytes sent again 95
+settle copy 16: started in 3788ms, serving in 769ms, settled=true in 4251ms, kept leader=true; connections at the cut 22, kept 22, ended 0, new 0, bytes sent again 0
+settle copy 15: started in 3917ms, serving in 1231ms, settled=true in 17133ms, kept leader=false; connections at the cut 22, kept 15, ended 7, new 9, bytes sent again 0
+settle copy 19: started in 7016ms, serving in 5993ms, settled=true in 9238ms, kept leader=false; connections at the cut 22, kept 3, ended 19, new 21, bytes sent again 0
+settle copy 17: started in 7824ms, serving in 2772ms, settled=true in 11763ms, kept leader=false; connections at the cut 22, kept 4, ended 18, new 18, bytes sent again 100
+settle copy 18: started in 9144ms, serving in 2413ms, settled=true in 11141ms, kept leader=false; connections at the cut 22, kept 4, ended 18, new 18, bytes sent again 0
+settle copy 20: started in 5287ms, serving in 4071ms, settled=true in 6215ms, kept leader=false; connections at the cut 22, kept 12, ended 10, new 12, bytes sent again 100
+settle: 12 of 20 copies settled within 5s (median 4251ms, slowest 17937ms); 13 kept their leader; identical start: true
+cut check: 20 of 20 copies' points consistent; 440 connections, 11996760 bytes compared, 0 bytes in flight at the cut
+carry on: of 440 connections between machines open at the cut, 347 carried on through the fork and 93 ended; 99 new; 495 bytes in flight at the cut sent again
+sweep copy 21 hibernate 4 faults; lock: 182 confirmed adds, 36 lost (19.8%), 39 overlapping holds; register: 74 ops, one order: yes
+sweep copy 23 none      0 faults; lock: 249 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 94 ops, one order: yes
+sweep copy 24 crash     4 faults; lock: 185 confirmed adds, 1 lost (0.5%), 32 overlapping holds; register: 78 ops, one order: yes
+sweep copy 22 pause     4 faults; lock: 161 confirmed adds, 2 lost (1.2%), 2 overlapping holds; register: 75 ops, one order: yes
+sweep copy 25 none      0 faults; lock: 268 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 102 ops, one order: yes
+sweep copy 26 pause     4 faults; lock: 197 confirmed adds, 1 lost (0.5%), 55 overlapping holds; register: 84 ops, one order: yes
+sweep copy 28 hibernate 4 faults; lock: 154 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 58 ops, one order: yes
+sweep copy 27 crash     4 faults; lock: 179 confirmed adds, 5 lost (2.8%), 7 overlapping holds; register: 70 ops, one order: yes
+sweep copy 29 hibernate 4 faults; lock: 211 confirmed adds, 0 lost (0.0%), 38 overlapping holds; register: 68 ops, one order: yes
+sweep copy 30 hibernate 4 faults; lock: 216 confirmed adds, 1 lost (0.5%), 38 overlapping holds; register: 70 ops, one order: yes
+replay of copy 21 (hibernate): failed again in 1 of 2
+sweep copy 31 pause     4 faults; lock: 222 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 74 ops, one order: yes
+sweep copy 32 pause     4 faults; lock: 229 confirmed adds, 1 lost (0.4%), 44 overlapping holds; register: 74 ops, one order: yes
+replay of copy 22 (pause): failed again in 1 of 2
+sweep copy 33 crash     4 faults; lock: 184 confirmed adds, 2 lost (1.1%), 2 overlapping holds; register: 70 ops, one order: yes
+sweep copy 34 crash     4 faults; lock: 224 confirmed adds, 1 lost (0.4%), 38 overlapping holds; register: 71 ops, one order: yes
+replay of copy 24 (crash): failed again in 2 of 2
+sweep copy 36 pause     4 faults; lock: 191 confirmed adds, 1 lost (0.5%), 26 overlapping holds; register: 71 ops, one order: yes
+sweep copy 35 pause     4 faults; lock: 212 confirmed adds, 1 lost (0.5%), 18 overlapping holds; register: 74 ops, one order: yes
+replay of copy 26 (pause): failed again in 2 of 2
+sweep copy 37 crash     4 faults; lock: 220 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 70 ops, one order: yes
+sweep copy 38 crash     4 faults; lock: 220 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 72 ops, one order: yes
+replay of copy 27 (crash): failed again in 0 of 2
+sweep copy 42 none      0 faults; lock: 145 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 66 ops, one order: yes
+sweep copy 40 none      0 faults; lock: 145 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 66 ops, one order: yes
+sweep copy 41 none      0 faults; lock: 146 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 68 ops, one order: yes
+sweep copy 39 none      0 faults; lock: 144 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 69 ops, one order: yes
+sweep copy 43 none      0 faults; lock: 145 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 68 ops, one order: yes
+sweep copy 44 none      0 faults; lock: 146 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 68 ops, one order: yes
+sweep copy 45 none      0 faults; lock: 124 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 60 ops, one order: yes
+sweep copy 46 none      0 faults; lock: 147 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 68 ops, one order: yes
+sweep copy 47 none      0 faults; lock: 141 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 68 ops, one order: yes
+sweep copy 48 none      0 faults; lock: 140 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 67 ops, one order: yes
+sweep copy 50 none      0 faults; lock: 142 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 66 ops, one order: yes
+sweep copy 49 none      0 faults; lock: 141 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 66 ops, one order: yes
+blame of copy 21: 0 of 12 broken (0 to 24%)  no fault
+sweep copy 52 hibernate 4 faults; lock: 215 confirmed adds, 3 lost (1.4%), 36 overlapping holds; register: 83 ops, one order: yes
+sweep copy 51 hibernate 4 faults; lock: 208 confirmed adds, 0 lost (0.0%), 37 overlapping holds; register: 83 ops, one order: yes
+sweep copy 54 hibernate 4 faults; lock: 212 confirmed adds, 2 lost (0.9%), 36 overlapping holds; register: 83 ops, one order: yes
+sweep copy 53 hibernate 4 faults; lock: 207 confirmed adds, 1 lost (0.5%), 1 overlapping holds; register: 84 ops, one order: yes
+sweep copy 55 hibernate 4 faults; lock: 256 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 83 ops, one order: yes
+sweep copy 56 hibernate 4 faults; lock: 250 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 78 ops, one order: yes
+sweep copy 59 hibernate 4 faults; lock: 208 confirmed adds, 34 lost (16.3%), 40 overlapping holds; register: 83 ops, one order: yes
+sweep copy 57 hibernate 4 faults; lock: 208 confirmed adds, 1 lost (0.5%), 1 overlapping holds; register: 81 ops, one order: yes
+sweep copy 58 hibernate 4 faults; lock: 209 confirmed adds, 3 lost (1.4%), 0 overlapping holds; register: 85 ops, one order: yes
+sweep copy 60 hibernate 4 faults; lock: 213 confirmed adds, 1 lost (0.5%), 35 overlapping holds; register: 85 ops, one order: yes
+sweep copy 61 hibernate 4 faults; lock: 258 confirmed adds, 40 lost (15.5%), 79 overlapping holds; register: 83 ops, one order: yes
+sweep copy 62 hibernate 4 faults; lock: 246 confirmed adds, 8 lost (3.3%), 9 overlapping holds; register: 83 ops, one order: yes
+blame of copy 21: 9 of 12 broken (47 to 91%)  all its faults: hibernate n2 at 10.0s for 8.0s, hibernate n2 at 28.7s for 8.0s, hibernate n2 at 47.3s for 8.0s, hibernate n3 at 66.0s for 8.0s
+sweep copy 64 hibernate 2 faults; lock: 142 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 60 ops, one order: yes
+sweep copy 65 hibernate 2 faults; lock: 150 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 60 ops, one order: yes
+sweep copy 66 hibernate 2 faults; lock: 147 confirmed adds, 35 lost (23.8%), 37 overlapping holds; register: 61 ops, one order: yes
+sweep copy 63 hibernate 2 faults; lock: 147 confirmed adds, 1 lost (0.7%), 37 overlapping holds; register: 60 ops, one order: yes
+sweep copy 67 hibernate 2 faults; lock: 175 confirmed adds, 2 lost (1.1%), 78 overlapping holds; register: 60 ops, one order: yes
+sweep copy 68 hibernate 2 faults; lock: 163 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 58 ops, one order: yes
+sweep copy 72 hibernate 2 faults; lock: 134 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 59 ops, one order: yes
+sweep copy 71 hibernate 2 faults; lock: 139 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 61 ops, one order: yes
+sweep copy 69 hibernate 2 faults; lock: 137 confirmed adds, 1 lost (0.7%), 4 overlapping holds; register: 60 ops, one order: yes
+sweep copy 70 hibernate 2 faults; lock: 145 confirmed adds, 1 lost (0.7%), 34 overlapping holds; register: 60 ops, one order: yes
+sweep copy 73 hibernate 2 faults; lock: 162 confirmed adds, 0 lost (0.0%), 37 overlapping holds; register: 59 ops, one order: yes
+sweep copy 74 hibernate 2 faults; lock: 163 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 58 ops, one order: yes
+blame of copy 21: 5 of 12 broken (19 to 68%)  hibernate n2 at 10.0s for 8.0s, hibernate n2 at 28.7s for 8.0s
+sweep copy 75 hibernate 1 faults; lock: 87 confirmed adds, 21 lost (24.1%), 35 overlapping holds; register: 47 ops, one order: yes
+sweep copy 76 hibernate 1 faults; lock: 97 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 49 ops, one order: yes
+sweep copy 77 hibernate 1 faults; lock: 95 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 51 ops, one order: yes
+sweep copy 78 hibernate 1 faults; lock: 97 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 51 ops, one order: yes
+sweep copy 79 hibernate 1 faults; lock: 117 confirmed adds, 0 lost (0.0%), 39 overlapping holds; register: 49 ops, one order: yes
+sweep copy 80 hibernate 1 faults; lock: 116 confirmed adds, 1 lost (0.9%), 39 overlapping holds; register: 48 ops, one order: yes
+sweep copy 81 hibernate 1 faults; lock: 96 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 49 ops, one order: yes
+sweep copy 82 hibernate 1 faults; lock: 95 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 49 ops, one order: yes
+sweep copy 83 hibernate 1 faults; lock: 95 confirmed adds, 0 lost (0.0%), 1 overlapping holds; register: 49 ops, one order: yes
+sweep copy 84 hibernate 1 faults; lock: 96 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 50 ops, one order: yes
+sweep copy 85 hibernate 1 faults; lock: 117 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 49 ops, one order: yes
+sweep copy 86 hibernate 1 faults; lock: 116 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 49 ops, one order: yes
+sweep copy 88 hibernate 1 faults; lock: 97 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 49 ops, one order: yes
+sweep copy 90 hibernate 1 faults; lock: 97 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 49 ops, one order: yes
+sweep copy 89 hibernate 1 faults; lock: 97 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 49 ops, one order: yes
+sweep copy 87 hibernate 1 faults; lock: 95 confirmed adds, 1 lost (1.1%), 36 overlapping holds; register: 49 ops, one order: yes
+sweep copy 91 hibernate 1 faults; lock: 115 confirmed adds, 1 lost (0.9%), 36 overlapping holds; register: 49 ops, one order: yes
+sweep copy 92 hibernate 1 faults; lock: 116 confirmed adds, 39 lost (33.6%), 39 overlapping holds; register: 48 ops, one order: yes
+blame of copy 21: 5 of 18 broken (12 to 51%)  hibernate n2 at 10.0s for 8.0s
+sweep copy 96 hibernate 1 faults; lock: 154 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 67 ops, one order: yes
+sweep copy 95 hibernate 1 faults; lock: 139 confirmed adds, 0 lost (0.0%), 40 overlapping holds; register: 66 ops, one order: yes
+sweep copy 93 hibernate 1 faults; lock: 156 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 67 ops, one order: yes
+sweep copy 94 hibernate 1 faults; lock: 156 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 67 ops, one order: yes
+sweep copy 97 hibernate 1 faults; lock: 192 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 67 ops, one order: yes
+sweep copy 98 hibernate 1 faults; lock: 189 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 67 ops, one order: yes
+blame of copy 21: 0 of 6 broken (0 to 39%)  hibernate n2 at 28.7s for 8.0s
+sweep copy 102 hibernate 2 faults; lock: 145 confirmed adds, 0 lost (0.0%), 38 overlapping holds; register: 60 ops, one order: yes
+sweep copy 99 hibernate 2 faults; lock: 143 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 61 ops, one order: yes
+sweep copy 100 hibernate 2 faults; lock: 145 confirmed adds, 1 lost (0.7%), 35 overlapping holds; register: 60 ops, one order: yes
+sweep copy 101 hibernate 2 faults; lock: 132 confirmed adds, 1 lost (0.8%), 25 overlapping holds; register: 60 ops, one order: yes
+sweep copy 103 hibernate 2 faults; lock: 175 confirmed adds, 39 lost (22.3%), 39 overlapping holds; register: 60 ops, one order: yes
+sweep copy 104 hibernate 2 faults; lock: 176 confirmed adds, 1 lost (0.6%), 39 overlapping holds; register: 60 ops, one order: yes
+sweep copy 105 hibernate 2 faults; lock: 132 confirmed adds, 2 lost (1.5%), 2 overlapping holds; register: 60 ops, one order: yes
+sweep copy 107 hibernate 2 faults; lock: 149 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 60 ops, one order: yes
+sweep copy 108 hibernate 2 faults; lock: 147 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 60 ops, one order: yes
+sweep copy 106 hibernate 2 faults; lock: 148 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 60 ops, one order: yes
+sweep copy 109 hibernate 2 faults; lock: 175 confirmed adds, 1 lost (0.6%), 39 overlapping holds; register: 60 ops, one order: yes
+sweep copy 110 hibernate 2 faults; lock: 164 confirmed adds, 0 lost (0.0%), 39 overlapping holds; register: 60 ops, one order: yes
+blame of copy 21: 6 of 12 broken (25 to 75%)  fresh copies: hibernate n2 at 10.0s for 8.0s, hibernate n2 at 28.7s for 8.0s
+blame of copy 21: guilty: hibernate n2 at 10.0s for 8.0s, hibernate n2 at 28.7s for 8.0s
+every machine, point, disk and network this run made is removed
+
+# Scry run 2026-12-28T09:15:47Z
+
+- Cut: traffic between machines was held for 1109 ms; the machines were paused for 0 ms; the points were ready 4279 ms after the first pause.
+- Settle: 12 of 20 copies had one leader and one data hash within 5000 ms (median 4251 ms, slowest 17937 ms). 13 kept the original's leader. All copies were started in 55451 ms.
+- Identical start: 63 members of the original and every copy hashed their data at revision 1002; 0 with another hash, 0 with no answer.
+- Cut check: in 20 of 20 copies, no machine's point had received a byte that the other end's point had not sent (440 connections, 11996760 bytes compared; 0 bytes were in flight and are lost at the cut).
+- Memory: the copies' machines were given 20.0 GiB; the host's available memory fell by 2.1 GiB while they ran.
+
+| copy | fault | faults done | lock adds confirmed | lost | register ops | one order | broken |
+|---|---|---|---|---|---|---|---|
+| 21 | hibernate | 4 | 182 | 36 | 74 | yes | true |
+| 22 | pause | 4 | 161 | 2 | 75 | yes | true |
+| 23 | none | 0 | 249 | 0 | 94 | yes | false |
+| 24 | crash | 4 | 185 | 1 | 78 | yes | true |
+| 25 | none | 0 | 268 | 0 | 102 | yes | false |
+| 26 | pause | 4 | 197 | 1 | 84 | yes | true |
+| 27 | crash | 4 | 179 | 5 | 70 | yes | true |
+| 28 | hibernate | 4 | 154 | 0 | 58 | yes | false |
+
+- Replay of copy 21 (hibernate, seed 4): failed again in 1 of 2 runs (copies [29 30]).
+- Replay of copy 22 (pause, seed 2): failed again in 1 of 2 runs (copies [31 32]).
+- Replay of copy 24 (crash, seed 3): failed again in 2 of 2 runs (copies [33 34]).
+- Replay of copy 26 (pause, seed 6): failed again in 2 of 2 runs (copies [35 36]).
+- Replay of copy 27 (crash, seed 7): failed again in 0 of 2 runs (copies [37 38]).- Connections through the fork: of 440 connections between machines open at the cut (over every copy), 347 carried on unbroken and 93 ended; 99 were opened anew. 495 bytes that were in flight at the cut were sent again, so none was lost.
+- Fork or boot, until the cluster serves at the cut's state: 13.3 s by booting a cluster (6.3 s) and writing 0 MiB into it, 4.6 s by starting a copy (median): 2.9 times faster.
+- Fork or boot, until every member's data is checked equal: 13.3 s by booting and filling a cluster (0.0 s of it writing 0 MiB), 8.0 s by starting a copy (median): 1.7 times faster.
+
+
+## Which fault broke copy 21
+
+The leader at the cut, which copies keep, was n3.
+
+A set of faults counts as breaking it only when it breaks clearly more copies than no fault does (one-sided Fisher test against the no-fault copies, p < 0.05). A set whose count is neither clearly above nor clearly at the no-fault rate gets more copies, up to three times as many. The smallest set found is then tried on fresh copies and named only if they alone say so.
+
+    0 of 12 broken (0 to 24%)  no fault
+    9 of 12 broken (47 to 91%)  all its faults: hibernate n2 at 10.0s for 8.0s, hibernate n2 at 28.7s for 8.0s, hibernate n2 at 47.3s for 8.0s, hibernate n3 at 66.0s for 8.0s
+    5 of 12 broken (19 to 68%)  hibernate n2 at 10.0s for 8.0s, hibernate n2 at 28.7s for 8.0s
+    5 of 18 broken (12 to 51%)  hibernate n2 at 10.0s for 8.0s
+    0 of 6 broken (0 to 39%)  hibernate n2 at 28.7s for 8.0s
+    6 of 12 broken (25 to 75%)  fresh copies: hibernate n2 at 10.0s for 8.0s, hibernate n2 at 28.7s for 8.0s
+
+Guilty: hibernate n2 at 10.0s for 8.0s, hibernate n2 at 28.7s for 8.0s (72 copies run to find it).
+
+
+Cleanup: every machine, point, disk and network this run made is removed
+--- report
+# Scry run 2026-12-28T09:15:47Z
+
+- Cut: traffic between machines was held for 1109 ms; the machines were paused for 0 ms; the points were ready 4279 ms after the first pause.
+- Settle: 12 of 20 copies had one leader and one data hash within 5000 ms (median 4251 ms, slowest 17937 ms). 13 kept the original's leader. All copies were started in 55451 ms.
+- Identical start: 63 members of the original and every copy hashed their data at revision 1002; 0 with another hash, 0 with no answer.
+- Cut check: in 20 of 20 copies, no machine's point had received a byte that the other end's point had not sent (440 connections, 11996760 bytes compared; 0 bytes were in flight and are lost at the cut).
+- Memory: the copies' machines were given 20.0 GiB; the host's available memory fell by 2.1 GiB while they ran.
+
+| copy | fault | faults done | lock adds confirmed | lost | register ops | one order | broken |
+|---|---|---|---|---|---|---|---|
+| 21 | hibernate | 4 | 182 | 36 | 74 | yes | true |
+| 22 | pause | 4 | 161 | 2 | 75 | yes | true |
+| 23 | none | 0 | 249 | 0 | 94 | yes | false |
+| 24 | crash | 4 | 185 | 1 | 78 | yes | true |
+| 25 | none | 0 | 268 | 0 | 102 | yes | false |
+| 26 | pause | 4 | 197 | 1 | 84 | yes | true |
+| 27 | crash | 4 | 179 | 5 | 70 | yes | true |
+| 28 | hibernate | 4 | 154 | 0 | 58 | yes | false |
+
+- Replay of copy 21 (hibernate, seed 4): failed again in 1 of 2 runs (copies [29 30]).
+- Replay of copy 22 (pause, seed 2): failed again in 1 of 2 runs (copies [31 32]).
+- Replay of copy 24 (crash, seed 3): failed again in 2 of 2 runs (copies [33 34]).
+- Replay of copy 26 (pause, seed 6): failed again in 2 of 2 runs (copies [35 36]).
+- Replay of copy 27 (crash, seed 7): failed again in 0 of 2 runs (copies [37 38]).- Connections through the fork: of 440 connections between machines open at the cut (over every copy), 347 carried on unbroken and 93 ended; 99 were opened anew. 495 bytes that were in flight at the cut were sent again, so none was lost.
+- Fork or boot, until the cluster serves at the cut's state: 13.3 s by booting a cluster (6.3 s) and writing 0 MiB into it, 4.6 s by starting a copy (median): 2.9 times faster.
+- Fork or boot, until every member's data is checked equal: 13.3 s by booting and filling a cluster (0.0 s of it writing 0 MiB), 8.0 s by starting a copy (median): 1.7 times faster.
+
+
+## Which fault broke copy 21
+
+The leader at the cut, which copies keep, was n3.
+
+A set of faults counts as breaking it only when it breaks clearly more copies than no fault does (one-sided Fisher test against the no-fault copies, p < 0.05). A set whose count is neither clearly above nor clearly at the no-fault rate gets more copies, up to three times as many. The smallest set found is then tried on fresh copies and named only if they alone say so.
+
+    0 of 12 broken (0 to 24%)  no fault
+    9 of 12 broken (47 to 91%)  all its faults: hibernate n2 at 10.0s for 8.0s, hibernate n2 at 28.7s for 8.0s, hibernate n2 at 47.3s for 8.0s, hibernate n3 at 66.0s for 8.0s
+    5 of 12 broken (19 to 68%)  hibernate n2 at 10.0s for 8.0s, hibernate n2 at 28.7s for 8.0s
+    5 of 18 broken (12 to 51%)  hibernate n2 at 10.0s for 8.0s
+    0 of 6 broken (0 to 39%)  hibernate n2 at 28.7s for 8.0s
+    6 of 12 broken (25 to 75%)  fresh copies: hibernate n2 at 10.0s for 8.0s, hibernate n2 at 28.7s for 8.0s
+
+Guilty: hibernate n2 at 10.0s for 8.0s, hibernate n2 at 28.7s for 8.0s (72 copies run to find it).
+
+
+Cleanup: every machine, point, disk and network this run made is removed
+--- platform probes
+== clock-steps
+     clock-steps: sample 1798451864%N 1798451864%N
+     clock-steps: start: guest -0.809s from the host (round trip 0.007s)
