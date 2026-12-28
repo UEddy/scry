@@ -1,5 +1,5 @@
 # timeout: 10m
-# Pictures of docs/index.html at two widths, after the font and phone changes.
+# Pictures of docs/index.html at two widths, with figures set only where they line up.
 mkdir -p out
 for w in 1280 390; do
   google-chrome --headless=new --no-sandbox --disable-gpu --hide-scrollbars --virtual-time-budget=4000 \

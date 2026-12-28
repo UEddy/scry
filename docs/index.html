@@ -23,7 +23,7 @@
   html { background: var(--paper); color: var(--ink); }
   body {
     margin: 0; font-family: "Schibsted Grotesk", system-ui, sans-serif;
-    font-size: var(--step); line-height: 1.5; font-variant-numeric: tabular-nums;
+    font-size: var(--step); line-height: 1.5;
   }
   main { max-width: 68rem; margin: 0 auto; padding: 3.5rem 1.5rem 5rem; }
   h1 {
@@ -45,6 +45,8 @@
   .lane:hover .hit, .lane:focus-visible .hit { fill: rgba(23, 33, 43, 0.05); }
   .lane:focus-visible .hit { stroke: var(--ink); stroke-width: 1.5; }
   .lane.on .hit { fill: rgba(23, 33, 43, 0.08); }
+  .hint { display: none; color: var(--quiet); font-size: 0.9em; margin: 0.25rem 0 0; }
+  @media (max-width: 47.5rem) { .hint { display: block; } }
   figcaption { color: var(--quiet); font-size: 0.9em; margin-top: 0.75rem; max-width: 46em; }
   .key { display: inline-flex; align-items: center; gap: 0.35em; margin-right: 1.1em; white-space: nowrap; }
   .key i { display: inline-block; width: 1.4em; height: 0.3em; border-radius: 2px; }
@@ -56,7 +58,7 @@
   .copy table { border-collapse: collapse; margin: 1rem 0 0.5rem; width: 100%; }
   .copy th, .copy td { text-align: left; padding: 0.45rem 0.75rem 0.45rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
   .copy th { font-weight: 500; color: var(--quiet); }
-  .copy td.n { text-align: right; white-space: nowrap; }
+  .copy td.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
   .copy tr.guilty td:first-child { box-shadow: inset 4px 0 0 var(--guilty); padding-left: 0.75rem; }
   .why { margin-top: 3.5rem; max-width: 46em; }
   .why h2 { font-size: 1.6em; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 0.75rem; line-height: 1.15; }
@@ -68,7 +70,7 @@
   .bar.named .fill { background: var(--guilty); }
   .bar.base .fill { background: var(--broke); }
   .bar .mark { position: absolute; top: -0.25rem; bottom: -0.25rem; width: 2px; background: var(--broke); }
-  .bar .n { text-align: right; }
+  .bar .n { text-align: right; font-variant-numeric: tabular-nums; }
   .said { font-weight: 700; font-size: 1.15em; margin: 1rem 0; }
   .try { margin-top: 3.5rem; max-width: 46em; }
   .try h2 { font-size: 1.6em; font-weight: 700; letter-spacing: -0.02em; margin: 0 0 0.75rem; }
@@ -91,6 +93,7 @@
   <div class="runs" role="group" aria-label="Recorded runs" id="runs"></div>
   <figure>
     <div class="scroll"><svg id="tree" role="img" aria-labelledby="tree-title"><title id="tree-title">Copies of one moment</title></svg></div>
+    <p class="hint">Swipe the picture sideways to see the whole run.</p>
     <figcaption>
       <span class="key"><i style="background:var(--held)"></i>kept every confirmed write</span>
       <span class="key"><i style="background:var(--broke)"></i>lost confirmed writes</span>
@@ -131,8 +134,8 @@ function draw() {
   const svg = document.getElementById("tree");
   [...svg.querySelectorAll(":scope > :not(title)")].forEach(x => x.remove());
   const W = 1000, top = 34, gap = 46, left = 150, right = 870, fork = 230;
-  const cs = run.copies, H = top + gap * cs.length + 10;
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const cs = run.copies, H = top + gap * cs.length + 10, VH = H + 28;
+  svg.setAttribute("viewBox", `0 0 ${W} ${VH}`);
   const mid = top + gap * (cs.length - 1) / 2;
   const x = t => fork + (right - fork) * t / run.duration;
 
