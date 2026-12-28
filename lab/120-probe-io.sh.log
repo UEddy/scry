@@ -1,0 +1,22 @@
+vx 0.1.25, built from b04059eb6d59dd6b3a74f2d1f6763a46e4064843.
+== capture-during-io
+  round 0, synced up to 2176 before the capture, capture err=nil, fork 0: lines=2187 bad=0
+  round 0, synced up to 2176 before the capture, capture err=nil, fork 1: lines=2187 bad=0
+  round 0, synced up to 2176 before the capture, capture err=nil, fork 2: lines=2188 bad=0
+  round 1, synced up to 2101 before the capture, capture err=nil, fork 0: lines=2113 bad=0
+  round 1, synced up to 2101 before the capture, capture err=nil, fork 1: lines=2115 bad=0
+  round 1, synced up to 2101 before the capture, capture err=nil, fork 2: lines=2116 bad=0
+  round 2, synced up to 2130 before the capture, capture err=nil, fork 0: lines=2143 bad=0
+  round 2, synced up to 2130 before the capture, capture err=nil, fork 1: lines=2146 bad=0
+  round 2, synced up to 2130 before the capture, capture err=nil, fork 2: lines=2144 bad=0
+ID                        NAME      KIND  PHASE    CPUS  MEMORY   WORKER
+mch_b5ef21968fcd2d237b16  lh-g-134  oci   stopped  1     256 MiB
+mch_bc5607a181ea874c2e5d  lh-g-136  oci   running  1     256 MiB  worker-0
+mch_be7dc03bb6f372b0bd04  lh-g-138  oci   running  1     256 MiB  worker-0
+mch_a0652f3dc04a25224137  lh-g-140  oci   running  1     256 MiB  worker-0
+mch_33bbb11da2e159ff50bc  lh-g-142  oci   running  1     256 MiB  worker-0
+mch_66d023b8217215808fbc  lh-g-144  oci   running  1     256 MiB  worker-0
+mch_9d06d31afba20be5537d  lh-g-146  oci   running  1     256 MiB  worker-0
+
+
+[exit 0 after 20s]
