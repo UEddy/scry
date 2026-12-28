@@ -914,7 +914,7 @@ func captureDuringIO() {
 					fmt.Printf("FIND capture-during-io %s: fork refused: %s\n", what, short(ferr))
 					continue
 				}
-				got := ex(f, `pkill -STOP -f synced 2>/dev/null; `+checkLog)
+				got := ex(f, `pkill -STOP -f "[s]ynced" 2>/dev/null; `+checkLog)
 				fmt.Printf("  %s, fork %d: %s\n", what, k, got)
 				if !strings.Contains(got, "bad=0") {
 					fmt.Printf("FIND capture-during-io %s, fork %d: torn or missing records: %s\n", what, k, got)
