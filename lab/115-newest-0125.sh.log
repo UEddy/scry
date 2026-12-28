@@ -257,3 +257,6 @@ OK   clock-steps: the guest's own samples: samples=83666 backwards=0 largest=0.0
      clock-steps: kernel: 32 [   48.064584] virtax_guest: resumed 21: clock set to 2026-12-28 09:58:47 [   49.767260] virtax_guest: resumed 22: clock set to 2026-12-28 09:58:49 [   51.479401] virtax_guest: resumed 23: clock set to 2026-12-28 09:58:51 [   53.166063] virtax_guest: resumed 24: clock set to 2026-12-28 09:58:53
 == clock
 OK   clock: pause 20s: wall clock off by -0.083s before, -0.121s after; host time gone 20.0s, guest uptime gone 0.0s
+OK   clock: hibernate 20s: wall clock off by -0.131s before, -0.051s after; host time gone 21.0s, guest uptime gone 0.0s
+OK   clock: shrink and grow: wall clock off by -0.130s before, -0.165s after; host time gone 0.0s, guest uptime gone 0.0s
+OK   clock: fork made 30s after its capture: wall clock off by -0.177s before, -0.435s after; host time gone 30.3s, guest uptime gone 0.0s
