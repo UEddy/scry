@@ -21,9 +21,10 @@ set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 S=""; [ "$(id -u)" -eq 0 ] || S=sudo
 $S apt-get update -qq
-$S apt-get install -y -qq git golang-go jq curl openssh-server >/dev/null
+$S apt-get install -y -qq git jq curl python3 openssh-server >/dev/null
 if [ -d ~/scry/.git ]; then git -C ~/scry pull -q; else git clone -q https://github.com/UEddy/scry.git ~/scry; fi
 cd ~/scry
+. ci/go.sh
 ci/host-setup.sh
 . ~/.scry/env
 CGO_ENABLED=0 go build -o scry ./cmd/scry
