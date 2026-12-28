@@ -61,3 +61,12 @@ ok hibernate 4 woken: alive=true bad=0 ahead=0 behind=0 other=0 rounds=131970,12
    (hibernate took 43s)
 == siblings
 ok sibling 0: alive=true bad=0 ahead=0 behind=0 other=0 rounds=14698,11550,
+ok sibling 1: alive=true bad=0 ahead=0 behind=0 other=0 rounds=14699,11551,
+ok sibling 2: alive=true bad=0 ahead=0 behind=0 other=0 rounds=15903,12784,
+ok sibling 3: alive=true bad=0 ahead=0 behind=0 other=0 rounds=19553,17730,
+ok sibling 4: alive=true bad=0 ahead=0 behind=0 other=0 rounds=21354,18367,
+ok sibling 5: alive=true bad=0 ahead=0 behind=0 other=0 rounds=27783,24010,
+   (siblings took 25s)
+== busy-host
+ok busy host capture 0 fork: alive=true bad=0 ahead=0 behind=0 other=0 rounds=16381,17258,
+ok busy host capture 1 fork: alive=true bad=0 ahead=0 behind=0 other=0 rounds=39051,40286,
