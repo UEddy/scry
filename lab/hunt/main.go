@@ -103,7 +103,7 @@ func main() {
 		"hibernate-cycles": hibernateCycles, "busy-capture": busyCapture, "worker-restart": workerRestart,
 		"pool-full": poolFull, "point-gone": pointGone, "instant": instant,
 		"race-capture": raceCapture, "clock": clockProbe, "clock-steps": clockSteps, "ends-itself": endsItself, "fork-size": forkSize, "hibernated-capture": hibernatedCapture,
-		"capture-new-run": captureNewRun, "unsynced": unsynced, "capture-during-io": captureDuringIO, "storage-restart": storageRestart,
+		"capture-new-run": captureNewRun, "speed": speed, "unsynced": unsynced, "capture-during-io": captureDuringIO, "storage-restart": storageRestart,
 	}
 	for _, w := range which {
 		fmt.Printf("== %s\n", w)
@@ -988,4 +988,81 @@ func storageRestart() {
 		time.Sleep(3 * time.Second)
 	}
 	kill(a)
+}
+
+// How long the platform takes: to boot a machine from its disk, to capture a
+// running one, and to start a fork from the point, each until the machine
+// answers. Medians of several rounds, to compare releases on one host.
+func speed() {
+	med := func(d []time.Duration) time.Duration {
+		if len(d) == 0 {
+			return -1
+		}
+		s := append([]time.Duration(nil), d...)
+		for i := range s {
+			for j := i + 1; j < len(s); j++ {
+				if s[j] < s[i] {
+					s[i], s[j] = s[j], s[i]
+				}
+			}
+		}
+		return s[len(s)/2].Round(time.Millisecond)
+	}
+	answer := func(id string) time.Duration {
+		t := time.Now()
+		for time.Since(t) < 60*time.Second {
+			if strings.TrimSpace(ex(id, "echo ok")) == "ok" {
+				return time.Since(t)
+			}
+			time.Sleep(20 * time.Millisecond)
+		}
+		return -1
+	}
+	var boot, bootAns, capCall, capReady, forkMade, forkAns []time.Duration
+	for i := 0; i < 5; i++ {
+		t := time.Now()
+		id, err := mk("256M")
+		if err != nil {
+			fmt.Println("  boot:", short(err))
+			continue
+		}
+		boot = append(boot, time.Since(t))
+		bootAns = append(bootAns, answer(id))
+		kill(id)
+	}
+	a := must(mk("256M"))
+	fmt.Println("  fill:", fill(a, 12))
+	for i := 0; i < 10; i++ {
+		t := time.Now()
+		p0, err := plat.CaptureStart(ctx, a, name("p"))
+		if err != nil {
+			fmt.Println("  capture:", short(err))
+			continue
+		}
+		capCall = append(capCall, time.Since(t))
+		p, err := plat.PointWait(ctx, p0.ID)
+		if err != nil {
+			fmt.Println("  point wait:", short(err))
+			continue
+		}
+		capReady = append(capReady, time.Since(t))
+		t = time.Now()
+		f, err := fork(p)
+		if err != nil {
+			fmt.Println("  fork:", short(err))
+			plat.Run(ctx, "point", "remove", p.ID)
+			continue
+		}
+		forkMade = append(forkMade, time.Since(t))
+		forkAns = append(forkAns, answer(f))
+		if i == 0 {
+			verdict("speed", "first fork", ex(f, check))
+		}
+		kill(f)
+		plat.Run(ctx, "point", "remove", p.ID)
+	}
+	kill(a)
+	ver, _ := plat.Run(ctx, "version")
+	fmt.Printf("SPEED %s| boot %v, answers %v later | capture call %v, ready %v | fork made %v, answers %v later | rounds %d %d\n",
+		strings.SplitN(string(ver), ",", 2)[0]+" ", med(boot), med(bootAns), med(capCall), med(capReady), med(forkMade), med(forkAns), len(boot), len(capReady))
 }

@@ -11,6 +11,9 @@ on:
       pool_size:
         description: "Disk pool size"
         default: "80GiB"
+      platform_version:
+        description: "Platform release to install first (default: the one ci/host-setup.sh names)"
+        default: ""
       shared:
         description: "1: lend a disk over the network as the pool, as two servers do"
         default: ""
@@ -36,6 +39,7 @@ jobs:
           POOL_SIZE: ${{ inputs.pool_size }}
           SHARED: ${{ inputs.shared }}
           SHARED_SIZE: "75G"
+          PLATFORM_VERSION: ${{ inputs.platform_version }}
         run: ci/host-setup.sh
       - name: Lab loop
         env:
