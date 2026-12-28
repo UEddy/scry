@@ -13,3 +13,8 @@ ctl-0      control  x86-64        10.255.255.251                                
 ingress-0  ingress  x86-64        10.255.255.250  serving                alive   517bf4dd52412aa4  5-12
 worker-0   worker   x86-64        10.255.255.249  serving     included   alive   517bf4dd52412aa4  5-12
 vx 0.1.23, built from 5e2917f343511869346a308d7e0c051f359caeeb.
+OK   speed: first fork -> bad=0
+SPEED vx 0.1.23 | boot 1.037s, answers 10ms later | capture call 6ms, ready 78ms | fork made 70ms, answers 101ms later | rounds 5 10
+OK   speed: first fork -> bad=0
+SPEED vx 0.1.23 | boot 1.038s, answers 10ms later | capture call 7ms, ready 82ms | fork made 73ms, answers 115ms later | rounds 5 10
+--- upgrading to 0.1.25
