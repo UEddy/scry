@@ -18,3 +18,12 @@ SPEED vx 0.1.23 | boot 1.037s, answers 10ms later | capture call 6ms, ready 78ms
 OK   speed: first fork -> bad=0
 SPEED vx 0.1.23 | boot 1.038s, answers 10ms later | capture call 7ms, ready 82ms | fork made 73ms, answers 115ms later | rounds 5 10
 --- upgrading to 0.1.25
+setup exit 0 after 50s
+::add-mask::vxk_3340db9e7ace7d284b8841c352734e2484f4826e157c346d04104689ffc4c093
+NAME       KIND     ARCHITECTURE  ADDRESS         MEMBERSHIP  PLACEMENT  HEALTH  BUILD             RULES
+ctl-0      control  x86-64        10.255.255.251                                 14b855de77d891b0  5-13
+ingress-0  ingress  x86-64        10.255.255.250  serving                alive   14b855de77d891b0  5-13
+worker-0   worker   x86-64        10.255.255.249  serving     included   alive   14b855de77d891b0  5-13
+vx 0.1.25, built from b04059eb6d59dd6b3a74f2d1f6763a46e4064843.
+OK   speed: first fork -> bad=0
+SPEED vx 0.1.25 | boot 1.083s, answers 10ms later | capture call 6ms, ready 75ms | fork made 67ms, answers 109ms later | rounds 5 10
