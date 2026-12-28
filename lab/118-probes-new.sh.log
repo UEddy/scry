@@ -32,3 +32,6 @@ OK   unsynced: round 1, 32 MiB written without sync (written), capture err=nil: 
 OK   unsynced: round 2, 32 MiB written without sync (written), capture err=nil: its fork -> bad=0
 OK   unsynced: round 2, 32 MiB written without sync (written), capture err=nil: the original -> bad=0
 == capture-during-io
+  round 0, synced up to 2130 before the capture, capture err=nil, fork 0: EXEC-ERROR plat machine exec mch_04482e9c244c6035c7c7 -- sh -c pkill -STOP -f synced 2>/dev/null; n=$(wc -l < /log); bad=$(awk '{ if ($1+0 != NR || length($0) != 57) b++ } END { print b+0 }' /log); echo lines=$n bad=$bad: signal: killed: 
+FIND capture-during-io round 0, synced up to 2130 before the capture, capture err=nil, fork 0: torn or missing records: EXEC-ERROR plat machine exec mch_04482e9c244c6035c7c7 -- sh -c pkill -STOP -f synced 2>/dev/null; n=$(wc -l < /log); bad=$(awk '{ if ($1+0 != NR || length($0) != 57) b++ } END { print b+0 }' /log); echo lines=$n bad=$bad: signal: killed: 
+FIND capture-during-io round 0, synced up to 2130 before the capture, capture err=nil, fork 0: 0 records, fewer than the 2130 synced before the capture
