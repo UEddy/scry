@@ -4,7 +4,7 @@
 
 Scry stops a running three-member cluster and its client at one instant, checks that the instant is real, and starts many full copies of it as virtual machines. Each copy gets a different fault. Scry checks every write the cluster confirmed. For a copy that lost some, it narrows the loss down to the one fault, the member and the time that did it, then to the messages between members that the failure needs.
 
-[See every copy of one recorded run](docs/index.html), or [run it yourself](#run-it) with one command.
+[See every copy of one recorded run](https://ueddy.github.io/scry/), or [run it yourself](#run-it) with one command.
 
 ## One moment, checked
 

@@ -7,6 +7,7 @@
 # has run MAX_MIN minutes, or when a script's name ends in -stop.sh.
 set -uo pipefail
 
+export SCRY_LAB=1
 IDLE_MIN="${IDLE_MIN:-20}"
 MAX_MIN="${MAX_MIN:-150}"
 SCRY_HOME="${SCRY_HOME:-$HOME/.scry}"

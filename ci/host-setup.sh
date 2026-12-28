@@ -246,5 +246,7 @@ export ${PU}_API_KEY="\$(cat $SCRY_HOME/.$P-state/api-key)"
 export PATH="$SCRY_HOME/bin:\$PATH"
 ENV
 . "$SCRY_HOME/env"
-[ -n "${GITHUB_ACTIONS:-}" ] && echo "::add-mask::$(cat "$SCRY_HOME/.$P-state/api-key")"
+# Mask the key in a workflow step's own log. Inside a lab script the output
+# goes to a file that is pushed as it is, so the key is not printed there.
+[ -n "${GITHUB_ACTIONS:-}" ] && [ -z "${SCRY_LAB:-}" ] && echo "::add-mask::$(cat "$SCRY_HOME/.$P-state/api-key")"
 plat node list
