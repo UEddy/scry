@@ -70,3 +70,5 @@ sweep copy 20 pause     2 faults; lock: 194 confirmed adds, 1 lost (0.5%), 18 ov
 sweep copy 21 pause     2 faults; lock: 191 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 65 ops, one order: yes
 sweep copy 22 pause     2 faults; lock: 193 confirmed adds, 1 lost (0.5%), 17 overlapping holds; register: 63 ops, one order: yes
 blame of copy 1: 3 of 4 broken (30 to 95%)  pause n2 at 10.0s for 8.0s, pause n1 at 28.0s for 8.0s
+sweep copy 24 pause     1 faults; lock: 131 confirmed adds, 0 lost (0.0%), 50 overlapping holds; register: 47 ops, one order: yes
+sweep copy 23 pause     1 faults; lock: 130 confirmed adds, 0 lost (0.0%), 49 overlapping holds; register: 51 ops, one order: yes
