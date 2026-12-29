@@ -129,7 +129,7 @@ At 400 MiB a copy's members stall while their memory comes back, and they elect 
 
 ## Run it
 
-On a spare Linux server with KVM, kernel 6.17 or newer and passwordless sudo, this installs the platform as a one-host cluster, builds Scry and runs a small version of the recorded run, in about 15 minutes:
+On a spare Linux server with KVM, kernel 6.17 or newer and passwordless sudo, this installs the platform as a one-host cluster, builds Scry and runs a small version of the recorded run. Once the platform is installed, the run took 7.5 minutes on a 4-CPU, 16 GiB runner; the first time, the install comes on top. With `BLAME=1` it also names the faults behind one broken copy, which took 34 minutes there:
 
 ```sh
 git clone https://github.com/UEddy/scry && cd scry && ./try.sh

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # One command on a spare Linux server: install the VM platform as a one-host
 # cluster, build scry, and run a small fork-and-break run of a 3-member etcd
-# cluster. Takes about 15 minutes on 4 CPUs and 16 GiB.
+# cluster. Once the platform is installed it took 7.5 minutes on 4 CPUs and
+# 16 GiB; BLAME=1 also names the faults behind one broken copy (34 minutes).
 #
 # Needs: x86_64, /dev/kvm, kernel 6.17 or newer, passwordless sudo, about
 # 30 GiB of free disk. Meant for a server you can throw away afterwards: it
