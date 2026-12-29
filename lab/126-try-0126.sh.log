@@ -45,3 +45,5 @@ Cleanup: every machine, point, disk and network this run made is removed
 cut: traffic held 921ms (asking the relays 36ms; let go on every machine's resume: true); machines paused 0ms; points ready after 2950ms; origin counts: 24 connections, 597865 bytes, consistent=true
 sweep copy  1 pause     4 faults; lock: 247 confirmed adds, 1 lost (0.4%), 30 overlapping holds; register: 81 ops, one order: yes
 sweep copy  2 none      0 faults; lock: 360 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 102 ops, one order: yes
+sweep copy  3 crash     4 faults; lock: 247 confirmed adds, 1 lost (0.4%), 40 overlapping holds; register: 71 ops, one order: yes
+sweep copy  4 hibernate 4 faults; lock: 186 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 67 ops, one order: yes
