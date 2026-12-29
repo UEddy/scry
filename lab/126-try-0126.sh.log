@@ -47,3 +47,5 @@ sweep copy  1 pause     4 faults; lock: 247 confirmed adds, 1 lost (0.4%), 30 ov
 sweep copy  2 none      0 faults; lock: 360 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 102 ops, one order: yes
 sweep copy  3 crash     4 faults; lock: 247 confirmed adds, 1 lost (0.4%), 40 overlapping holds; register: 71 ops, one order: yes
 sweep copy  4 hibernate 4 faults; lock: 186 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 67 ops, one order: yes
+sweep copy  5 pause     4 faults; lock: 255 confirmed adds, 1 lost (0.4%), 50 overlapping holds; register: 75 ops, one order: yes
+replay of copy 1 (pause): failed again in 1 of 1
