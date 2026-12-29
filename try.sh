@@ -10,10 +10,11 @@
 #   git clone https://github.com/UEddy/scry && cd scry && ./try.sh
 #
 # Env: COPIES (fault copies, default 4), SETTLE (copies whose settling is
-# timed, default 6), OUT (default ./try-out).
+# timed, default 6), BLAME (broken copies narrowed down to their guilty
+# faults, default 0), OUT (default ./try-out).
 set -euo pipefail
 cd "$(dirname "$0")"
-COPIES="${COPIES:-4}"; SETTLE="${SETTLE:-6}"; OUT="${OUT:-$PWD/try-out}"
+COPIES="${COPIES:-4}"; SETTLE="${SETTLE:-6}"; BLAME="${BLAME:-0}"; OUT="${OUT:-$PWD/try-out}"
 say() { printf '\n== %s\n' "$*"; }
 
 say "go"
@@ -33,7 +34,7 @@ CGO_ENABLED=0 go build -o "$OUT/scry" ./cmd/scry
 
 say "run"
 "$OUT/scry" run --settle "$SETTLE" --settle-parallel 3 --sweep "$COPIES" --sweep-parallel 2 \
-  --replay 1 --blame 0 --out "$OUT/run" 2>&1 | tee "$OUT/run.log"
+  --replay 1 --blame "$BLAME" --blame-runs 4 --out "$OUT/run" 2>&1 | tee "$OUT/run.log"
 
 say "done"
 echo "report: $OUT/run/report.md"
