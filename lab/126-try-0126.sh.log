@@ -102,3 +102,29 @@ sweep copy 49 pause     2 faults; lock: 192 confirmed adds, 1 lost (0.5%), 50 ov
 sweep copy 50 pause     2 faults; lock: 193 confirmed adds, 0 lost (0.0%), 50 overlapping holds; register: 64 ops, one order: yes
 sweep copy 51 pause     2 faults; lock: 192 confirmed adds, 17 lost (8.9%), 18 overlapping holds; register: 61 ops, one order: yes
 sweep copy 52 pause     2 faults; lock: 191 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 63 ops, one order: yes
+sweep copy 53 pause     2 faults; lock: 191 confirmed adds, 0 lost (0.0%), 48 overlapping holds; register: 58 ops, one order: yes
+sweep copy 54 pause     2 faults; lock: 192 confirmed adds, 2 lost (1.0%), 18 overlapping holds; register: 61 ops, one order: yes
+blame of copy 1: 5 of 8 broken (31 to 86%)  fresh copies: pause n2 at 10.0s for 8.0s, pause n1 at 28.0s for 8.0s
+blame of copy 1: guilty: pause n2 at 10.0s for 8.0s, pause n1 at 28.0s for 8.0s
+Cleanup: every machine, point, disk and network this run made is removed
+== done
+with blame: 2052 s
+## Which fault broke copy 1
+
+The leader at the cut, which copies keep, was n3.
+
+A set of faults counts as breaking it only when it breaks clearly more copies than no fault does (one-sided Fisher test against the no-fault copies, p < 0.05). A set whose count is neither clearly above nor clearly at the no-fault rate gets more copies, up to three times as many. The smallest set found is then tried on fresh copies and named only if they alone say so.
+
+    0 of 8 broken (0 to 32%)  no fault
+    3 of 4 broken (30 to 95%)  all its faults: pause n2 at 10.0s for 8.0s, pause n1 at 28.0s for 8.0s, pause n1 at 46.1s for 8.0s, pause n3 at 64.2s for 8.0s
+    3 of 4 broken (30 to 95%)  pause n2 at 10.0s for 8.0s, pause n1 at 28.0s for 8.0s
+    1 of 12 broken (1 to 35%)  pause n2 at 10.0s for 8.0s
+    3 of 12 broken (9 to 53%)  pause n1 at 28.0s for 8.0s
+    5 of 8 broken (31 to 86%)  fresh copies: pause n2 at 10.0s for 8.0s, pause n1 at 28.0s for 8.0s
+
+Guilty: pause n2 at 10.0s for 8.0s, pause n1 at 28.0s for 8.0s (48 copies run to find it).
+
+
+Cleanup: every machine, point, disk and network this run made is removed
+
+[exit 0 after 2503s]
