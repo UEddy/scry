@@ -5,7 +5,7 @@ virtax-install dry run succeeded!
   control: 1 node(s)
   worker:  1 node(s)
   ingress: 1 node(s)
-  firewall: runner@10.1.0.52: not looked at in a dry run; every node is reached at this one target, and a single node's run says its firewall's lines from its own network
+  firewall: runner@10.0.135.146: not looked at in a dry run; every node is reached at this one target, and a single node's run says its firewall's lines from its own network
   forward path: not looked at in a dry run; a worker's host whose iptables FORWARD policy is DROP (as Docker or ufw leaves it) forwards nothing machines send out until a rule lets it, which the run warns of and the worker says in its log; the lines, in DOCKER-USER where Docker is (else FORWARD): iptables -I DOCKER-USER -s 10.64.0.0/10 -j ACCEPT; iptables -I DOCKER-USER -d 10.64.0.0/10 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
   forwarding: turned on where it is off on each worker's and ingress node's host (net.ipv4.ip_forward = 1, kept by /etc/sysctl.d/60-virtax-forward.conf); a host that forwards already is left as it is
 virtax-install: a dry run reaches no host: the hosts were not looked at, nor whether each service runs its file's program, and the cluster's rules were not asked, so whether the release can follow them is not known
