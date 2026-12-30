@@ -190,3 +190,7 @@ sweep copy 177 cut       1 faults; lock: 1616 confirmed adds, 0 lost (0.0%), 0 o
 sweep copy 179 cut       1 faults; lock: 1624 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3284 ops, one order: yes
 sweep copy 178 cut       1 faults; lock: 1722 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3598 ops, one order: yes
 blame of copy 21: other member: 0 of 12 broken (0 to 24%)  cut n3 at 30.5s
+sweep copy 180 cut       1 faults; lock: 1518 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2915 ops, one order: no; 3 writes sent once took effect twice, the first by process 16 at 26.119-27.830s of 180.16.95, replaced with 180.4.98 by process 5 by 27.205s, yet in place again for a read by process 15 at 27.740s
+sweep copy 183 cut       1 faults; lock: 1352 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2864 ops, one order: no; 1 writes sent once took effect twice, the first by process 12 at 26.434-28.601s of 183.12.99, replaced with 183.7.93 by process 3 by 27.997s, yet in place again for a read by process 7 at 28.458s
+sweep copy 181 cut       1 faults; lock: 1379 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3003 ops, one order: no; 1 writes sent once took effect twice, the first by process 5 at 26.214-28.681s of 181.5.87, replaced with 181.3.79 by process 10 by 28.006s, yet in place again for a read by process 9 at 28.464s
+sweep copy 182 cut       1 faults; lock: 1456 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2775 ops, one order: yes
