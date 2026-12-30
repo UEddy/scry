@@ -29,3 +29,7 @@ run 3: no report
 --- early-release (let traffic go before points are fixed): the check should catch it
 early-release: no report
 --- unsafe (pause/capture/resume at once): the check should catch it
+unsafe: no report
+--- done
+
+[exit 0 after 784s]

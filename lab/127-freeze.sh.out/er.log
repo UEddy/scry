@@ -1,0 +1,26 @@
+host: 4 CPUs; settle 0 copies (4 at once), sweep 6 copies
+workers: worker-0
+cut: traffic held 85ms (asking the relays 46ms; let go on every machine's resume: false); machines paused 0ms; points ready after 1867ms; origin counts: 23 connections, 670238 bytes, consistent=true
+sweep copy  4 none      0 faults; lock: 308 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3378 ops, one order: yes
+sweep copy  2 none      0 faults; lock: 310 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3398 ops, one order: yes
+sweep copy  6 none      0 faults; lock: 308 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3387 ops, one order: yes
+sweep copy  3 none      0 faults; lock: 310 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3421 ops, one order: yes
+sweep copy  1 none      0 faults; lock: 310 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3391 ops, one order: yes
+sweep copy  5 none      0 faults; lock: 310 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3397 ops, one order: yes
+every machine, point, disk and network this run made is removed
+
+# Scry run 2026-12-30T09:28:26Z
+
+- Cut: traffic between machines was held for 85 ms; the machines were paused for 0 ms; the points were ready 1867 ms after the first pause.
+
+| copy | fault | faults done | lock adds confirmed | lost | register ops | one order | broken |
+|---|---|---|---|---|---|---|---|
+| 1 | none | 0 | 310 | 0 | 3391 | yes | false |
+| 2 | none | 0 | 310 | 0 | 3398 | yes | false |
+| 3 | none | 0 | 310 | 0 | 3421 | yes | false |
+| 4 | none | 0 | 308 | 0 | 3378 | yes | false |
+| 5 | none | 0 | 310 | 0 | 3397 | yes | false |
+| 6 | none | 0 | 308 | 0 | 3387 | yes | false |
+
+
+Cleanup: every machine, point, disk and network this run made is removed
