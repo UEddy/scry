@@ -95,12 +95,12 @@
   <p class="lede">Scry stops a running database cluster at one instant, starts many copies of that instant, and breaks each copy a different way. For every copy that loses confirmed writes, it names the faults that did it, on which member and at what time, and checks that on fresh copies.</p>
 
   <section class="found" aria-label="Live faults found">
-    <p>On software many companies run, Scry has found faults that were not known, and named the member-to-member message each one rides on:</p>
+    <p>On software many companies run, Scry has found faults it could find no earlier report of. On OpenBao it also named the one message between members that the failure rides on:</p>
     <ul>
-      <li><strong>OpenBao 2.7.4</strong> — a check-and-set write forwarded from a standby is reported refused although it was written. Reported as <a href="https://github.com/openbao/openbao/issues/4778">#4778</a>.</li>
-      <li><strong>Vault 2.2.3</strong> — the same shape: a forwarded write runs on the active member, the forward fails, the standby redirects, and the write runs twice. Reported as <a href="https://github.com/hashicorp/vault/issues/32262">#32262</a>.</li>
+      <li><strong>OpenBao 2.7.4</strong>: a check-and-set write forwarded from a standby is reported refused although it was written. Reported as <a href="https://github.com/openbao/openbao/issues/4778">#4778</a>.</li>
+      <li><strong>Vault 2.2.3</strong>: the same shape of fault, a forwarded write that runs on the active member while the standby still redirects, so the write runs twice. Reported as <a href="https://github.com/hashicorp/vault/issues/32262">#32262</a>.</li>
     </ul>
-    <p>Both pages show the reports open. What broke, and the one link the failure rides on, is <a href="#why">below</a>.</p>
+    <p>What broke, and the one link the failure rides on, is <a href="#why">below</a>.</p>
   </section>
 
   <div class="runs" role="group" aria-label="Recorded runs" id="runs"></div>
