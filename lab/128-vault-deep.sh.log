@@ -12,3 +12,7 @@ sweep copy  8 cut       7 faults; lock: 2786 confirmed adds, 0 lost (0.0%), 0 ov
 sweep copy  9 slow      4 faults; lock: 2732 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4597 ops, one order: yes
 sweep copy 10 clock     4 faults; lock: 2287 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4962 ops, one order: yes
 sweep copy 12 kill      4 faults; lock: 1502 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5422 ops, one order: yes
+sweep copy 11 diskfull  1 faults; lock: 679 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 1379 ops, one order: yes
+sweep copy 14 none      0 faults; lock: 3188 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 6608 ops, one order: yes
+sweep copy 15 pause     4 faults; lock: 2231 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4330 ops, one order: yes
+sweep copy 13 blackout  4 faults; lock: 844 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4807 ops, one order: yes
