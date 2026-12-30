@@ -3,3 +3,5 @@ vx 0.1.26, built from e16fa162809ef631bdc10aac1d9501f014ade150.
 cut: traffic held 906ms (asking the relays 23ms; let go on every machine's resume: true); machines paused 0ms; points ready after 7219ms; origin counts: 8 connections, 19176 bytes, consistent=true
 sweep copy  2 pause     4 faults; lock: 1950 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3218 ops, one order: yes
 sweep copy  1 hibernate 4 faults; lock: 2854 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2450 ops, one order: yes
+sweep copy  4 none      0 faults; lock: 2691 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 5677 ops, one order: yes
+sweep copy  3 crash     4 faults; lock: 1838 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3104 ops, one order: yes
