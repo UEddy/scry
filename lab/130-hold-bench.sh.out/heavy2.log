@@ -1,0 +1,34 @@
+host: 4 CPUs; settle 8 copies (4 at once), sweep 1 copies
+workers: worker-0
+cut: traffic held 1031ms (asking the relays 46ms; let go on every machine's resume: true); machines paused 0ms; points ready after 3218ms; origin counts: 23 connections, 1696235 bytes, consistent=true
+settle copy  4: started in 3583ms, serving in 500ms, settled=true in 1346ms, kept leader=true; connections at the cut 23, kept 21, ended 2, new 1, bytes sent again 0
+settle copy  2: started in 3567ms, serving in 582ms, settled=true in 1491ms, kept leader=true; connections at the cut 23, kept 21, ended 2, new 1, bytes sent again 0
+settle copy  1: started in 3268ms, serving in 597ms, settled=true in 1681ms, kept leader=true; connections at the cut 23, kept 21, ended 2, new 1, bytes sent again 0
+settle copy  3: started in 3324ms, serving in 342ms, settled=true in 1786ms, kept leader=true; connections at the cut 23, kept 21, ended 2, new 1, bytes sent again 0
+settle copy  5: started in 6516ms, serving in 521ms, settled=true in 1749ms, kept leader=false; connections at the cut 23, kept 15, ended 8, new 9, bytes sent again 0
+settle copy  8: started in 7640ms, serving in 1220ms, settled=true in 1903ms, kept leader=false; connections at the cut 23, kept 13, ended 10, new 11, bytes sent again 0
+settle copy  7: started in 6583ms, serving in 2262ms, settled=true in 3161ms, kept leader=false; connections at the cut 23, kept 13, ended 10, new 13, bytes sent again 0
+settle copy  6: started in 7604ms, serving in 2169ms, settled=true in 3690ms, kept leader=false; connections at the cut 23, kept 13, ended 10, new 12, bytes sent again 0
+settle: 8 of 8 copies settled within 5s (median 1786ms, slowest 3690ms); 4 kept their leader; identical start: true
+cut check: 8 of 8 copies' points consistent; 184 connections, 13569880 bytes compared, 1040 bytes in flight at the cut
+carry on: of 184 connections between machines open at the cut, 138 carried on through the fork and 46 ended; 49 new; 0 bytes in flight at the cut sent again
+sweep copy  9 none      0 faults; lock: 312 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 25581 ops, one order: yes
+every machine, point, disk and network this run made is removed
+
+# Scry run 2026-12-30T12:08:55Z
+
+- Cut: traffic between machines was held for 1031 ms; the machines were paused for 0 ms; the points were ready 3218 ms after the first pause.
+- Settle: 8 of 8 copies had one leader and one data hash within 5000 ms (median 1786 ms, slowest 3690 ms). 4 kept the original's leader. All copies were started in 17252 ms.
+- Identical start: 27 members of the original and every copy hashed their data at revision 1571; 0 with another hash, 0 with no answer.
+- Cut check: in 8 of 8 copies, no machine's point had received a byte that the other end's point had not sent (184 connections, 13569880 bytes compared; 1040 bytes were in flight and are lost at the cut).
+- Memory: the copies' machines were given 8.0 GiB; the host's available memory fell by 1.1 GiB while they ran.
+
+| copy | fault | faults done | lock adds confirmed | lost | register ops | one order | broken |
+|---|---|---|---|---|---|---|---|
+| 9 | none | 0 | 312 | 0 | 25581 | yes | false |
+- Connections through the fork: of 184 connections between machines open at the cut (over every copy), 138 carried on unbroken and 46 ended; 49 were opened anew. 0 bytes that were in flight at the cut were sent again, so none was lost.
+- Fork or boot, until the cluster serves at the cut's state: 9.0 s by booting a cluster (5.8 s) and writing 0 MiB into it, 7.0 s by starting a copy (median): 1.3 times faster.
+- Fork or boot, until every member's data is checked equal: 9.0 s by booting and filling a cluster (0.0 s of it writing 0 MiB), 8.3 s by starting a copy (median): 1.1 times faster.
+
+
+Cleanup: every machine, point, disk and network this run made is removed
