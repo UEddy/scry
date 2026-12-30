@@ -220,3 +220,4 @@ sweep copy 204 cut       1 faults; lock: 1581 confirmed adds, 0 lost (0.0%), 0 o
 sweep copy 206 cut       1 faults; lock: 1413 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2801 ops, one order: yes
 sweep copy 205 cut       1 faults; lock: 1297 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2534 ops, one order: yes
 sweep copy 207 cut       1 faults; lock: 1314 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2601 ops, one order: no; 1 writes refused but read later, the first a cas by process 12 at 29.475-30.452s whose value 207.12.83 process 16 read at 29.536s; 2 writes sent once took effect twice, the first by process 14 at 29.134-32.236s of 207.14.75, replaced with 207.0.87 by process 16 by 30.474s, yet in place again for a read by process 2 at 32.030s
+sweep copy 208 cut       1 faults; lock: 1500 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3004 ops, one order: yes
