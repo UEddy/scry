@@ -314,3 +314,8 @@ sweep copy 292 cut       2 faults; lock: 1509 confirmed adds, 0 lost (0.0%), 0 o
 sweep copy 294 cut       2 faults; lock: 1488 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2873 ops, one order: yes
 sweep copy 293 cut       2 faults; lock: 1452 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2870 ops, one order: yes
 sweep copy 295 cut       2 faults; lock: 1706 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3374 ops, one order: yes
+sweep copy 296 cut       2 faults; lock: 1675 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3382 ops, one order: no; 1 writes sent once took effect twice, the first by process 17 at 30.713-34.404s of 296.17.135, replaced with 296.13.119 by process 9 by 33.674s, yet in place again for a read by process 6 at 34.271s
+sweep copy 297 cut       2 faults; lock: 1398 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2862 ops, one order: no; 1 writes sent once took effect twice, the first by process 1 at 30.345-32.603s of 297.1.87, replaced with 297.15.94 by process 13 by 32.434s, yet in place again for a read by process 7 at 32.545s
+sweep copy 298 cut       2 faults; lock: 1480 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3070 ops, one order: yes
+sweep copy 299 cut       2 faults; lock: 1581 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3444 ops, one order: yes
+why of copy 21: ##########.......... 12 of 24 broken (31 to 69%)  held back: c to n1
