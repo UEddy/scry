@@ -25,3 +25,5 @@ go: downloading golang.org/x/text v0.21.0
 --- default cut (no machine pause; relays hold traffic), steady writers, 3 runs
 run 1: no report
 run 2: no report
+run 3: no report
+--- early-release (let traffic go before points are fixed): the check should catch it
