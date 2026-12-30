@@ -360,3 +360,7 @@ sweep copy 336 cut       2 faults; lock: 2049 confirmed adds, 0 lost (0.0%), 0 o
 sweep copy 337 cut       2 faults; lock: 1461 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2835 ops, one order: yes
 sweep copy 339 cut       2 faults; lock: 1509 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3080 ops, one order: no; 1 writes sent once took effect twice, the first by process 4 at 30.227-32.307s of 339.4.93, replaced with 339.0.94 by process 17 by 31.800s, yet in place again for a read by process 2 at 32.107s
 sweep copy 338 cut       2 faults; lock: 1553 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3428 ops, one order: yes
+sweep copy 340 cut       2 faults; lock: 2366 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 4834 ops, one order: yes
+sweep copy 341 cut       2 faults; lock: 1674 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 2824 ops, one order: no
+sweep copy 342 cut       2 faults; lock: 1613 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3286 ops, one order: no; 2 writes sent once took effect twice, the first by process 1 at 29.252-34.379s of 342.1.84, replaced with 342.17.102 by process 8 by 32.316s, yet in place again for a read by process 3 at 34.250s
+sweep copy 343 cut       2 faults; lock: 1701 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 3622 ops, one order: yes
