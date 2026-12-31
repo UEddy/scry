@@ -24,7 +24,7 @@ Neither hibernation alone broke copies often enough to name, and the two togethe
 
 **OpenBao 2.7.4.** When a standby passes a write on to the active member and that connection breaks after the active has made it, the standby answers with a redirect, and the client sends the write again. A check-and-set is then refused although it was written. Reported as [#4778](https://github.com/openbao/openbao/issues/4778).
 
-**Vault 2.2.3.** The same shape of fault: a standby forwards a write, the forward fails after the active member has run it, and the standby still answers the client with a redirect, so the write runs again. Reported as [#32262](https://github.com/hashicorp/vault/issues/32262); an outside pull request, [#32263](https://github.com/hashicorp/vault/pull/32263), proposes a fix and is not merged.
+**Vault 2.2.3.** The same shape of fault: a standby forwards a write, the forward fails after the active member has run it, and the standby still answers the client with a redirect, so the write runs again. Reported as [#32262](https://github.com/hashicorp/vault/issues/32262); an outside pull request, [#32263](https://github.com/hashicorp/vault/pull/32263), proposes a fix.
 
 **etcd 3.4.3 locks.** Faults of every kind lose confirmed lock-protected updates: the lock's lease runs out while its holder is stalled. Control copies lose none, and copies started again from the same moment break again.
 
