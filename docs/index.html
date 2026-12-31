@@ -33,8 +33,10 @@
   }
   .lede { font-size: 1.25em; max-width: 34em; margin: 0 0 1.5rem; color: var(--ink); }
   .eyebrow { font-size: 0.95em; font-weight: 600; color: var(--quiet); margin: 0 0 0.9rem; }
-  .cta { margin: 1.25rem 0 2.75rem; font-weight: 500; }
+  .cta { margin: 1.25rem 0 2.75rem; }
   .cta a { margin-right: 1.4em; }
+  .cta a.primary { font-weight: 700; }
+  .cta a.secondary { color: var(--quiet); font-weight: 500; }
   .found { max-width: 42em; margin: 0 0 2.75rem; }
   .found ul { margin: 0.5rem 0; padding-left: 1.2rem; }
   .found li { margin: 0.35rem 0; }
@@ -107,7 +109,7 @@
     <p>What broke, and the one link the failure rides on, is <a href="#why">below</a>.</p>
   </section>
 
-  <p class="cta"><a href="#run-it">Run it yourself, about 7.5 minutes</a><a href="https://github.com/UEddy/scry">Read the source</a></p>
+  <p class="cta"><a class="primary" href="#run-it">Run it yourself, about 7.5 minutes</a><a class="secondary" href="https://github.com/UEddy/scry">Read the source</a></p>
 
   <div class="runs" role="group" aria-label="Recorded runs" id="runs"></div>
   <figure>
