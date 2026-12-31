@@ -31,7 +31,10 @@
     font-weight: 800; font-size: clamp(2.6rem, 1.6rem + 4.2vw, 5.2rem);
     line-height: 0.95; letter-spacing: -0.035em; margin: 0 0 1.25rem; max-width: 14ch;
   }
-  .lede { font-size: 1.25em; max-width: 34em; margin: 0 0 2.75rem; color: var(--ink); }
+  .lede { font-size: 1.25em; max-width: 34em; margin: 0 0 1.5rem; color: var(--ink); }
+  .found { max-width: 42em; margin: 0 0 2.75rem; }
+  .found ul { margin: 0.5rem 0; padding-left: 1.2rem; }
+  .found li { margin: 0.35rem 0; }
   .runs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
   .runs button {
     font: inherit; font-weight: 500; border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
@@ -90,6 +93,15 @@
 <main>
   <h1>Which fault broke it, and when.</h1>
   <p class="lede">Scry stops a running database cluster at one instant, starts many copies of that instant, and breaks each copy a different way. For every copy that loses confirmed writes, it names the faults that did it, on which member and at what time, and checks that on fresh copies.</p>
+
+  <section class="found" aria-label="Live faults found">
+    <p>On software many companies run, Scry has found faults it could find no earlier report of. On OpenBao it also named the one message between members that the failure rides on:</p>
+    <ul>
+      <li><strong>OpenBao 2.7.4</strong>: a check-and-set write forwarded from a standby is reported refused although it was written. Reported as <a href="https://github.com/openbao/openbao/issues/4778">#4778</a>.</li>
+      <li><strong>Vault 2.2.3</strong>: the same shape of fault, a forwarded write that runs on the active member while the standby still redirects, so the write runs twice. Reported as <a href="https://github.com/hashicorp/vault/issues/32262">#32262</a>.</li>
+    </ul>
+    <p>What broke, and the one link the failure rides on, is <a href="#why">below</a>.</p>
+  </section>
 
   <div class="runs" role="group" aria-label="Recorded runs" id="runs"></div>
   <figure>
@@ -238,7 +250,7 @@ function why() {
     const named = l.from === w.second.from && l.to === w.second.to;
     h += `<div class="bar${named ? " named" : ""}"><span>${l.from} to ${l.to}</span><span class="track"><span class="fill" style="width:${pct(l.broken)}"></span>${mark}</span><span class="n">${l.broken} of ${w.runs}</span></div>`;
   });
-  h += `</div><p>Only one hold made copies break less often. On ${w.second.runs} fresh copies it held up: ${w.second.base} broke with nothing held back, ${w.second.held} with ${w.second.from} to ${w.second.to} held back. Scry wrote:</p><p class="said">${w.said}</p><p>That is the path the fault lives on: a write passed from the standby to the active member, reported as <a href="https://github.com/openbao/openbao/issues/4778">OpenBao #4778</a>. <a href="${w.log}">The run's log</a>.</p>`;
+  h += `</div><p>Only one hold made copies break less often. On ${w.second.runs} fresh copies it held up: ${w.second.base} broke with nothing held back, ${w.second.held} with ${w.second.from} to ${w.second.to} held back. Scry wrote:</p><p class="said">${w.said}</p><p>That is the path the fault lives on: a write passed from the standby to the active member, reported as <a href="https://github.com/openbao/openbao/issues/4778">OpenBao #4778</a>, and found again in <a href="https://github.com/hashicorp/vault/issues/32262">Vault #32262</a>. <a href="${w.log}">The run's log</a>.</p>`;
   box.innerHTML = h;
 }
 tabs(); facts(); first(); why();

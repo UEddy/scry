@@ -2,7 +2,7 @@
 
 **Fork a running cluster at one exact moment, break every copy a different way, and find which fault broke it, and when.**
 
-Scry stops a running three-member cluster and its client at one instant, checks that the instant is real, and starts many full copies of it as virtual machines. Each copy gets a different fault. Scry checks every write the cluster confirmed. For a copy that lost some, it narrows the loss down to the one fault, the member and the time that did it, then to the messages between members that the failure needs.
+Scry has found live faults in OpenBao and Vault, which many companies run. On OpenBao it named the one message between members that the failure rides on. Scry stops a running three-member cluster and its client at one instant, checks that the instant is real, and starts many full copies of it as virtual machines. Each copy gets a different fault. Scry checks every write the cluster confirmed. For a copy that lost some, it narrows the loss down to the one fault, the member and the time that did it, then to the messages between members that the failure needs.
 
 [See every copy of one recorded run](https://ueddy.github.io/scry/), or [run it yourself](#run-it) with one command.
 
@@ -19,6 +19,49 @@ Guilty: hibernate n2 at 10.0s for 8.0s, hibernate n2 at 28.7s for 8.0s
 ```
 
 Neither hibernation alone broke copies often enough to name, and the two together did. Scry can then go one step further and name the messages between members that a failure needs ([below](#which-fault-and-why)). On OpenBao it named the one link of six that [#4778](https://github.com/openbao/openbao/issues/4778) lives on.
+
+## What it found
+
+**OpenBao 2.7.4.** When a standby passes a write on to the active member and that connection breaks after the active has made it, the standby answers with a redirect, and the client sends the write again. A check-and-set is then refused although it was written. Reported as [#4778](https://github.com/openbao/openbao/issues/4778).
+
+**Vault 2.2.3.** The same shape of fault: a standby forwards a write, the forward fails after the active member has run it, and the standby still answers the client with a redirect, so the write runs again. Reported as [#32262](https://github.com/hashicorp/vault/issues/32262); an outside pull request, [#32263](https://github.com/hashicorp/vault/pull/32263), proposes a fix and is not merged.
+
+**etcd 3.4.3 locks.** Faults of every kind lose confirmed lock-protected updates: the lock's lease runs out while its holder is stalled. Control copies lose none, and copies started again from the same moment break again.
+
+**NATS JetStream.** A power cut here drops memory and page cache, so a whole-cluster power cut is a real one. A three-server stream with three replicas, four publishers waiting for every acknowledgement, the cluster's power cut every 20 s for 3 s:
+
+| JetStream | Copies with power cuts | Control copies |
+|---|---|---|
+| 2.12.1, default sync (`sync_interval` 2 min) | lost confirmed messages; in most copies the stream could not be read back | none lost |
+| 2.12.1, `sync_interval: always` | none of 6 lost any | none lost |
+| 2.10.22 | 6 of 6 lost every one | none lost |
+
+This is the finding of [Jepsen's NATS 2.12.1 analysis](https://jepsen.io/analyses/nats-2.12.1), that JetStream acknowledges writes it has not yet put on disk, found again on plain virtual machines, with the one-line setting shown clean beside it.
+
+## Which fault, and why
+
+**Blame.** A broken copy is started again from the same moment with only some of its faults, until no fault can be dropped. A set gets more copies while its count is in doubt, and the set found is tried again on fresh copies before Scry names it.
+
+**Why.** For the fault found, Scry holds back, one at a time, what one member sends another in a short window after the fault, and starts fresh copies each way. A link is named only if copies that never saw it break less often, on fresh copies alone, at 5% shared among every link looked at again.
+
+**A known cause, found.** Eighteen clients wrote to a three-member secrets store through its standby, n2, while every connection of the active member, n1, was cut every 3 seconds. Blame named no single cut, because no one cut broke the copy alone, so the why step worked on all eleven cuts together. With nothing held back, 17 of 24 copies broke. Holding back each of the six links between members in turn, only one lowered that: n2 to n1, 7 of 24. On 48 fresh copies it held up, 35 broken without the hold and 21 with it:
+
+```
+it takes what went from n2 to n1, within 250ms of the fault
+```
+
+That is the path the fault lives on: a write passed from the standby to the active member ([OpenBao #4778](https://github.com/openbao/openbao/issues/4778)).
+
+**How sure.** Copies of one moment drift apart, and some break with no fault at all, so naming a fault or a link is a statistical claim. Scry runs blame and the why step against made-up systems whose cause is known, thousands of times, as part of its tests (`go test ./cmd/scry -run Power -v`). With the cause on one link of twelve:
+
+| copies a link | broken without the hold | with it | cause named | wrong link named |
+|---|---|---|---|---|
+| 16 | 50% | 5% | 96 of 100 | 0 of 100 |
+| 24 | 50% | 20% | 63 of 100 | 0 of 100 |
+| 24 | 30% | 5% | 68 of 100 | 0 of 100 |
+| 32 | 50% | 5% | 100 of 100 | 1 of 100 |
+
+When no link matters at all, it names one 1 to 2 times in 300. The checkers are tested the same way. Given 3,000 random histories that are legal by construction, the register check called none of them broken, and with one stale read planted in each of 1,000 others it caught every one. The moment check never failed any of 1,112 made-up moments taken at one instant, and caught 887 of the 888 that were not.
 
 ## One moment, checked
 
@@ -63,47 +106,6 @@ The counts also say where each stream stopped, so connections carry on through t
 | full disk | the member's disk is filled, then emptied |
 
 Each copy gets its own seeded schedule. Control copies get none, and must lose nothing. A broken copy is started again from the same moment with the same faults, to see whether it breaks again.
-
-## Which fault, and why
-
-**Blame.** A broken copy is started again from the same moment with only some of its faults, until no fault can be dropped. A set gets more copies while its count is in doubt, and the set found is tried again on fresh copies before Scry names it.
-
-**Why.** For the fault found, Scry holds back, one at a time, what one member sends another in a short window after the fault, and starts fresh copies each way. A link is named only if copies that never saw it break less often, on fresh copies alone, at 5% shared among every link looked at again.
-
-**A known cause, found.** Eighteen clients wrote to a three-member secrets store through its standby, n2, while every connection of the active member, n1, was cut every 3 seconds. Blame named no single cut, because no one cut broke the copy alone, so the why step worked on all eleven cuts together. With nothing held back, 17 of 24 copies broke. Holding back each of the six links between members in turn, only one lowered that: n2 to n1, 7 of 24. On 48 fresh copies it held up, 35 broken without the hold and 21 with it:
-
-```
-it takes what went from n2 to n1, within 250ms of the fault
-```
-
-That is the path the fault lives on: a write passed from the standby to the active member ([OpenBao #4778](https://github.com/openbao/openbao/issues/4778)).
-
-**How sure.** Copies of one moment drift apart, and some break with no fault at all, so naming a fault or a link is a statistical claim. Scry runs blame and the why step against made-up systems whose cause is known, thousands of times, as part of its tests (`go test ./cmd/scry -run Power -v`). With the cause on one link of twelve:
-
-| copies a link | broken without the hold | with it | cause named | wrong link named |
-|---|---|---|---|---|
-| 16 | 50% | 5% | 96 of 100 | 0 of 100 |
-| 24 | 50% | 20% | 63 of 100 | 0 of 100 |
-| 24 | 30% | 5% | 68 of 100 | 0 of 100 |
-| 32 | 50% | 5% | 100 of 100 | 1 of 100 |
-
-When no link matters at all, it names one 1 to 2 times in 300. The checkers are tested the same way. Given 3,000 random histories that are legal by construction, the register check called none of them broken, and with one stale read planted in each of 1,000 others it caught every one. The moment check never failed any of 1,112 made-up moments taken at one instant, and caught 887 of the 888 that were not.
-
-## What it found
-
-**OpenBao 2.7.4.** When a standby passes a write on to the active member and that connection breaks after the active has made it, the standby answers with a redirect, and the client sends the write again. A check-and-set is then refused although it was written. Reported as [#4778](https://github.com/openbao/openbao/issues/4778).
-
-**etcd 3.4.3 locks.** Faults of every kind lose confirmed lock-protected updates: the lock's lease runs out while its holder is stalled. Control copies lose none, and copies started again from the same moment break again.
-
-**NATS JetStream.** A power cut here drops memory and page cache, so a whole-cluster power cut is a real one. A three-server stream with three replicas, four publishers waiting for every acknowledgement, the cluster's power cut every 20 s for 3 s:
-
-| JetStream | Copies with power cuts | Control copies |
-|---|---|---|
-| 2.12.1, default sync (`sync_interval` 2 min) | lost confirmed messages; in most copies the stream could not be read back | none lost |
-| 2.12.1, `sync_interval: always` | none of 6 lost any | none lost |
-| 2.10.22 | 6 of 6 lost every one | none lost |
-
-This is the finding of [Jepsen's NATS 2.12.1 analysis](https://jepsen.io/analyses/nats-2.12.1), that JetStream acknowledges writes it has not yet put on disk, found again on plain virtual machines, with the one-line setting shown clean beside it.
 
 ## Forking stays flat while booting grows
 
