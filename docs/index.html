@@ -32,6 +32,9 @@
     line-height: 0.95; letter-spacing: -0.035em; margin: 0 0 1.25rem; max-width: 14ch;
   }
   .lede { font-size: 1.25em; max-width: 34em; margin: 0 0 1.5rem; color: var(--ink); }
+  .eyebrow { font-size: 0.95em; font-weight: 600; color: var(--quiet); margin: 0 0 0.9rem; }
+  .cta { margin: 1.25rem 0 2.75rem; font-weight: 500; }
+  .cta a { margin-right: 1.4em; }
   .found { max-width: 42em; margin: 0 0 2.75rem; }
   .found ul { margin: 0.5rem 0; padding-left: 1.2rem; }
   .found li { margin: 0.35rem 0; }
@@ -49,9 +52,9 @@
   .lane:hover .hit, .lane:focus-visible .hit { fill: rgba(23, 33, 43, 0.05); }
   .lane:focus-visible .hit { stroke: var(--ink); stroke-width: 1.5; }
   .lane.on .hit { fill: rgba(23, 33, 43, 0.08); }
-  .hint { display: none; color: var(--quiet); font-size: 0.9em; margin: 0.25rem 0 0; }
-  @media (max-width: 47.5rem) { .hint { display: block; } }
-  figcaption { color: var(--quiet); font-size: 0.9em; margin-top: 0.75rem; max-width: 46em; }
+  .hint { display: none; }
+  @media (max-width: 47.5rem) { svg { min-width: 0; } }
+  figcaption { color: var(--quiet); font-size: 0.9em; margin: 0 0 0.9rem; max-width: 46em; }
   .key { display: inline-flex; align-items: center; gap: 0.35em; margin-right: 1.1em; white-space: nowrap; }
   .key i { display: inline-block; width: 1.4em; height: 0.3em; border-radius: 2px; }
   .facts { margin: 2.5rem 0 0; max-width: 46em; }
@@ -91,6 +94,7 @@
 </head>
 <body>
 <main>
+  <p class="eyebrow">A fault finder for distributed databases</p>
   <h1>Which fault broke it, and when.</h1>
   <p class="lede">Scry stops a running database cluster at one instant, starts many copies of that instant, and breaks each copy a different way. For every copy that loses confirmed writes, it names the faults that did it, on which member and at what time, and checks that on fresh copies.</p>
 
@@ -103,16 +107,18 @@
     <p>What broke, and the one link the failure rides on, is <a href="#why">below</a>.</p>
   </section>
 
+  <p class="cta"><a href="#run-it">Run it yourself, about 7.5 minutes</a><a href="https://github.com/UEddy/scry">Read the source</a></p>
+
   <div class="runs" role="group" aria-label="Recorded runs" id="runs"></div>
   <figure>
-    <div class="scroll"><svg id="tree" role="img" aria-labelledby="tree-title"><title id="tree-title">Copies of one moment</title></svg></div>
-    <p class="hint">Swipe the picture sideways to see the whole run.</p>
     <figcaption>
+      Each line is a copy of the same moment. Blocks are faults, labelled with the member they hit, placed where they started and as long as they lasted; the right-hand label is what the copy kept or lost. Choose a copy to see what happened to it.
+      <br>
       <span class="key"><i style="background:var(--held)"></i>kept every confirmed write</span>
       <span class="key"><i style="background:var(--broke)"></i>lost confirmed writes</span>
       <span class="key"><i style="background:var(--guilty)"></i>what breaks it, as blame found</span>
-      <br>Each line is a copy of the same moment. Blocks are faults, labelled with the member they hit, placed where they started and as long as they lasted. Choose a copy to see what happened to it.
     </figcaption>
+    <div class="scroll"><svg id="tree" role="img" aria-labelledby="tree-title"><title id="tree-title">Copies of one moment</title></svg></div>
   </figure>
 
   <section class="copy" id="copy" aria-live="polite"></section>
@@ -120,7 +126,7 @@
 
   <section class="why" id="why"></section>
 
-  <section class="try">
+  <section class="try" id="run-it">
     <h2>Run it yourself</h2>
     <p>On a spare Linux server with KVM and kernel 6.17 or newer, one command installs the platform, builds Scry and runs a small version of this. Once the platform is installed, it took 7.5 minutes on a 4-CPU runner:</p>
 <pre>git clone https://github.com/UEddy/scry && cd scry && ./try.sh</pre>
