@@ -33,9 +33,9 @@
   }
   .lede { font-size: 1.25em; max-width: 34em; margin: 0 0 1.5rem; color: var(--ink); }
   .eyebrow { font-size: 0.95em; font-weight: 600; color: var(--quiet); margin: 0 0 0.9rem; }
-  .cta { margin: 1.25rem 0 2.75rem; }
-  .cta a { margin-right: 1.4em; }
-  .cta a.primary { font-weight: 700; }
+  .cta { margin: 1.25rem 0 2.75rem; display: flex; align-items: center; gap: 1.3em; flex-wrap: wrap; }
+  .cta a.primary { background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none; padding: 0.5rem 1.1rem; border-radius: 999px; }
+  .cta a.primary:hover { opacity: 0.9; }
   .cta a.secondary { color: var(--quiet); font-weight: 500; }
   .found { max-width: 42em; margin: 0 0 2.75rem; }
   .found ul { margin: 0.5rem 0; padding-left: 1.2rem; }
@@ -154,6 +154,7 @@ function sameFault(e, g) { return e.member === g.member && Math.abs(e.at - g.at)
 function draw() {
   const svg = document.getElementById("tree");
   [...svg.querySelectorAll(":scope > :not(title)")].forEach(x => x.remove());
+  if (window.matchMedia("(max-width: 47.5rem)").matches) return drawMobile(svg);
   const W = 1000, top = 34, gap = 46, left = 150, right = 870, fork = 230;
   const cs = run.copies, H = top + gap * cs.length + 10, VH = H + 28;
   svg.setAttribute("viewBox", `0 0 ${W} ${VH}`);
@@ -191,6 +192,38 @@ function draw() {
     g.addEventListener("click", pick);
     g.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pick(); g.focus(); } });
   });
+}
+
+function drawMobile(svg) {
+  const cs = run.copies, dur = run.duration;
+  const W = 360, L = 14, R = W - 14, top = 18, rowH = 60, axisH = 22;
+  const H = top + rowH * cs.length, VH = H + axisH;
+  svg.setAttribute("viewBox", `0 0 ${W} ${VH}`);
+  const x = t => L + (R - L) * t / dur;
+  cs.forEach((c, i) => {
+    const yT = top + rowH * i, col = c.broken ? "var(--broke)" : "var(--held)";
+    const yLab = yT + 15, yTrk = yT + 42;
+    const g = el("g", { class: "lane" + (picked === c.copy ? " on" : ""), tabindex: 0, role: "button",
+      "aria-label": `Copy ${c.copy}, ${KIND[c.kind] || c.kind}, ${c.broken ? "broke" : "held"}` }, svg);
+    el("rect", { class: "hit", x: 2, y: yT + 2, width: W - 4, height: rowH - 8, rx: 6 }, g);
+    const lab = c.lock ? (c.lock.lost ? `lost ${n(c.lock.lost)} of ${n(c.lock.confirmed)}` : `kept all ${n(c.lock.confirmed)}`) : (c.broken ? "broke" : "held");
+    el("text", { x: L, y: yLab, "font-size": 14.5, "font-weight": c.broken ? 700 : 600, fill: col }, g).textContent = lab;
+    el("text", { x: R, y: yLab, "font-size": 12, fill: "var(--quiet)", "text-anchor": "end" }, g).textContent = KIND[c.kind] || c.kind;
+    el("line", { x1: L, y1: yTrk, x2: R, y2: yTrk, stroke: col, "stroke-width": c.broken ? 3 : 2.25, "stroke-linecap": "round" }, g);
+    const guilty = guiltyOf(run, c.copy);
+    (c.events || []).forEach(e => {
+      const isG = guilty.some(gg => sameFault(e, gg));
+      const w = Math.max(13, x(e.at + e.for) - x(e.at));
+      el("rect", { x: x(e.at), y: yTrk - 8, width: w, height: 16, rx: 3, fill: isG ? "var(--guilty)" : "var(--ink)" }, g);
+      if (w > 17) el("text", { x: x(e.at) + w / 2, y: yTrk + 3.5, "font-size": 11, "font-weight": 500, "text-anchor": "middle", fill: isG ? "var(--ink)" : "var(--paper)" }, g).textContent = e.member;
+    });
+    const pick = () => { picked = c.copy; draw(); show(c); };
+    g.addEventListener("click", pick);
+    g.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pick(); g.focus(); } });
+  });
+  for (let t = 0; t <= dur; t += 40000) {
+    el("text", { x: x(t), y: H + 14, "font-size": 11, fill: "var(--quiet)", "text-anchor": t === 0 ? "start" : (t >= dur ? "end" : "middle") }, svg).textContent = t ? s1(t) : "0";
+  }
 }
 
 function facts() {
