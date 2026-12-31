@@ -2,7 +2,7 @@
 
 **Fork a running cluster at one exact moment, break every copy a different way, and find which fault broke it, and when.**
 
-Scry has found live faults in OpenBao and Vault, which many companies run. On OpenBao it named the one message between members that the failure rides on. Scry stops a running three-member cluster and its client at one instant, checks that the instant is real, and starts many full copies of it as virtual machines. Each copy gets a different fault. Scry checks every write the cluster confirmed. For a copy that lost some, it narrows the loss down to the one fault, the member and the time that did it, then to the messages between members that the failure needs.
+Scry has found live faults in OpenBao and Vault, which many companies run. On OpenBao it named the one link between members that the failure rides on. Scry stops a running three-member cluster and its client at one instant, checks that the instant is real, and starts many full copies of it as virtual machines. Each copy gets a different fault. Scry checks every write the cluster confirmed. For a copy that lost some, it narrows the loss down to the one fault, the member and the time that did it, then to the messages between members that the failure needs.
 
 [See every copy of one recorded run](https://ueddy.github.io/scry/), or [run it yourself](#run-it) with one command.
 
