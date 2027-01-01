@@ -2,7 +2,7 @@
 
 **Fork a running cluster at one exact moment, break every copy a different way, and find which fault broke it, and when.**
 
-Scry has found live faults in OpenBao and Vault, which many companies run. On OpenBao it named the one link between members that the failure rides on. Scry stops a running three-member cluster and its client at one instant, checks that the instant is real, and starts many full copies of it as virtual machines. Each copy gets a different fault. Scry checks every write the cluster confirmed. For a copy that lost some, it narrows the loss down to the one fault, the member and the time that did it, then to the messages between members that the failure needs.
+Scry has found live faults in OpenBao and Vault, which many companies run. On OpenBao it named the link between members that matters most to the failure. Scry stops a running three-member cluster and its client at one instant, checks that the instant is real, and starts many full copies of it as virtual machines. Each copy gets a different fault. Scry checks every write the cluster confirmed. For a copy that lost some, it narrows the loss down to the one fault, the member and the time that did it, then to the messages between members that matter most.
 
 [See every copy of one recorded run](https://ueddy.github.io/scry/), or [run it yourself](#run-it) with one command.
 
@@ -18,7 +18,7 @@ Not "copy 21 failed", but the cause. From [a recorded run](results/115-0.1.25/re
 Guilty: hibernate n2 at 10.0s for 8.0s, hibernate n2 at 28.7s for 8.0s
 ```
 
-Neither hibernation alone broke copies often enough to name, and the two together did. Scry can then go one step further and name the messages between members that a failure needs ([below](#which-fault-and-why)). On OpenBao it named the one link of six that [#4778](https://github.com/openbao/openbao/issues/4778) lives on.
+Neither hibernation alone broke copies often enough to name, and the two together did. Scry can then go one step further and name the messages between members that matter most to a failure ([below](#which-fault-and-why)). On OpenBao it named the link of six that matters most to [#4778](https://github.com/openbao/openbao/issues/4778).
 
 ## What it found
 
