@@ -53,3 +53,12 @@ HOLD n1 capret=58ms resumed_at=565ms
 HOLD n2 capret=58ms resumed_at=396ms
 HOLD n3 capret=58ms resumed_at=211ms
 HOLD c capret=57ms resumed_at=331ms
+=== cut 6 (load avg:12.48 13.78 9.58) ===
+HOLD still=1292ms hold=46ms capture_call=7ms detect=1193ms release=99ms
+HOLD n1 capret=55ms resumed_at=371ms
+HOLD n2 capret=55ms resumed_at=349ms
+HOLD n3 capret=54ms resumed_at=372ms
+HOLD c capret=54ms resumed_at=253ms
+--- done
+
+[exit 0 after 965s]

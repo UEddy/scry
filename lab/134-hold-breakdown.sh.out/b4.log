@@ -1,0 +1,39 @@
+host: 4 CPUs; settle 8 copies (4 at once), sweep 1 copies
+workers: worker-0
+HOLD still=1090ms hold=45ms capture_call=9ms detect=1013ms release=77ms
+HOLD n1 capret=52ms resumed_at=526ms
+HOLD n2 capret=52ms resumed_at=160ms
+HOLD n3 capret=54ms resumed_at=525ms
+HOLD c capret=52ms resumed_at=229ms
+cut: traffic held 1090ms (asking the relays 45ms; let go on every machine's resume: true); machines paused 0ms; points ready after 3532ms; origin counts: 22 connections, 1669531 bytes, consistent=true
+settle copy  1: started in 3753ms, serving in 410ms, settled=true in 971ms, kept leader=true; connections at the cut 22, kept 22, ended 0, new 0, bytes sent again 0
+settle copy  3: started in 3854ms, serving in 118ms, settled=true in 975ms, kept leader=true; connections at the cut 22, kept 22, ended 0, new 0, bytes sent again 81
+settle copy  2: started in 3740ms, serving in 502ms, settled=true in 1629ms, kept leader=true; connections at the cut 22, kept 22, ended 0, new 0, bytes sent again 0
+settle copy  4: started in 4242ms, serving in 186ms, settled=true in 803ms, kept leader=true; connections at the cut 22, kept 22, ended 0, new 0, bytes sent again 0
+settle copy  7: started in 6716ms, serving in 1008ms, settled=true in 9417ms, kept leader=false; connections at the cut 22, kept 11, ended 11, new 11, bytes sent again 0
+settle copy  6: started in 5914ms, serving in 2003ms, settled=true in 11297ms, kept leader=false; connections at the cut 22, kept 15, ended 7, new 7, bytes sent again 0
+settle copy  8: started in 6230ms, serving in 182ms, settled=true in 14904ms, kept leader=false; connections at the cut 22, kept 16, ended 6, new 6, bytes sent again 0
+settle copy  5: started in 6697ms, serving in 972ms, settled=true in 15114ms, kept leader=false; connections at the cut 22, kept 12, ended 10, new 11, bytes sent again 0
+settle: 4 of 8 copies settled within 5s (median 9417ms, slowest 15114ms); 4 kept their leader; identical start: true
+cut check: 8 of 8 copies' points consistent; 176 connections, 13356248 bytes compared, 1232 bytes in flight at the cut
+carry on: of 176 connections between machines open at the cut, 142 carried on through the fork and 34 ended; 35 new; 81 bytes in flight at the cut sent again
+sweep copy  9 none      0 faults; lock: 310 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 29828 ops, one order: yes
+every machine, point, disk and network this run made is removed
+
+# Scry run 2027-01-02T07:59:50Z
+
+- Cut: traffic between machines was held for 1090 ms; the machines were paused for 0 ms; the points were ready 3532 ms after the first pause.
+- Settle: 4 of 8 copies had one leader and one data hash within 5000 ms (median 9417 ms, slowest 15114 ms). 4 kept the original's leader. All copies were started in 28354 ms.
+- Identical start: 27 members of the original and every copy hashed their data at revision 1607; 0 with another hash, 0 with no answer.
+- Cut check: in 8 of 8 copies, no machine's point had received a byte that the other end's point had not sent (176 connections, 13356248 bytes compared; 1232 bytes were in flight and are lost at the cut).
+- Memory: the copies' machines were given 8.0 GiB; the host's available memory fell by 1.3 GiB while they ran.
+
+| copy | fault | faults done | lock adds confirmed | lost | register ops | one order | broken |
+|---|---|---|---|---|---|---|---|
+| 9 | none | 0 | 310 | 0 | 29828 | yes | false |
+- Connections through the fork: of 176 connections between machines open at the cut (over every copy), 142 carried on unbroken and 34 ended; 35 were opened anew. 81 bytes that were in flight at the cut were sent again, so none was lost.
+- Fork or boot, until the cluster serves at the cut's state: 10.2 s by booting a cluster (7.1 s) and writing 0 MiB into it, 6.4 s by starting a copy (median): 1.6 times faster.
+- Fork or boot, until every member's data is checked equal: 10.2 s by booting and filling a cluster (0.0 s of it writing 0 MiB), 16.1 s by starting a copy (median): 0.6 times faster.
+
+
+Cleanup: every machine, point, disk and network this run made is removed

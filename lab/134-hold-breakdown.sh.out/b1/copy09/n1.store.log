@@ -1,0 +1,90 @@
+[WARNING] Deprecated '--logger=capnslog' flag is set; use '--logger=zap' flag instead
+2027-01-02 07:52:04.936215 I | etcdmain: etcd Version: 3.4.3
+2027-01-02 07:52:04.936447 I | etcdmain: Git SHA: 3cf2f69b5
+2027-01-02 07:52:04.936450 I | etcdmain: Go Version: go1.12.12
+2027-01-02 07:52:04.936452 I | etcdmain: Go OS/Arch: linux/amd64
+2027-01-02 07:52:04.936455 I | etcdmain: setting maximum number of CPUs to 1, total number of available CPUs is 1
+[WARNING] Deprecated '--logger=capnslog' flag is set; use '--logger=zap' flag instead
+2027-01-02 07:52:04.937369 I | embed: name = n1
+2027-01-02 07:52:04.937374 I | embed: data dir = /data
+2027-01-02 07:52:04.937376 I | embed: member dir = /data/member
+2027-01-02 07:52:04.937379 I | embed: heartbeat = 300ms
+2027-01-02 07:52:04.937394 I | embed: election = 3000ms
+2027-01-02 07:52:04.937396 I | embed: snapshot count = 100000
+2027-01-02 07:52:04.937402 I | embed: advertise client URLs = http://n1:2391
+{"level":"info","ts":1798876324.9415157,"caller":"netutil/netutil.go:112","msg":"resolved URL Host","url":"http://n1:2381","host":"n1:2381","resolved-addr":"127.0.2.1:2381"}
+{"level":"info","ts":1798876324.9416504,"caller":"netutil/netutil.go:112","msg":"resolved URL Host","url":"http://n1:2381","host":"n1:2381","resolved-addr":"127.0.2.1:2381"}
+2027-01-02 07:52:04.959009 I | etcdserver: starting member c938143a2f34c2dd in cluster e68dfe44bd636e2d
+raft2027/01/02 07:52:04 INFO: c938143a2f34c2dd switched to configuration voters=()
+raft2027/01/02 07:52:04 INFO: c938143a2f34c2dd became follower at term 0
+raft2027/01/02 07:52:04 INFO: newRaft c938143a2f34c2dd [peers: [], term: 0, commit: 0, applied: 0, lastindex: 0, lastterm: 0]
+raft2027/01/02 07:52:04 INFO: c938143a2f34c2dd became follower at term 1
+raft2027/01/02 07:52:04 INFO: c938143a2f34c2dd switched to configuration voters=(11609991866889541024)
+raft2027/01/02 07:52:04 INFO: c938143a2f34c2dd switched to configuration voters=(11609991866889541024 14499361240451957469)
+raft2027/01/02 07:52:04 INFO: c938143a2f34c2dd switched to configuration voters=(11609991866889541024 14499361240451957469 17055257279420551426)
+2027-01-02 07:52:04.961885 W | auth: simple token is not cryptographically signed
+2027-01-02 07:52:04.963590 I | rafthttp: starting peer a11efa172f2015a0...
+2027-01-02 07:52:04.963761 I | rafthttp: started HTTP pipelining with peer a11efa172f2015a0
+2027-01-02 07:52:04.967536 I | rafthttp: started peer a11efa172f2015a0
+2027-01-02 07:52:04.967561 I | rafthttp: added peer a11efa172f2015a0
+2027-01-02 07:52:04.967570 I | rafthttp: starting peer ecb072220cc1d102...
+2027-01-02 07:52:04.967866 I | rafthttp: started HTTP pipelining with peer ecb072220cc1d102
+2027-01-02 07:52:04.969711 I | rafthttp: started peer ecb072220cc1d102
+2027-01-02 07:52:04.969726 I | rafthttp: added peer ecb072220cc1d102
+2027-01-02 07:52:04.969738 I | etcdserver: starting server... [version: 3.4.3, cluster version: to_be_decided]
+2027-01-02 07:52:04.975240 I | rafthttp: started streaming with peer a11efa172f2015a0 (writer)
+2027-01-02 07:52:04.975273 I | rafthttp: started streaming with peer a11efa172f2015a0 (writer)
+2027-01-02 07:52:04.975410 I | rafthttp: started streaming with peer a11efa172f2015a0 (stream MsgApp v2 reader)
+2027-01-02 07:52:04.976268 I | rafthttp: started streaming with peer a11efa172f2015a0 (stream Message reader)
+2027-01-02 07:52:04.976624 I | rafthttp: started streaming with peer ecb072220cc1d102 (writer)
+2027-01-02 07:52:04.976653 I | rafthttp: started streaming with peer ecb072220cc1d102 (writer)
+2027-01-02 07:52:04.976680 I | rafthttp: started streaming with peer ecb072220cc1d102 (stream MsgApp v2 reader)
+2027-01-02 07:52:04.976947 I | rafthttp: started streaming with peer ecb072220cc1d102 (stream Message reader)
+2027-01-02 07:52:04.980130 I | embed: listening for peers on 127.0.0.1:12381
+raft2027/01/02 07:52:04 INFO: c938143a2f34c2dd switched to configuration voters=(11609991866889541024 14499361240451957469 17055257279420551426)
+2027-01-02 07:52:04.980892 I | etcdserver/membership: added member a11efa172f2015a0 [http://n2:2382] to cluster e68dfe44bd636e2d
+raft2027/01/02 07:52:04 INFO: c938143a2f34c2dd switched to configuration voters=(11609991866889541024 14499361240451957469 17055257279420551426)
+2027-01-02 07:52:04.981226 I | etcdserver/membership: added member c938143a2f34c2dd [http://n1:2381] to cluster e68dfe44bd636e2d
+raft2027/01/02 07:52:04 INFO: c938143a2f34c2dd switched to configuration voters=(11609991866889541024 14499361240451957469 17055257279420551426)
+2027-01-02 07:52:04.981369 I | etcdserver/membership: added member ecb072220cc1d102 [http://n3:2383] to cluster e68dfe44bd636e2d
+2027-01-02 07:52:04.983368 I | rafthttp: peer a11efa172f2015a0 became active
+2027-01-02 07:52:04.983423 I | rafthttp: established a TCP streaming connection with peer a11efa172f2015a0 (stream Message writer)
+2027-01-02 07:52:04.990854 I | rafthttp: established a TCP streaming connection with peer a11efa172f2015a0 (stream MsgApp v2 writer)
+2027-01-02 07:52:04.992095 I | rafthttp: established a TCP streaming connection with peer a11efa172f2015a0 (stream MsgApp v2 reader)
+2027-01-02 07:52:04.993612 I | rafthttp: established a TCP streaming connection with peer a11efa172f2015a0 (stream Message reader)
+2027-01-02 07:52:05.023973 I | rafthttp: peer ecb072220cc1d102 became active
+2027-01-02 07:52:05.024006 I | rafthttp: established a TCP streaming connection with peer ecb072220cc1d102 (stream MsgApp v2 reader)
+2027-01-02 07:52:05.025538 I | rafthttp: established a TCP streaming connection with peer ecb072220cc1d102 (stream Message reader)
+2027-01-02 07:52:05.027424 I | rafthttp: established a TCP streaming connection with peer ecb072220cc1d102 (stream MsgApp v2 writer)
+2027-01-02 07:52:05.027982 I | rafthttp: established a TCP streaming connection with peer ecb072220cc1d102 (stream Message writer)
+2027-01-02 07:52:05.029518 I | etcdserver: c938143a2f34c2dd initialized peer connection; fast-forwarding 8 ticks (election ticks 10) with 2 active peer(s)
+raft2027/01/02 07:52:06 INFO: c938143a2f34c2dd [term: 1] received a MsgVote message with higher term from ecb072220cc1d102 [term: 2]
+raft2027/01/02 07:52:06 INFO: c938143a2f34c2dd became follower at term 2
+raft2027/01/02 07:52:06 INFO: c938143a2f34c2dd [logterm: 1, index: 3, vote: 0] cast MsgVote for ecb072220cc1d102 [logterm: 1, index: 3] at term 2
+raft2027/01/02 07:52:06 INFO: raft.node: c938143a2f34c2dd elected leader ecb072220cc1d102 at term 2
+2027-01-02 07:52:06.203020 I | etcdserver: published {Name:n1 ClientURLs:[http://n1:2391]} to cluster e68dfe44bd636e2d
+2027-01-02 07:52:06.203171 I | embed: ready to serve client requests
+2027-01-02 07:52:06.203597 N | embed: serving insecure client requests on 127.0.0.1:12391, this is strongly discouraged!
+2027-01-02 07:52:06.208805 N | etcdserver/membership: set the initial cluster version to 3.4
+2027-01-02 07:52:06.208907 I | etcdserver/api: enabled capabilities for version 3.4
+2027-01-02 07:52:53.600565 W | etcdserver: read-only range request "key:\"scry/ready\" " with result "error:context deadline exceeded" took too long (473.721953ms) to execute
+2027-01-02 07:52:55.108849 W | etcdserver: read-only range request "key:\"scry/ready\" " with result "error:context deadline exceeded" took too long (498.749992ms) to execute
+raft2027/01/02 07:52:56 INFO: c938143a2f34c2dd [logterm: 2, index: 1845, vote: ecb072220cc1d102] ignored MsgVote from a11efa172f2015a0 [logterm: 2, index: 1845] at term 2: lease is not expired (remaining ticks: 10)
+2027-01-02 07:52:56.634163 W | etcdserver: read-only range request "key:\"scry/ready\" " with result "error:context deadline exceeded" took too long (503.345617ms) to execute
+2027-01-02 07:52:57.623171 W | rafthttp: closed an existing TCP streaming connection with peer a11efa172f2015a0 (stream Message writer)
+2027-01-02 07:52:57.626173 I | rafthttp: established a TCP streaming connection with peer a11efa172f2015a0 (stream Message writer)
+2027-01-02 07:52:57.627509 W | rafthttp: closed an existing TCP streaming connection with peer a11efa172f2015a0 (stream MsgApp v2 writer)
+2027-01-02 07:52:57.627710 I | rafthttp: established a TCP streaming connection with peer a11efa172f2015a0 (stream MsgApp v2 writer)
+2027-01-02 07:52:57.799966 W | rafthttp: closed an existing TCP streaming connection with peer ecb072220cc1d102 (stream MsgApp v2 writer)
+2027-01-02 07:52:57.799988 I | rafthttp: established a TCP streaming connection with peer ecb072220cc1d102 (stream MsgApp v2 writer)
+2027-01-02 07:52:57.805257 W | rafthttp: closed an existing TCP streaming connection with peer ecb072220cc1d102 (stream Message writer)
+2027-01-02 07:52:57.805894 I | rafthttp: established a TCP streaming connection with peer ecb072220cc1d102 (stream Message writer)
+2027-01-02 07:52:58.154912 W | etcdserver: read-only range request "key:\"scry/ready\" " with result "error:context canceled" took too long (501.130896ms) to execute
+2027-01-02 07:52:59.676546 W | etcdserver: read-only range request "key:\"scry/ready\" " with result "error:context canceled" took too long (499.348817ms) to execute
+raft2027/01/02 07:52:59 INFO: c938143a2f34c2dd [logterm: 2, index: 1845, vote: ecb072220cc1d102] ignored MsgVote from a11efa172f2015a0 [logterm: 2, index: 1845] at term 2: lease is not expired (remaining ticks: 2)
+raft2027/01/02 07:52:59 INFO: c938143a2f34c2dd [term: 2] received a MsgApp message with higher term from a11efa172f2015a0 [term: 4]
+raft2027/01/02 07:52:59 INFO: c938143a2f34c2dd became follower at term 4
+raft2027/01/02 07:52:59 INFO: raft.node: c938143a2f34c2dd changed leader from ecb072220cc1d102 to a11efa172f2015a0 at term 4
+2027-01-02 07:52:59.980584 W | etcdserver: read-only range request "key:\"r2\" " with result "range_response_count:1 size:28" took too long (6.388461308s) to execute
+2027-01-02 07:53:57.483174 W | etcdserver: request "header:<ID:1558424508432647279 > put:<key:\"r0\" value_size:6 >" with result "size:5" took too long (157.631023ms) to execute
+2027-01-02 07:54:04.563032 W | etcdserver: read-only range request "key:\"r3\" " with result "range_response_count:1 size:30" took too long (315.240803ms) to execute
