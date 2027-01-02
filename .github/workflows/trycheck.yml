@@ -1,0 +1,25 @@
+name: trycheck
+# Smoke test of the one-command path from the README: a fresh checkout,
+# ./try.sh (install the platform, build, a small fork-and-break run), then
+# scry verify on the report it writes. Manual, because it installs the
+# platform and its kernel module and takes several minutes.
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [moment-verify]
+permissions:
+  contents: read
+jobs:
+  trycheck:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: try.sh (fresh copy, small run)
+        env:
+          PLATFORM: ${{ vars.PLATFORM }}
+          COPIES: "3"
+          SETTLE: "4"
+        run: ./try.sh
+      - name: scry verify the run's report
+        run: try-out/scry verify try-out/run/report.json
