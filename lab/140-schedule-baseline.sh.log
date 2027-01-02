@@ -24,3 +24,20 @@ go: downloading golang.org/x/crypto v0.31.0
 go: downloading google.golang.org/protobuf v1.33.0
 go: downloading golang.org/x/text v0.21.0
 === 4 no-fault copies of one cut, one at a time (low load) ===
+cut: traffic held 1277ms (asking the relays 43ms; let go on every machine's resume: true); machines paused 0ms; points ready after 3859ms; origin counts: 24 connections, 482574 bytes, consistent=true
+sweep copy  1 none      0 faults; lock: 339 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 102 ops, one order: yes
+sweep copy  2 none      0 faults; lock: 339 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 102 ops, one order: yes
+sweep copy  3 none      0 faults; lock: 341 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 102 ops, one order: yes
+sweep copy  4 none      0 faults; lock: 342 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 102 ops, one order: yes
+- Cut: traffic between machines was held for 1277 ms; the machines were paused for 0 ms; the points were ready 3859 ms after the first pause.
+load avg: 0.68 1.23 0.81
+--- schedule files collected ---
+      4 n1.schedule.jsonl
+      4 n2.schedule.jsonl
+      4 n3.schedule.jsonl
+--- compare ---
+copies: ['copy01', 'copy02', 'copy03', 'copy04']
+NO copy00 reference; abort
+--- done
+
+[exit 0 after 452s]
