@@ -141,7 +141,7 @@ The moment was the hard part. Four snapshots taken one after another are not one
 
 - **Not deterministic.** Copies of one moment drift apart, so every result is a rate with an interval.
 - **Taking the moment holds the traffic between the machines, not the machines themselves.** No machine is paused by Scry; virtax stops each one only for the instant it snapshots it. The held traffic waits until every machine is back. Over a benchmark of 40 cuts on a 4-CPU runner (20 under four writers of 32 KiB values, 20 light), it was held about 1.1 s at the median and up to 1.6 s, and every one of the 40 was a consistent moment. `--pause-cut` instead keeps every machine paused through the whole capture, the way Scry first did, at about 2 s.
-- **Packets in flight at the moment are lost.** TCP and Raft treat that as loss, and the moment check counts them.
+- **Almost nothing is in flight at the moment.** Scry holds the traffic between the machines before it captures them, so across the recorded runs the bytes caught in flight were 0 in most and at most 2.6 KB, against up to a gigabyte relayed. The relay carries those on to the copies where it can, and TCP and Raft recover the rest; either way the moment check counts them.
 - **Clocks move.** A copy's clock is set when it starts.
 - **Copies have new addresses**, so copies find each other by name.
 - **The relay is in the path.** It never reads or changes the bytes.
