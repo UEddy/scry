@@ -306,6 +306,10 @@ func (r *relay) control() {
 			defer c.Close()
 			line, _ := bufio.NewReader(c).ReadString('\n')
 			cmd := strings.TrimSpace(line)
+			if cmd == "watch" {
+				r.streamState(c)
+				return
+			}
 			switch {
 			case cmd == "isolate" || cmd == "deafen":
 				mode := int32(faultIsolate)
@@ -368,6 +372,27 @@ func (r *relay) control() {
 	}
 }
 
+// streamState answers a "watch": it writes the relay's state as a JSON line
+// about every 20 ms until the caller disconnects, so Scry can follow the
+// guest resume-count over one long-lived call instead of a fresh connection
+// per poll. It reports only what the resume wait needs: whether the relay is
+// holding, and the resume-count. The byte counts for the cut check are still
+// read once, with "count", when the relays are let go.
+func (r *relay) streamState(c net.Conn) {
+	enc := json.NewEncoder(c)
+	t := time.NewTicker(20 * time.Millisecond)
+	defer t.Stop()
+	for {
+		r.hmu.Lock()
+		st := relayState{Held: r.held, Resumed: r.resumed.Load(), Resent: r.resent.Load(), Lost: r.lost.Load(), Resumes: r.vmResumes.Load()}
+		r.hmu.Unlock()
+		if err := enc.Encode(st); err != nil {
+			return
+		}
+		<-t.C
+	}
+}
+
 var relaySock = func() string {
 	if s := os.Getenv("SCRY_RELAY_SOCK"); s != "" {
 		return s
@@ -378,7 +403,7 @@ var relaySock = func() string {
 // relayctlCmd sends one command to the machine's relay and prints its state.
 func relayctlCmd(args []string) error {
 	if len(args) != 1 {
-		return fmt.Errorf("usage: relayctl hold|release|count|isolate|deafen|delay=D|hold-to=PEER[/peer|client]|clear")
+		return fmt.Errorf("usage: relayctl hold|release|count|watch|isolate|deafen|delay=D|hold-to=PEER[/peer|client]|clear")
 	}
 	c, err := net.DialTimeout("unix", relaySock, 2*time.Second)
 	if err != nil {
@@ -386,6 +411,12 @@ func relayctlCmd(args []string) error {
 	}
 	defer c.Close()
 	fmt.Fprintln(c, args[0])
+	if args[0] == "watch" {
+		// Stream the relay's state until the call is stopped (the socket
+		// closes). Used by the cut to follow the resume-count.
+		io.Copy(os.Stdout, c)
+		return nil
+	}
 	buf := bufio.NewReader(c)
 	out, err := buf.ReadString('\n')
 	if err != nil && out == "" {

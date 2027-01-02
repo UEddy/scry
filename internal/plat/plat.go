@@ -7,11 +7,13 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"io"
 	"os"
 	"os/exec"
 	"regexp"
 	"sort"
 	"strings"
+	"sync"
 	"time"
 )
 
@@ -283,6 +285,36 @@ func ReadFile(ctx context.Context, id, path string) ([]byte, error) {
 // Exec runs a command inside a machine and returns its output.
 func Exec(ctx context.Context, id string, cmd ...string) ([]byte, error) {
 	return Run(ctx, append([]string{"machine", "exec", id, "--"}, cmd...)...)
+}
+
+// ExecStream runs a command inside a machine and streams its standard output
+// as it comes, instead of buffering until the command exits. The caller reads
+// the returned reader and calls stop() to end the command and free it; reading
+// returns io.EOF once stopped or when the command ends. It is how Scry watches
+// a relay's resume-count over one long-lived call instead of spawning a fresh
+// `machine exec` for every poll.
+func ExecStream(ctx context.Context, id string, cmd ...string) (io.ReadCloser, func(), error) {
+	args := append([]string{"machine", "exec", id, "--"}, cmd...)
+	c := exec.CommandContext(ctx, CLI, args...)
+	out, err := c.StdoutPipe()
+	if err != nil {
+		return nil, nil, err
+	}
+	c.Stderr = nil
+	if err := c.Start(); err != nil {
+		return nil, nil, err
+	}
+	var once sync.Once
+	stop := func() {
+		once.Do(func() {
+			if c.Process != nil {
+				c.Process.Kill()
+			}
+			out.Close()
+			c.Wait()
+		})
+	}
+	return out, stop, nil
 }
 
 // Workers lists the names of the cluster's workers, in name order.

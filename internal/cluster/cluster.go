@@ -5,6 +5,7 @@ package cluster
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -23,6 +24,120 @@ var (
 )
 
 const image = "docker.io/library/busybox:1.37"
+
+// waitResumesWatch follows every machine's resume-count over one long-lived
+// relay "watch" each, and returns true once every machine has resumed since
+// the hold. It returns false to fall back to polling when a watch cannot
+// start, drops, stalls, or the guest cannot count resumes; it never takes a
+// missing update for a resume, so a silent machine is never called resumed.
+func waitResumesWatch(ctx context.Context, c *Cluster, held map[string]RelayState, deadline time.Time) bool {
+	for _, n := range All {
+		if held[n].Resumes < 0 {
+			return false // no resume-count to follow; let the poll wait for ready
+		}
+	}
+	sctx, cancel := context.WithCancel(ctx)
+	defer cancel()
+	var mu sync.Mutex
+	latest := map[string]int64{}
+	seen := map[string]time.Time{}
+	failed := map[string]bool{}
+	started := false
+	now0 := time.Now()
+	for _, n := range All {
+		latest[n] = held[n].Resumes
+		seen[n] = now0
+	}
+	for _, name := range All {
+		n := name
+		rc, stop, err := plat.ExecStream(sctx, c.Machines[n].ID, "/scry", "relayctl", "watch")
+		if err != nil {
+			mu.Lock()
+			failed[n] = true
+			mu.Unlock()
+			continue
+		}
+		started = true
+		defer stop()
+		go func() {
+			dec := json.NewDecoder(rc)
+			for {
+				var st RelayState
+				if err := dec.Decode(&st); err != nil {
+					mu.Lock()
+					failed[n] = true
+					mu.Unlock()
+					return
+				}
+				mu.Lock()
+				if st.Resumes > latest[n] {
+					latest[n] = st.Resumes
+				}
+				seen[n] = time.Now()
+				mu.Unlock()
+			}
+		}()
+	}
+	if !started {
+		return false
+	}
+	const stall = 1500 * time.Millisecond
+	t := time.NewTicker(10 * time.Millisecond)
+	defer t.Stop()
+	for {
+		mu.Lock()
+		allUp, fell := true, false
+		for _, n := range All {
+			if failed[n] {
+				fell = true
+			}
+			if latest[n] <= held[n].Resumes {
+				allUp = false
+				if time.Since(seen[n]) > stall {
+					fell = true // the stream went quiet before this machine resumed
+				}
+			}
+		}
+		mu.Unlock()
+		if allUp {
+			return true
+		}
+		if fell {
+			return false // fall back to polling; never guess a resume from silence
+		}
+		if time.Now().After(deadline) || ctx.Err() != nil {
+			return false
+		}
+		<-t.C
+	}
+}
+
+// waitResumesPoll is the per-call fallback: it polls every relay's count until
+// every machine has resumed since the hold, or the deadline passes. It returns
+// true only on a positive resume on every machine.
+func waitResumesPoll(ctx context.Context, c *Cluster, held map[string]RelayState, deadline time.Time) bool {
+	t := time.NewTicker(10 * time.Millisecond)
+	defer t.Stop()
+	for {
+		now, err := Relays(ctx, c, "count")
+		done := err == nil
+		for n, st := range now {
+			if st.Resumes < 0 || held[n].Resumes < 0 {
+				done = false
+				deadline = time.Now() // no count to go by: wait for ready
+			} else if st.Resumes <= held[n].Resumes {
+				done = false
+			}
+		}
+		if done {
+			return true
+		}
+		if time.Now().After(deadline) || ctx.Err() != nil {
+			return false
+		}
+		<-t.C
+	}
+}
 
 // Ledger remembers everything made, so all of it can be removed.
 type Ledger struct {
@@ -355,29 +470,20 @@ func TakeCut(ctx context.Context, c *Cluster, name string, l *Ledger) (*Cut, err
 		// virtax stops a machine to take its capture and resumes it after;
 		// its guest module counts each resume. Once every machine has
 		// resumed since the hold, every point's instant is fixed, inside
-		// the hold: traffic can go while virtax stores the points.
+		// the hold: traffic can go while virtax stores the points. Scry
+		// follows the resume-count over one long-lived "watch" per machine,
+		// not a fresh `machine exec` every 10 ms. If a watch will not start,
+		// drops, stalls, or the guest cannot count resumes, it falls back to
+		// polling each relay, and never takes a missing update for a resume.
 		deadline := time.Now().Add(10 * time.Second)
-		for {
-			now, err := Relays(ctx, c, "count")
-			done := err == nil
-			for n, st := range now {
-				if st.Resumes < 0 || held[n].Resumes < 0 {
-					done = false
-					deadline = time.Now() // no count to go by: wait for ready
-				} else if st.Resumes <= held[n].Resumes {
-					done = false
-				}
-			}
-			if done {
-				cut.Signal = true
-				Relays(context.Background(), c, "release")
-				cut.StillMS = time.Since(h0).Milliseconds()
-				break
-			}
-			if time.Now().After(deadline) || ctx.Err() != nil {
-				break
-			}
-			time.Sleep(10 * time.Millisecond)
+		signaled := waitResumesWatch(ctx, c, held, deadline)
+		if !signaled {
+			signaled = waitResumesPoll(ctx, c, held, deadline)
+		}
+		if signaled {
+			cut.Signal = true
+			Relays(context.Background(), c, "release")
+			cut.StillMS = time.Since(h0).Milliseconds()
 		}
 	}
 	if EarlyRelease && !PauseCut {
