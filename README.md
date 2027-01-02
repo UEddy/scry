@@ -123,14 +123,14 @@ At 400 MiB a copy's members stall while their memory comes back, and they elect 
 
 ## What's new
 
-Scry forks a *running* cluster at one checked instant into many live virtual-machine copies, breaks each a different way, and names the fault, the member, the time and the message link behind a lost write. What is new is taking that instant without stopping the cluster: Scry holds only the traffic between the machines and lets it go on virtax's guest resume-count, so the moment is consistent and costs about 0.5 to 1.2 s instead of freezing the cluster. That is what made it cheap enough to run a whole fault sweep over, and Scry found a real fault in OpenBao this way, reported as [#4778](https://github.com/openbao/openbao/issues/4778); the same shape of fault in Vault is reported as [#32262](https://github.com/hashicorp/vault/issues/32262).
+Scry forks a *running* cluster at one checked instant into many live virtual-machine copies, breaks each a different way, and names the fault, the member, the time and the message link behind a lost write. What is new is taking that instant without stopping the cluster: Scry holds only the traffic between the machines and lets it go on virtax's guest resume-count, so the moment is consistent and costs about a second of held traffic (around 1.1 s at the median over 40 cuts) instead of freezing the cluster. That is what made it cheap enough to run a whole fault sweep over, and Scry found a real fault in OpenBao this way, reported as [#4778](https://github.com/openbao/openbao/issues/4778); the same shape of fault in Vault is reported as [#32262](https://github.com/hashicorp/vault/issues/32262).
 
 ## Built on virtax
 
 Scry runs on virtax and leans on what only a platform at that level can give it:
 
 - **One instant, captured and restored.** `machine capture` fixes a running machine, disk and memory, as a point; `disk copy` and `machine create` start fresh copies from it. The fork is copy-on-write, so a copy starts in seconds however large the cluster (the table above).
-- **A guest module that counts resumes.** To snapshot a machine virtax stops it for an instant and starts it again, and its guest module counts each resume. That count is how Scry knows every machine is back without pausing any of them itself, so the moment holds only the traffic between them. It is the difference between a hold of about 0.5 to 1.2 s and stopping the cluster.
+- **A guest module that counts resumes.** To snapshot a machine virtax stops it for an instant and starts it again, and its guest module counts each resume. That count is how Scry knows every machine is back without pausing any of them itself, so the moment holds only the traffic between them. It is the difference between about a second of held traffic and stopping the cluster.
 - **Live faults on a running copy.** `machine pause`, a forced stop and start, `machine hibernate`, and shrinking a machine's memory while it runs give the sweep real power cuts and stalls, not injected errors.
 - **A real network between copies.** When more than one worker is free, each copy's members start on different workers (`machine move`), so the cut and the copy cross the network, not a loopback.
 - **Reading a stopped copy.** `machine fs read` pulls each member's recorded history out of a copy for the checkers, without booting it.
@@ -140,7 +140,7 @@ The moment was the hard part. Four snapshots taken one after another are not one
 ## Limits
 
 - **Not deterministic.** Copies of one moment drift apart, so every result is a rate with an interval.
-- **Taking the moment holds the traffic between the machines, not the machines themselves.** No machine is paused by Scry; virtax stops each one only for the instant it snapshots it. The held traffic waits until every machine is back: across the recorded runs, about 0.5 to 1.2 s. At light load it ranged from 0.5 s (run 116) to 1.1 s (run 115); the slowest, about 1.2 s, was run 073-checked-cut-1 under four writers of 32 KiB values. `--pause-cut` instead keeps every machine paused through the whole capture, the way Scry first did, at about 2 s.
+- **Taking the moment holds the traffic between the machines, not the machines themselves.** No machine is paused by Scry; virtax stops each one only for the instant it snapshots it. The held traffic waits until every machine is back. Over a benchmark of 40 cuts on a 4-CPU runner (20 under four writers of 32 KiB values, 20 light), it was held about 1.1 s at the median and up to 1.6 s, and every one of the 40 was a consistent moment. `--pause-cut` instead keeps every machine paused through the whole capture, the way Scry first did, at about 2 s.
 - **Packets in flight at the moment are lost.** TCP and Raft treat that as loss, and the moment check counts them.
 - **Clocks move.** A copy's clock is set when it starts.
 - **Copies have new addresses**, so copies find each other by name.
