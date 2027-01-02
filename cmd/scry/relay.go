@@ -121,6 +121,12 @@ func relayCmd(args []string) error {
 			// copy's machines should find each other without waiting for us.
 			r.hmu.Lock()
 			if r.held {
+				if r.sched != nil {
+					// A copy's post-cut timeline starts the moment it lets
+					// traffic flow again, which for a copy is here, not in
+					// control() — the address change is its release.
+					r.sched.begin(time.Now())
+				}
 				r.held = false
 				r.gate.Unlock()
 			}
