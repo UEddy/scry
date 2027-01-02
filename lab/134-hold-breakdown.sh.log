@@ -23,3 +23,9 @@ go: downloading google.golang.org/genproto/googleapis/rpc v0.0.0-20230822172742-
 go: downloading golang.org/x/crypto v0.31.0
 go: downloading google.golang.org/protobuf v1.33.0
 go: downloading golang.org/x/text v0.21.0
+=== cut 1 (load avg:12.26 6.55 2.72) ===
+HOLD still=1422ms hold=46ms capture_call=8ms detect=1343ms release=79ms
+HOLD n1 capret=56ms resumed_at=344ms
+HOLD n2 capret=54ms resumed_at=221ms
+HOLD n3 capret=56ms resumed_at=338ms
+HOLD c capret=54ms resumed_at=319ms
