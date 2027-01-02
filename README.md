@@ -4,7 +4,7 @@
 
 Scry has found live faults in OpenBao and Vault, which many companies run. On OpenBao it named the link between members that matters most to the failure. Scry takes a running three-member cluster and its client at one consistent moment, holding only the traffic between the machines and never stopping the cluster. It checks that the moment is real, and starts many full copies of it as virtual machines. Each copy gets a different fault. Scry checks every write the cluster confirmed. For a copy that lost some, it narrows the loss down to the one fault, the member and the time that did it, then to the messages between members that matter most.
 
-Failures like these often hide. A [study of 136 network-partitioning failures](https://www.usenix.org/conference/osdi18/presentation/alquraan) in 25 widely used distributed systems found 80% of them catastrophic, data loss the most common kind, and 90% silent, with no error or warning to the client. Three machines were enough to reproduce 83%. Scry copies a cluster that size and checks the writes it confirmed, instead of waiting for an error that may never come.
+Failures like these often hide. A [study of 136 network-partitioning failures](https://www.usenix.org/conference/osdi18/presentation/alquraan) in 25 widely used distributed systems found 80% of them catastrophic, data loss the most common kind, and 90% silent, with no error or warning to the client. Three machines were enough to reproduce 83% of them, the size of cluster Scry copies. And since most give no error, Scry judges a copy by its data, not by what it reports.
 
 [See every copy of one recorded run](https://ueddy.github.io/scry/), or [run it yourself](#run-it) with one command.
 
@@ -28,7 +28,7 @@ Neither hibernation alone broke copies often enough to name, and the two togethe
 
 **Vault 2.2.3.** The same shape of fault: a standby forwards a write, the forward fails after the active member has run it, and the standby still answers the client with a redirect, so the write runs again. Reported as [#32262](https://github.com/hashicorp/vault/issues/32262); an outside pull request, [#32263](https://github.com/hashicorp/vault/pull/32263), proposes a fix.
 
-Both match a pattern the same study sets out: a member forwards a write, the write runs, its reply is lost, and the write sent again can run a second time. The study is from 2018, and both versions above still carried it.
+Both match a pattern the same study sets out: a member forwards a write, the write runs, and its reply is lost. The client is then told that a write failed when it did not, or sends it again and it runs twice. The study is from 2018, and both versions above still carried it.
 
 **etcd 3.4.3 locks.** Faults of every kind lose confirmed lock-protected updates: the lock's lease runs out while its holder is stalled. Control copies lose none, and copies started again from the same moment break again.
 
