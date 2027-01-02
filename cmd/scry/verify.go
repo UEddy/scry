@@ -103,23 +103,44 @@ func verifyReport(path string) (bool, error) {
 			fmt.Printf("          traffic let go on the guest resume-count, before the points were stored\n")
 		}
 		o := c.Origin
-		fmt.Printf("  origin moment: %d connections over %d machines, %s compared, %d bytes in flight, check %s\n",
-			o.Pairs, o.Machines, bytesStr(o.Bytes), o.InFlight,
-			fail(o.OK, "the origin's own moment did not check out"))
+		if o.Machines == 0 {
+			// An early run from before the byte-for-byte moment check: it
+			// recorded no connection counts, so there is nothing to re-derive.
+			fmt.Printf("  origin moment: not recorded in this run (predates the byte-for-byte moment check)\n")
+		} else {
+			fmt.Printf("  origin moment: %d connections over %d machines, %s compared, %d bytes in flight, check %s\n",
+				o.Pairs, o.Machines, bytesStr(o.Bytes), o.InFlight,
+				fail(o.OK, "the origin's own moment did not check out"))
+		}
 	}
 
 	if s := r.Settle; s != nil {
-		fmt.Printf("  checked moments: %d of %d copies consistent, %d connections, %s compared, %d bytes in flight  [%s]\n",
-			s.CutOK, s.CutChecked, s.CutPairs, bytesStr(s.CutBytes), s.CutLost,
-			fail(s.CutOK == s.CutChecked && s.CutChecked > 0, "a copy's moment was inconsistent"))
+		if s.CutChecked == 0 {
+			// Predates the byte-for-byte moment check: no connection counts
+			// recorded, so this is neither a pass nor a failure.
+			fmt.Printf("  checked moments: not recorded in this run (predates the byte-for-byte moment check)\n")
+		} else {
+			fmt.Printf("  checked moments: %d of %d copies consistent, %d connections, %s compared, %d bytes in flight  [%s]\n",
+				s.CutOK, s.CutChecked, s.CutPairs, bytesStr(s.CutBytes), s.CutLost,
+				fail(s.CutOK == s.CutChecked, "a copy's moment was inconsistent"))
+		}
 		if s.CarryAtCut > 0 {
 			fmt.Printf("  carried on: %d of %d connections open at the moment kept their stream through the fork\n",
 				s.CarryKept, s.CarryAtCut)
 		}
 		if id := s.Identical; id != nil {
-			fmt.Printf("  same data: %d members checked at revision %d, %d differ  [%s]\n",
-				id.Members, id.Revision, id.Differ,
-				fail(id.Agree && id.Differ == 0, "copies did not agree on the data at the moment"))
+			detail := fmt.Sprintf("%d differ", id.Differ)
+			if id.Silent > 0 {
+				detail += fmt.Sprintf(", %d could not be read", id.Silent)
+			}
+			if !id.Agree && id.Differ == 0 && id.Silent == 0 {
+				// agree is false for another reason the report records (e.g. a
+				// member could not be probed): don't let "0 differ" read as a pass.
+				detail += ", agreement could not be confirmed"
+			}
+			fmt.Printf("  same data: %d members checked at revision %d, %s  [%s]\n",
+				id.Members, id.Revision, detail,
+				fail(id.Agree, "copies did not agree on the data at the moment"))
 		}
 	}
 

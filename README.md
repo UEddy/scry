@@ -2,7 +2,7 @@
 
 **Fork a running cluster at one exact moment, break every copy a different way, and find which fault broke it, and when.**
 
-Scry has found live faults in OpenBao and Vault, which many companies run. On OpenBao it named the link between members that matters most to the failure. Scry stops a running three-member cluster and its client at one instant, checks that the instant is real, and starts many full copies of it as virtual machines. Each copy gets a different fault. Scry checks every write the cluster confirmed. For a copy that lost some, it narrows the loss down to the one fault, the member and the time that did it, then to the messages between members that matter most.
+Scry has found live faults in OpenBao and Vault, which many companies run. On OpenBao it named the link between members that matters most to the failure. Scry takes a running three-member cluster and its client at one consistent moment — holding only the traffic between the machines, never stopping the cluster — checks that the moment is real, and starts many full copies of it as virtual machines. Each copy gets a different fault. Scry checks every write the cluster confirmed. For a copy that lost some, it narrows the loss down to the one fault, the member and the time that did it, then to the messages between members that matter most.
 
 [See every copy of one recorded run](https://ueddy.github.io/scry/), or [run it yourself](#run-it) with one command.
 
@@ -88,7 +88,7 @@ Every copy also starts with the same data: 1,000 keys are written and the revisi
 
 The counts also say where each stream stopped, so connections carry on through the fork. When a copy wakes, both ends of each connection say how far they got, each sends again what the other has not had, and the stream goes on. The database never sees the connection break.
 
-Every figure here is re-derived from a run's own report by `scry verify <report.json>`: whether any machine was paused, how long the traffic was held, which moments checked out, the bytes caught in flight, and whether the copies agreed on the data at the moment. For example, `scry verify results/116-etcd-3.4.3/report.json`.
+`scry verify <report.json>` re-derives a run's moment-check figures from its own report: whether any machine was paused, how long the traffic was held, which moments checked out, the bytes caught in flight, and whether the copies agreed on the data at the moment. It does not re-derive the blame, NATS, power-cut or forking tables, whose numbers come from the runs named beside them. For example, `scry verify results/116-etcd-3.4.3/report.json`.
 
 ## Many faults
 
@@ -108,7 +108,7 @@ Every figure here is re-derived from a run's own report by `scry verify <report.
 
 Each copy gets its own seeded schedule. Control copies get none, and must lose nothing. A broken copy is started again from the same moment with the same faults, to see whether it breaks again.
 
-## Forking stays flat while booting grows
+## Forking beats booting at every size
 
 Time until the cluster answers a linearizable read at the state of the moment, median, one copy at a time:
 
@@ -123,19 +123,19 @@ At 400 MiB a copy's members stall while their memory comes back, and they elect 
 
 ## What's new
 
-Scry forks a *running* cluster at one checked instant into many live virtual-machine copies, breaks each a different way, and names the fault, the member, the time and the message link behind a lost write. What is new is taking that instant without stopping the cluster: Scry holds only the traffic between the machines and lets it go on virtax's guest resume-count, so the moment is consistent and costs about a second of held traffic (around 1.1 s at the median over 40 cuts) instead of freezing the cluster. That is what made it cheap enough to run a whole fault sweep over, and Scry found a real fault in OpenBao this way, reported as [#4778](https://github.com/openbao/openbao/issues/4778); the same shape of fault in Vault is reported as [#32262](https://github.com/hashicorp/vault/issues/32262).
+Scry forks a *running* cluster at one checked instant into many live virtual-machine copies, breaks each a different way, and names the fault, the member, the time and the message link behind a lost write. It takes the instant by holding only the traffic between the machines at a counting relay and letting it go on virtax's guest resume-count, then checks the moment byte for byte at both ends of every connection, so an inconsistent cut is caught rather than tested (the plain-capture row above shows the check catching one). The held traffic costs about a second (around 1.1 s at the median over 40 cuts), cheap enough to run a whole fault sweep over. Run this way, Scry found a real fault in OpenBao, reported as [#4778](https://github.com/openbao/openbao/issues/4778); the same shape of fault in Vault is reported as [#32262](https://github.com/hashicorp/vault/issues/32262).
 
 ## Built on virtax
 
 Scry runs on virtax and leans on what only a platform at that level can give it:
 
-- **One instant, captured and restored.** `machine capture` fixes a running machine, disk and memory, as a point; `disk copy` and `machine create` start fresh copies from it. The fork is copy-on-write, so a copy starts in seconds however large the cluster (the table above).
-- **A guest module that counts resumes.** To snapshot a machine virtax stops it for an instant and starts it again, and its guest module counts each resume. That count is how Scry knows every machine is back without pausing any of them itself, so the moment holds only the traffic between them. It is the difference between about a second of held traffic and stopping the cluster.
+- **One instant, captured and restored.** `machine capture` fixes a running machine, disk and memory, as a point; `disk copy` and `machine create` start fresh copies from it. The fork is copy-on-write, so a copy starts far faster than booting a fresh cluster of the same size (the table above); at 400 MiB the gap narrows as a copy's members stall while their memory comes back.
+- **A guest module that counts resumes.** To snapshot a machine virtax stops it for an instant and starts it again, and its guest module counts each resume. That count is how Scry knows every machine is back without pausing any of them itself, so the moment holds only the traffic between them. It is the difference between about a second of held traffic and keeping every machine paused through the whole capture, the way Scry's own `--pause-cut` still does, at about 2 s.
 - **Live faults on a running copy.** `machine pause`, a forced stop and start, `machine hibernate`, and shrinking a machine's memory while it runs give the sweep real power cuts and stalls, not injected errors.
 - **A real network between copies.** When more than one worker is free, each copy's members start on different workers (`machine move`), so the cut and the copy cross the network, not a loopback.
 - **Reading a stopped copy.** `machine fs read` pulls each member's recorded history out of a copy for the checkers, without booting it.
 
-The moment was the hard part. Four snapshots taken one after another are not one instant: under load the copies disagree with themselves, and the cut check catches exactly that (the plain-capture row above). Holding only the traffic, and letting it go on the guest resume-count while virtax stores the points, is what makes a moment that checks out every time without freezing the cluster.
+The moment was the hard part. Four snapshots taken one after another are not one instant: under load the copies disagree with themselves, and the cut check catches exactly that (the plain-capture row above). Holding only the traffic, and letting it go on the guest resume-count while virtax stores the points, is what makes a moment that checks out every time at about a second of held traffic rather than keeping the machines paused throughout.
 
 ## Limits
 
