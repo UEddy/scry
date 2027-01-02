@@ -5,8 +5,6 @@ name: trycheck
 # platform and its kernel module and takes several minutes.
 on:
   workflow_dispatch: {}
-  push:
-    branches: [moment-verify]
 permissions:
   contents: read
 jobs:
