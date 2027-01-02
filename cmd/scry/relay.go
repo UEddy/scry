@@ -132,6 +132,7 @@ type relay struct {
 	// stopped it, as for a capture. After a capture, that says the capture's
 	// instant is fixed.
 	vmResumes       atomic.Int64
+	resumedAtMs     atomic.Int64 // host time (ms) the resume-count first rose since the last hold; 0 until then
 	wiresOnLoopback bool // tests: wires on loopback count as between machines
 
 	// gate is write-locked while the relay holds: no byte is passed on, so
@@ -276,6 +277,8 @@ type relayState struct {
 	Resumed int64      `json:"resumed"`
 	Resent  int64      `json:"resent"`
 	Lost    int64      `json:"lost"`
+
+	ResumedAtMs int64 `json:"resumed_at_ms"` // host ms the resume-count first rose since the last hold
 }
 
 func (r *relay) views() []statView {
@@ -336,6 +339,7 @@ func (r *relay) control() {
 				if !r.held {
 					r.gate.Lock()
 					r.held = true
+					r.resumedAtMs.Store(0) // start timing this hold's resume afresh
 				}
 				r.hmu.Unlock()
 			case "release":
@@ -354,7 +358,7 @@ func (r *relay) control() {
 				r.hmu.Unlock()
 			}
 			r.hmu.Lock()
-			st := relayState{Held: r.held, Resumed: r.resumed.Load(), Resent: r.resent.Load(), Lost: r.lost.Load(), Resumes: r.vmResumes.Load()}
+			st := relayState{Held: r.held, Resumed: r.resumed.Load(), Resent: r.resent.Load(), Lost: r.lost.Load(), Resumes: r.vmResumes.Load(), ResumedAtMs: r.resumedAtMs.Load()}
 			if r.atCut != nil {
 				st.AtCut, st.Conns = true, r.atCut
 			}
@@ -591,6 +595,11 @@ func (r *relay) watchResumes() {
 			for {
 				old := r.vmResumes.Load()
 				if v <= old || r.vmResumes.CompareAndSwap(old, v) {
+					if v > old {
+						// Record the host time the count first rose since the
+						// last hold, so Scry can see when each machine resumed.
+						r.resumedAtMs.CompareAndSwap(0, time.Now().UnixMilli())
+					}
 					break
 				}
 			}

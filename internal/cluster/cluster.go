@@ -334,8 +334,10 @@ func TakeCut(ctx context.Context, c *Cluster, name string, l *Ledger) (*Cut, err
 		return nil, err
 	}
 	var mu sync.Mutex
+	capRet := make([]int64, len(names)) // host ms each capture call returned
 	par(len(names), len(names), func(i int) {
 		p, err := plat.CaptureStart(ctx, c.Machines[names[i]].ID, fmt.Sprintf("%s-%s", name, names[i]))
+		capRet[i] = time.Now().UnixMilli()
 		errs[i] = err
 		if err == nil {
 			l.add(&l.Points, p.ID)
@@ -417,6 +419,29 @@ func TakeCut(ctx context.Context, c *Cluster, name string, l *Ledger) (*Cut, err
 	cut.HeldMS = resumed.Sub(start).Milliseconds()
 	if !PauseCut {
 		cut.HeldMS = 0 // the machines were never paused
+	}
+	if os.Getenv("SCRY_HOLD_TRACE") != "" {
+		// Break the hold down per machine: when its capture call returned and
+		// when its guest resume-count first rose (the relay's host-clock
+		// stamp), both as ms after the hold was asked. Shows whether the four
+		// snapshots queue (staggered resume) or resume late together, and
+		// whether the parts add up to StillMS.
+		h0ms := h0.UnixMilli()
+		fin, _ := Relays(context.Background(), c, "count")
+		fmt.Printf("HOLD still=%dms hold=%dms capture_call=%dms\n", cut.StillMS, cut.HoldMS, captured.Sub(start).Milliseconds())
+		for _, n := range names {
+			var cr int64 = -1
+			for i, nm := range names {
+				if nm == n {
+					cr = capRet[i] - h0ms
+				}
+			}
+			ra := int64(-1)
+			if st, ok := fin[n]; ok && st.ResumedAtMs > 0 {
+				ra = st.ResumedAtMs - h0ms
+			}
+			fmt.Printf("HOLD %s capret=%dms resumed_at=%dms\n", n, cr, ra)
+		}
 	}
 	if werr != nil {
 		return cut, werr
