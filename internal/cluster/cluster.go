@@ -31,6 +31,9 @@ const image = "docker.io/library/busybox:1.37"
 // start, drops, stalls, or the guest cannot count resumes; it never takes a
 // missing update for a resume, so a silent machine is never called resumed.
 func waitResumesWatch(ctx context.Context, c *Cluster, held map[string]RelayState, deadline time.Time) bool {
+	if os.Getenv("SCRY_NO_WATCH") != "" {
+		return false // forced onto the per-call poll (a switch, and an A/B control)
+	}
 	for _, n := range All {
 		if held[n].Resumes < 0 {
 			return false // no resume-count to follow; let the poll wait for ready
@@ -81,10 +84,17 @@ func waitResumesWatch(ctx context.Context, c *Cluster, held map[string]RelayStat
 	if !started {
 		return false
 	}
+	dropTest := os.Getenv("SCRY_WATCH_DROP") != ""
 	const stall = 1500 * time.Millisecond
 	t := time.NewTicker(10 * time.Millisecond)
 	defer t.Stop()
 	for {
+		if dropTest {
+			// Test hook: abandon the watch mid-cut so the run exercises the
+			// fall-back to the per-call poll. Off by default.
+			time.Sleep(150 * time.Millisecond)
+			return false
+		}
 		mu.Lock()
 		allUp, fell := true, false
 		for _, n := range All {
