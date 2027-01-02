@@ -199,6 +199,14 @@ func (l *link) writeWire(wire net.Conn, gen int) {
 		for kind == frameData && l.r.holding(l) {
 			time.Sleep(2 * time.Millisecond) // held back, not lost: it goes once let go
 		}
+		if l.r.sched != nil && kind == frameData {
+			// Record this frame's place in the post-cut timeline, or, when
+			// replaying, hold it for its turn (at most the cap; a copy that
+			// has left the schedule is not held). Off in a normal run.
+			if d, _ := l.r.sched.onFrame(l.st.key+"/"+l.st.dir, time.Now()); d > 0 {
+				time.Sleep(d)
+			}
+		}
 		hdr[0] = kind
 		binary.BigEndian.PutUint64(hdr[1:], uint64(val))
 		// The gate is shut while the relay holds: nothing moves, so the
