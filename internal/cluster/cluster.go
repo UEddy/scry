@@ -155,7 +155,17 @@ func relayLine(self int) string {
 		// machines reaches it through this relay, which counts it.
 		in = fmt.Sprintf(" --inbound %d=%d,%d=%d", 2380+self, 12380+self, 2390+self, 12390+self)
 	}
-	return fmt.Sprintf("/scry relay --routes %s --bases 2380,2390%s > /relay.log 2>&1 &\n", strings.Join(routes, ","), in)
+	sched := ""
+	switch {
+	case os.Getenv("SCRY_SCHEDULE_RECORD") != "":
+		sched = " --schedule-record /schedule.jsonl"
+	case os.Getenv("SCRY_SCHEDULE_REPLAY") != "":
+		sched = " --schedule-replay /schedule-in.jsonl"
+		if c := os.Getenv("SCRY_SCHEDULE_CAP"); c != "" {
+			sched += " --schedule-cap " + c
+		}
+	}
+	return fmt.Sprintf("/scry relay --routes %s --bases 2380,2390%s%s > /relay.log 2>&1 &\n", strings.Join(routes, ","), in, sched)
 }
 
 func startScript(name, extra string) string {

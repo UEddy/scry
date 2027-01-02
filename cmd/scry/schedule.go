@@ -81,6 +81,11 @@ func (s *sched) begin(now time.Time) {
 func (s *sched) onFrame(id string, now time.Time) (time.Duration, bool) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	if s.start.IsZero() {
+		// Not released yet: frames before the cut releases are not part of
+		// the post-cut timeline, so they are neither recorded nor paced.
+		return 0, false
+	}
 	since := now.Sub(s.start).Milliseconds()
 	switch s.mode {
 	case schedRecord:

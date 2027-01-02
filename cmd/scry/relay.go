@@ -37,10 +37,25 @@ func relayCmd(args []string) error {
 	every := fs.Duration("every", time.Second, "how often to look at the interface besides address change notices")
 	inbound := fs.String("inbound", "", "PORT=LOCALPORT pairs: listen on PORT on every address (or on HOST:PORT) and pass to 127.0.0.1:LOCALPORT")
 	loopWires := fs.Bool("loopback-wires", false, "count wires on loopback as between machines (testing on one host)")
+	schedRec := fs.String("schedule-record", "", "off by default: record the post-cut inter-machine frame timeline to this file")
+	schedRep := fs.String("schedule-replay", "", "off by default: pace post-cut frames onto the timeline in this file, and write a stay-in-step report beside it")
+	schedCap := fs.Duration("schedule-cap", 200*time.Millisecond, "the most one frame is held waiting for its turn when replaying a schedule")
 	fs.Parse(args)
 	log.SetFlags(log.Ltime | log.Lmicroseconds)
 
 	r := &relay{stats: map[*connStat]struct{}{}, links: map[string]*link{}, wiresOnLoopback: *loopWires}
+	switch {
+	case *schedRec != "":
+		r.sched, r.schedDump = newSched(schedRecord, *schedCap), *schedRec
+	case *schedRep != "":
+		r.sched, r.schedDump = newSched(schedReplay, *schedCap), *schedRep+".report"
+		if err := r.sched.load(*schedRep); err != nil {
+			log.Printf("schedule: load %s: %v", *schedRep, err)
+		}
+	}
+	if r.sched != nil {
+		go r.dumpSchedule()
+	}
 	go r.control()
 	go r.watchResumes()
 	if *inbound != "" {
@@ -149,6 +164,13 @@ type relay struct {
 	fault  atomic.Int32
 	delay  atomic.Int64 // added before every write, in nanoseconds
 	atCut  []statView   // the counts kept when a copy's relay dropped its connections while holding
+
+	// sched, when set (off by default), records or replays the order and
+	// timing of the inter-machine frames after the cut releases, so copies of
+	// one moment drift apart more slowly. schedDump is where it writes its
+	// record or its stay-in-step report. See schedule.go.
+	sched     *sched
+	schedDump string
 }
 
 // connStat counts one relayed connection. Key is the TCP connection between
@@ -342,6 +364,10 @@ func (r *relay) control() {
 				r.hmu.Lock()
 				if r.held {
 					r.held = false
+					if r.sched != nil {
+						// The post-cut timeline starts the moment traffic flows.
+						r.sched.begin(time.Now())
+					}
 					r.atCut = nil
 					r.mu.Lock()
 					for _, d := range r.dead {
@@ -560,6 +586,27 @@ func (r *relay) serveIn(ln net.Listener, target, channel string) {
 			l.channel = channel
 			l.start(wire, rd)
 		}()
+	}
+}
+
+// dumpSchedule writes the recorded timeline (record mode) or the stay-in-step
+// report (replay mode) to schedDump every half second while the relay runs, so
+// the orchestrator can collect it after the copies settle. Started only when a
+// schedule flag is set, so it is off in a normal run.
+func (r *relay) dumpSchedule() {
+	for range time.Tick(500 * time.Millisecond) {
+		if r.sched.mode == schedRecord {
+			r.sched.save(r.schedDump)
+			continue
+		}
+		rep := struct {
+			InStep float64        `json:"in_step"`
+			Stayed map[string]int `json:"stayed"`
+			Leaves []string       `json:"leaves"`
+		}{r.sched.inStep(), r.sched.stayed(), r.sched.leaves()}
+		if b, err := json.MarshalIndent(rep, "", "  "); err == nil {
+			os.WriteFile(r.schedDump, b, 0o644)
+		}
 	}
 }
 

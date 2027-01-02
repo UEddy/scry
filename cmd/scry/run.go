@@ -507,6 +507,15 @@ func run(o *options, version string) error {
 			}
 		}
 		os.WriteFile(filepath.Join(dir, "lockset.jsonl"), lock.Bytes(), 0o644)
+		// When a schedule run is on, keep each member relay's record or its
+		// replay stay-in-step report. Both files are absent in a normal run.
+		for _, n := range cluster.Members {
+			for _, f := range []string{"/schedule.jsonl", "/schedule-in.jsonl.report"} {
+				if b, err := plat.ReadFile(ctx, c.Machines[n].ID, f); err == nil && len(b) > 0 {
+					os.WriteFile(filepath.Join(dir, n+strings.ReplaceAll(f, "/", ".")), b, 0o644)
+				}
+			}
+		}
 		checks := []string{"lockset.jsonl", "reg.jsonl"}
 		if nats {
 			checks = checks[:1]
