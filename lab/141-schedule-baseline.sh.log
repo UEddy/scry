@@ -1,3 +1,62 @@
 nproc=4
 vx 0.1.26, built from e16fa162809ef631bdc10aac1d9501f014ade150.
 === 4 no-fault copies of one cut, one at a time (low load) ===
+cut: traffic held 1583ms (asking the relays 44ms; let go on every machine's resume: true); machines paused 0ms; points ready after 2922ms; origin counts: 24 connections, 600555 bytes, consistent=true
+sweep copy  1 none      0 faults; lock: 340 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 102 ops, one order: yes
+sweep copy  2 none      0 faults; lock: 341 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 102 ops, one order: yes
+sweep copy  3 none      0 faults; lock: 340 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 102 ops, one order: yes
+sweep copy  4 none      0 faults; lock: 339 confirmed adds, 0 lost (0.0%), 0 overlapping holds; register: 102 ops, one order: yes
+- Cut: traffic between machines was held for 1583 ms; the machines were paused for 0 ms; the points were ready 2922 ms after the first pause.
+load avg: 1.50 1.20 0.88
+--- schedule files collected ---
+out/sb/copy01:
+  n1.schedule.jsonl 114054B
+  n2.schedule.jsonl 114502B
+  n3.schedule.jsonl 189991B
+out/sb/copy02:
+  n1.schedule.jsonl 114993B
+  n2.schedule.jsonl 114581B
+  n3.schedule.jsonl 190142B
+out/sb/copy03:
+  n1.schedule.jsonl 114246B
+  n2.schedule.jsonl 114389B
+  n3.schedule.jsonl 190129B
+out/sb/copy04:
+  n1.schedule.jsonl 114023B
+  n2.schedule.jsonl 113601B
+  n3.schedule.jsonl 189384B
+--- compare ---
+copies: ['copy01', 'copy02', 'copy03', 'copy04']
+reference copy01: 31070 frames across 340 links
+copy02: 31156 frames; links shared with copy01 31/340
+copy03: 31084 frames; links shared with copy01 30/340
+copy04: 30954 frames; links shared with copy01 32/340
+
+cap=50ms  copy: in-step-fraction  median-frames-in-step  min  max  (ref links' frame counts)
+  copy02: 0.01  med 0  min 0  max 147
+  copy03: 0.02  med 0  min 0  max 59
+  copy04: 0.02  med 0  min 0  max 147
+
+cap=100ms  copy: in-step-fraction  median-frames-in-step  min  max  (ref links' frame counts)
+  copy02: 0.03  med 0  min 0  max 147
+  copy03: 0.03  med 0  min 0  max 147
+  copy04: 0.04  med 0  min 0  max 147
+
+cap=200ms  copy: in-step-fraction  median-frames-in-step  min  max  (ref links' frame counts)
+  copy02: 0.05  med 0  min 0  max 304
+  copy03: 0.03  med 0  min 0  max 147
+  copy04: 0.04  med 0  min 0  max 147
+
+cap=500ms  copy: in-step-fraction  median-frames-in-step  min  max  (ref links' frame counts)
+  copy02: 0.53  med 0  min 0  max 4435
+  copy03: 0.54  med 0  min 0  max 5455
+  copy04: 0.48  med 0  min 0  max 3978
+
+busiest link n2 10.64.0.3:58512>10.64.0.5:2382/in (copy01 has 5577 frames) first 14 frame-times (ms):
+  copy01: [8, 70, 145, 190, 389, 393, 399, 402, 403, 413, 416, 422, 424, 425]
+  copy02: [69, 120, 200, 243, 442, 476, 477, 480, 481, 484, 484, 491, 493, 494]
+  copy03: [70, 85, 96, 200, 320, 332, 333, 348, 349, 364, 366, 369, 377, 387]
+  copy04: [4, 72, 93, 217, 305, 306, 314, 324, 325, 332, 333, 343, 349, 350]
+--- done
+
+[exit 0 after 415s]
