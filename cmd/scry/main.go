@@ -17,6 +17,7 @@ Usage:
   scry relay   [flags]                            carry traffic between machines, counting every byte; connections carry on when the machine becomes a copy
   scry relayctl hold|release|count               hold the machine's relay still, let it go, or show its byte counts
   scry check   [flags] HISTORY...                 check recorded histories
+  scry verify  [report.json ...]                  re-derive a run's headline numbers from its report and check its invariants
   scry local   [flags]                            run the workload and pauses against local processes
 `
 
@@ -43,6 +44,8 @@ func main() {
 		err = runCmd(os.Args[2:])
 	case "check":
 		err = checkCmd(os.Args[2:])
+	case "verify":
+		err = verifyCmd(os.Args[2:])
 	case "local":
 		err = localCmd(os.Args[2:])
 	default:

@@ -70,24 +70,25 @@ A copy is only worth testing if its moment is real: no machine may hold a messag
 Every connection between machines passes through a small relay at both ends. The member listens on loopback only, and the relay counts every byte it passes on, per connection, each way. To take the moment, Scry:
 
 1. tells every relay to hold, so nothing more is passed on and the counts freeze,
-2. pauses all four machines,
-3. captures all four,
-4. waits until every capture is ready,
-5. resumes the machines, then lets the relays go.
+2. captures all four machines; to take each snapshot virtax stops that machine for an instant and starts it again, so the machines are never all stopped together,
+3. watches virtax's guest module, which counts every resume: once each machine has resumed from its own capture, the four points name one instant,
+4. lets the relays go, so the traffic between the machines flows again while virtax stores the points in the background.
 
-A copy wakes up still holding, exactly as it was captured. Its relays keep their counts, reconnect to the copy's machines and pass traffic again. Scry then reads the counts of all four machines and compares both ends of every connection: a listener must never have received more than its dialer sent.
+Scry never pauses the machines itself; only the traffic between them waits, and only until the last machine is back from its capture. A copy wakes up still holding, exactly as it was captured. Its relays keep their counts, reconnect to the copy's machines and pass traffic again. Scry then reads the counts of all four machines and compares both ends of every connection: a listener must never have received more than its dialer sent.
 
 | | Copies checked | Connections compared | Bytes compared | Inconsistent |
 |---|---|---|---|---|
-| Checked moment, light load | 20 | 440 | 11.9 MB | 0 |
-| Checked moment, 4 writers of 32 KiB values throughout | 20 | 520 | 1.12 GB | 0 |
+| Checked moment, light load | 20 | 440 | 12.0 MB | 0 |
+| Checked moment, 4 writers of 32 KiB values throughout | 20 | 500 | 1.10 GB | 0 |
 | Plain capture (pause, capture, resume at once), same writers, 3 runs | 60 | 1,608 | 4.1 GB | caught in 1 run of 3 |
 
-The plain capture is what most people would write first. Under load it can disagree with itself: in one run a member had received 335 bytes on a connection whose other end had sent only 167. The check caught it. The checked moment never had one.
+The two checked-moment rows are runs [115](results/115-0.1.25) and [073-checked-cut-3](results/073-checked-cut-3), both on the no-pause default; `scry verify results/073-checked-cut-3/report.json` re-derives the heavy row. The plain-capture row is the same heavy load taken the unsafe way, with `--unsafe-cut`. That plain capture is what most people would write first. Under load it can disagree with itself: in one run a member had received 335 bytes on a connection whose other end had sent only 167. The check caught it. The checked moment never had one.
 
 Every copy also starts with the same data: 1,000 keys are written and the revision noted before the moment. After the copies settle, every member of the original and of every copy returns the same hash at that revision.
 
 The counts also say where each stream stopped, so connections carry on through the fork. When a copy wakes, both ends of each connection say how far they got, each sends again what the other has not had, and the stream goes on. The database never sees the connection break.
+
+Every figure here is re-derived from a run's own report by `scry verify <report.json>`: whether any machine was paused, how long the traffic was held, which moments checked out, the bytes caught in flight, and whether the copies agreed on the data at the moment. For example, `scry verify results/116-etcd-3.4.3/report.json`.
 
 ## Many faults
 
@@ -120,10 +121,26 @@ Time until the cluster answers a linearizable read at the state of the moment, m
 
 At 400 MiB a copy's members stall while their memory comes back, and they elect a new leader.
 
+## What's new
+
+Scry forks a *running* cluster at one checked instant into many live virtual-machine copies, breaks each a different way, and names the fault, the member, the time and the message link behind a lost write. What is new is taking that instant without stopping the cluster: Scry holds only the traffic between the machines and lets it go on virtax's guest resume-count, so the moment is consistent and costs about half a second instead of freezing the cluster. That is what made it cheap enough to run a whole fault sweep over, and it has found real, still-open bugs this way, [OpenBao #4778](https://github.com/openbao/openbao/issues/4778) and [Vault #32262](https://github.com/hashicorp/vault/issues/32262).
+
+## Built on virtax
+
+Scry runs on virtax and leans on what only a platform at that level can give it:
+
+- **One instant, captured and restored.** `machine capture` fixes a running machine, disk and memory, as a point; `disk copy` and `machine create` start fresh copies from it. The fork is copy-on-write, so a copy starts in seconds however large the cluster (the table above).
+- **A guest module that counts resumes.** To snapshot a machine virtax stops it for an instant and starts it again, and its guest module counts each resume. That count is how Scry knows every machine is back without pausing any of them itself, so the moment holds only the traffic between them. It is the difference between a half-second hold and stopping the cluster.
+- **Live faults on a running copy.** `machine pause`, a forced stop and start, `machine hibernate`, and shrinking a machine's memory while it runs give the sweep real power cuts and stalls, not injected errors.
+- **A real network between copies.** When more than one worker is free, each copy's members start on different workers (`machine move`), so the cut and the copy cross the network, not a loopback.
+- **Reading a stopped copy.** `machine fs read` pulls each member's recorded history out of a copy for the checkers, without booting it.
+
+The moment was the hard part. Four snapshots taken one after another are not one instant: under load the copies disagree with themselves, and the cut check catches exactly that (the plain-capture row above). Holding only the traffic, and letting it go on the guest resume-count while virtax stores the points, is what makes a moment that checks out every time without freezing the cluster.
+
 ## Limits
 
 - **Not deterministic.** Copies of one moment drift apart, so every result is a rate with an interval.
-- **Taking the moment stops traffic for about 2 s** on 4 CPUs, because the machines stay paused until every capture is ready. That is the price of a moment that is right every time.
+- **Taking the moment holds the traffic between the machines, not the machines themselves.** No machine is paused by Scry; virtax stops each one only for the instant it snapshots it. The held traffic waits until every machine is back: about 0.5 s under light load, and up to about 1.2 s under four writers of 32 KiB values. `--pause-cut` instead keeps every machine paused through the whole capture, the way Scry first did, at about 2 s.
 - **Packets in flight at the moment are lost.** TCP and Raft treat that as loss, and the moment check counts them.
 - **Clocks move.** A copy's clock is set when it starts.
 - **Copies have new addresses**, so copies find each other by name.
