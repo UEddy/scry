@@ -24,3 +24,46 @@ go: downloading golang.org/x/crypto v0.31.0
 go: downloading google.golang.org/protobuf v1.33.0
 go: downloading golang.org/x/text v0.21.0
 === clock read on 12 copies of one moment (settle-only) ===
+host: 4 CPUs; settle 12 copies (4 at once), sweep 0 copies
+DRIFT_CLOCK scry78944-copy02 n1=1798878964.%N n2=1798878964.%N n3=1798878964.%N c=1798878964.%N
+DRIFT_CLOCK scry78944-copy01 n1=1798878963.%N n2=1798878964.%N n3=1798878964.%N c=1798878963.%N
+DRIFT_CLOCK scry78944-copy03 n1=1798878964.%N n2=1798878964.%N n3=1798878964.%N c=1798878964.%N
+DRIFT_CLOCK scry78944-copy04 n1=1798878964.%N n2=1798878964.%N n3=1798878964.%N c=1798878964.%N
+settle copy  4: started in 4076ms, serving in 216ms, settled=true in 452ms, kept leader=true; connections at the cut 23, kept 22, ended 1, new 0, bytes sent again 0
+settle copy  1: started in 3770ms, serving in 192ms, settled=true in 815ms, kept leader=true; connections at the cut 23, kept 22, ended 1, new 0, bytes sent again 0
+settle copy  2: started in 3729ms, serving in 577ms, settled=true in 900ms, kept leader=true; connections at the cut 23, kept 22, ended 1, new 0, bytes sent again 0
+settle copy  3: started in 4024ms, serving in 384ms, settled=true in 786ms, kept leader=true; connections at the cut 23, kept 22, ended 1, new 0, bytes sent again 0
+DRIFT_CLOCK scry78944-copy05 n1=1798878969.%N n2=1798878968.%N n3=1798878969.%N c=1798878969.%N
+DRIFT_CLOCK scry78944-copy07 n1=1798878969.%N n2=1798878969.%N n3=1798878969.%N c=1798878969.%N
+DRIFT_CLOCK scry78944-copy06 n1=1798878969.%N n2=1798878969.%N n3=1798878969.%N c=1798878969.%N
+DRIFT_CLOCK scry78944-copy08 n1=1798878970.%N n2=1798878970.%N n3=1798878970.%N c=1798878970.%N
+settle copy  7: started in 4267ms, serving in 585ms, settled=true in 948ms, kept leader=true; connections at the cut 23, kept 22, ended 1, new 0, bytes sent again 0
+settle copy  5: started in 4327ms, serving in 536ms, settled=true in 1092ms, kept leader=true; connections at the cut 23, kept 22, ended 1, new 0, bytes sent again 0
+settle copy  6: started in 4465ms, serving in 617ms, settled=true in 1857ms, kept leader=true; connections at the cut 23, kept 22, ended 1, new 0, bytes sent again 0
+DRIFT_CLOCK scry78944-copy09 n1=1798878974.%N n2=1798878974.%N n3=1798878974.%N c=1798878974.%N
+DRIFT_CLOCK scry78944-copy10 n1=1798878975.%N n2=1798878974.%N n3=1798878974.%N c=1798878974.%N
+settle copy  8: started in 4793ms, serving in 320ms, settled=true in 4661ms, kept leader=true; connections at the cut 23, kept 22, ended 1, new 0, bytes sent again 0
+DRIFT_CLOCK scry78944-copy11 n1=1798878975.%N n2=1798878976.%N n3=1798878975.%N c=1798878975.%N
+settle copy  9: started in 3846ms, serving in 557ms, settled=true in 2398ms, kept leader=true; connections at the cut 23, kept 23, ended 0, new 0, bytes sent again 0
+settle copy 10: started in 4117ms, serving in 605ms, settled=true in 2379ms, kept leader=true; connections at the cut 23, kept 22, ended 1, new 0, bytes sent again 0
+DRIFT_CLOCK scry78944-copy12 n1=1798878978.%N n2=1798878978.%N n3=1798878978.%N c=1798878978.%N
+settle copy 11: started in 3919ms, serving in 921ms, settled=true in 1907ms, kept leader=true; connections at the cut 23, kept 22, ended 1, new 0, bytes sent again 0
+settle copy 12: started in 2736ms, serving in 213ms, settled=true in 388ms, kept leader=true; connections at the cut 23, kept 22, ended 1, new 0, bytes sent again 0
+settle: 12 of 12 copies settled within 5s (median 1092ms, slowest 4661ms); 12 kept their leader; identical start: true
+load avg: 6.06 2.29 0.90
+--- DRIFT_CLOCK lines ---
+DRIFT_CLOCK scry78944-copy02 n1=1798878964.%N n2=1798878964.%N n3=1798878964.%N c=1798878964.%N
+DRIFT_CLOCK scry78944-copy01 n1=1798878963.%N n2=1798878964.%N n3=1798878964.%N c=1798878963.%N
+DRIFT_CLOCK scry78944-copy03 n1=1798878964.%N n2=1798878964.%N n3=1798878964.%N c=1798878964.%N
+DRIFT_CLOCK scry78944-copy04 n1=1798878964.%N n2=1798878964.%N n3=1798878964.%N c=1798878964.%N
+DRIFT_CLOCK scry78944-copy05 n1=1798878969.%N n2=1798878968.%N n3=1798878969.%N c=1798878969.%N
+DRIFT_CLOCK scry78944-copy07 n1=1798878969.%N n2=1798878969.%N n3=1798878969.%N c=1798878969.%N
+DRIFT_CLOCK scry78944-copy06 n1=1798878969.%N n2=1798878969.%N n3=1798878969.%N c=1798878969.%N
+DRIFT_CLOCK scry78944-copy08 n1=1798878970.%N n2=1798878970.%N n3=1798878970.%N c=1798878970.%N
+DRIFT_CLOCK scry78944-copy09 n1=1798878974.%N n2=1798878974.%N n3=1798878974.%N c=1798878974.%N
+DRIFT_CLOCK scry78944-copy10 n1=1798878975.%N n2=1798878974.%N n3=1798878974.%N c=1798878974.%N
+DRIFT_CLOCK scry78944-copy11 n1=1798878975.%N n2=1798878976.%N n3=1798878975.%N c=1798878975.%N
+DRIFT_CLOCK scry78944-copy12 n1=1798878978.%N n2=1798878978.%N n3=1798878978.%N c=1798878978.%N
+--- done
+
+[exit 0 after 71s]
