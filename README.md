@@ -2,7 +2,7 @@
 
 **Fork a running cluster at one exact moment, break every copy a different way, and find which fault broke it, and when.**
 
-Scry has found live faults in OpenBao and Vault, which many companies run. On OpenBao it named the link between members that matters most to the failure. Scry takes a running three-member cluster and its client at one consistent moment — holding only the traffic between the machines, never stopping the cluster — checks that the moment is real, and starts many full copies of it as virtual machines. Each copy gets a different fault. Scry checks every write the cluster confirmed. For a copy that lost some, it narrows the loss down to the one fault, the member and the time that did it, then to the messages between members that matter most.
+Scry has found live faults in OpenBao and Vault, which many companies run. On OpenBao it named the link between members that matters most to the failure. Scry takes a running three-member cluster and its client at one consistent moment, holding only the traffic between the machines and never stopping the cluster. It checks that the moment is real, and starts many full copies of it as virtual machines. Each copy gets a different fault. Scry checks every write the cluster confirmed. For a copy that lost some, it narrows the loss down to the one fault, the member and the time that did it, then to the messages between members that matter most.
 
 [See every copy of one recorded run](https://ueddy.github.io/scry/), or [run it yourself](#run-it) with one command.
 
@@ -123,7 +123,7 @@ At 400 MiB a copy's members stall while their memory comes back, and they elect 
 
 ## What's new
 
-Scry forks a *running* cluster at one checked instant into many live virtual-machine copies, breaks each a different way, and names the fault, the member, the time and the message link behind a lost write. It takes the instant by holding only the traffic between the machines at a counting relay and letting it go on virtax's guest resume-count, then checks the moment byte for byte at both ends of every connection, so an inconsistent cut is caught rather than tested (the plain-capture row above shows the check catching one). The held traffic costs about a second (around 1.1 s at the median over 40 cuts), cheap enough to run a whole fault sweep over. Run this way, Scry found a real fault in OpenBao, reported as [#4778](https://github.com/openbao/openbao/issues/4778); the same shape of fault in Vault is reported as [#32262](https://github.com/hashicorp/vault/issues/32262).
+What is new here is the checked moment. Scry holds all the traffic between the machines at a counting relay, lets it go on virtax's guest resume-count, and then confirms byte for byte, at both ends of every connection, that the moment is real, so an inconsistent cut is caught rather than tested (the plain-capture row above shows the check catching one). The held traffic costs about a second, around 1.1 s at the median over 40 cuts, cheap enough to run a whole fault sweep over. Scry forks the running cluster at one such checked instant into many live virtual-machine copies, breaks each a different way, and names the fault, the member, the time and the message link behind a lost write. It found a real fault in OpenBao this way, reported as [#4778](https://github.com/openbao/openbao/issues/4778); the same shape of fault in Vault is reported as [#32262](https://github.com/hashicorp/vault/issues/32262).
 
 ## Built on virtax
 

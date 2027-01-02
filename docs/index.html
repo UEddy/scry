@@ -98,7 +98,7 @@
 <main>
   <p class="eyebrow">A fault finder for distributed databases</p>
   <h1>Which fault broke it, and when.</h1>
-  <p class="lede">Scry takes a running database cluster at one consistent moment — holding only the traffic between the machines, never stopping the cluster — starts many copies of that moment, and breaks each copy a different way. For every copy that loses confirmed writes, it names the faults that did it, on which member and at what time, and checks that on fresh copies.</p>
+  <p class="lede">Scry takes a running database cluster at one consistent moment, holding only the traffic between the machines and never stopping the cluster. It starts many copies of that moment and breaks each copy a different way. For every copy that loses confirmed writes, it names the faults that did it, on which member and at what time, and checks that on fresh copies.</p>
 
   <section class="found" aria-label="Live faults found">
     <p>On software many companies run, Scry has found faults it could find no earlier report of. On OpenBao it also named the link between members that matters most to the failure:</p>

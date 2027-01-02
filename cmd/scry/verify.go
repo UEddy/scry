@@ -70,18 +70,20 @@ func bytesStr(b int64) string {
 	}
 }
 
-// verifyReport prints the re-derived numbers for one report and returns false
-// if any invariant the report itself must satisfy does not hold.
-func verifyReport(path string) (bool, error) {
+// verifyReport prints the re-derived numbers for one report. ok is false if any
+// invariant the report must satisfy does not hold; momentChecked is false when
+// the run predates the byte-for-byte moment check and so recorded nothing to
+// re-derive for the moment.
+func verifyReport(path string) (ok, momentChecked bool, err error) {
 	b, err := os.ReadFile(path)
 	if err != nil {
-		return false, err
+		return false, false, err
 	}
 	var r vReport
 	if err := json.Unmarshal(b, &r); err != nil {
-		return false, fmt.Errorf("%s: %w", path, err)
+		return false, false, fmt.Errorf("%s: %w", path, err)
 	}
-	ok := true
+	ok = true
 	fail := func(cond bool, msg string) string {
 		if cond {
 			return "ok"
@@ -108,6 +110,7 @@ func verifyReport(path string) (bool, error) {
 			// recorded no connection counts, so there is nothing to re-derive.
 			fmt.Printf("  origin moment: not recorded in this run (predates the byte-for-byte moment check)\n")
 		} else {
+			momentChecked = true
 			fmt.Printf("  origin moment: %d connections over %d machines, %s compared, %d bytes in flight, check %s\n",
 				o.Pairs, o.Machines, bytesStr(o.Bytes), o.InFlight,
 				fail(o.OK, "the origin's own moment did not check out"))
@@ -120,6 +123,7 @@ func verifyReport(path string) (bool, error) {
 			// recorded, so this is neither a pass nor a failure.
 			fmt.Printf("  checked moments: not recorded in this run (predates the byte-for-byte moment check)\n")
 		} else {
+			momentChecked = true
 			fmt.Printf("  checked moments: %d of %d copies consistent, %d connections, %s compared, %d bytes in flight  [%s]\n",
 				s.CutOK, s.CutChecked, s.CutPairs, bytesStr(s.CutBytes), s.CutLost,
 				fail(s.CutOK == s.CutChecked, "a copy's moment was inconsistent"))
@@ -153,7 +157,7 @@ func verifyReport(path string) (bool, error) {
 		}
 		fmt.Printf("  sweep: %d copies, %d broke, %d kept every confirmed write\n", len(r.Sweep), broke, len(r.Sweep)-broke)
 	}
-	return ok, nil
+	return ok, momentChecked, nil
 }
 
 func verifyCmd(args []string) error {
@@ -169,19 +173,31 @@ func verifyCmd(args []string) error {
 	if len(paths) == 0 {
 		paths = []string{"scry-out/report.json"}
 	}
-	allOK := true
+	allOK, anyChecked := true, false
 	for _, p := range paths {
-		ok, err := verifyReport(p)
+		ok, checked, err := verifyReport(p)
 		if err != nil {
 			return err
 		}
 		if !ok {
 			allOK = false
 		}
+		if checked {
+			anyChecked = true
+		}
 		fmt.Println()
 	}
 	if !allOK {
 		return fmt.Errorf("a report did not check out")
+	}
+	if !anyChecked {
+		// Nothing failed, but no run recorded a moment to re-derive.
+		if len(paths) == 1 {
+			fmt.Println("no moment was recorded to check in this run")
+		} else {
+			fmt.Println("no moment was recorded to check in these runs")
+		}
+		return nil
 	}
 	fmt.Println("every report checked out")
 	return nil
