@@ -1,0 +1,35 @@
+name: tracecut
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [step2-trace]
+permissions:
+  contents: read
+jobs:
+  tracecut:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: install stock virtax and build scry
+        env:
+          PLATFORM: ${{ vars.PLATFORM }}
+        run: |
+          . ci/go.sh
+          ci/host-setup.sh
+          . "$HOME/.scry/env"
+          plat version | head -1
+          CGO_ENABLED=0 go build -o /tmp/scry ./cmd/scry
+      - name: traced cuts
+        run: |
+          . "$HOME/.scry/env"
+          for i in 1 2 3; do
+            echo "===== CUT RUN $i ====="
+            SCRY_TRACE=1 /tmp/scry run --settle 1 --settle-parallel 1 --sweep 0 --replay 0 --out "/tmp/o$i" 2>"/tmp/trace$i.log" 1>/dev/null || true
+            echo "--- cut timings ---"
+            grep -E '"(HoldMS|CaptureMS|StillMS|ReadyMS|HeldMS|Signal)"' "/tmp/o$i/report.json" || true
+            echo "--- relayctl-count call count ---"
+            grep -c "relayctl count" "/tmp/trace$i.log" || true
+            echo "--- trace: relayctl / capture / point lines ---"
+            grep -E "relayctl|machine capture|point " "/tmp/trace$i.log" || true
+          done
