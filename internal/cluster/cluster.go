@@ -496,6 +496,22 @@ func Copy(ctx context.Context, cut *Cut, prefix string, k int, l *Ledger) (*Clus
 	if err == nil {
 		c.Cut = Check(states)
 	}
+	if os.Getenv("SCRY_DRIFT_TRACE") != "" {
+		// Read each member's wall clock just after the copy is up, so a run
+		// can see how far copies of one moment drift in time at the start.
+		var cl sync.Mutex
+		stamps := map[string]string{}
+		par(len(All), len(All), func(i int) {
+			n := All[i]
+			b, e := plat.Exec(ctx, c.Machines[n].ID, "date", "+%s.%N")
+			if e == nil {
+				cl.Lock()
+				stamps[n] = strings.TrimSpace(string(b))
+				cl.Unlock()
+			}
+		})
+		fmt.Printf("DRIFT_CLOCK %s n1=%s n2=%s n3=%s c=%s\n", name, stamps["n1"], stamps["n2"], stamps["n3"], stamps["c"])
+	}
 	return c, time.Since(start), err
 }
 
